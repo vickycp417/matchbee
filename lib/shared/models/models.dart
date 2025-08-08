@@ -1,0 +1,8 @@
+// Barrel export for all models
+export 'chat_model.dart';
+export 'filter_model.dart';
+export 'like_model.dart';
+export 'match_model.dart';
+export 'notification_model.dart';
+export 'otp_verification_response.dart';
+export 'user_model.dart';
