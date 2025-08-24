@@ -1,7 +1,6 @@
 import 'package:matchgpt/core/core.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'api_service.dart';
 
 class LocationService {
   static final LocationService _instance = LocationService._internal();

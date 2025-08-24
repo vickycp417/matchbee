@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'app_routes.dart';
-import '../../features/auth/presentation/screens/splash_screen.dart';
-import '../../features/home/presentation/screens/home_screen.dart';
-import '../../features/profile/presentation/screens/profile_screen.dart';
+import '../../features/auth/splash_screen.dart';
+import '../../features/home/home_screen.dart';
+import '../../features/profile/profile_screen.dart';
 
-import '../../features/notifications/presentation/screens/notification_history_screen.dart';
-import '../../features/notifications/presentation/screens/notification_settings_screen.dart';
-import '../../features/matching/presentation/screens/matches_screen.dart';
-import '../../features/matching/presentation/screens/likes/who_likes_you_screen.dart';
-import '../../features/chat/presentation/screens/chat_screen.dart';
+import '../../features/notifications/notification_history_screen.dart';
+import '../../features/notifications/notification_settings_screen.dart';
+import '../../features/matching/matches_screen.dart';
+import '../../features/matching/likes/who_likes_you_screen.dart';
+import '../../features/chat/chat_screen.dart';
 import '../../shared/models/models.dart';
 
 class RouteGenerator {

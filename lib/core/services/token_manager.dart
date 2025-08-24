@@ -170,9 +170,7 @@ class TokenManager {
         'token': token,
         'expiry': expiry?.toIso8601String(),
         'isExpired': isExpired,
-        'expiresIn': expiry != null 
-            ? expiry.difference(DateTime.now()).inMinutes 
-            : null,
+        'expiresIn': expiry?.difference(DateTime.now()).inMinutes,
       };
     } catch (e) {
       developer.log('Error getting token info: $e', name: 'TokenManager');

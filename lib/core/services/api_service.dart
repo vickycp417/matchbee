@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:developer' as developer;
 import 'package:matchgpt/core/config/api_config.dart';
-import 'package:matchgpt/core/utils/logger_util.dart';
 import 'package:http/http.dart' as http;
 import 'token_manager.dart';
 

@@ -8,6 +8,7 @@ class CustomDropdown extends StatelessWidget {
   final String? value;
   final ValueChanged<String?> onChanged;
   final String? hint;
+  final IconData? icon;
 
   const CustomDropdown({
     super.key,
@@ -16,6 +17,7 @@ class CustomDropdown extends StatelessWidget {
     required this.onChanged,
     this.value,
     this.hint,
+    this.icon,
   });
 
   @override
@@ -37,6 +39,7 @@ class CustomDropdown extends StatelessWidget {
       decoration: InputDecoration(
         labelText: label,
         hintText: hint,
+        prefixIcon: icon != null ? Icon(icon, color: themeManager.primaryColor) : null,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppConstants.cardBorderRadius),
         ),

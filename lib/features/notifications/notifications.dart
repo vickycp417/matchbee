@@ -1,20 +1,20 @@
 // Models
-export 'data/models/notification_item.dart';
-export 'data/models/notification_settings.dart';
-export 'data/models/notification_stats.dart';
+export '../../shared/models/notification/notification_item.dart';
+export '../../shared/models/notification/notification_settings.dart';
+export '../../shared/models/notification/notification_stats.dart';
 
 // Services
-export 'data/services/notification_service.dart';
-export 'data/services/notification_api_service.dart';
-export 'data/services/firebase_notification_service.dart';
-export 'data/services/notification_settings_service.dart';
-export 'data/services/notification_history_service.dart';
+export '../../core/services/notification/notification_service.dart';
+export '../../core/services/notification/notification_api_service.dart';
+export '../../core/services/notification/firebase_notification_service.dart';
+export '../../core/services/notification/notification_settings_service.dart';
+export '../../core/services/notification/notification_history_service.dart';
 
 // Screens
-export 'presentation/screens/notification_history_screen.dart';
-export 'presentation/screens/notification_settings_screen.dart';
-export 'presentation/screens/notification_stats_screen.dart';
+export 'notification_history_screen.dart';
+export 'notification_settings_screen.dart';
+export 'notification_stats_screen.dart';
 
 // Widgets
-export 'presentation/widgets/notification_tile.dart';
-export 'presentation/widgets/swipeable_notification_tile.dart';
+export '../../shared/widgets/notification/notification_tile.dart';
+export '../../shared/widgets/notification/swipeable_notification_tile.dart';

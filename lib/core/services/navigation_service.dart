@@ -1,5 +1,5 @@
-import 'package:matchgpt/features/home/presentation/screens/home_screen.dart';
-import 'package:matchgpt/features/onboarding/presentation/screens/hook_name_screen.dart';
+import 'package:matchgpt/features/home/home_screen.dart';
+import 'package:matchgpt/features/onboarding/hook_name_screen.dart';
 import 'package:matchgpt/shared/models/models.dart';
 import 'package:flutter/material.dart';
 import 'dart:developer' as developer;

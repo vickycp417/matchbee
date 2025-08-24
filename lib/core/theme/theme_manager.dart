@@ -6,7 +6,7 @@ class ThemeManager extends ChangeNotifier {
   static const String _themeKey = 'selected_theme';
   static const String _brightnessKey = 'is_dark_mode';
   
-  AppThemeType _currentTheme = AppThemeType.romanceGradient;
+  AppThemeType _currentTheme = AppThemeType.modernTinder;
   bool _isDarkMode = false; // Start with light mode for better first impression
   
   AppThemeType get currentTheme => _currentTheme;
@@ -37,7 +37,7 @@ class ThemeManager extends ChangeNotifier {
       notifyListeners();
     } catch (e) {
       // Use default theme if loading fails
-      _currentTheme = AppThemeType.romanceGradient;
+      _currentTheme = AppThemeType.modernTinder;
       _isDarkMode = false; // Start with light mode for the new theme
       notifyListeners();
     }
