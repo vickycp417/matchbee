@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/services/location_service.dart';
 import '../../../core/services/token_manager.dart';
+import '../../../core/services/mode_service.dart';
 import '../../../core/theme/theme_manager.dart';
 import '../../../core/theme/screens/theme_screen.dart';
 import '../../profile/profile_screen.dart';
@@ -11,8 +12,9 @@ import '../../debug/location_debug_screen.dart';
 import '../../matching/matches_screen.dart';
 import '../../chat/chat_list_screen.dart';
 import '../../filter/filter_screen.dart';
+import '../../modes/mode_selection_screen.dart';
 
-class HomeDrawer extends StatelessWidget {
+class HomeDrawer extends StatefulWidget {
   final VoidCallback onLogout;
   final VoidCallback onLoadMatches;
 
@@ -21,6 +23,29 @@ class HomeDrawer extends StatelessWidget {
     required this.onLogout,
     required this.onLoadMatches,
   });
+
+  @override
+  State<HomeDrawer> createState() => _HomeDrawerState();
+}
+
+class _HomeDrawerState extends State<HomeDrawer> {
+  final ModeService _modeService = ModeService();
+  String? _currentActiveMode;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadCurrentMode();
+  }
+
+  Future<void> _loadCurrentMode() async {
+    final modesData = await _modeService.getUserModes();
+    if (mounted) {
+      setState(() {
+        _currentActiveMode = modesData?['currentActiveMode'] ?? 'swipeSizzle';
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -35,6 +60,11 @@ class HomeDrawer extends StatelessWidget {
             child: ListView(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
               children: [
+                // Current Mode Display
+                _buildCurrentModeSection(themeManager),
+                
+                const SizedBox(height: 16),
+                
                 _buildDrawerSection('Navigation', [
                   _buildModernDrawerItem(Icons.person_outline, 'Profile', () {
                     Navigator.pop(context);
@@ -94,7 +124,7 @@ class HomeDrawer extends StatelessWidget {
                       MaterialPageRoute(builder: (_) => const FilterScreen()),
                     ).then((result) {
                       if (result == true) {
-                        onLoadMatches();
+                        widget.onLoadMatches();
                       }
                     });
                   }, themeManager),
@@ -148,9 +178,98 @@ class HomeDrawer extends StatelessWidget {
                 
                 _buildModernDrawerItem(Icons.logout, 'Logout', () {
                   Navigator.pop(context);
-                  onLogout();
+                  widget.onLogout();
                 }, themeManager, isDangerous: true),
               ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCurrentModeSection(ThemeManager themeManager) {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 8),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [
+            themeManager.primaryColor.withOpacity(0.1),
+            themeManager.primaryColor.withOpacity(0.05),
+          ],
+        ),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: themeManager.primaryColor.withOpacity(0.3),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: themeManager.primaryColor.withOpacity(0.2),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text(
+                  _modeService.getModeIcon(_currentActiveMode ?? 'swipeSizzle'),
+                  style: const TextStyle(fontSize: 16),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Current Mode',
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: themeManager.currentThemeData.colorScheme.onSurfaceVariant,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    Text(
+                      _modeService.getModeDisplayName(_currentActiveMode ?? 'swipeSizzle'),
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                        color: themeManager.currentThemeData.colorScheme.onSurface,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton.icon(
+              onPressed: () {
+                Navigator.pop(context);
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const ModeSelectionScreen()),
+                ).then((_) => _loadCurrentMode());
+              },
+              icon: const Icon(Icons.swap_horiz, size: 16),
+              label: const Text(
+                'Switch Mode',
+                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+              ),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: themeManager.primaryColor,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+              ),
             ),
           ),
         ],

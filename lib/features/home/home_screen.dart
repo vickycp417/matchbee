@@ -1,27 +1,19 @@
-import 'package:matchgpt/features/matching/likes/who_likes_you_screen.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
-
-import '../../core/constants/app_constants.dart';
 import '../../shared/models/user_model.dart';
 import '../../core/services/location_service.dart';
 import '../../core/services/token_manager.dart';
 import '../../core/services/match/matching_api_service.dart';
 
 import '../../shared/widgets/home/profile_preview_sheet.dart';
-import '../../shared/widgets/modern/modern_profile_card.dart';
+
 import '../../shared/widgets/modern/modern_app_bar.dart';
-import '../../shared/widgets/modern/modern_button.dart';
-import '../../shared/widgets/modern/modern_card.dart';
+
 import '../../core/theme/theme_manager.dart';
-import '../../core/theme/screens/theme_screen.dart';
-import '../profile/profile_screen.dart';
-import '../debug/location_debug_screen.dart';
+
 import '../auth/email_input_screen.dart';
-import '../matching/matches_screen.dart';
 import '../chat/chat_list_screen.dart';
-import '../discovery/discovery_screen.dart';
+
 import '../filter/filter_screen.dart';
 
 // Import the new components
@@ -29,7 +21,6 @@ import 'components/home_drawer.dart';
 import 'components/home_body.dart';
 import 'components/home_bottom_nav.dart';
 import 'components/match_dialog.dart';
-import 'components/profile_card_stack.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -188,17 +179,18 @@ class _HomeScreenState extends State<HomeScreen>
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder: (context) => MatchDialog(
-        matchedUser: matchedUser,
-        onKeepSwiping: () => Navigator.pop(context),
-        onSendMessage: () {
-          Navigator.pop(context);
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (_) => const ChatListScreen()),
-          );
-        },
-      ),
+      builder:
+          (context) => MatchDialog(
+            matchedUser: matchedUser,
+            onKeepSwiping: () => Navigator.pop(context),
+            onSendMessage: () {
+              Navigator.pop(context);
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const ChatListScreen()),
+              );
+            },
+          ),
     );
   }
 
@@ -207,20 +199,21 @@ class _HomeScreenState extends State<HomeScreen>
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (context) => ProfilePreviewSheet(
-        user: user,
-        onLike: () {
-          Navigator.pop(context);
-          _handleSwipe(true);
-        },
-        onPass: () {
-          Navigator.pop(context);
-          _handleSwipe(false);
-        },
-        onViewFull: () {
-          Navigator.pop(context);
-        },
-      ),
+      builder:
+          (context) => ProfilePreviewSheet(
+            user: user,
+            onLike: () {
+              Navigator.pop(context);
+              _handleSwipe(true);
+            },
+            onPass: () {
+              Navigator.pop(context);
+              _handleSwipe(false);
+            },
+            onViewFull: () {
+              Navigator.pop(context);
+            },
+          ),
     );
   }
 
@@ -314,7 +307,8 @@ class _HomeScreenState extends State<HomeScreen>
         showDialog(
           context: context,
           barrierDismissible: false,
-          builder: (context) => const Center(child: CircularProgressIndicator()),
+          builder:
+              (context) => const Center(child: CircularProgressIndicator()),
         );
 
         await TokenManager().clearAuthData();
@@ -356,18 +350,19 @@ class _HomeScreenState extends State<HomeScreen>
         title: 'Fishing',
         showGradient: true,
         leading: Builder(
-          builder: (context) => Container(
-            margin: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.1),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: IconButton(
-              icon: const Icon(Icons.menu, color: Colors.white, size: 24),
-              onPressed: () => Scaffold.of(context).openDrawer(),
-              tooltip: 'Open menu',
-            ),
-          ),
+          builder:
+              (context) => Container(
+                margin: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: Colors.white.withOpacity(0.1),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: IconButton(
+                  icon: const Icon(Icons.menu, color: Colors.white, size: 24),
+                  onPressed: () => Scaffold.of(context).openDrawer(),
+                  tooltip: 'Open menu',
+                ),
+              ),
         ),
         actions: [
           Container(
@@ -394,10 +389,7 @@ class _HomeScreenState extends State<HomeScreen>
         ],
         showBackButton: false,
       ),
-      drawer: HomeDrawer(
-        onLogout: _handleLogout,
-        onLoadMatches: _loadMatches,
-      ),
+      drawer: HomeDrawer(onLogout: _handleLogout, onLoadMatches: _loadMatches),
       body: HomeBody(
         matches: _matches,
         currentMatch: _currentMatch,
