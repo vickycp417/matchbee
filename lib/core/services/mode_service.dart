@@ -1,8 +1,5 @@
 import 'dart:convert';
-import 'package:http/http.dart' as http;
 import 'package:matchgpt/core/core.dart';
-import '../constants/app_constants.dart';
-import 'token_manager.dart';
 
 class ModeService {
   static final ModeService _instance = ModeService._internal();

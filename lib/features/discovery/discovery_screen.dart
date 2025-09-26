@@ -742,8 +742,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     )
-                  else if (match.matchReason != null &&
-                      match.matchReason!.isNotEmpty)
+                  else if (match.matchReason.isNotEmpty)
                     Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 4,
@@ -758,7 +757,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                         ),
                       ),
                       child: Text(
-                        match.matchReason!,
+                        match.matchReason,
                         style: TextStyle(
                           fontSize: 10,
                           color: theme.colorScheme.secondary,

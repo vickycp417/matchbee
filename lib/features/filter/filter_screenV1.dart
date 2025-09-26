@@ -877,23 +877,30 @@ class _FilterScreenState extends State<FilterScreen> {
         'Weight: ${_weightRange.start.round()}-${_weightRange.end.round()}kg',
       );
     }
-    if (_selectedHometown != null)
+    if (_selectedHometown != null) {
       activeFilters.add('Hometown: $_selectedHometown');
+    }
     if (_selectedJob != null) activeFilters.add('Job: $_selectedJob');
-    if (_selectedEducation != null)
+    if (_selectedEducation != null) {
       activeFilters.add('Education: $_selectedEducation');
-    if (_selectedExercise != null)
+    }
+    if (_selectedExercise != null) {
       activeFilters.add('Exercise: $_selectedExercise');
-    if (_selectedDrinking != null)
+    }
+    if (_selectedDrinking != null) {
       activeFilters.add('Drinking: $_selectedDrinking');
-    if (_selectedSmoking != null)
+    }
+    if (_selectedSmoking != null) {
       activeFilters.add('Smoking: $_selectedSmoking');
-    if (_selectedLookingFor != null)
+    }
+    if (_selectedLookingFor != null) {
       activeFilters.add('Looking for: $_selectedLookingFor');
+    }
     if (_selectedKids != null) activeFilters.add('Kids: $_selectedKids');
     if (_selectedZodiac != null) activeFilters.add('Zodiac: $_selectedZodiac');
-    if (_selectedReligion != null)
+    if (_selectedReligion != null) {
       activeFilters.add('Religion: $_selectedReligion');
+    }
     if (_selectedInterests.isNotEmpty) {
       activeFilters.add('${_selectedInterests.length} interests');
     }

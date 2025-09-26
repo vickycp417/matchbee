@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../core/services/mode_service.dart';
 import '../../core/theme/theme_manager.dart';
+import '../backdoor/backdoor_setup_screen.dart';
 
 class ModeSelectionScreen extends StatefulWidget {
   const ModeSelectionScreen({super.key});
@@ -88,6 +89,29 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
     }
   }
 
+  Future<void> _handleSetupMode(String mode) async {
+    if (mode == 'backdoor') {
+      final result = await Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => const BackdoorSetupScreen(),
+        ),
+      );
+      
+      if (result == true) {
+        // Setup completed successfully, reload modes
+        await _loadModes();
+      }
+    } else {
+      // Handle other mode setups
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('${_modeService.getModeDisplayName(mode)} setup coming soon!'),
+        ),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final themeManager = Provider.of<ThemeManager>(context);
@@ -117,38 +141,6 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
                   ),
                   const SizedBox(height: 16),
                   ..._availableModes.map((mode) => _buildModeCard(mode, themeManager)),
-                  
-                  // Debug info (remove in production)
-                  if (_modesData != null) ...[
-                    const SizedBox(height: 24),
-                    Container(
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: Colors.grey.withOpacity(0.1),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'Debug Info:',
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              color: themeManager.currentThemeData.colorScheme.onSurface,
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            'Raw Data: ${_modesData.toString()}',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: themeManager.currentThemeData.colorScheme.onSurfaceVariant,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
                 ],
               ),
             ),
@@ -361,31 +353,34 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
                 children: [
                   if (needsSetup)
                     Expanded(
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-                        decoration: BoxDecoration(
-                          color: Colors.orange.withOpacity(0.1),
-                          borderRadius: BorderRadius.circular(8),
-                          border: Border.all(color: Colors.orange.withOpacity(0.3)),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(
-                              Icons.settings_outlined,
-                              color: Colors.orange,
-                              size: 18,
-                            ),
-                            const SizedBox(width: 8),
-                            Text(
-                              'Complete Setup',
-                              style: TextStyle(
+                      child: GestureDetector(
+                        onTap: () => _handleSetupMode(mode),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+                          decoration: BoxDecoration(
+                            color: Colors.orange.withOpacity(0.1),
+                            borderRadius: BorderRadius.circular(8),
+                            border: Border.all(color: Colors.orange.withOpacity(0.3)),
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(
+                                Icons.settings_outlined,
                                 color: Colors.orange,
-                                fontSize: 14,
-                                fontWeight: FontWeight.w600,
+                                size: 18,
                               ),
-                            ),
-                          ],
+                              const SizedBox(width: 8),
+                              Text(
+                                'Complete Setup',
+                                style: TextStyle(
+                                  color: Colors.orange,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     )

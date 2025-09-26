@@ -141,9 +141,17 @@ class _ProfileScreenState extends State<ProfileScreen>
         headers: {'Authorization': 'Bearer $token'},
       );
 
+      //print the entire response body for debugging purposes curently it showing only less than 1000 characters
+      debugPrint(
+        'Profile API Response Body: ${response.body}',
+        wrapWidth: 1024,
+      );
+
       if (response.statusCode == 200) {
+        final decoded = jsonDecode(response.body);
         setState(() {
-          _userProfile = jsonDecode(response.body);
+          // If the response contains a 'user' key, use it
+          _userProfile = decoded['user'] ?? decoded;
           _isLoading = false;
         });
         _animationController.forward();
@@ -1239,6 +1247,7 @@ class _ProfileScreenState extends State<ProfileScreen>
         updates,
         headers: {'Authorization': 'Bearer $token'},
       );
+      print('Update profile response: ${response.body}');
 
       if (response.statusCode == 200) {
         // Update local profile data

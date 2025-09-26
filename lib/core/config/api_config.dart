@@ -1,6 +1,6 @@
 class ApiConfig {
   // Development URLs
-  static const String backendBaseUrl = 'http://10.170.135.53:5000';
+  static const String backendBaseUrl = 'http://10.63.4.53:5000';
   // static const String backendBaseUrl = 'http://51.21.171.178:5000';
 
   static const String localBaseUrl = 'http://10.0.2.2:5000';
