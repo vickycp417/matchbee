@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:matchgpt/features/matching/likes/who_likes_you_screen.dart';
 import 'package:provider/provider.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/services/location_service.dart';
@@ -84,13 +83,6 @@ class _HomeDrawerState extends State<HomeDrawer> {
                         MaterialPageRoute(builder: (_) => const ProfileScreen()),
                       );
                     }, themeManager),
-                    _buildModernDrawerItem(Icons.visibility_outlined, 'Who Likes You', () {
-                      Navigator.pop(context);
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (_) => const WhoLikesYouScreen()),
-                      );
-                    }, themeManager, badge: '3'),
                     _buildModernDrawerItem(Icons.favorite_outline, 'My Matches', () {
                       Navigator.pop(context);
                       Navigator.push(

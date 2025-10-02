@@ -6,7 +6,6 @@ import '../../core/theme/theme_manager.dart';
 import '../../shared/widgets/loading_widget.dart';
 import '../../shared/widgets/notification/swipeable_notification_tile.dart';
 import '../../shared/widgets/notification/swipe_tutorial_overlay.dart';
-import '../matching/likes/who_likes_you_screen.dart';
 
 class NotificationsScreen extends StatefulWidget {
   const NotificationsScreen({super.key});
@@ -225,11 +224,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         _showSnackBar('Navigate to chat - coming soon!');
         break;
       case 'profile_liked':
-        // Navigate to likes screen
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (_) => const WhoLikesYouScreen()),
-        );
+        // Navigate to matches screen to see likes
+        Navigator.pushNamed(context, '/matches');
         break;
       default:
         // Default action
