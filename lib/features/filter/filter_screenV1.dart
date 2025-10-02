@@ -6,7 +6,7 @@ import 'package:searchfield/searchfield.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/constants/filter_options.dart';
 import '../../core/services/api_service.dart';
-import '../../core/services/home/filter_api_service.dart';
+import '../../core/services/filter/filter_api_service.dart';
 import '../../shared/widgets/custom_dropdown.dart';
 import '../../shared/widgets/custom_range_slider.dart';
 import '../../shared/widgets/modern/modern_app_bar.dart';

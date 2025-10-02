@@ -8,6 +8,7 @@ export 'services/location_service.dart';
 export 'services/navigation_service.dart';
 export 'services/preferences_service.dart';
 export 'services/token_manager.dart';
+export 'services/mode_service.dart';
 export 'theme/theme_manager.dart';
 export 'theme/app_themes.dart';
 export 'utils/anr_detector.dart';

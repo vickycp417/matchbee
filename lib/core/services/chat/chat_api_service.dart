@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:matchgpt/core/core.dart';
 
 /// Chat system API service for dating app
@@ -9,6 +10,7 @@ class ChatApiService {
   ChatApiService._internal();
 
   final ApiService _apiService = ApiService();
+  final ModeService _modeService = ModeService();
 
   /// Helper to get auth headers
   Future<Map<String, String>> _getAuthHeaders() async {
@@ -17,6 +19,18 @@ class ChatApiService {
       'Content-Type': 'application/json',
       if (token != null) 'Authorization': 'Bearer $token',
     };
+  }
+
+  // Get current active mode
+  Future<String> _getCurrentMode() async {
+    try {
+      final userModes = await _modeService.getUserModes();
+      // ModeService.getUserModes() already returns data['data'], so directly access currentActiveMode
+      return userModes?['currentActiveMode'] ?? 'swipeSizzle';
+    } catch (e) {
+      debugPrint('Error getting current mode: $e');
+      return 'swipeSizzle'; // Default fallback
+    }
   }
   
   /// Public method to get auth headers
@@ -89,11 +103,34 @@ class ChatApiService {
     return jsonDecode(response.body);
   }
 
-  /// Get all user chats
-  Future<Map<String, dynamic>> getAllChats() async {
-    final headers = await _getAuthHeaders();
-    final response = await _apiService.get('/api/chats', headers: headers);
-    return jsonDecode(response.body);
+  /// Get all user chats with mode filter
+  Future<Map<String, dynamic>> getAllChats({String? mode}) async {
+    try {
+      final headers = await _getAuthHeaders();
+      
+      // Use provided mode or get current active mode - mode is now required
+      final targetMode = mode ?? await _getCurrentMode();
+      
+      // Mode parameter is now required by the API
+      final endpoint = '/api/chats?mode=$targetMode';
+      
+      final response = await _apiService.get(
+        endpoint, 
+        headers: headers,
+      );
+      
+      if (response.statusCode >= 200 && response.statusCode < 300) {
+        return jsonDecode(response.body);
+      } else {
+        throw Exception('HTTP ${response.statusCode}: ${response.body}');
+      }
+    } catch (e) {
+      return {
+        'chats': [],
+        'count': 0,
+        'error': e.toString(),
+      };
+    }
   }
 
   /// Delete chat
@@ -110,10 +147,67 @@ class ChatApiService {
   Future<Map<String, dynamic>> getSupportedAIEmojis() async {
     final headers = await _getAuthHeaders();
     final response = await _apiService.get(
-      '/api/chats/ai-emojis',
+      '/api/chats/emojis/supported',
       headers: headers,
     );
     return jsonDecode(response.body);
+  }
+
+  /// Get chats by specific mode
+  Future<Map<String, dynamic>> getChatsByMode(String mode) async {
+    try {
+      final headers = await _getAuthHeaders();
+      final response = await _apiService.get(
+        '/api/chats/mode/$mode',
+        headers: headers,
+      );
+      
+      if (response.statusCode >= 200 && response.statusCode < 300) {
+        return jsonDecode(response.body);
+      } else {
+        throw Exception('HTTP ${response.statusCode}: ${response.body}');
+      }
+    } catch (e) {
+      return {
+        'chats': [],
+        'count': 0,
+        'mode': mode,
+        'error': e.toString(),
+      };
+    }
+  }
+
+  /// Get comprehensive mode breakdown
+  Future<Map<String, dynamic>> getAllModesBreakdown() async {
+    try {
+      final headers = await _getAuthHeaders();
+      final response = await _apiService.get(
+        '/api/chats/all-modes',
+        headers: headers,
+      );
+      
+      if (response.statusCode >= 200 && response.statusCode < 300) {
+        return jsonDecode(response.body);
+      } else {
+        throw Exception('HTTP ${response.statusCode}: ${response.body}');
+      }
+    } catch (e) {
+      return {
+        'chatsByMode': {
+          'swipeSizzle': [],
+          'ninja': [],
+          'backdoor': [],
+          'roam': [],
+        },
+        'totalCounts': {
+          'swipeSizzle': 0,
+          'ninja': 0,
+          'backdoor': 0,
+          'roam': 0,
+        },
+        'error': e.toString(),
+      };
+    }
   }
 
   /// Get or create chat with a specific user

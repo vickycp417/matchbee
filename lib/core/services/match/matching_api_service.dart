@@ -11,6 +11,7 @@ class MatchingApiService {
   MatchingApiService._internal();
 
   final ApiService _apiService = ApiService();
+  final ModeService _modeService = ModeService();
 
   // Helper to get auth headers
   Future<Map<String, String>> _getAuthHeaders() async {
@@ -21,86 +22,152 @@ class MatchingApiService {
     };
   }
 
+  // Get current active mode
+  Future<String> _getCurrentMode() async {
+    try {
+      final userModes = await _modeService.getUserModes();
+      // ModeService.getUserModes() already returns data['data'], so directly access currentActiveMode
+      return userModes?['currentActiveMode'] ?? 'swipeSizzle';
+    } catch (e) {
+      debugPrint('Error getting current mode: $e');
+      return 'swipeSizzle'; // Default fallback
+    }
+  }
+
   // ==================== MATCHING SYSTEM ====================
 
-  /// Get AI-recommended profiles for swiping
+  /// Get AI-recommended profiles for swiping with mode support
   Future<Map<String, dynamic>> getRecommendations({
     double? latitude,
     double? longitude,
     int limit = 20,
     int page = 1,
+    String? mode,
   }) async {
-    final headers = await _getAuthHeaders();
-    var endpoint = '/api/matches/recommendations?limit=$limit&page=$page';
-
-    if (latitude != null && longitude != null) {
-      endpoint += '&latitude=$latitude&longitude=$longitude';
-    }
-
-    final response = await _apiService.get(endpoint, headers: headers);
-    return jsonDecode(response.body);
-  }
-
-  /// Swipe on a user profile
-  Future<Map<String, dynamic>> swipeProfile(
-    String targetUserId,
-    String swipeType,
-  ) async {
     try {
       final headers = await _getAuthHeaders();
+      final currentMode = mode ?? await _getCurrentMode();
+      
+      var endpoint = '/api/matches/recommendations?mode=$currentMode&limit=$limit&page=$page';
+
+      if (latitude != null && longitude != null) {
+        endpoint += '&latitude=$latitude&longitude=$longitude';
+      }
+
+      debugPrint('[MatchingApiService] Making API call to: $endpoint');
+      debugPrint('[MatchingApiService] Headers: $headers');
+      
+      final response = await _apiService.get(endpoint, headers: headers);
+
+      debugPrint('[MatchingApiService] Response Status: ${response.statusCode}');
+      debugPrint('[MatchingApiService] Response Headers: ${response.headers}');
+      debugPrint('[MatchingApiService] Response Body: ${response.body}');
+      
+      if (response.statusCode >= 200 && response.statusCode < 300) {
+        return jsonDecode(response.body);
+      } else if (response.statusCode == 429) {
+        // Handle fatigue response
+        return jsonDecode(response.body);
+      } else {
+        throw Exception('HTTP ${response.statusCode}: ${response.body}');
+      }
+    } catch (e) {
+      debugPrint('[MatchingApiService] getRecommendations error: $e');
+      return {
+        'message': 'Failed to load recommendations: ${e.toString()}',
+        'users': [],
+        'fatigueStatus': {
+          'isFatigued': false,
+          'swipesLeft': 0,
+          'warningMessage': 'Error loading profiles',
+        },
+      };
+    }
+  }
+
+  /// Swipe on a user profile with mode support
+  Future<Map<String, dynamic>> swipeProfile(
+    String targetUserId,
+    String swipeType, {
+    String? mode,
+  }) async {
+    try {
+      final headers = await _getAuthHeaders();
+      final currentMode = mode ?? await _getCurrentMode();
+      
       final response = await _apiService.post(
         '/api/matches/swipe/$targetUserId',
         {
-          'swipeType': swipeType, // 'like' or 'pass'
+          'swipeType': swipeType,
+          'mode': currentMode,
         },
         headers: headers,
       );
 
-      // Check if response is HTML (error page) instead of JSON
-      if (response.body.trim().startsWith('<!DOCTYPE html>') ||
-          response.body.trim().startsWith('<html>')) {
-        throw Exception(
-          'Server returned HTML instead of JSON. Status: ${response.statusCode}',
-        );
+      if (response.statusCode >= 200 && response.statusCode < 300) {
+        return jsonDecode(response.body);
+      } else if (response.statusCode == 429) {
+        // Handle fatigue response
+        return jsonDecode(response.body);
+      } else if (response.statusCode == 400) {
+        // Handle already swiped error
+        final data = jsonDecode(response.body);
+        return {
+          'success': false,
+          'swipeType': swipeType,
+          'isMatch': false,
+          'message': data['message'] ?? 'Already swiped on this profile',
+        };
+      } else {
+        throw Exception('HTTP ${response.statusCode}: ${response.body}');
       }
+    } catch (e) {
+      debugPrint('[MatchingApiService] Swipe error: $e');
+      return {
+        'success': false,
+        'swipeType': swipeType,
+        'isMatch': false,
+        'message': 'Swipe recorded locally - ${e.toString()}',
+      };
+    }
+  }
 
+  /// Get user's matches with mode filter
+  Future<Map<String, dynamic>> getMatches({String? mode}) async {
+    try {
+      final headers = await _getAuthHeaders();
+      final currentMode = mode ?? await _getCurrentMode();
+      
+      final endpoint = '/api/matches?mode=$currentMode';
+      final response = await _apiService.get(endpoint, headers: headers);
+      
       if (response.statusCode >= 200 && response.statusCode < 300) {
         return jsonDecode(response.body);
       } else {
         throw Exception('HTTP ${response.statusCode}: ${response.body}');
       }
     } catch (e) {
-      // Log the error for debugging
-      debugPrint('[MatchingApiService] Swipe error: $e');
-
-      // Return a default response to prevent UI blocking
+      debugPrint('[MatchingApiService] getMatches error: $e');
       return {
-        'swipeType': swipeType,
-        'isMatch': false,
-        'shouldBlock': false,
-        'fatigueTriggered': false,
-        'message': 'Swipe recorded locally',
+        'matches': [],
+        'count': 0,
         'error': e.toString(),
       };
     }
   }
 
-  /// Get user's matches
-  Future<Map<String, dynamic>> getMatches() async {
-    final headers = await _getAuthHeaders();
-    final response = await _apiService.get('/api/matches', headers: headers);
-    return jsonDecode(response.body);
-  }
-
-  /// Get users who liked the current user (with pagination)
+  /// Get users who liked the current user (with pagination and mode filter)
   Future<Map<String, dynamic>> getUserLikes({
     int page = 1,
     int limit = 20,
+    String? mode,
   }) async {
     try {
       final headers = await _getAuthHeaders();
+      final currentMode = mode ?? await _getCurrentMode();
+      
       final response = await _apiService.get(
-        '/api/matches/likes?page=$page&limit=$limit',
+        '/api/matches/likes?mode=$currentMode&page=$page&limit=$limit',
         headers: headers,
       );
       
@@ -126,22 +193,51 @@ class MatchingApiService {
     int page = 1,
     int limit = 20,
   }) async {
-    final headers = await _getAuthHeaders();
-    final response = await _apiService.get(
-      '/api/matches/history?page=$page&limit=$limit',
-      headers: headers,
-    );
-    return jsonDecode(response.body);
+    try {
+      final headers = await _getAuthHeaders();
+      final response = await _apiService.get(
+        '/api/matches/history?page=$page&limit=$limit',
+        headers: headers,
+      );
+      
+      if (response.statusCode >= 200 && response.statusCode < 300) {
+        return jsonDecode(response.body);
+      } else {
+        throw Exception('HTTP ${response.statusCode}: ${response.body}');
+      }
+    } catch (e) {
+      debugPrint('[MatchingApiService] getSwipeHistory error: $e');
+      return {
+        'swipes': [],
+        'pagination': {
+          'page': page,
+          'limit': limit,
+          'total': 0,
+          'hasMore': false,
+        },
+        'error': e.toString(),
+      };
+    }
   }
 
   /// Get match statistics
   Future<Map<String, dynamic>> getMatchStats() async {
-    final headers = await _getAuthHeaders();
-    final response = await _apiService.get(
-      '/api/matches/stats',
-      headers: headers,
-    );
-    return jsonDecode(response.body);
+    try {
+      final headers = await _getAuthHeaders();
+      final response = await _apiService.get(
+        '/api/matches/stats',
+        headers: headers,
+      );
+      
+      if (response.statusCode >= 200 && response.statusCode < 300) {
+        return jsonDecode(response.body);
+      } else {
+        throw Exception('HTTP ${response.statusCode}: ${response.body}');
+      }
+    } catch (e) {
+      debugPrint('[MatchingApiService] getMatchStats error: $e');
+      return {'error': e.toString()};
+    }
   }
 
   /// Get fatigue status
@@ -213,5 +309,31 @@ class MatchingApiService {
         'message': 'Fatigue reset processed locally',
       };
     }
+  }
+
+  /// Get discovery profiles (categorized recommendations)
+  Future<Map<String, dynamic>> getDiscoveryProfiles() async {
+    try {
+      final headers = await _getAuthHeaders();
+      final response = await _apiService.get('/api/matches/discovery', headers: headers);
+      
+      if (response.statusCode >= 200 && response.statusCode < 300) {
+        return jsonDecode(response.body);
+      } else {
+        throw Exception('HTTP ${response.statusCode}: ${response.body}');
+      }
+    } catch (e) {
+      debugPrint('[MatchingApiService] getDiscoveryProfiles error: $e');
+      return {
+        'categories': {},
+        'totalProfiles': 0,
+        'error': e.toString(),
+      };
+    }
+  }
+
+  /// Switch active dating mode
+  Future<void> switchMode(String mode) async {
+    await _modeService.switchActiveMode(mode);
   }
 }

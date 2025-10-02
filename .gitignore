@@ -181,6 +181,10 @@ DerivedData
 *.ipa
 *.xcarchive
 
+#mdfile
+
+md/*
+
 # Fastlane
 fastlane/report.xml
 fastlane/Preview.html

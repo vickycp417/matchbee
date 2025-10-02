@@ -6,6 +6,7 @@ class AppRoutes {
   static const String otpVerification = '/otp-verification';
   
   // Main app routes
+  static const String mainApp = '/main-app'; // New global navigation route
   static const String home = '/home';
   static const String profile = '/profile';
   static const String profileView = '/profile-view';
@@ -18,7 +19,6 @@ class AppRoutes {
   // Matching routes
   static const String matches = '/matches';
   static const String likes = '/likes';
-  static const String whoLikesYou = '/who-likes-you';
   
   // Chat routes
   static const String chat = '/chat';
@@ -40,4 +40,12 @@ class AppRoutes {
   // Settings
   static const String settings = '/settings';
   static const String themeSettings = '/settings/theme';
+  
+  // Backdoor Love routes
+  static const String backdoorSetup = '/backdoor-setup';
+  static const String backdoorDiscovery = '/backdoor-discovery';
+  static const String backdoorMatches = '/backdoor-matches';
+  static const String backdoorPrivacy = '/backdoor-privacy';
+  static const String backdoorChatList = '/backdoor-chat-list';
+
 }

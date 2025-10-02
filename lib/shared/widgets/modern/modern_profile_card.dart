@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../shared/models/user_model.dart';
-import 'modern_button.dart';
 
 class ModernProfileCard extends StatefulWidget {
   final UserModel user;
@@ -28,14 +27,31 @@ class ModernProfileCard extends StatefulWidget {
 }
 
 class _ModernProfileCardState extends State<ModernProfileCard>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   late AnimationController _animationController;
+  late AnimationController _glowController;
+  late AnimationController _entryController;
+  late AnimationController _indicatorController;
+  late AnimationController _swipeController;
+  
   late Animation<double> _scaleAnimation;
+  late Animation<double> _glowAnimation;
+  late Animation<double> _entryAnimation;
+  late Animation<double> _indicatorAnimation;
+  late Animation<Offset> _slideAnimation;
+  late Animation<Offset> _swipeAnimation;
+  late Animation<double> _swipeOpacity;
+  
   int _currentImageIndex = 0;
+  Offset _swipeOffset = Offset.zero;
+  bool _isSwipeActive = false;
+  String _swipeDirection = '';
 
   @override
   void initState() {
     super.initState();
+    
+    // Scale animation for tap feedback
     _animationController = AnimationController(
       duration: const Duration(milliseconds: 200),
       vsync: this,
@@ -47,12 +63,156 @@ class _ModernProfileCardState extends State<ModernProfileCard>
       parent: _animationController,
       curve: Curves.easeInOut,
     ));
+
+    // Glow animation for neon effects
+    _glowController = AnimationController(
+      duration: const Duration(milliseconds: 2000),
+      vsync: this,
+    );
+    _glowAnimation = Tween<double>(
+      begin: 0.5,
+      end: 1.0,
+    ).animate(CurvedAnimation(
+      parent: _glowController,
+      curve: Curves.easeInOut,
+    ));
+
+    // Entry animation for card appearance
+    _entryController = AnimationController(
+      duration: const Duration(milliseconds: 800),
+      vsync: this,
+    );
+    _entryAnimation = CurvedAnimation(
+      parent: _entryController,
+      curve: Curves.easeOutCubic,
+    );
+    _slideAnimation = Tween<Offset>(
+      begin: const Offset(0, 0.3),
+      end: Offset.zero,
+    ).animate(_entryAnimation);
+
+    // Indicator animation for active photo
+    _indicatorController = AnimationController(
+      duration: const Duration(milliseconds: 400),
+      vsync: this,
+    );
+    _indicatorAnimation = CurvedAnimation(
+      parent: _indicatorController,
+      curve: Curves.elasticOut,
+    );
+
+    // Swipe animation for gesture feedback
+    _swipeController = AnimationController(
+      duration: const Duration(milliseconds: 300),
+      vsync: this,
+    );
+    _swipeAnimation = Tween<Offset>(
+      begin: Offset.zero,
+      end: Offset.zero,
+    ).animate(CurvedAnimation(
+      parent: _swipeController,
+      curve: Curves.easeOutCubic,
+    ));
+    _swipeOpacity = Tween<double>(
+      begin: 1.0,
+      end: 0.0,
+    ).animate(_swipeController);
+
+    // Start animations
+    _entryController.forward();
+    _glowController.repeat(reverse: true);
   }
 
   @override
   void dispose() {
     _animationController.dispose();
+    _glowController.dispose();
+    _entryController.dispose();
+    _indicatorController.dispose();
+    _swipeController.dispose();
     super.dispose();
+  }
+
+  // Swipe gesture handlers
+  void _onPanStart(DragStartDetails details) {
+    setState(() {
+      _isSwipeActive = true;
+      _swipeOffset = Offset.zero;
+      _swipeDirection = '';
+    });
+  }
+
+  void _onPanUpdate(DragUpdateDetails details) {
+    setState(() {
+      _swipeOffset += details.delta;
+      
+      // Determine swipe direction based on offset
+      if (_swipeOffset.dx.abs() > _swipeOffset.dy.abs()) {
+        // Horizontal swipe
+        if (_swipeOffset.dx > 50) {
+          _swipeDirection = 'like';
+        } else if (_swipeOffset.dx < -50) {
+          _swipeDirection = 'pass';
+        } else {
+          _swipeDirection = '';
+        }
+      } else {
+        // Vertical swipe
+        if (_swipeOffset.dy > 50) {
+          _swipeDirection = 'super_like';
+        } else {
+          _swipeDirection = '';
+        }
+      }
+    });
+  }
+
+  void _onPanEnd(DragEndDetails details) {
+    // Execute action based on swipe direction and distance
+    const double threshold = 100.0;
+    
+    if (_swipeOffset.dx > threshold) {
+      // Swipe right - Like
+      _executeSwipeAction('like');
+    } else if (_swipeOffset.dx < -threshold) {
+      // Swipe left - Pass
+      _executeSwipeAction('pass');
+    } else if (_swipeOffset.dy > threshold) {
+      // Swipe down - Super Like
+      _executeSwipeAction('super_like');
+    } else {
+      // Reset if not enough distance
+      _resetSwipe();
+    }
+  }
+
+  void _executeSwipeAction(String action) {
+    HapticFeedback.heavyImpact();
+    
+    // Animate card exit
+    _swipeController.forward().then((_) {
+      switch (action) {
+        case 'like':
+          widget.onLike?.call();
+          break;
+        case 'pass':
+          widget.onPass?.call();
+          break;
+        case 'super_like':
+          widget.onSuperLike?.call();
+          break;
+      }
+      _resetSwipe();
+    });
+  }
+
+  void _resetSwipe() {
+    setState(() {
+      _isSwipeActive = false;
+      _swipeOffset = Offset.zero;
+      _swipeDirection = '';
+    });
+    _swipeController.reset();
   }
 
   @override
@@ -60,62 +220,122 @@ class _ModernProfileCardState extends State<ModernProfileCard>
     final theme = Theme.of(context);
     
     return AnimatedBuilder(
-      animation: _scaleAnimation,
+      animation: Listenable.merge([_entryAnimation, _scaleAnimation, _glowAnimation]),
       builder: (context, child) {
-        return Transform.scale(
-          scale: _scaleAnimation.value,
-          child: GestureDetector(
-            onTapDown: (_) => _animationController.forward(),
-            onTapUp: (_) => _animationController.reverse(),
-            onTapCancel: () => _animationController.reverse(),
-            onTap: () {
-              HapticFeedback.lightImpact();
-              widget.onTap?.call();
-            },
-            child: Container(
-              height: widget.height,
-              margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(24),
-                boxShadow: [
-                  BoxShadow(
-                    color: theme.colorScheme.primary.withOpacity(0.15),
-                    blurRadius: 30,
-                    offset: const Offset(0, 15),
-                    spreadRadius: 0,
+        return SlideTransition(
+          position: _slideAnimation,
+          child: FadeTransition(
+            opacity: _entryAnimation,
+            child: Transform.scale(
+              scale: _scaleAnimation.value,
+              child: GestureDetector(
+                onTapDown: (_) => _animationController.forward(),
+                onTapUp: (_) => _animationController.reverse(),
+                onTapCancel: () => _animationController.reverse(),
+                onTap: () {
+                  HapticFeedback.mediumImpact();
+                  print('=== PROFILE CARD TAPPED ===');
+                  print('User: ${widget.user.name}');
+                  print('onTap callback exists: ${widget.onTap != null}');
+                  widget.onTap?.call();
+                  print('=== END PROFILE CARD TAP ===');
+                },
+                onPanStart: _onPanStart,
+                onPanUpdate: _onPanUpdate,
+                onPanEnd: _onPanEnd,
+                child: Container(
+                  height: widget.height,
+                  margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(30),
+                    // Trendy gradient border with neon glow
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        Colors.cyan.withOpacity(0.6 * _glowAnimation.value),
+                        Colors.purple.withOpacity(0.4 * _glowAnimation.value),
+                        Colors.pink.withOpacity(0.5 * _glowAnimation.value),
+                        Colors.blue.withOpacity(0.3 * _glowAnimation.value),
+                      ],
+                    ),
+                    boxShadow: [
+                      // Primary neon glow
+                      BoxShadow(
+                        color: Colors.cyan.withOpacity(0.3 * _glowAnimation.value),
+                        blurRadius: 25,
+                        offset: const Offset(0, 8),
+                        spreadRadius: 2,
+                      ),
+                      // Secondary purple glow
+                      BoxShadow(
+                        color: Colors.purple.withOpacity(0.2 * _glowAnimation.value),
+                        blurRadius: 35,
+                        offset: const Offset(-5, 10),
+                        spreadRadius: 1,
+                      ),
+                      // Pink accent glow
+                      BoxShadow(
+                        color: Colors.pink.withOpacity(0.25 * _glowAnimation.value),
+                        blurRadius: 40,
+                        offset: const Offset(5, 15),
+                        spreadRadius: 0,
+                      ),
+                      // Deep shadow for depth
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.2),
+                        blurRadius: 20,
+                        offset: const Offset(0, 10),
+                        spreadRadius: 0,
+                      ),
+                    ],
                   ),
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.1),
-                    blurRadius: 10,
-                    offset: const Offset(0, 5),
-                    spreadRadius: 0,
+                  child: Container(
+                    margin: const EdgeInsets.all(3), // Space for gradient border
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(27),
+                      // Glassmorphism background
+                      gradient: LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [
+                          const Color(0xFF1A0B2E).withOpacity(0.9),
+                          const Color(0xFF16213E).withOpacity(0.8),
+                          const Color(0xFF0F3460).withOpacity(0.9),
+                          const Color(0xFF0A0A0A).withOpacity(0.95),
+                        ],
+                      ),
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(27),
+                      child: Stack(
+                        children: [
+                          // Background Image with enhanced styling
+                          _buildImageSection(),
+                          
+                          // Enhanced Gradient Overlay with trendy colors
+                          _buildGradientOverlay(),
+                          
+                          // Modern Neon Image Indicators
+                          if (widget.user.profilePictures.length > 1)
+                            _buildNeonImageIndicators(),
+                          
+                          // Enhanced Profile Info with glassmorphism
+                          _buildEnhancedProfileInfo(theme),
+                          
+                          // Swipe Direction Indicator
+                          if (_isSwipeActive)
+                            _buildSwipeIndicator(),
+                          
+                          // Updated Swipe Hint with gesture instructions
+                          _buildSwipeInstructions(theme),
+                          
+                          // Floating elements for extra style
+                          _buildFloatingElements(),
+                        ],
+                      ),
+                    ),
                   ),
-                ],
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(24),
-                child: Stack(
-                  children: [
-                    // Background Image
-                    _buildImageSection(),
-                    
-                    // Gradient Overlay
-                    _buildGradientOverlay(),
-                    
-                    // Image Indicators
-                    if (widget.user.profilePictures.length > 1)
-                      _buildImageIndicators(),
-                    
-                    // Profile Info
-                    _buildProfileInfo(theme),
-                    
-                    // Action Buttons
-                    if (widget.showActions)
-                      _buildActionButtons(theme),
-                    
-                    // Swipe Hint
-                    _buildSwipeHint(theme),
-                  ],
                 ),
               ),
             ),
@@ -134,33 +354,65 @@ class _ModernProfileCardState extends State<ModernProfileCard>
                 setState(() {
                   _currentImageIndex = index;
                 });
+                _indicatorController.forward().then((_) => _indicatorController.reverse());
+                HapticFeedback.lightImpact();
               },
               itemBuilder: (context, index) {
-                return Image.network(
-                  widget.user.profilePictures[index],
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Container(
-                      color: Colors.grey[300],
-                      child: const Center(
-                        child: Icon(
-                          Icons.person,
-                          size: 80,
-                          color: Colors.grey,
-                        ),
+                return Container(
+                  decoration: BoxDecoration(
+                    image: DecorationImage(
+                      image: NetworkImage(widget.user.profilePictures[index]),
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                  // Add trendy overlay effects
+                  child: Container(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          Colors.transparent,
+                          Colors.cyan.withOpacity(0.05),
+                          Colors.purple.withOpacity(0.1),
+                          Colors.transparent,
+                        ],
+                        stops: const [0.0, 0.3, 0.7, 1.0],
                       ),
-                    );
-                  },
+                    ),
+                  ),
                 );
               },
             )
           : Container(
-              color: Colors.grey[300],
-              child: const Center(
-                child: Icon(
-                  Icons.person,
-                  size: 80,
-                  color: Colors.grey,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    Colors.grey[800]!,
+                    Colors.grey[700]!,
+                    Colors.grey[600]!,
+                  ],
+                ),
+              ),
+              child: Center(
+                child: Container(
+                  padding: const EdgeInsets.all(20),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: LinearGradient(
+                      colors: [
+                        Colors.cyan.withOpacity(0.3),
+                        Colors.purple.withOpacity(0.2),
+                      ],
+                    ),
+                  ),
+                  child: const Icon(
+                    Icons.person,
+                    size: 80,
+                    color: Colors.white,
+                  ),
                 ),
               ),
             ),
@@ -177,17 +429,21 @@ class _ModernProfileCardState extends State<ModernProfileCard>
             colors: [
               Colors.transparent,
               Colors.transparent,
-              Colors.black.withOpacity(0.3),
+              // Trendy gradient colors
+              Colors.cyan.withOpacity(0.1),
+              Colors.purple.withOpacity(0.15),
+              Colors.black.withOpacity(0.4),
               Colors.black.withOpacity(0.8),
             ],
-            stops: const [0.0, 0.4, 0.7, 1.0],
+            stops: const [0.0, 0.3, 0.5, 0.6, 0.8, 1.0],
           ),
         ),
       ),
     );
   }
 
-  Widget _buildImageIndicators() {
+  // Modern Neon Image Indicators with glow effects
+  Widget _buildNeonImageIndicators() {
     return Positioned(
       top: 16,
       left: 16,
@@ -196,17 +452,42 @@ class _ModernProfileCardState extends State<ModernProfileCard>
         children: List.generate(
           widget.user.profilePictures.length,
           (index) => Expanded(
-            child: Container(
-              height: 3,
-              margin: EdgeInsets.only(
-                right: index < widget.user.profilePictures.length - 1 ? 4 : 0,
-              ),
-              decoration: BoxDecoration(
-                color: index == _currentImageIndex
-                    ? Colors.white
-                    : Colors.white.withOpacity(0.3),
-                borderRadius: BorderRadius.circular(2),
-              ),
+            child: AnimatedBuilder(
+              animation: _indicatorAnimation,
+              builder: (context, child) {
+                final isActive = index == _currentImageIndex;
+                return Container(
+                  height: isActive ? 4 : 3,
+                  margin: EdgeInsets.only(
+                    right: index < widget.user.profilePictures.length - 1 ? 4 : 0,
+                  ),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(2),
+                    gradient: isActive
+                        ? LinearGradient(
+                            colors: [
+                              Colors.cyan.withOpacity(0.9),
+                              Colors.purple.withOpacity(0.7),
+                              Colors.pink.withOpacity(0.8),
+                            ],
+                          )
+                        : null,
+                    color: isActive ? null : Colors.white.withOpacity(0.4),
+                    boxShadow: isActive ? [
+                      BoxShadow(
+                        color: Colors.cyan.withOpacity(0.6 * _indicatorAnimation.value),
+                        blurRadius: 8,
+                        spreadRadius: 1,
+                      ),
+                      BoxShadow(
+                        color: Colors.purple.withOpacity(0.4 * _indicatorAnimation.value),
+                        blurRadius: 12,
+                        spreadRadius: 0,
+                      ),
+                    ] : [],
+                  ),
+                );
+              },
             ),
           ),
         ),
@@ -214,186 +495,410 @@ class _ModernProfileCardState extends State<ModernProfileCard>
     );
   }
 
-  Widget _buildProfileInfo(ThemeData theme) {
-    return Positioned(
-      bottom: widget.showActions ? 120 : 24,
-      left: 24,
-      right: 24,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Name and Age
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  '${widget.user.name}, ${widget.user.age}',
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 28,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: -0.5,
-                  ),
-                ),
-              ),
-              if (widget.user.isOnline)
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: Colors.green,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: const Text(
-                    'Online',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-            ],
-          ),
-          
-          const SizedBox(height: 8),
-          
-          // Job and Education
-          if (widget.user.job != null || widget.user.education != null)
-            Text(
-              [widget.user.job, widget.user.education]
-                  .where((item) => item != null)
-                  .join(' • '),
-              style: TextStyle(
-                color: Colors.white.withOpacity(0.9),
-                fontSize: 16,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          
-          const SizedBox(height: 12),
-          
-          // Bio
-          if (widget.user.bio?.isNotEmpty == true)
-            Text(
-              widget.user.bio!,
-              style: TextStyle(
-                color: Colors.white.withOpacity(0.8),
-                fontSize: 15,
-                fontWeight: FontWeight.w400,
-                height: 1.4,
-              ),
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-            ),
-          
-          const SizedBox(height: 16),
-          
-          // Interests
-          if (widget.user.interests.isNotEmpty)
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: widget.user.interests.take(3).map((interest) {
-                return Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.2),
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(
-                      color: Colors.white.withOpacity(0.3),
-                      width: 1,
-                    ),
-                  ),
-                  child: Text(
-                    interest,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                );
-              }).toList(),
-            ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildActionButtons(ThemeData theme) {
+  // Enhanced Profile Info with glassmorphism
+  Widget _buildEnhancedProfileInfo(ThemeData theme) {
     return Positioned(
       bottom: 24,
-      left: 24,
-      right: 24,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: [
-          // Pass Button
-          ModernIconButton(
-            icon: Icons.close,
-            onPressed: widget.onPass,
-            backgroundColor: Colors.white.withOpacity(0.9),
-            iconColor: Colors.red,
-            size: 56,
-            iconSize: 28,
-            tooltip: 'Pass',
+      left: 20,
+      right: 20,
+      child: Container(
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(25),
+          // Glassmorphism effect
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              Colors.white.withOpacity(0.15),
+              Colors.white.withOpacity(0.05),
+            ],
           ),
-          
-          // Super Like Button
-          if (widget.onSuperLike != null)
-            ModernIconButton(
-              icon: Icons.star,
-              onPressed: widget.onSuperLike,
-              backgroundColor: Colors.blue.withOpacity(0.9),
-              iconColor: Colors.white,
-              size: 48,
-              iconSize: 24,
-              tooltip: 'Super Like',
+          border: Border.all(
+            color: Colors.white.withOpacity(0.2),
+            width: 1.5,
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.1),
+              blurRadius: 20,
+              offset: const Offset(0, 8),
             ),
-          
-          // Like Button
-          ModernIconButton(
-            icon: Icons.favorite,
-            onPressed: widget.onLike,
-            backgroundColor: Colors.white.withOpacity(0.9),
-            iconColor: theme.colorScheme.primary,
-            size: 56,
-            iconSize: 28,
-            tooltip: 'Like',
-          ),
-        ],
+            BoxShadow(
+              color: Colors.cyan.withOpacity(0.1),
+              blurRadius: 15,
+              offset: const Offset(-5, -5),
+            ),
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Name and Age with neon glow
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    '${widget.user.name}, ${widget.user.age}',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 28,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: -0.5,
+                      shadows: [
+                        Shadow(
+                          blurRadius: 10,
+                          color: Colors.cyan.withOpacity(0.5),
+                        ),
+                        const Shadow(
+                          blurRadius: 20,
+                          color: Colors.black54,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                if (widget.user.isOnline)
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [
+                          Colors.green,
+                          Colors.green[300]!,
+                        ],
+                      ),
+                      borderRadius: BorderRadius.circular(15),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.green.withOpacity(0.5),
+                          blurRadius: 8,
+                          spreadRadius: 2,
+                        ),
+                      ],
+                    ),
+                    child: const Text(
+                      'Online',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+            
+            const SizedBox(height: 12),
+            
+            // Job and Education with gradient text
+            if (widget.user.job != null || widget.user.education != null)
+              ShaderMask(
+                shaderCallback: (bounds) => LinearGradient(
+                  colors: [
+                    Colors.cyan.withOpacity(0.8),
+                    Colors.purple.withOpacity(0.6),
+                  ],
+                ).createShader(bounds),
+                child: Text(
+                  [widget.user.job, widget.user.education]
+                      .where((item) => item != null)
+                      .join(' • '),
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            
+            const SizedBox(height: 12),
+            
+            // Bio with soft glow
+            if (widget.user.bio?.isNotEmpty == true)
+              Text(
+                widget.user.bio!,
+                style: TextStyle(
+                  color: Colors.white.withOpacity(0.9),
+                  fontSize: 15,
+                  fontWeight: FontWeight.w400,
+                  height: 1.4,
+                  shadows: [
+                    Shadow(
+                      blurRadius: 5,
+                      color: Colors.black.withOpacity(0.3),
+                    ),
+                  ],
+                ),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+            
+            const SizedBox(height: 16),
+            
+            // Interests with neon styling
+            if (widget.user.interests.isNotEmpty)
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: widget.user.interests.take(3).map((interest) {
+                  return Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [
+                          Colors.cyan.withOpacity(0.3),
+                          Colors.purple.withOpacity(0.2),
+                        ],
+                      ),
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(
+                        color: Colors.cyan.withOpacity(0.4),
+                        width: 1.5,
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.cyan.withOpacity(0.2),
+                          blurRadius: 8,
+                          offset: const Offset(0, 2),
+                        ),
+                      ],
+                    ),
+                    child: Text(
+                      interest,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  );
+                }).toList(),
+              ),
+          ],
+        ),
       ),
     );
   }
 
-  Widget _buildSwipeHint(ThemeData theme) {
-    return Positioned(
-      top: 24,
-      right: 24,
+  // Swipe indicator to show direction and action
+  Widget _buildSwipeIndicator() {
+    Color indicatorColor;
+    IconData indicatorIcon;
+    String indicatorText;
+    
+    switch (_swipeDirection) {
+      case 'like':
+        indicatorColor = Colors.green;
+        indicatorIcon = Icons.favorite;
+        indicatorText = 'LIKE';
+        break;
+      case 'pass':
+        indicatorColor = Colors.red;
+        indicatorIcon = Icons.close;
+        indicatorText = 'PASS';
+        break;
+      case 'super_like':
+        indicatorColor = Colors.blue;
+        indicatorIcon = Icons.star;
+        indicatorText = 'SUPER LIKE';
+        break;
+      default:
+        return const SizedBox.shrink();
+    }
+    
+    return Center(
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
         decoration: BoxDecoration(
-          color: Colors.black.withOpacity(0.6),
-          borderRadius: BorderRadius.circular(20),
+          gradient: LinearGradient(
+            colors: [
+              indicatorColor.withOpacity(0.9),
+              indicatorColor.withOpacity(0.7),
+            ],
+          ),
+          borderRadius: BorderRadius.circular(30),
+          border: Border.all(
+            color: Colors.white.withOpacity(0.3),
+            width: 2,
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: indicatorColor.withOpacity(0.6),
+              blurRadius: 20,
+              spreadRadius: 3,
+            ),
+          ],
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
-              Icons.keyboard_arrow_up,
-              color: Colors.white.withOpacity(0.8),
-              size: 16,
+              indicatorIcon,
+              color: Colors.white,
+              size: 24,
             ),
-            const SizedBox(width: 4),
+            const SizedBox(width: 12),
             Text(
-              'Tap for more',
-              style: TextStyle(
-                color: Colors.white.withOpacity(0.8),
-                fontSize: 12,
-                fontWeight: FontWeight.w500,
+              indicatorText,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                letterSpacing: 1.2,
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+
+  // Updated swipe instructions
+  Widget _buildSwipeInstructions(ThemeData theme) {
+    return Positioned(
+      top: 24,
+      right: 24,
+      child: AnimatedBuilder(
+        animation: _glowAnimation,
+        builder: (context, child) {
+          return Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [
+                  Colors.black.withOpacity(0.8),
+                  Colors.purple.withOpacity(0.4),
+                ],
+              ),
+              borderRadius: BorderRadius.circular(25),
+              border: Border.all(
+                color: Colors.cyan.withOpacity(0.4 * _glowAnimation.value),
+                width: 1.5,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.cyan.withOpacity(0.3 * _glowAnimation.value),
+                  blurRadius: 15,
+                  spreadRadius: 1,
+                ),
+              ],
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.swipe,
+                      color: Colors.cyan,
+                      size: 16,
+                    ),
+                    const SizedBox(width: 6),
+                    ShaderMask(
+                      shaderCallback: (bounds) => LinearGradient(
+                        colors: [
+                          Colors.cyan.withOpacity(0.9),
+                          Colors.purple.withOpacity(0.7),
+                        ],
+                      ).createShader(bounds),
+                      child: const Text(
+                        'Swipe to interact',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  '← Pass • Like → • ↓ Super',
+                  style: TextStyle(
+                    color: Colors.white.withOpacity(0.7),
+                    fontSize: 10,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  // Floating elements for extra trendy effects
+  Widget _buildFloatingElements() {
+    return Positioned.fill(
+      child: IgnorePointer(
+        child: AnimatedBuilder(
+          animation: _glowAnimation,
+          builder: (context, child) {
+            return Stack(
+              children: [
+                // Top-left floating glow
+                Positioned(
+                  top: 60,
+                  left: 30,
+                  child: Container(
+                    width: 8,
+                    height: 8,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: RadialGradient(
+                        colors: [
+                          Colors.cyan.withOpacity(0.6 * _glowAnimation.value),
+                          Colors.transparent,
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                
+                // Bottom-right floating glow
+                Positioned(
+                  bottom: 200,
+                  right: 40,
+                  child: Container(
+                    width: 6,
+                    height: 6,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: RadialGradient(
+                        colors: [
+                          Colors.purple.withOpacity(0.5 * _glowAnimation.value),
+                          Colors.transparent,
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                
+                // Center floating element
+                Positioned(
+                  top: 180,
+                  left: 50,
+                  child: Container(
+                    width: 4,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: RadialGradient(
+                        colors: [
+                          Colors.pink.withOpacity(0.4 * _glowAnimation.value),
+                          Colors.transparent,
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
         ),
       ),
     );

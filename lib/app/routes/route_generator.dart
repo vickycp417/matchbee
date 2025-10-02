@@ -3,13 +3,17 @@ import 'app_routes.dart';
 import '../../features/auth/splash_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/profile/profile_screen.dart';
+import '../../shared/widgets/navigation/main_app_scaffold.dart';
 
 import '../../features/notifications/notification_history_screen.dart';
 import '../../features/notifications/notification_settings_screen.dart';
 import '../../features/matching/matches_screen.dart';
-import '../../features/matching/likes/who_likes_you_screen.dart';
 import '../../features/chat/chat_screen.dart';
 import '../../shared/models/models.dart';
+
+// Backdoor Love imports
+import '../../features/backdoor/backdoor_setup_screen.dart';
+import '../../features/backdoor/backdoor_privacy_screen.dart';
 
 class RouteGenerator {
   static Route<dynamic> generateRoute(RouteSettings settings) {
@@ -18,6 +22,14 @@ class RouteGenerator {
       case AppRoutes.splash:
         return MaterialPageRoute(
           builder: (_) => const SplashScreen(),
+          settings: settings,
+        );
+
+      case AppRoutes.mainApp:
+        // Extract initial tab index from arguments if provided
+        final int initialIndex = (settings.arguments as int?) ?? 0;
+        return MaterialPageRoute(
+          builder: (_) => MainAppScaffold(initialIndex: initialIndex),
           settings: settings,
         );
 
@@ -63,12 +75,6 @@ class RouteGenerator {
           settings: settings,
         );
 
-      case AppRoutes.whoLikesYou:
-        return MaterialPageRoute(
-          builder: (_) => const WhoLikesYouScreen(),
-          settings: settings,
-        );
-
       case AppRoutes.chat:
         if (settings.arguments is Map<String, dynamic>) {
           final args = settings.arguments as Map<String, dynamic>;
@@ -81,6 +87,21 @@ class RouteGenerator {
         } else {
           return _errorRoute();
         }
+
+      // Backdoor Love Routes
+      case '/backdoor-setup':
+        return MaterialPageRoute(
+          builder: (_) => const BackdoorSetupScreen(),
+          settings: settings,
+        );
+
+      case '/backdoor-privacy':
+        return MaterialPageRoute(
+          builder: (_) => const BackdoorPrivacyScreen(),
+          settings: settings,
+        );
+
+
 
       default:
         // Log unknown routes for debugging

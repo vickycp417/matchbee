@@ -225,4 +225,207 @@ class BackdoorService {
       return null;
     }
   }
+
+  // Add these methods to your existing BackdoorService class:
+
+  Future<Map<String, dynamic>?> getDiscreetProfiles({
+    int page = 1,
+    int limit = 10,
+  }) async {
+    try {
+      final token = await TokenManager().getValidToken();
+      if (token == null) {
+        throw Exception('Authentication required');
+      }
+
+      final response = await ApiService().get(
+        '/api/backdoor/profiles?page=$page&limit=$limit',
+        headers: {
+          'Authorization': 'Bearer $token',
+          'Content-Type': 'application/json',
+        },
+      );
+
+      print('Get discreet profiles response [${response.statusCode}]: ${response.body}');
+
+      if (response.statusCode == 200) {
+        final data = json.decode(response.body);
+        return data;
+      }
+      return null;
+    } catch (e) {
+      print('Error getting discreet profiles: $e');
+      throw Exception('Failed to load profiles');
+    }
+  }
+
+  Future<Map<String, dynamic>?> swipeProfile({
+    required String targetProfileId,
+    required String swipeType,
+  }) async {
+    try {
+      final token = await TokenManager().getValidToken();
+      if (token == null) {
+        throw Exception('Authentication required');
+      }
+
+      final requestBody = {
+        'targetProfileId': targetProfileId,
+        'swipeType': swipeType,
+      };
+
+      final response = await ApiService().post(
+        '/api/backdoor/swipe',
+        requestBody,
+        headers: {
+          'Authorization': 'Bearer $token',
+          'Content-Type': 'application/json',
+        },
+      );
+
+      print('Swipe profile response [${response.statusCode}]: ${response.body}');
+
+      if (response.statusCode == 200) {
+        final data = json.decode(response.body);
+        return data;
+      }
+      return null;
+    } catch (e) {
+      print('Error swiping profile: $e');
+      throw Exception('Failed to swipe');
+    }
+  }
+
+  Future<Map<String, dynamic>?> getBackdoorMatches() async {
+    try {
+      final token = await TokenManager().getValidToken();
+      if (token == null) {
+        throw Exception('Authentication required');
+      }
+
+      final response = await ApiService().get(
+        '/api/backdoor/matches',
+        headers: {
+          'Authorization': 'Bearer $token',
+          'Content-Type': 'application/json',
+        },
+      );
+
+      print('Get backdoor matches response [${response.statusCode}]: ${response.body}');
+
+      if (response.statusCode == 200) {
+        final data = json.decode(response.body);
+        return data;
+      }
+      return null;
+    } catch (e) {
+      print('Error getting backdoor matches: $e');
+      throw Exception('Failed to load matches');
+    }
+  }
+
+  Future<Map<String, dynamic>?> updatePrivacySettings({
+    required bool ghostMode,
+    required bool autoDeleteMessages,
+    required bool screenshotProtection,
+    required String privacyLevel,
+    required int messageRetentionDays,
+  }) async {
+    try {
+      final token = await TokenManager().getValidToken();
+      if (token == null) {
+        throw Exception('Authentication required');
+      }
+
+      final requestBody = {
+        'ghostMode': ghostMode,
+        'autoDeleteMessages': autoDeleteMessages,
+        'screenshotProtection': screenshotProtection,
+        'privacyLevel': privacyLevel,
+      };
+
+      final response = await ApiService().patch(
+        '/api/backdoor/privacy',
+        requestBody,
+        headers: {
+          'Authorization': 'Bearer $token',
+          'Content-Type': 'application/json',
+        },
+      );
+
+      print('Update privacy settings response [${response.statusCode}]: ${response.body}');
+
+      if (response.statusCode == 200) {
+        final data = json.decode(response.body);
+        return data;
+      }
+      return null;
+    } catch (e) {
+      print('Error updating privacy settings: $e');
+      throw Exception('Failed to update privacy settings');
+    }
+  }
+
+  Future<Map<String, dynamic>?> emergencyDeleteAllData() async {
+    try {
+      final token = await TokenManager().getValidToken();
+      if (token == null) {
+        throw Exception('Authentication required');
+      }
+
+      final requestBody = {
+        'confirmDelete': 'DELETE_ALL_BACKDOOR_DATA',
+      };
+
+      // Use POST with body for emergency delete (since delete typically doesn't have body)
+      final response = await ApiService().post(
+        '/api/backdoor/emergency-delete',
+        requestBody,
+        headers: {
+          'Authorization': 'Bearer $token',
+          'Content-Type': 'application/json',
+          'X-HTTP-Method-Override': 'DELETE', // Override to DELETE method
+        },
+      );
+
+      print('Emergency delete response [${response.statusCode}]: ${response.body}');
+
+      if (response.statusCode == 200) {
+        final data = json.decode(response.body);
+        return data;
+      }
+      return null;
+    } catch (e) {
+      print('Error performing emergency delete: $e');
+      throw Exception('Failed to delete data');
+    }
+  }
+
+  Future<Map<String, dynamic>?> getBackdoorChats() async {
+    try {
+      final token = await TokenManager().getValidToken();
+      if (token == null) {
+        throw Exception('Authentication required');
+      }
+
+      final response = await ApiService().get(
+        '/api/backdoor/chats',
+        headers: {
+          'Authorization': 'Bearer $token',
+          'Content-Type': 'application/json',
+        },
+      );
+
+      print('Get backdoor chats response [${response.statusCode}]: ${response.body}');
+
+      if (response.statusCode == 200) {
+        final data = json.decode(response.body);
+        return data;
+      }
+      return null;
+    } catch (e) {
+      print('Error getting backdoor chats: $e');
+      throw Exception('Failed to load chats');
+    }
+  }
 }

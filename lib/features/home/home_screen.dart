@@ -1,29 +1,25 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import '../../shared/models/user_model.dart';
 import '../../core/services/location_service.dart';
 import '../../core/services/token_manager.dart';
 import '../../core/services/match/matching_api_service.dart';
 
-import '../../shared/widgets/home/profile_preview_sheet.dart';
-
-import '../../shared/widgets/modern/modern_app_bar.dart';
-
-import '../../core/theme/theme_manager.dart';
-
 import '../auth/email_input_screen.dart';
 import '../chat/chat_list_screen.dart';
+import '../profile/view/profile_view_screen.dart';
 
 import '../filter/filter_screen.dart';
 
 // Import the new components
 import 'components/home_drawer.dart';
 import 'components/home_body.dart';
-import 'components/home_bottom_nav.dart';
 import 'components/match_dialog.dart';
+import '../../shared/widgets/navigation/unified_bottom_navigation.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  final bool showBottomNav;
+  
+  const HomeScreen({super.key, this.showBottomNav = true});
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -195,26 +191,18 @@ class _HomeScreenState extends State<HomeScreen>
   }
 
   void _showProfilePreview(UserModel user) {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder:
-          (context) => ProfilePreviewSheet(
-            user: user,
-            onLike: () {
-              Navigator.pop(context);
-              _handleSwipe(true);
-            },
-            onPass: () {
-              Navigator.pop(context);
-              _handleSwipe(false);
-            },
-            onViewFull: () {
-              Navigator.pop(context);
-            },
-          ),
+    print('=== BYPASSING PREVIEW - GOING DIRECTLY TO PROFILE VIEW ===');
+    print('User: ${user.name}');
+    
+    // Temporarily bypass ProfilePreviewSheet and go directly to ProfileViewScreen
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ProfileViewScreen(user: user),
+      ),
     );
+    
+    print('=== END DIRECT PROFILE VIEW NAVIGATION ===');
   }
 
   void _handleSuperLike() async {
@@ -224,19 +212,50 @@ class _HomeScreenState extends State<HomeScreen>
 
     try {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Row(
-            children: [
-              SizedBox(
-                width: 16,
-                height: 16,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              ),
-              SizedBox(width: 12),
-              Text('Sending Super Like...'),
-            ],
+        SnackBar(
+          content: Container(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Row(
+              children: [
+                Container(
+                  width: 20,
+                  height: 20,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [
+                        const Color(0xFF00ffff),
+                        const Color(0xFF00ffff).withOpacity(0.6),
+                      ],
+                    ),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: const CircularProgressIndicator(
+                    valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF111418)),
+                    strokeWidth: 2,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                const Text(
+                  'Sending Super Like...',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ],
+            ),
           ),
-          duration: Duration(seconds: 2),
+          backgroundColor: const Color(0xFF1a1a2e),
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+            side: BorderSide(
+              color: const Color(0xFF00ffff).withOpacity(0.3),
+              width: 1,
+            ),
+          ),
+          margin: const EdgeInsets.all(16),
+          duration: const Duration(seconds: 2),
         ),
       );
 
@@ -257,23 +276,90 @@ class _HomeScreenState extends State<HomeScreen>
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Row(
-              children: [
-                Icon(Icons.star, color: Colors.blue),
-                const SizedBox(width: 8),
-                Text('Super Like sent to ${currentUser.name}!'),
-              ],
+            content: Container(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [
+                          Colors.blue.withOpacity(0.3),
+                          Colors.blue.withOpacity(0.1),
+                        ],
+                      ),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: const Icon(Icons.star, color: Colors.blue, size: 20),
+                  ),
+                  const SizedBox(width: 12),
+                  Text(
+                    'Super Like sent to ${currentUser.name}!',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
+              ),
             ),
-            backgroundColor: Colors.blue,
+            backgroundColor: const Color(0xFF1a1a2e),
+            behavior: SnackBarBehavior.floating,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+              side: BorderSide(
+                color: Colors.blue.withOpacity(0.3),
+                width: 1,
+              ),
+            ),
+            margin: const EdgeInsets.all(16),
           ),
         );
       }
     } catch (e) {
       debugPrint('Failed to send super like: $e');
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Failed to send Super Like. Please try again.'),
-          backgroundColor: Colors.red,
+        SnackBar(
+          content: Container(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: Colors.red.withOpacity(0.2),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: const Icon(
+                    Icons.error,
+                    color: Colors.red,
+                    size: 20,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                const Expanded(
+                  child: Text(
+                    'Failed to send Super Like. Please try again.',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          backgroundColor: const Color(0xFF1a1a2e),
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+            side: BorderSide(
+              color: Colors.red.withOpacity(0.3),
+              width: 1,
+            ),
+          ),
+          margin: const EdgeInsets.all(16),
         ),
       );
     }
@@ -284,17 +370,95 @@ class _HomeScreenState extends State<HomeScreen>
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: const Text('Logout'),
-          content: const Text('Are you sure you want to logout?'),
+          backgroundColor: const Color(0xFF1a1a2e),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+            side: BorderSide(
+              color: const Color(0xFF00ffff).withOpacity(0.3),
+              width: 1,
+            ),
+          ),
+          title: Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [
+                      Colors.red.withOpacity(0.2),
+                      Colors.red.withOpacity(0.1),
+                    ],
+                  ),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: Colors.red.withOpacity(0.3),
+                    width: 1,
+                  ),
+                ),
+                child: const Icon(Icons.logout, color: Colors.red, size: 24),
+              ),
+              const SizedBox(width: 12),
+              const Text(
+                'Logout',
+                style: TextStyle(
+                  color: Color(0xFF00ffff),
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+          content: const Text(
+            'Are you sure you want to logout? You will need to sign in again to continue using the app.',
+            style: TextStyle(
+              color: Color(0xFF9CABBA),
+              fontSize: 16,
+            ),
+          ),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(false),
-              child: const Text('Cancel'),
+              child: const Text(
+                'Cancel',
+                style: TextStyle(
+                  color: Color(0xFF9CABBA),
+                ),
+              ),
             ),
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(true),
-              style: TextButton.styleFrom(foregroundColor: Colors.red),
-              child: const Text('Logout'),
+            Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    Colors.red,
+                    Colors.red.withOpacity(0.8),
+                  ],
+                ),
+                borderRadius: BorderRadius.circular(12),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.red.withOpacity(0.3),
+                    blurRadius: 8,
+                    spreadRadius: 0,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
+              ),
+              child: ElevatedButton(
+                onPressed: () => Navigator.of(context).pop(true),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.transparent,
+                  foregroundColor: Colors.white,
+                  elevation: 0,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+                child: const Text(
+                  'Logout',
+                  style: TextStyle(
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
             ),
           ],
         );
@@ -307,8 +471,74 @@ class _HomeScreenState extends State<HomeScreen>
         showDialog(
           context: context,
           barrierDismissible: false,
-          builder:
-              (context) => const Center(child: CircularProgressIndicator()),
+          builder: (context) => Center(
+            child: Container(
+              padding: const EdgeInsets.all(32),
+              margin: const EdgeInsets.symmetric(horizontal: 40),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    const Color(0xFF1a1a2e).withOpacity(0.9),
+                    const Color(0xFF111418).withOpacity(0.9),
+                  ],
+                ),
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(
+                  color: const Color(0xFF00ffff).withOpacity(0.3),
+                  width: 1,
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: const Color(0xFF00ffff).withOpacity(0.1),
+                    blurRadius: 20,
+                    spreadRadius: 0,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 60,
+                    height: 60,
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [
+                          const Color(0xFF00ffff),
+                          const Color(0xFF00ffff).withOpacity(0.6),
+                        ],
+                      ),
+                      borderRadius: BorderRadius.circular(30),
+                    ),
+                    child: const CircularProgressIndicator(
+                      valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF111418)),
+                      strokeWidth: 3,
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  const Text(
+                    'Logging out...',
+                    style: TextStyle(
+                      color: Color(0xFF00ffff),
+                      fontSize: 18,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Please wait while we sign you out',
+                    style: TextStyle(
+                      color: Color(0xFF9CABBA),
+                      fontSize: 14,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
         );
 
         await TokenManager().clearAuthData();
@@ -321,9 +551,44 @@ class _HomeScreenState extends State<HomeScreen>
         );
 
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Logged out successfully'),
-            backgroundColor: Colors.green,
+          SnackBar(
+            content: Container(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: Colors.green.withOpacity(0.2),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: const Icon(
+                      Icons.check_circle,
+                      color: Colors.green,
+                      size: 20,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  const Text(
+                    'Logged out successfully',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            backgroundColor: const Color(0xFF1a1a2e),
+            behavior: SnackBarBehavior.floating,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+              side: BorderSide(
+                color: Colors.green.withOpacity(0.3),
+                width: 1,
+              ),
+            ),
+            margin: const EdgeInsets.all(16),
           ),
         );
       } catch (e) {
@@ -331,8 +596,45 @@ class _HomeScreenState extends State<HomeScreen>
         Navigator.of(context).pop();
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Logout failed: ${e.toString()}'),
-            backgroundColor: Colors.red,
+            content: Container(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: Colors.red.withOpacity(0.2),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: const Icon(
+                      Icons.error,
+                      color: Colors.red,
+                      size: 20,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      'Logout failed: ${e.toString()}',
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            backgroundColor: const Color(0xFF1a1a2e),
+            behavior: SnackBarBehavior.floating,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+              side: BorderSide(
+                color: Colors.red.withOpacity(0.3),
+                width: 1,
+              ),
+            ),
+            margin: const EdgeInsets.all(16),
           ),
         );
       }
@@ -341,38 +643,88 @@ class _HomeScreenState extends State<HomeScreen>
 
   @override
   Widget build(BuildContext context) {
-    final themeManager = Provider.of<ThemeManager>(context);
-
     return Scaffold(
       key: _scaffoldKey,
-      backgroundColor: themeManager.currentThemeData.scaffoldBackgroundColor,
-      appBar: ModernAppBar(
-        title: 'Fishing',
-        showGradient: true,
-        leading: Builder(
-          builder:
-              (context) => Container(
-                margin: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: IconButton(
-                  icon: const Icon(Icons.menu, color: Colors.white, size: 24),
-                  onPressed: () => Scaffold.of(context).openDrawer(),
-                  tooltip: 'Open menu',
-                ),
+      backgroundColor: const Color(0xFF111418),
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        title: const Text(
+          'Fishing',
+          style: TextStyle(
+            color: Color(0xFF00ffff),
+            fontSize: 24,
+            fontWeight: FontWeight.w600,
+            shadows: [
+              Shadow(
+                color: Color(0xFF00ffff),
+                blurRadius: 10,
               ),
+            ],
+          ),
+        ),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        leading: Builder(
+          builder: (context) => Container(
+            margin: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  const Color(0xFF00ffff).withOpacity(0.2),
+                  const Color(0xFF00ffff).withOpacity(0.1),
+                ],
+              ),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(
+                color: const Color(0xFF00ffff).withOpacity(0.3),
+                width: 1,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: const Color(0xFF00ffff).withOpacity(0.2),
+                  blurRadius: 8,
+                  spreadRadius: 0,
+                  offset: const Offset(0, 2),
+                ),
+              ],
+            ),
+            child: IconButton(
+              icon: const Icon(Icons.menu, color: Color(0xFF00ffff), size: 24),
+              onPressed: () => Scaffold.of(context).openDrawer(),
+              tooltip: 'Open menu',
+            ),
+          ),
         ),
         actions: [
           Container(
             margin: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.1),
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  const Color(0xFF00ffff).withOpacity(0.2),
+                  const Color(0xFF00ffff).withOpacity(0.1),
+                ],
+              ),
               borderRadius: BorderRadius.circular(12),
+              border: Border.all(
+                color: const Color(0xFF00ffff).withOpacity(0.3),
+                width: 1,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: const Color(0xFF00ffff).withOpacity(0.2),
+                  blurRadius: 8,
+                  spreadRadius: 0,
+                  offset: const Offset(0, 2),
+                ),
+              ],
             ),
             child: IconButton(
-              icon: const Icon(Icons.tune, color: Colors.white, size: 24),
+              icon: const Icon(Icons.tune, color: Color(0xFF00ffff), size: 24),
               onPressed: () {
                 Navigator.push(
                   context,
@@ -387,20 +739,45 @@ class _HomeScreenState extends State<HomeScreen>
             ),
           ),
         ],
-        showBackButton: false,
+        flexibleSpace: Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                const Color(0xFF1a1a2e).withOpacity(0.95),
+                const Color(0xFF111418).withOpacity(0.95),
+              ],
+            ),
+          ),
+        ),
       ),
       drawer: HomeDrawer(onLogout: _handleLogout, onLoadMatches: _loadMatches),
-      body: HomeBody(
-        matches: _matches,
-        currentMatch: _currentMatch,
-        isLoading: _isLoading,
-        errorMessage: _errorMessage,
-        onLoadMatches: _loadMatches,
-        onShowProfilePreview: _showProfilePreview,
-        onHandleSwipe: _handleSwipe,
-        onHandleSuperLike: _handleSuperLike,
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Color(0xFF111418),
+              Color(0xFF1a1a2e),
+              Color(0xFF111418),
+            ],
+            stops: [0.0, 0.5, 1.0],
+          ),
+        ),
+        child: HomeBody(
+          matches: _matches,
+          currentMatch: _currentMatch,
+          isLoading: _isLoading,
+          errorMessage: _errorMessage,
+          onLoadMatches: _loadMatches,
+          onShowProfilePreview: _showProfilePreview,
+          onHandleSwipe: _handleSwipe,
+          onHandleSuperLike: _handleSuperLike,
+        ),
       ),
-      bottomNavigationBar: const HomeBottomNavigation(),
+      bottomNavigationBar: widget.showBottomNav ? const UnifiedBottomNavigation(currentIndex: 0) : null,
     );
   }
 }

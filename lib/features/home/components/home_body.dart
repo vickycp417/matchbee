@@ -31,6 +31,20 @@ class HomeBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.only(
+          top: 16, // Additional padding below AppBar
+          left: 16,
+          right: 16,
+          bottom: 16,
+        ),
+        child: _buildContent(context, theme),
+      ),
+    );
+  }
+
+  Widget _buildContent(BuildContext context, ThemeData theme) {
     if (isLoading) {
       return Center(
         child: ModernCard(

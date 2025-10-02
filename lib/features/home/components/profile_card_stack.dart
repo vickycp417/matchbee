@@ -24,61 +24,65 @@ class ProfileCardStack extends StatelessWidget {
       return _buildNoMoreMatchesCard();
     }
 
-    return Stack(
-      children: [
-        // Background card (next card)
-        if (currentMatch + 1 < matches.length)
-          Positioned.fill(
-            child: Transform.scale(
-              scale: 0.95,
-              child: Transform.translate(
-                offset: const Offset(0, 10),
-                child: Opacity(
-                  opacity: 0.6,
-                  child: ModernProfileCard(
-                    user: matches[currentMatch + 1],
-                    showActions: false,
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+      child: Stack(
+        children: [
+          // Background card (next card)
+          if (currentMatch + 1 < matches.length)
+            Positioned.fill(
+              child: Transform.scale(
+                scale: 0.95,
+                child: Transform.translate(
+                  offset: const Offset(0, 10),
+                  child: Opacity(
+                    opacity: 0.6,
+                    child: ModernProfileCard(
+                      user: matches[currentMatch + 1],
+                      showActions: false,
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-        
-        // Third card (even more background)
-        if (currentMatch + 2 < matches.length)
-          Positioned.fill(
-            child: Transform.scale(
-              scale: 0.9,
-              child: Transform.translate(
-                offset: const Offset(0, 20),
-                child: Opacity(
-                  opacity: 0.3,
-                  child: ModernProfileCard(
-                    user: matches[currentMatch + 2],
-                    showActions: false,
+          
+          // Third card (even more background)
+          if (currentMatch + 2 < matches.length)
+            Positioned.fill(
+              child: Transform.scale(
+                scale: 0.9,
+                child: Transform.translate(
+                  offset: const Offset(0, 20),
+                  child: Opacity(
+                    opacity: 0.3,
+                    child: ModernProfileCard(
+                      user: matches[currentMatch + 2],
+                      showActions: false,
+                    ),
                   ),
                 ),
               ),
             ),
+          
+          // Current card (swipeable)
+          Positioned.fill(
+            child: ModernProfileCard(
+              user: matches[currentMatch],
+              onLike: () => onHandleSwipe(true),
+              onPass: () => onHandleSwipe(false),
+              onSuperLike: onHandleSuperLike,
+              onTap: () => onShowProfilePreview(matches[currentMatch]),
+              showActions: true,
+            ),
           ),
-        
-        // Current card (swipeable)
-        Positioned.fill(
-          child: ModernProfileCard(
-            user: matches[currentMatch],
-            onLike: () => onHandleSwipe(true),
-            onPass: () => onHandleSwipe(false),
-            onSuperLike: onHandleSuperLike,
-            onTap: () => onShowProfilePreview(matches[currentMatch]),
-            showActions: true,
-          ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
   Widget _buildNoMoreMatchesCard() {
     return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
       decoration: BoxDecoration(
         color: const Color(0xFF1B2127),
         borderRadius: BorderRadius.circular(16),

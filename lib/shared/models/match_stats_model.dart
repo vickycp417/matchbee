@@ -11,6 +11,8 @@ class MatchStatsModel {
   final bool fatigueTriggered;
   final int swipesRemaining;
   final DateTime? resetTime;
+  final List<Map<String, dynamic>>? recentActivity;
+  final Map<String, dynamic>? fatigue;
 
   MatchStatsModel({
     required this.totalSwipes,
@@ -25,25 +27,80 @@ class MatchStatsModel {
     required this.fatigueTriggered,
     required this.swipesRemaining,
     this.resetTime,
+    this.recentActivity,
+    this.fatigue,
   });
 
   factory MatchStatsModel.fromJson(Map<String, dynamic> json) {
+    // Handle different API response structures and provide safe defaults
+    final totalSwipes = _parseIntValue(json['totalSwipes'] ?? json['total_swipes'] ?? 0);
+    final totalLikes = _parseIntValue(json['totalLikes'] ?? json['total_likes'] ?? 0);
+    final totalMatches = _parseIntValue(json['totalMatches'] ?? json['total_matches'] ?? 0);
+    final totalPasses = totalSwipes - totalLikes;
+    
+    // Handle rate calculations - some APIs return as percentage (0-100), others as decimal (0-1)
+    double likeRate = _parseDoubleValue(json['likeRate'] ?? json['like_rate'] ?? 0);
+    double matchRate = _parseDoubleValue(json['matchRate'] ?? json['match_rate'] ?? 0);
+    
+    // Normalize rates to percentage format (0-100)
+    if (likeRate <= 1.0) likeRate *= 100;
+    if (matchRate <= 1.0) matchRate *= 100;
+    
     return MatchStatsModel(
-      totalSwipes: json['totalSwipes'] ?? 0,
-      totalLikes: json['totalLikes'] ?? 0,
-      totalPasses: json['totalPasses'] ?? 0,
-      totalMatches: json['totalMatches'] ?? 0,
-      likeRate: (json['likeRate'] ?? 0.0).toDouble(),
-      matchRate: (json['matchRate'] ?? 0.0).toDouble(),
-      swipesToday: json['swipesToday'] ?? 0,
-      likesToday: json['likesToday'] ?? 0,
-      matchesToday: json['matchesToday'] ?? 0,
-      fatigueTriggered: json['fatigueTriggered'] ?? false,
-      swipesRemaining: json['swipesRemaining'] ?? 0,
-      resetTime: json['resetTime'] != null 
-          ? DateTime.parse(json['resetTime']) 
-          : null,
+      totalSwipes: totalSwipes,
+      totalLikes: totalLikes,
+      totalPasses: totalPasses,
+      totalMatches: totalMatches,
+      likeRate: likeRate,
+      matchRate: matchRate,
+      swipesToday: _parseIntValue(json['swipesToday'] ?? json['swipes_today'] ?? 0),
+      likesToday: _parseIntValue(json['likesToday'] ?? json['likes_today'] ?? 0),
+      matchesToday: _parseIntValue(json['matchesToday'] ?? json['matches_today'] ?? 0),
+      fatigueTriggered: json['fatigueTriggered'] ?? json['fatigue_triggered'] ?? false,
+      swipesRemaining: _parseIntValue(json['swipesRemaining'] ?? json['swipes_remaining'] ?? 100),
+      resetTime: _parseDateTime(json['resetTime'] ?? json['reset_time']),
+      recentActivity: _parseRecentActivity(json['recentActivity'] ?? json['recent_activity']),
+      fatigue: json['fatigue'] as Map<String, dynamic>?,
     );
+  }
+  
+  // Helper methods for safe parsing
+  static int _parseIntValue(dynamic value) {
+    if (value is int) return value;
+    if (value is double) return value.round();
+    if (value is String) return int.tryParse(value) ?? 0;
+    return 0;
+  }
+  
+  static double _parseDoubleValue(dynamic value) {
+    if (value is double) return value;
+    if (value is int) return value.toDouble();
+    if (value is String) return double.tryParse(value) ?? 0.0;
+    return 0.0;
+  }
+  
+  static DateTime? _parseDateTime(dynamic value) {
+    if (value == null) return null;
+    if (value is String) {
+      try {
+        return DateTime.parse(value);
+      } catch (e) {
+        return null;
+      }
+    }
+    return null;
+  }
+  
+  static List<Map<String, dynamic>>? _parseRecentActivity(dynamic value) {
+    if (value == null) return null;
+    if (value is List) {
+      try {
+        return List<Map<String, dynamic>>.from(value);
+      } catch (e) {
+        return null;
+      }
+    }
+    return null;
   }
 
   Map<String, dynamic> toJson() {
@@ -60,6 +117,8 @@ class MatchStatsModel {
       'fatigueTriggered': fatigueTriggered,
       'swipesRemaining': swipesRemaining,
       'resetTime': resetTime?.toIso8601String(),
+      'recentActivity': recentActivity,
+      'fatigue': fatigue,
     };
   }
 }

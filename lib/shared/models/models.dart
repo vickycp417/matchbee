@@ -5,4 +5,5 @@ export 'like_model.dart';
 export 'match_model.dart';
 export 'notification_model.dart';
 export 'otp_verification_response.dart';
+export 'swipe_history_model.dart';
 export 'user_model.dart';

@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import '../../core/services/mode_service.dart';
-import '../../core/theme/theme_manager.dart';
 import '../backdoor/backdoor_setup_screen.dart';
 
 class ModeSelectionScreen extends StatefulWidget {
@@ -99,8 +97,9 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
       );
       
       if (result == true) {
-        // Setup completed successfully, reload modes
+        // Setup completed successfully, reload modes and navigate to dashboard
         await _loadModes();
+        // Note: Navigation to dashboard is now handled by the BackdoorSetupScreen itself
       }
     } else {
       // Handle other mode setups
@@ -114,110 +113,342 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final themeManager = Provider.of<ThemeManager>(context);
-
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Dating Modes'),
-        backgroundColor: themeManager.currentThemeData.scaffoldBackgroundColor,
-        elevation: 0,
-      ),
-      body: _isLoading
-          ? const Center(child: CircularProgressIndicator())
-          : RefreshIndicator(
-              onRefresh: _loadModes,
-              child: ListView(
-                padding: const EdgeInsets.all(16),
-                children: [
-                  _buildCurrentModeCard(themeManager),
-                  const SizedBox(height: 24),
-                  Text(
-                    'Available Modes',
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                      color: themeManager.currentThemeData.colorScheme.onSurface,
-                    ),
+      backgroundColor: const Color(0xFF111418),
+      extendBodyBehindAppBar: true,
+      appBar: _buildModernAppBar(),
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Color(0xFF111418),
+              Color(0xFF1a1a2e),
+              Color(0xFF111418),
+            ],
+            stops: [0.0, 0.5, 1.0],
+          ),
+        ),
+        child: SafeArea(
+          child: _isLoading
+              ? _buildModernLoadingState()
+              : RefreshIndicator(
+                  onRefresh: _loadModes,
+                  color: const Color(0xFF00ffff),
+                  backgroundColor: const Color(0xFF1a1a2e),
+                  child: ListView(
+                    padding: const EdgeInsets.all(20),
+                    children: [
+                      _buildModernCurrentModeCard(),
+                      const SizedBox(height: 32),
+                      _buildModernSectionHeader('Available Dating Modes'),
+                      const SizedBox(height: 20),
+                      ..._availableModes.map((mode) => _buildModernModeCard(mode)),
+                      const SizedBox(height: 20),
+                      _buildModernStatsCard(),
+                    ],
                   ),
-                  const SizedBox(height: 16),
-                  ..._availableModes.map((mode) => _buildModeCard(mode, themeManager)),
-                ],
-              ),
-            ),
+                ),
+        ),
+      ),
     );
   }
 
-  Widget _buildCurrentModeCard(ThemeManager themeManager) {
+  PreferredSizeWidget _buildModernAppBar() {
+    return AppBar(
+      backgroundColor: Colors.transparent,
+      elevation: 0,
+      leading: IconButton(
+        icon: Container(
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                const Color(0xFF00ffff).withOpacity(0.2),
+                const Color(0xFF00ffff).withOpacity(0.1),
+              ],
+            ),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color: const Color(0xFF00ffff).withOpacity(0.3),
+              width: 1,
+            ),
+          ),
+          child: const Icon(
+            Icons.arrow_back,
+            color: Color(0xFF00ffff),
+            size: 20,
+          ),
+        ),
+        onPressed: () => Navigator.pop(context),
+      ),
+      title: const Text(
+        'Dating Modes',
+        style: TextStyle(
+          color: Color(0xFF00ffff),
+          fontSize: 24,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+      actions: [
+        IconButton(
+          icon: Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  const Color(0xFF00ffff).withOpacity(0.2),
+                  const Color(0xFF00ffff).withOpacity(0.1),
+                ],
+              ),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(
+                color: const Color(0xFF00ffff).withOpacity(0.3),
+                width: 1,
+              ),
+            ),
+            child: const Icon(
+              Icons.refresh,
+              color: Color(0xFF00ffff),
+              size: 20,
+            ),
+          ),
+          onPressed: _loadModes,
+        ),
+        const SizedBox(width: 16),
+      ],
+    );
+  }
+
+  Widget _buildModernLoadingState() {
+    return Center(
+      child: Container(
+        padding: const EdgeInsets.all(40),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              const Color(0xFF1a1a2e).withOpacity(0.3),
+              const Color(0xFF111418).withOpacity(0.3),
+            ],
+          ),
+          borderRadius: BorderRadius.circular(24),
+          border: Border.all(
+            color: const Color(0xFF00ffff).withOpacity(0.3),
+            width: 1,
+          ),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    const Color(0xFF00ffff).withOpacity(0.2),
+                    const Color(0xFF00ffff).withOpacity(0.1),
+                  ],
+                ),
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: const CircularProgressIndicator(
+                valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF00ffff)),
+              ),
+            ),
+            const SizedBox(height: 24),
+            const Text(
+              'Loading Dating Modes...',
+              style: TextStyle(
+                color: Color(0xFF00ffff),
+                fontSize: 18,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildModernSectionHeader(String title) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      child: Row(
+        children: [
+          Container(
+            width: 4,
+            height: 24,
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Color(0xFF00ffff),
+                  Color(0xFF00ffff),
+                ],
+              ),
+              borderRadius: BorderRadius.circular(2),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Text(
+            title,
+            style: const TextStyle(
+              color: Color(0xFF00ffff),
+              fontSize: 20,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildModernCurrentModeCard() {
     if (_currentActiveMode == null) return const SizedBox.shrink();
 
     return Container(
-      padding: const EdgeInsets.all(20),
+      margin: const EdgeInsets.only(bottom: 8),
       decoration: BoxDecoration(
         gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
           colors: [
-            themeManager.primaryColor,
-            themeManager.primaryColor.withOpacity(0.8),
+            const Color(0xFF00ffff).withOpacity(0.2),
+            const Color(0xFF00ffff).withOpacity(0.1),
           ],
         ),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: const Color(0xFF00ffff).withOpacity(0.4),
+          width: 2,
+        ),
         boxShadow: [
           BoxShadow(
-            color: themeManager.primaryColor.withOpacity(0.3),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
+            color: const Color(0xFF00ffff).withOpacity(0.2),
+            blurRadius: 20,
+            spreadRadius: 2,
+            offset: const Offset(0, 8),
           ),
         ],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Text(
-                _modeService.getModeIcon(_currentActiveMode!),
-                style: const TextStyle(fontSize: 24),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      'Current Active Mode',
-                      style: TextStyle(
-                        color: Colors.white70,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w500,
-                      ),
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [
+                        const Color(0xFF00ffff).withOpacity(0.3),
+                        const Color(0xFF00ffff).withOpacity(0.2),
+                      ],
                     ),
-                    Text(
-                      _modeService.getModeDisplayName(_currentActiveMode!),
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Text(
+                    _modeService.getModeIcon(_currentActiveMode!),
+                    style: const TextStyle(fontSize: 32),
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [
+                              const Color(0xFF00ffff).withOpacity(0.3),
+                              const Color(0xFF00ffff).withOpacity(0.2),
+                            ],
+                          ),
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: const Text(
+                          'CURRENTLY ACTIVE',
+                          style: TextStyle(
+                            color: Color(0xFF00ffff),
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 1.2,
+                          ),
+                        ),
                       ),
-                    ),
+                      const SizedBox(height: 8),
+                      Text(
+                        _modeService.getModeDisplayName(_currentActiveMode!),
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 22,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF00ffff).withOpacity(0.2),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: const Icon(
+                    Icons.verified,
+                    color: Color(0xFF00ffff),
+                    size: 24,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    const Color(0xFF1a1a2e).withOpacity(0.3),
+                    const Color(0xFF111418).withOpacity(0.3),
                   ],
                 ),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(
+                  color: const Color(0xFF00ffff).withOpacity(0.2),
+                  width: 1,
+                ),
               ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Text(
-            _modeService.getModeDescription(_currentActiveMode!),
-            style: const TextStyle(
-              color: Colors.white70,
-              fontSize: 14,
+              child: Text(
+                _modeService.getModeDescription(_currentActiveMode!),
+                style: const TextStyle(
+                  color: Color(0xFF9CABBA),
+                  fontSize: 14,
+                  height: 1.4,
+                ),
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
 
-  Widget _buildModeCard(String mode, ThemeManager themeManager) {
-    print('Building mode card for: $mode');
+  Widget _buildModernModeCard(String mode) {
+    print('Building modern mode card for: $mode');
     print('Modes data: ${_modesData?['modes']}');
     print('Setup completed: ${_modesData?['setupCompleted']}');
     
@@ -230,42 +461,79 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
     print('Mode: $mode, Enabled: $isEnabled, Active: $isActive, NeedsSetup: $needsSetup');
 
     return Container(
-      margin: const EdgeInsets.only(bottom: 12),
+      margin: const EdgeInsets.only(bottom: 16),
       decoration: BoxDecoration(
-        color: themeManager.currentThemeData.cardColor,
-        borderRadius: BorderRadius.circular(16),
-        border: isActive
-            ? Border.all(color: themeManager.primaryColor, width: 2)
-            : Border.all(color: Colors.grey.withOpacity(0.2), width: 1),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: isActive
+              ? [
+                  const Color(0xFF00ffff).withOpacity(0.2),
+                  const Color(0xFF00ffff).withOpacity(0.1),
+                ]
+              : [
+                  const Color(0xFF1a1a2e).withOpacity(0.3),
+                  const Color(0xFF111418).withOpacity(0.3),
+                ],
+        ),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: isActive
+              ? const Color(0xFF00ffff).withOpacity(0.6)
+              : const Color(0xFF00ffff).withOpacity(0.2),
+          width: isActive ? 2 : 1,
+        ),
         boxShadow: [
+          if (isActive)
+            BoxShadow(
+              color: const Color(0xFF00ffff).withOpacity(0.2),
+              blurRadius: 20,
+              spreadRadius: 2,
+              offset: const Offset(0, 8),
+            ),
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
+            color: const Color(0xFF000000).withOpacity(0.1),
+            blurRadius: 10,
+            spreadRadius: 0,
+            offset: const Offset(0, 4),
           ),
         ],
       ),
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
                 Container(
-                  padding: const EdgeInsets.all(8),
+                  padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: isActive 
-                        ? themeManager.primaryColor.withOpacity(0.2)
-                        : Colors.grey.withOpacity(0.1),
-                    borderRadius: BorderRadius.circular(8),
+                    gradient: LinearGradient(
+                      colors: isActive
+                          ? [
+                              const Color(0xFF00ffff).withOpacity(0.3),
+                              const Color(0xFF00ffff).withOpacity(0.2),
+                            ]
+                          : [
+                              const Color(0xFF1a1a2e).withOpacity(0.5),
+                              const Color(0xFF111418).withOpacity(0.5),
+                            ],
+                    ),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                      color: isActive
+                          ? const Color(0xFF00ffff).withOpacity(0.4)
+                          : const Color(0xFF00ffff).withOpacity(0.2),
+                      width: 1,
+                    ),
                   ),
                   child: Text(
                     _modeService.getModeIcon(mode),
-                    style: const TextStyle(fontSize: 20),
+                    style: const TextStyle(fontSize: 24),
                   ),
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: 16),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -276,145 +544,349 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
                             child: Text(
                               _modeService.getModeDisplayName(mode),
                               style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
-                                color: themeManager.currentThemeData.colorScheme.onSurface,
+                                fontSize: 18,
+                                fontWeight: FontWeight.w700,
+                                color: isActive
+                                    ? const Color(0xFF00ffff)
+                                    : Colors.white,
                               ),
                             ),
                           ),
                           if (isActive)
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                               decoration: BoxDecoration(
-                                color: themeManager.primaryColor,
-                                borderRadius: BorderRadius.circular(12),
+                                gradient: LinearGradient(
+                                  colors: [
+                                    const Color(0xFF00ffff),
+                                    const Color(0xFF00ffff).withOpacity(0.8),
+                                  ],
+                                ),
+                                borderRadius: BorderRadius.circular(16),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: const Color(0xFF00ffff).withOpacity(0.3),
+                                    blurRadius: 8,
+                                    spreadRadius: 1,
+                                  ),
+                                ],
                               ),
                               child: const Text(
                                 'ACTIVE',
                                 style: TextStyle(
-                                  color: Colors.white,
+                                  color: Color(0xFF111418),
                                   fontSize: 10,
-                                  fontWeight: FontWeight.bold,
+                                  fontWeight: FontWeight.w800,
+                                  letterSpacing: 1.2,
                                 ),
                               ),
                             ),
                         ],
                       ),
-                      const SizedBox(height: 4),
+                      const SizedBox(height: 8),
                       Text(
                         _modeService.getModeDescription(mode),
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontSize: 14,
-                          color: themeManager.currentThemeData.colorScheme.onSurfaceVariant,
+                          color: Color(0xFF9CABBA),
+                          height: 1.4,
                         ),
-                      ),
-                      const SizedBox(height: 8),
-                      // Status indicator
-                      Row(
-                        children: [
-                          Container(
-                            width: 8,
-                            height: 8,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: isEnabled 
-                                  ? (setupCompleted[mode] == true ? Colors.green : Colors.orange)
-                                  : Colors.grey,
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            isEnabled 
-                                ? (setupCompleted[mode] == true ? 'Ready' : 'Setup Required')
-                                : 'Disabled',
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w500,
-                              color: isEnabled 
-                                  ? (setupCompleted[mode] == true ? Colors.green : Colors.orange)
-                                  : Colors.grey,
-                            ),
-                          ),
-                        ],
                       ),
                     ],
                   ),
                 ),
-                Switch(
-                  value: isEnabled,
-                  onChanged: (value) => _toggleMode(mode, value),
-                  activeColor: themeManager.primaryColor,
+                Container(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [
+                        const Color(0xFF1a1a2e).withOpacity(0.5),
+                        const Color(0xFF111418).withOpacity(0.5),
+                      ],
+                    ),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                      color: const Color(0xFF00ffff).withOpacity(0.3),
+                      width: 1,
+                    ),
+                  ),
+                  child: Transform.scale(
+                    scale: 0.9,
+                    child: Switch(
+                      value: isEnabled,
+                      onChanged: (value) => _toggleMode(mode, value),
+                      activeColor: const Color(0xFF00ffff),
+                      activeTrackColor: const Color(0xFF00ffff).withOpacity(0.3),
+                      inactiveThumbColor: const Color(0xFF9CABBA),
+                      inactiveTrackColor: const Color(0xFF1a1a2e),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            // Status indicator
+            Row(
+              children: [
+                Container(
+                  width: 8,
+                  height: 8,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: isEnabled 
+                        ? (setupCompleted[mode] == true ? const Color(0xFF00ffff) : Colors.orange)
+                        : const Color(0xFF9CABBA),
+                    boxShadow: [
+                      if (isEnabled && setupCompleted[mode] == true)
+                        BoxShadow(
+                          color: const Color(0xFF00ffff).withOpacity(0.5),
+                          blurRadius: 8,
+                          spreadRadius: 2,
+                        ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Text(
+                  isEnabled 
+                      ? (setupCompleted[mode] == true ? 'Ready to Use' : 'Setup Required')
+                      : 'Disabled',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: isEnabled 
+                        ? (setupCompleted[mode] == true ? const Color(0xFF00ffff) : Colors.orange)
+                        : const Color(0xFF9CABBA),
+                  ),
                 ),
               ],
             ),
             if (isEnabled) ...[
-              const SizedBox(height: 16),
-              Row(
-                children: [
-                  if (needsSetup)
-                    Expanded(
-                      child: GestureDetector(
-                        onTap: () => _handleSetupMode(mode),
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-                          decoration: BoxDecoration(
-                            color: Colors.orange.withOpacity(0.1),
-                            borderRadius: BorderRadius.circular(8),
-                            border: Border.all(color: Colors.orange.withOpacity(0.3)),
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(
-                                Icons.settings_outlined,
-                                color: Colors.orange,
-                                size: 18,
-                              ),
-                              const SizedBox(width: 8),
-                              Text(
-                                'Complete Setup',
-                                style: TextStyle(
-                                  color: Colors.orange,
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    )
-                  else
-                    Expanded(
-                      child: ElevatedButton(
-                        onPressed: isActive ? null : () => _switchActiveMode(mode),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: isActive 
-                              ? themeManager.primaryColor.withOpacity(0.3)
-                              : themeManager.primaryColor,
-                          foregroundColor: isActive ? Colors.grey : Colors.white,
-                          padding: const EdgeInsets.symmetric(vertical: 12),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          elevation: isActive ? 0 : 2,
-                        ),
-                        child: Text(
-                          isActive ? 'Currently Active' : 'Switch to This Mode',
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
-                            color: isActive ? Colors.grey[600] : Colors.white,
-                          ),
-                        ),
-                      ),
-                    ),
-                ],
-              ),
+              const SizedBox(height: 20),
+              if (needsSetup)
+                _buildSetupButton(mode)
+              else
+                _buildActivateButton(mode, isActive),
             ],
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildSetupButton(String mode) {
+    return GestureDetector(
+      onTap: () => _handleSetupMode(mode),
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 20),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: [
+              Colors.orange.withOpacity(0.8),
+              Colors.orange.withOpacity(0.6),
+            ],
+          ),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: Colors.orange.withOpacity(0.6),
+            width: 1,
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.orange.withOpacity(0.3),
+              blurRadius: 12,
+              spreadRadius: 1,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Icon(
+              Icons.settings_outlined,
+              color: Colors.white,
+              size: 20,
+            ),
+            const SizedBox(width: 12),
+            const Text(
+              'Complete Setup',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildActivateButton(String mode, bool isActive) {
+    return GestureDetector(
+      onTap: isActive ? null : () => _switchActiveMode(mode),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 300),
+        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 20),
+        decoration: BoxDecoration(
+          gradient: isActive
+              ? LinearGradient(
+                  colors: [
+                    const Color(0xFF00ffff).withOpacity(0.3),
+                    const Color(0xFF00ffff).withOpacity(0.2),
+                  ],
+                )
+              : LinearGradient(
+                  colors: [
+                    const Color(0xFF00ffff),
+                    const Color(0xFF00ffff).withOpacity(0.8),
+                  ],
+                ),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: const Color(0xFF00ffff).withOpacity(isActive ? 0.4 : 0.8),
+            width: 1,
+          ),
+          boxShadow: isActive
+              ? []
+              : [
+                  BoxShadow(
+                    color: const Color(0xFF00ffff).withOpacity(0.3),
+                    blurRadius: 12,
+                    spreadRadius: 1,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              isActive ? Icons.check_circle : Icons.play_arrow,
+              color: isActive ? const Color(0xFF00ffff) : const Color(0xFF111418),
+              size: 20,
+            ),
+            const SizedBox(width: 12),
+            Text(
+              isActive ? 'Currently Active' : 'Switch to This Mode',
+              style: TextStyle(
+                color: isActive ? const Color(0xFF00ffff) : const Color(0xFF111418),
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildModernStatsCard() {
+    final modes = _modesData?['modes'] as Map<String, dynamic>? ?? {};
+    final enabledCount = modes.values.where((enabled) => enabled == true).length;
+    final setupCompleted = _modesData?['setupCompleted'] as Map<String, dynamic>? ?? {};
+    final readyCount = setupCompleted.values.where((ready) => ready == true).length;
+
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            const Color(0xFF1a1a2e).withOpacity(0.3),
+            const Color(0xFF111418).withOpacity(0.3),
+          ],
+        ),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: const Color(0xFF00ffff).withOpacity(0.2),
+          width: 1,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [
+                      const Color(0xFF00ffff).withOpacity(0.2),
+                      const Color(0xFF00ffff).withOpacity(0.1),
+                    ],
+                  ),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Icon(
+                  Icons.analytics_outlined,
+                  color: Color(0xFF00ffff),
+                  size: 20,
+                ),
+              ),
+              const SizedBox(width: 12),
+              const Text(
+                'Dating Modes Overview',
+                style: TextStyle(
+                  color: Color(0xFF00ffff),
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Row(
+            children: [
+              Expanded(
+                child: _buildStatItem('Enabled', enabledCount.toString(), '${_availableModes.length}'),
+              ),
+              Container(
+                width: 1,
+                height: 40,
+                color: const Color(0xFF00ffff).withOpacity(0.2),
+              ),
+              Expanded(
+                child: _buildStatItem('Ready', readyCount.toString(), enabledCount.toString()),
+              ),
+              Container(
+                width: 1,
+                height: 40,
+                color: const Color(0xFF00ffff).withOpacity(0.2),
+              ),
+              Expanded(
+                child: _buildStatItem('Active', _currentActiveMode != null ? '1' : '0', '1'),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildStatItem(String label, String value, String total) {
+    return Column(
+      children: [
+        Text(
+          '$value/$total',
+          style: const TextStyle(
+            color: Color(0xFF00ffff),
+            fontSize: 18,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          label,
+          style: const TextStyle(
+            color: Color(0xFF9CABBA),
+            fontSize: 12,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+      ],
     );
   }
 }

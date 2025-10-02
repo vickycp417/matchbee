@@ -1,21 +1,33 @@
 import 'dart:convert';
-import '../api_service.dart';
-import '../token_manager.dart';
-import '../../config/api_config.dart';
+import 'package:matchgpt/core/core.dart';
 import '../../../shared/models/discovery_models.dart';
 
 class DiscoveryApiService {
   final ApiService _apiService = ApiService();
+  final ModeService _modeService = ModeService();
 
-  Future<DiscoveryResponse> getDiscoveryMatches() async {
+  // Get current active mode
+  Future<String> _getCurrentMode() async {
+    try {
+      final userModes = await _modeService.getUserModes();
+      return userModes?['activeMode'] ?? 'swipeSizzle';
+    } catch (e) {
+      return 'swipeSizzle'; // Default fallback
+    }
+  }
+
+  Future<DiscoveryResponse> getDiscoveryMatches({String? mode}) async {
     try {
       final token = await TokenManager().getValidToken();
       if (token == null) {
         throw Exception('No authentication token found');
       }
 
+      final currentMode = mode ?? await _getCurrentMode();
+      final endpoint = '/api/matches/discovery?mode=$currentMode';
+
       final response = await _apiService.get(
-        '/api/matches/discovery',
+        endpoint,
         headers: {
           'Authorization': 'Bearer $token',
           'Content-Type': 'application/json',
@@ -26,6 +38,7 @@ class DiscoveryApiService {
         // Print the entire raw API response
         print('=== RAW DISCOVERY API RESPONSE ===');
         print('Status Code: ${response.statusCode}');
+        print('Mode: $currentMode');
         print('Response Headers: ${response.headers}');
         print('Response Body Length: ${response.body.length} characters');
         print('Response Body:');

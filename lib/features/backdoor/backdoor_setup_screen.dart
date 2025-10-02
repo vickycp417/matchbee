@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import '../../core/services/backdoor/backdoor_service.dart';
-import '../../core/theme/theme_manager.dart';
 
 class BackdoorSetupScreen extends StatefulWidget {
   final bool isEditing;
@@ -25,6 +23,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
   bool _isLoading = false;
   bool _isGeneratingSuggestions = false;
   List<String> _aiSuggestions = [];
+  final int _pageCount = 4;
 
   // Form data
   String? _relationshipStatus;
@@ -44,28 +43,22 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
   List<String> _limits = [];
   List<String> _desires = [];
 
+  // Options
   final List<String> _relationshipStatuses = [
     'single',
     'married', 
     'open-relationship',
     'divorced',
     'complicated',
-    'separated',
-    'polyamorous',
-    'curious',
   ];
 
   final List<String> _availableIntentTags = [
     'discreet',
-    'spice-up',
-    'adventure',
-    'exploration',
-    'no-strings',
-    'chemistry',
-    'emotional',
-    'physical',
-    'confidence',
-    'experiment',
+    'adventurous',
+    'experimental',
+    'passionate',
+    'playful',
+    'intimate',
   ];
 
   final List<String> _experienceLevels = [
@@ -76,81 +69,86 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
   ];
 
   final List<String> _availableInterests = [
-    'adventurous',
-    'open-to-explore',
-    'passionate',
-    'spontaneous',
-    'intimate',
-    'experimental',
-    'traditional',
-    'kinky',
+    'photography',
+    'travel',
+    'cooking',
+    'fitness',
+    'music',
+    'art',
+    'reading',
+    'dancing',
+    'wine-tasting',
+    'adventure-sports',
   ];
 
   final List<String> _encounterTypes = [
     'one-time',
-    'ongoing',
-    'casual',
-    'regular',
-    'friends-plus',
-    'see-what-happens',
+    'friends-with-benefits',
+    'ongoing-discrete',
+    'emotional-connection',
   ];
 
   final List<String> _privacyLevels = [
-    'ultra-private',
     'very-private',
     'private',
-    'discreet',
-    'somewhat-discreet',
-    'moderately-open',
-    'dont-care',
+    'semi-private',
+    'open',
   ];
 
   final List<String> _distanceOptions = [
-    'nearby',
-    'within-city',
-    'flexible',
+    '5-km',
+    '10-km',
+    '25-km',
+    '50-km',
     'anywhere',
-    'same-city',
-    'regional',
   ];
 
   final List<String> _availableKinks = [
+    'role-play',
     'adventure',
-    'roleplay',
+    'romance',
+    'massage',
     'outdoor',
-    'romantic',
-    'spontaneous',
+    'toys',
+    'fantasy',
+    'domination',
+    'submission',
   ];
 
   final List<String> _availableBoundaries = [
-    'patience',
-    'safety',
-    'respect',
-    'communication',
-    'consent',
+    'no-photos',
+    'no-videos',
+    'safe-words',
+    'protection-required',
+    'no-pain',
+    'respect-limits',
   ];
 
   final List<String> _availableSexualInterests = [
-    'discovery',
-    'intimacy',
-    'passion',
-    'connection',
-    'adventure',
+    'vanilla',
+    'kinky',
+    'experimental',
+    'romantic',
+    'adventurous',
+    'passionate',
   ];
 
   final List<String> _availableLimits = [
-    'pressure',
-    'rushing',
-    'disrespect',
-    'unsafe',
+    'no-anal',
+    'no-oral',
+    'no-rough',
+    'no-public',
+    'no-group',
+    'no-recording',
   ];
 
   final List<String> _availableDesires = [
-    'adventure',
-    'connection',
-    'passion',
-    'intimacy',
-    'exploration',
+    'slow-and-sensual',
+    'fast-and-rough',
+    'emotional-connection',
+    'pure-physical',
+    'experimental',
+    'traditional',
   ];
 
   @override
@@ -163,690 +161,631 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
 
   void _loadExistingData() {
     final data = widget.existingData!;
-    _relationshipStatus = data['relationshipStatus'];
-    _intentTags = List<String>.from(data['intentTags'] ?? []);
-    _experienceLevel = data['experienceLevel'];
-    _interests = List<String>.from(data['interests'] ?? []);
-    _encounterType = data['encounterType'];
-    _privacyLevel = data['privacyLevel'];
-    _preferredDistance = data['preferredDistance'];
-    _pillowTalkController.text = data['pillowTalkLetter'] ?? '';
-    
-    final sexualPrefs = data['sexualPreferences'] as Map<String, dynamic>? ?? {};
-    _kinks = List<String>.from(sexualPrefs['kinks'] ?? []);
-    _boundaries = List<String>.from(sexualPrefs['boundaries'] ?? []);
-    _sexualExperience = sexualPrefs['experience'];
-    _sexualInterests = List<String>.from(sexualPrefs['interests'] ?? []);
-    _limits = List<String>.from(sexualPrefs['limits'] ?? []);
-    _desires = List<String>.from(sexualPrefs['desires'] ?? []);
-  }
-
-  Future<void> _generateAISuggestions() async {
-    // Allow generation even with empty text for initial suggestions
-    final inputText = _pillowTalkController.text.trim();
-    final requestText = inputText.isEmpty ? "Looking to explore new experiences discreetly" : inputText;
-
-    setState(() => _isGeneratingSuggestions = true);
-
-    try {
-      final suggestions = await _backdoorService.generatePillowTalkSuggestions(requestText);
-
-      if (suggestions != null && suggestions.isNotEmpty) {
-        setState(() {
-          _aiSuggestions = suggestions.take(10).toList(); // Limit to 10 suggestions
-        });
-        
-        // Show success message
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text('Generated ${_aiSuggestions.length} AI suggestions'),
-              backgroundColor: Colors.green,
-              duration: const Duration(seconds: 2),
-            ),
-          );
-        }
-      } else {
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('No suggestions were generated. Please try again.'),
-              backgroundColor: Colors.orange,
-            ),
-          );
-        }
-      }
-    } catch (e) {
-      if (mounted) {
-        // Extract the error message from the exception
-        String errorMessage = 'Error generating suggestions. Please try again.';
-        if (e is Exception) {
-          final exceptionMessage = e.toString().replaceFirst('Exception: ', '');
-          if (exceptionMessage.isNotEmpty && exceptionMessage != 'Exception') {
-            errorMessage = exceptionMessage;
-          }
-        }
-        
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(errorMessage),
-            backgroundColor: Colors.red,
-            duration: const Duration(seconds: 3),
-          ),
-        );
-      }
-    } finally {
-      if (mounted) {
-        setState(() => _isGeneratingSuggestions = false);
-      }
-    }
+    setState(() {
+      _relationshipStatus = data['relationshipStatus'];
+      _intentTags = List<String>.from(data['intentTags'] ?? []);
+      _experienceLevel = data['experienceLevel'];
+      _interests = List<String>.from(data['interests'] ?? []);
+      _encounterType = data['encounterType'];
+      _privacyLevel = data['privacyLevel'];
+      _preferredDistance = data['preferredDistance'];
+      _pillowTalkController.text = data['pillowTalk'] ?? '';
+      _kinks = List<String>.from(data['kinks'] ?? []);
+      _boundaries = List<String>.from(data['boundaries'] ?? []);
+      _sexualExperience = data['sexualExperience'];
+      _sexualInterests = List<String>.from(data['sexualInterests'] ?? []);
+      _limits = List<String>.from(data['limits'] ?? []);
+      _desires = List<String>.from(data['desires'] ?? []);
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    final themeManager = Provider.of<ThemeManager>(context);
-
     return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.isEditing ? 'Edit Backdoor Profile' : 'Setup Backdoor Mode'),
-        backgroundColor: themeManager.currentThemeData.scaffoldBackgroundColor,
-        elevation: 0,
+      backgroundColor: const Color(0xFF0f0f23),
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              Color(0xFF0f0f23),
+              Color(0xFF1a1a2e),
+              Color(0xFF16213e),
+            ],
+          ),
+        ),
+        child: SafeArea(
+          child: Column(
+            children: [
+              _buildHeader(),
+              _buildProgressIndicator(),
+              Expanded(
+                child: PageView(
+                  controller: _pageController,
+                  onPageChanged: (page) => setState(() => _currentPage = page),
+                  children: [
+                    _buildBasicInfoPage(),
+                    _buildPreferencesPage(),
+                    _buildSexualPreferencesPage(),
+                    _buildPillowTalkPage(),
+                  ],
+                ),
+              ),
+              _buildBottomNavigation(),
+            ],
+          ),
+        ),
       ),
-      body: Column(
+    );
+  }
+
+  Widget _buildHeader() {
+    return Container(
+      padding: const EdgeInsets.all(20),
+      child: Row(
         children: [
-          _buildProgressIndicator(themeManager),
-          Expanded(
-            child: PageView(
-              controller: _pageController,
-              onPageChanged: (page) => setState(() => _currentPage = page),
-              children: [
-                _buildBasicInfoPage(themeManager),
-                _buildPreferencesPage(themeManager),
-                _buildSexualPreferencesPage(themeManager),
-                _buildPillowTalkPage(themeManager),
-              ],
+          Container(
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(
+                color: const Color(0xFF00ffff).withOpacity(0.3),
+                width: 1,
+              ),
+            ),
+            child: IconButton(
+              icon: const Icon(
+                Icons.arrow_back,
+                color: Color(0xFF00ffff),
+              ),
+              onPressed: () => Navigator.pop(context),
             ),
           ),
-          _buildBottomNavigation(themeManager),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Text(
+              widget.isEditing ? 'Edit Backdoor Profile' : 'Setup Backdoor Mode',
+              style: const TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.w700,
+                color: Color(0xFF00ffff),
+              ),
+            ),
+          ),
         ],
       ),
     );
   }
 
-  Widget _buildProgressIndicator(ThemeManager themeManager) {
+  Widget _buildProgressIndicator() {
     return Container(
-      padding: const EdgeInsets.all(16),
-      child: Row(
-        children: List.generate(4, (index) {
-          return Expanded(
-            child: Container(
-              margin: EdgeInsets.only(right: index < 3 ? 8 : 0),
-              height: 4,
-              decoration: BoxDecoration(
-                color: index <= _currentPage 
-                    ? themeManager.primaryColor 
-                    : Colors.grey.withOpacity(0.3),
-                borderRadius: BorderRadius.circular(2),
+      margin: const EdgeInsets.symmetric(horizontal: 20),
+      child: Column(
+        children: [
+          Row(
+            children: List.generate(
+              _pageCount,
+              (index) => Expanded(
+                child: Container(
+                  height: 4,
+                  margin: EdgeInsets.only(right: index < _pageCount - 1 ? 8 : 0),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(2),
+                    gradient: index <= _currentPage
+                        ? const LinearGradient(
+                            colors: [Color(0xFF00ffff), Color(0xFF00cccc)],
+                          )
+                        : LinearGradient(
+                            colors: [
+                              const Color(0xFF1a1a2e).withOpacity(0.3),
+                              const Color(0xFF111418).withOpacity(0.3),
+                            ],
+                          ),
+                  ),
+                ),
               ),
             ),
-          );
-        }),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            'Step ${_currentPage + 1} of $_pageCount',
+            style: const TextStyle(
+              fontSize: 14,
+              color: Color(0xFF9CABBA),
+            ),
+          ),
+        ],
       ),
     );
   }
 
-  Widget _buildBasicInfoPage(ThemeManager themeManager) {
+  Widget _buildBasicInfoPage() {
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Basic Information',
-            style: TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
-              color: themeManager.currentThemeData.colorScheme.onSurface,
+          Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  const Color(0xFF1a1a2e).withOpacity(0.3),
+                  const Color(0xFF111418).withOpacity(0.3),
+                ],
+              ),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: const Color(0xFF00ffff).withOpacity(0.3),
+                width: 1,
+              ),
             ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            'Tell us about yourself for discreet connections',
-            style: TextStyle(
-              fontSize: 16,
-              color: themeManager.currentThemeData.colorScheme.onSurfaceVariant,
+            child: const Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Basic Information',
+                  style: TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.w700,
+                    color: Color(0xFF00ffff),
+                  ),
+                ),
+                SizedBox(height: 8),
+                Text(
+                  'Tell us about yourself for better matches',
+                  style: TextStyle(
+                    fontSize: 16,
+                    color: Color(0xFF9CABBA),
+                  ),
+                ),
+              ],
             ),
           ),
           const SizedBox(height: 24),
 
-          _buildSectionTitle('Relationship Status', themeManager),
+          _buildSectionTitle('Relationship Status'),
           _buildSingleSelect(
             _relationshipStatuses,
             _relationshipStatus,
             (value) => setState(() => _relationshipStatus = value),
-            themeManager,
           ),
 
           const SizedBox(height: 24),
-          _buildSectionTitle('Your Intentions', themeManager),
+          _buildSectionTitle('Your Intent'),
           _buildMultiSelect(
             _availableIntentTags,
             _intentTags,
             (tags) => setState(() => _intentTags = tags),
-            themeManager,
           ),
 
           const SizedBox(height: 24),
-          _buildSectionTitle('Experience Level', themeManager),
+          _buildSectionTitle('Experience Level'),
           _buildSingleSelect(
             _experienceLevels,
             _experienceLevel,
             (value) => setState(() => _experienceLevel = value),
-            themeManager,
           ),
         ],
       ),
     );
   }
 
-  Widget _buildPreferencesPage(ThemeManager themeManager) {
+  Widget _buildPreferencesPage() {
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Your Preferences',
-            style: TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
-              color: themeManager.currentThemeData.colorScheme.onSurface,
+          Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  const Color(0xFF1a1a2e).withOpacity(0.3),
+                  const Color(0xFF111418).withOpacity(0.3),
+                ],
+              ),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: const Color(0xFF00ffff).withOpacity(0.3),
+                width: 1,
+              ),
             ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            'Help us find the right connections for you',
-            style: TextStyle(
-              fontSize: 16,
-              color: themeManager.currentThemeData.colorScheme.onSurfaceVariant,
+            child: const Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Your Preferences',
+                  style: TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.w700,
+                    color: Color(0xFF00ffff),
+                  ),
+                ),
+                SizedBox(height: 8),
+                Text(
+                  'Help us find the right connections for you',
+                  style: TextStyle(
+                    fontSize: 16,
+                    color: Color(0xFF9CABBA),
+                  ),
+                ),
+              ],
             ),
           ),
           const SizedBox(height: 24),
 
-          _buildSectionTitle('Your Interests', themeManager),
+          _buildSectionTitle('Your Interests'),
           _buildMultiSelect(
             _availableInterests,
             _interests,
             (interests) => setState(() => _interests = interests),
-            themeManager,
           ),
 
           const SizedBox(height: 24),
-          _buildSectionTitle('Encounter Type', themeManager),
+          _buildSectionTitle('Encounter Type'),
           _buildSingleSelect(
             _encounterTypes,
             _encounterType,
             (value) => setState(() => _encounterType = value),
-            themeManager,
           ),
 
           const SizedBox(height: 24),
-          _buildSectionTitle('Privacy Level', themeManager),
+          _buildSectionTitle('Privacy Level'),
           _buildSingleSelect(
             _privacyLevels,
             _privacyLevel,
             (value) => setState(() => _privacyLevel = value),
-            themeManager,
           ),
 
           const SizedBox(height: 24),
-          _buildSectionTitle('Preferred Distance', themeManager),
+          _buildSectionTitle('Preferred Distance'),
           _buildSingleSelect(
             _distanceOptions,
             _preferredDistance,
             (value) => setState(() => _preferredDistance = value),
-            themeManager,
           ),
         ],
       ),
     );
   }
 
-  Widget _buildSexualPreferencesPage(ThemeManager themeManager) {
+  Widget _buildSexualPreferencesPage() {
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Sexual Preferences',
-            style: TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
-              color: themeManager.currentThemeData.colorScheme.onSurface,
+          Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  const Color(0xFF1a1a2e).withOpacity(0.3),
+                  const Color(0xFF111418).withOpacity(0.3),
+                ],
+              ),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: const Color(0xFF00ffff).withOpacity(0.3),
+                width: 1,
+              ),
             ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            'Share your preferences for better compatibility',
-            style: TextStyle(
-              fontSize: 16,
-              color: themeManager.currentThemeData.colorScheme.onSurfaceVariant,
+            child: const Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Sexual Preferences',
+                  style: TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.w700,
+                    color: Color(0xFF00ffff),
+                  ),
+                ),
+                SizedBox(height: 8),
+                Text(
+                  'Share your preferences for better compatibility',
+                  style: TextStyle(
+                    fontSize: 16,
+                    color: Color(0xFF9CABBA),
+                  ),
+                ),
+              ],
             ),
           ),
           const SizedBox(height: 24),
 
-          _buildSectionTitle('Kinks & Interests', themeManager),
+          _buildSectionTitle('Kinks & Interests'),
           _buildMultiSelect(
             _availableKinks,
             _kinks,
             (kinks) => setState(() => _kinks = kinks),
-            themeManager,
           ),
 
           const SizedBox(height: 24),
-          _buildSectionTitle('Boundaries', themeManager),
+          _buildSectionTitle('Boundaries'),
           _buildMultiSelect(
             _availableBoundaries,
             _boundaries,
             (boundaries) => setState(() => _boundaries = boundaries),
-            themeManager,
           ),
 
           const SizedBox(height: 24),
-          _buildSectionTitle('Sexual Experience', themeManager),
+          _buildSectionTitle('Sexual Experience'),
           _buildSingleSelect(
             _experienceLevels,
             _sexualExperience,
             (value) => setState(() => _sexualExperience = value),
-            themeManager,
           ),
 
           const SizedBox(height: 24),
-          _buildSectionTitle('Sexual Interests', themeManager),
+          _buildSectionTitle('Sexual Interests'),
           _buildMultiSelect(
             _availableSexualInterests,
             _sexualInterests,
             (interests) => setState(() => _sexualInterests = interests),
-            themeManager,
           ),
 
           const SizedBox(height: 24),
-          _buildSectionTitle('Limits', themeManager),
+          _buildSectionTitle('Limits'),
           _buildMultiSelect(
             _availableLimits,
             _limits,
             (limits) => setState(() => _limits = limits),
-            themeManager,
           ),
 
           const SizedBox(height: 24),
-          _buildSectionTitle('Desires', themeManager),
+          _buildSectionTitle('Desires'),
           _buildMultiSelect(
             _availableDesires,
             _desires,
             (desires) => setState(() => _desires = desires),
-            themeManager,
           ),
         ],
       ),
     );
   }
 
-  Widget _buildPillowTalkPage(ThemeManager themeManager) {
+  Widget _buildPillowTalkPage() {
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Pillow Talk Letter',
-            style: TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
-              color: themeManager.currentThemeData.colorScheme.onSurface,
+          Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  const Color(0xFF1a1a2e).withOpacity(0.3),
+                  const Color(0xFF111418).withOpacity(0.3),
+                ],
+              ),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: const Color(0xFF00ffff).withOpacity(0.3),
+                width: 1,
+              ),
             ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            'Write something enticing to attract the right connections',
-            style: TextStyle(
-              fontSize: 16,
-              color: themeManager.currentThemeData.colorScheme.onSurfaceVariant,
+            child: const Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Pillow Talk Letter',
+                  style: TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.w700,
+                    color: Color(0xFF00ffff),
+                  ),
+                ),
+                SizedBox(height: 8),
+                Text(
+                  'Write something enticing to attract the right connections',
+                  style: TextStyle(
+                    fontSize: 16,
+                    color: Color(0xFF9CABBA),
+                  ),
+                ),
+              ],
             ),
           ),
           const SizedBox(height: 24),
 
-          // Text input field
           Container(
             decoration: BoxDecoration(
-              border: Border.all(color: Colors.grey.withOpacity(0.3)),
+              gradient: LinearGradient(
+                colors: [
+                  const Color(0xFF1a1a2e).withOpacity(0.3),
+                  const Color(0xFF111418).withOpacity(0.3),
+                ],
+              ),
+              border: Border.all(
+                color: const Color(0xFF00ffff).withOpacity(0.3),
+                width: 1,
+              ),
               borderRadius: BorderRadius.circular(12),
             ),
             child: TextField(
               controller: _pillowTalkController,
               maxLines: 6,
               maxLength: 500,
-              decoration: InputDecoration(
+              decoration: const InputDecoration(
                 hintText: 'Looking to explore new experiences discreetly...',
                 border: InputBorder.none,
-                contentPadding: const EdgeInsets.all(16),
+                contentPadding: EdgeInsets.all(16),
                 hintStyle: TextStyle(
-                  color: themeManager.currentThemeData.colorScheme.onSurfaceVariant,
+                  color: Color(0xFF9CABBA),
                 ),
               ),
-              style: TextStyle(
-                color: themeManager.currentThemeData.colorScheme.onSurface,
+              style: const TextStyle(
+                color: Colors.white,
               ),
             ),
           ),
 
           const SizedBox(height: 16),
 
-          // AI Generation Button
           SizedBox(
             width: double.infinity,
-            child: OutlinedButton.icon(
-              onPressed: _isGeneratingSuggestions ? null : _generateAISuggestions,
-              icon: _isGeneratingSuggestions 
-                  ? SizedBox(
-                      width: 16,
-                      height: 16,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        valueColor: AlwaysStoppedAnimation<Color>(
-                          themeManager.primaryColor,
-                        ),
-                      ),
-                    )
-                  : Icon(
-                      Icons.auto_awesome,
-                      color: themeManager.primaryColor,
-                    ),
-              label: Text(
-                _isGeneratingSuggestions 
-                    ? 'Generating AI Suggestions...' 
-                    : 'Get AI Suggestions',
-                style: TextStyle(
-                  color: themeManager.primaryColor,
-                  fontWeight: FontWeight.w600,
+            child: Container(
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  colors: [
+                    Color(0xFF00ffff),
+                    Color(0xFF00cccc),
+                  ],
                 ),
+                borderRadius: BorderRadius.circular(12),
               ),
-              style: OutlinedButton.styleFrom(
-                side: BorderSide(color: themeManager.primaryColor),
-                padding: const EdgeInsets.symmetric(vertical: 12),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
+              child: ElevatedButton.icon(
+                onPressed: _isGeneratingSuggestions ? null : _generateAISuggestions,
+                icon: _isGeneratingSuggestions 
+                    ? const SizedBox(
+                        width: 16,
+                        height: 16,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF111418)),
+                        ),
+                      )
+                    : const Icon(Icons.auto_awesome, color: Color(0xFF111418)),
+                label: Text(
+                  _isGeneratingSuggestions ? 'Generating...' : 'Generate AI Suggestions',
+                  style: const TextStyle(
+                    color: Color(0xFF111418),
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.transparent,
+                  shadowColor: Colors.transparent,
+                  padding: const EdgeInsets.symmetric(vertical: 16),
                 ),
               ),
             ),
           ),
 
-          // AI Suggestions List
           if (_aiSuggestions.isNotEmpty) ...[
             const SizedBox(height: 24),
-            Row(
+            const Row(
               children: [
                 Icon(
                   Icons.auto_awesome,
-                  color: themeManager.primaryColor,
+                  color: Color(0xFF00ffff),
                   size: 20,
                 ),
-                const SizedBox(width: 8),
+                SizedBox(width: 8),
                 Text(
                   'AI Generated Suggestions',
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w600,
-                    color: themeManager.currentThemeData.colorScheme.onSurface,
+                    color: Color(0xFF00ffff),
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 8),
-            Text(
+            const Text(
               'Choose a suggestion that resonates with you or use it as inspiration',
               style: TextStyle(
                 fontSize: 14,
-                color: themeManager.currentThemeData.colorScheme.onSurfaceVariant,
+                color: Color(0xFF9CABBA),
               ),
             ),
             const SizedBox(height: 16),
-            GridView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 1,
-                childAspectRatio: 4.5,
-                mainAxisSpacing: 8,
-                crossAxisSpacing: 8,
+            ..._aiSuggestions.map((suggestion) => Container(
+              margin: const EdgeInsets.only(bottom: 8),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    const Color(0xFF1a1a2e).withOpacity(0.3),
+                    const Color(0xFF111418).withOpacity(0.3),
+                  ],
+                ),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(
+                  color: const Color(0xFF00ffff).withOpacity(0.3),
+                ),
               ),
-              itemCount: _aiSuggestions.length,
-              itemBuilder: (context, index) {
-                final suggestion = _aiSuggestions[index];
-                return Container(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [
-                        themeManager.currentThemeData.cardColor,
-                        themeManager.currentThemeData.cardColor.withOpacity(0.8),
+              child: Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(12),
+                  onTap: () {
+                    _pillowTalkController.text = suggestion;
+                    setState(() => _aiSuggestions = []);
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Suggestion applied!'),
+                        backgroundColor: Color(0xFF00ffff),
+                      ),
+                    );
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Row(
+                      children: [
+                        const Icon(
+                          Icons.lightbulb_outline,
+                          color: Color(0xFF00ffff),
+                          size: 16,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            suggestion,
+                            style: const TextStyle(
+                              color: Colors.white,
+                            ),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        const Icon(
+                          Icons.arrow_forward_ios,
+                          color: Color(0xFF9CABBA),
+                          size: 12,
+                        ),
                       ],
                     ),
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
-                      color: themeManager.primaryColor.withOpacity(0.3),
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.05),
-                        blurRadius: 4,
-                        offset: const Offset(0, 2),
-                      ),
-                    ],
                   ),
-                  child: Material(
-                    color: Colors.transparent,
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(12),
-                      onTap: () {
-                        _pillowTalkController.text = suggestion;
-                        setState(() => _aiSuggestions = []);
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text('Bio selected: "${suggestion.substring(0, suggestion.length > 30 ? 30 : suggestion.length)}..."'),
-                            duration: const Duration(seconds: 2),
-                            backgroundColor: Colors.green,
-                          ),
-                        );
-                      },
-                      child: Padding(
-                        padding: const EdgeInsets.all(12),
-                        child: Row(
-                          children: [
-                            Container(
-                              width: 4,
-                              height: double.infinity,
-                              decoration: BoxDecoration(
-                                color: themeManager.primaryColor,
-                                borderRadius: BorderRadius.circular(2),
-                              ),
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Text(
-                                suggestion,
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w500,
-                                  color: themeManager.currentThemeData.colorScheme.onSurface,
-                                  height: 1.3,
-                                ),
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Container(
-                                  decoration: BoxDecoration(
-                                    color: themeManager.primaryColor.withOpacity(0.1),
-                                    borderRadius: BorderRadius.circular(6),
-                                  ),
-                                  child: IconButton(
-                                    icon: Icon(
-                                      Icons.content_copy,
-                                      color: themeManager.primaryColor,
-                                      size: 18,
-                                    ),
-                                    onPressed: () {
-                                      _pillowTalkController.text = suggestion;
-                                      setState(() => _aiSuggestions = []);
-                                      ScaffoldMessenger.of(context).showSnackBar(
-                                        const SnackBar(
-                                          content: Text('Bio copied to text field'),
-                                          duration: Duration(seconds: 2),
-                                          backgroundColor: Colors.green,
-                                        ),
-                                      );
-                                    },
-                                    tooltip: 'Use this bio',
-                                    constraints: const BoxConstraints(
-                                      minWidth: 32,
-                                      minHeight: 32,
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(width: 4),
-                                Container(
-                                  decoration: BoxDecoration(
-                                    color: Colors.orange.withOpacity(0.1),
-                                    borderRadius: BorderRadius.circular(6),
-                                  ),
-                                  child: IconButton(
-                                    icon: Icon(
-                                      Icons.add_circle_outline,
-                                      color: Colors.orange,
-                                      size: 18,
-                                    ),
-                                    onPressed: () {
-                                      final currentText = _pillowTalkController.text.trim();
-                                      final newText = currentText.isEmpty 
-                                          ? suggestion 
-                                          : '$currentText\n\n$suggestion';
-                                      _pillowTalkController.text = newText;
-                                      ScaffoldMessenger.of(context).showSnackBar(
-                                        const SnackBar(
-                                          content: Text('Bio added to text field'),
-                                          duration: Duration(seconds: 2),
-                                          backgroundColor: Colors.orange,
-                                        ),
-                                      );
-                                    },
-                                    tooltip: 'Add to existing text',
-                                    constraints: const BoxConstraints(
-                                      minWidth: 32,
-                                      minHeight: 32,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                );
-              },
-            ),
+                ),
+              ),
+            )),
             const SizedBox(height: 16),
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: _isGeneratingSuggestions ? null : () {
-                      setState(() => _aiSuggestions = []);
-                      _generateAISuggestions();
-                    },
-                    icon: _isGeneratingSuggestions
-                        ? SizedBox(
-                            width: 14,
-                            height: 14,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              valueColor: AlwaysStoppedAnimation<Color>(
-                                themeManager.primaryColor,
-                              ),
-                            ),
-                          )
-                        : const Icon(Icons.refresh, size: 16),
-                    label: Text(_isGeneratingSuggestions ? 'Generating...' : 'Generate More'),
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: themeManager.primaryColor,
-                      side: BorderSide(color: themeManager.primaryColor.withOpacity(0.5)),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: ElevatedButton.icon(
-                    onPressed: () {
-                      setState(() => _aiSuggestions = []);
-                    },
-                    icon: const Icon(Icons.close, size: 16),
-                    label: const Text('Dismiss'),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.grey[600],
-                      foregroundColor: Colors.white,
-                    ),
-                  ),
-                ),
-              ],
+            TextButton.icon(
+              onPressed: () => setState(() => _aiSuggestions = []),
+              icon: const Icon(Icons.close, color: Color(0xFF00ffff)),
+              label: const Text(
+                'Dismiss',
+                style: TextStyle(color: Color(0xFF00ffff)),
+              ),
             ),
           ],
-
-          const SizedBox(height: 24),
-          Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: Colors.orange.withOpacity(0.1),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Row(
-              children: [
-                Icon(
-                  Icons.info_outline,
-                  color: Colors.orange,
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(
-                    'Keep it tasteful and respectful. This will be visible to potential matches.',
-                    style: TextStyle(
-                      color: Colors.orange.shade700,
-                      fontSize: 14,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
         ],
       ),
     );
   }
 
-  Widget _buildSectionTitle(String title, ThemeManager themeManager) {
+  Widget _buildSectionTitle(String title) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Text(
         title,
-        style: TextStyle(
+        style: const TextStyle(
           fontSize: 18,
           fontWeight: FontWeight.w600,
-          color: themeManager.currentThemeData.colorScheme.onSurface,
+          color: Color(0xFF00ffff),
         ),
       ),
     );
@@ -856,7 +795,6 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
     List<String> options,
     String? selectedValue,
     Function(String) onSelect,
-    ThemeManager themeManager,
   ) {
     return Wrap(
       spacing: 8,
@@ -868,14 +806,25 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             decoration: BoxDecoration(
-              color: isSelected 
-                  ? themeManager.primaryColor 
-                  : themeManager.currentThemeData.cardColor,
+              gradient: isSelected 
+                  ? const LinearGradient(
+                      colors: [
+                        Color(0xFF00ffff),
+                        Color(0xFF00cccc),
+                      ],
+                    )
+                  : LinearGradient(
+                      colors: [
+                        const Color(0xFF1a1a2e).withOpacity(0.3),
+                        const Color(0xFF111418).withOpacity(0.3),
+                      ],
+                    ),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
                 color: isSelected 
-                    ? themeManager.primaryColor 
-                    : Colors.grey.withOpacity(0.3),
+                    ? const Color(0xFF00ffff)
+                    : const Color(0xFF00ffff).withOpacity(0.3),
+                width: 1,
               ),
             ),
             child: Text(
@@ -883,8 +832,8 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
                 word[0].toUpperCase() + word.substring(1)).join(' '),
               style: TextStyle(
                 color: isSelected 
-                    ? Colors.white 
-                    : themeManager.currentThemeData.colorScheme.onSurface,
+                    ? const Color(0xFF111418)
+                    : Colors.white,
                 fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
               ),
             ),
@@ -898,7 +847,6 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
     List<String> options,
     List<String> selectedValues,
     Function(List<String>) onSelect,
-    ThemeManager themeManager,
   ) {
     return Wrap(
       spacing: 8,
@@ -918,14 +866,25 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             decoration: BoxDecoration(
-              color: isSelected 
-                  ? themeManager.primaryColor 
-                  : themeManager.currentThemeData.cardColor,
+              gradient: isSelected 
+                  ? const LinearGradient(
+                      colors: [
+                        Color(0xFF00ffff),
+                        Color(0xFF00cccc),
+                      ],
+                    )
+                  : LinearGradient(
+                      colors: [
+                        const Color(0xFF1a1a2e).withOpacity(0.3),
+                        const Color(0xFF111418).withOpacity(0.3),
+                      ],
+                    ),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
                 color: isSelected 
-                    ? themeManager.primaryColor 
-                    : Colors.grey.withOpacity(0.3),
+                    ? const Color(0xFF00ffff)
+                    : const Color(0xFF00ffff).withOpacity(0.3),
+                width: 1,
               ),
             ),
             child: Text(
@@ -933,8 +892,8 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
                 word[0].toUpperCase() + word.substring(1)).join(' '),
               style: TextStyle(
                 color: isSelected 
-                    ? Colors.white 
-                    : themeManager.currentThemeData.colorScheme.onSurface,
+                    ? const Color(0xFF111418)
+                    : Colors.white,
                 fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
               ),
             ),
@@ -944,55 +903,94 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
     );
   }
 
-  Widget _buildBottomNavigation(ThemeManager themeManager) {
+  Widget _buildBottomNavigation() {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: themeManager.currentThemeData.cardColor,
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            const Color(0xFF1a1a2e).withOpacity(0.9),
+            const Color(0xFF111418).withOpacity(0.9),
+          ],
+        ),
         border: Border(
-          top: BorderSide(color: Colors.grey.withOpacity(0.2)),
+          top: BorderSide(
+            color: const Color(0xFF00ffff).withOpacity(0.3),
+          ),
         ),
       ),
       child: Row(
         children: [
           if (_currentPage > 0)
             Expanded(
-              child: OutlinedButton(
-                onPressed: () {
-                  _pageController.previousPage(
-                    duration: const Duration(milliseconds: 300),
-                    curve: Curves.easeInOut,
-                  );
-                },
-                child: const Text('Back'),
+              child: Container(
+                decoration: BoxDecoration(
+                  border: Border.all(
+                    color: const Color(0xFF00ffff).withOpacity(0.3),
+                    width: 1,
+                  ),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: ElevatedButton(
+                  onPressed: () {
+                    _pageController.previousPage(
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeInOut,
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.transparent,
+                    shadowColor: Colors.transparent,
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                  ),
+                  child: const Text(
+                    'Back',
+                    style: TextStyle(
+                      color: Color(0xFF00ffff),
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
               ),
             ),
           if (_currentPage > 0) const SizedBox(width: 16),
           Expanded(
-            child: ElevatedButton(
-              onPressed: _isLoading ? null : _handleNext,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: themeManager.primaryColor,
-                padding: const EdgeInsets.symmetric(vertical: 16),
+            child: Container(
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    Color(0xFF00ffff),
+                    Color(0xFF00cccc),
+                  ],
+                ),
+                borderRadius: BorderRadius.all(Radius.circular(12)),
               ),
-              child: _isLoading
-                  ? const SizedBox(
-                      height: 20,
-                      width: 20,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+              child: ElevatedButton(
+                onPressed: _isLoading ? null : _handleNext,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.transparent,
+                  shadowColor: Colors.transparent,
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                ),
+                child: _isLoading
+                    ? const SizedBox(
+                        height: 20,
+                        width: 20,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF111418)),
+                        ),
+                      )
+                    : Text(
+                        _currentPage == _pageCount - 1 ? 'Complete Setup' : 'Next',
+                        style: const TextStyle(
+                          color: Color(0xFF111418),
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
-                    )
-                  : Text(
-                      _currentPage == 3 
-                          ? (widget.isEditing ? 'Update Profile' : 'Complete Setup')
-                          : 'Next',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
+              ),
             ),
           ),
         ],
@@ -1001,7 +999,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
   }
 
   void _handleNext() {
-    if (_currentPage < 3) {
+    if (_currentPage < _pageCount - 1) {
       if (_validateCurrentPage()) {
         _pageController.nextPage(
           duration: const Duration(milliseconds: 300),
@@ -1009,34 +1007,61 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
         );
       }
     } else {
-      _submitProfile();
+      _completeSetup();
     }
   }
 
   bool _validateCurrentPage() {
     switch (_currentPage) {
-      case 0:
-        if (_relationshipStatus == null || _intentTags.isEmpty || _experienceLevel == null) {
-          _showError('Please fill all required fields');
+      case 0: // Basic Info
+        if (_relationshipStatus == null) {
+          _showError('Please select your relationship status');
+          return false;
+        }
+        if (_intentTags.isEmpty) {
+          _showError('Please select at least one intent tag');
+          return false;
+        }
+        if (_experienceLevel == null) {
+          _showError('Please select your experience level');
           return false;
         }
         break;
-      case 1:
-        if (_interests.isEmpty || _encounterType == null || 
-            _privacyLevel == null || _preferredDistance == null) {
-          _showError('Please fill all required fields');
+      case 1: // Preferences
+        if (_interests.isEmpty) {
+          _showError('Please select at least one interest');
+          return false;
+        }
+        if (_encounterType == null) {
+          _showError('Please select an encounter type');
+          return false;
+        }
+        if (_privacyLevel == null) {
+          _showError('Please select a privacy level');
+          return false;
+        }
+        if (_preferredDistance == null) {
+          _showError('Please select a preferred distance');
           return false;
         }
         break;
-      case 2:
-        if (_kinks.isEmpty || _boundaries.isEmpty || _sexualExperience == null) {
-          _showError('Please fill all required fields');
+      case 2: // Sexual Preferences
+        if (_kinks.isEmpty) {
+          _showError('Please select at least one interest');
+          return false;
+        }
+        if (_boundaries.isEmpty) {
+          _showError('Please select at least one boundary');
           return false;
         }
         break;
-      case 3:
+      case 3: // Pillow Talk
         if (_pillowTalkController.text.trim().isEmpty) {
           _showError('Please write your pillow talk letter');
+          return false;
+        }
+        if (_pillowTalkController.text.trim().length < 50) {
+          _showError('Please write at least 50 characters');
           return false;
         }
         break;
@@ -1044,59 +1069,38 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
     return true;
   }
 
-  Future<void> _submitProfile() async {
+  Future<void> _completeSetup() async {
+    if (!_validateCurrentPage()) return;
+
     setState(() => _isLoading = true);
 
     try {
       final sexualPreferences = {
         'kinks': _kinks,
         'boundaries': _boundaries,
-        'experience': _sexualExperience,
-        'interests': _sexualInterests,
+        'sexualExperience': _sexualExperience,
+        'sexualInterests': _sexualInterests,
         'limits': _limits,
         'desires': _desires,
       };
 
-      Map<String, dynamic>? result;
+      final result = await _backdoorService.setupBackdoorProfile(
+        relationshipStatus: _relationshipStatus!,
+        intentTags: _intentTags,
+        experienceLevel: _experienceLevel!,
+        interests: _interests,
+        encounterType: _encounterType!,
+        privacyLevel: _privacyLevel!,
+        preferredDistance: _preferredDistance!,
+        pillowTalkLetter: _pillowTalkController.text.trim(),
+        sexualPreferences: sexualPreferences,
+      );
 
-      if (widget.isEditing) {
-        result = await _backdoorService.updateBackdoorProfile(
-          relationshipStatus: _relationshipStatus!,
-          intentTags: _intentTags,
-          experienceLevel: _experienceLevel!,
-          interests: _interests,
-          encounterType: _encounterType!,
-          privacyLevel: _privacyLevel!,
-          preferredDistance: _preferredDistance!,
-          pillowTalkLetter: _pillowTalkController.text.trim(),
-          sexualPreferences: sexualPreferences,
-        );
+      if (result != null) {
+        _showSuccess(widget.isEditing ? 'Profile updated successfully!' : 'Backdoor mode setup complete!');
+        Navigator.pop(context, true);
       } else {
-        result = await _backdoorService.setupBackdoorProfile(
-          relationshipStatus: _relationshipStatus!,
-          intentTags: _intentTags,
-          experienceLevel: _experienceLevel!,
-          interests: _interests,
-          encounterType: _encounterType!,
-          privacyLevel: _privacyLevel!,
-          preferredDistance: _preferredDistance!,
-          pillowTalkLetter: _pillowTalkController.text.trim(),
-          sexualPreferences: sexualPreferences,
-        );
-      }
-
-      if (result != null && result['success'] == true) {
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(result['message'] ?? 'Profile setup completed successfully'),
-              backgroundColor: Colors.green,
-            ),
-          );
-          Navigator.pop(context, true); // Return true to indicate success
-        }
-      } else {
-        _showError('Failed to setup profile. Please try again.');
+        _showError('Setup failed. Please try again.');
       }
     } catch (e) {
       _showError('An error occurred. Please try again.');
@@ -1107,11 +1111,44 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
     }
   }
 
+  Future<void> _generateAISuggestions() async {
+    setState(() => _isGeneratingSuggestions = true);
+
+    try {
+      // Mock AI suggestions for now
+      await Future.delayed(const Duration(seconds: 2));
+      
+      final suggestions = [
+        'Looking for passionate encounters with someone who values discretion and mutual respect.',
+        'Seeking adventurous connections for exploring fantasies in a safe, private environment.',
+        'Interested in meaningful intimate experiences with like-minded individuals.',
+        'Desire authentic chemistry with someone who appreciates both emotional and physical connection.',
+      ];
+
+      setState(() {
+        _aiSuggestions = suggestions;
+        _isGeneratingSuggestions = false;
+      });
+    } catch (e) {
+      setState(() => _isGeneratingSuggestions = false);
+      _showError('Failed to generate suggestions. Please try again.');
+    }
+  }
+
   void _showError(String message) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
         backgroundColor: Colors.red,
+      ),
+    );
+  }
+
+  void _showSuccess(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        backgroundColor: const Color(0xFF00ffff),
       ),
     );
   }

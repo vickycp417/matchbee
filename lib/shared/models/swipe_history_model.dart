@@ -54,13 +54,42 @@ class SwipeHistoryResponse {
   });
 
   factory SwipeHistoryResponse.fromJson(Map<String, dynamic> json) {
+    // Handle different API response structures
+    List<dynamic> swipesList = [];
+    
+    if (json.containsKey('swipes')) {
+      swipesList = json['swipes'] as List? ?? [];
+    } else if (json.containsKey('data') && json['data'] is List) {
+      swipesList = json['data'] as List? ?? [];
+    } else if (json.containsKey('history')) {
+      swipesList = json['history'] as List? ?? [];
+    }
+    
+    // Handle pagination data
+    Map<String, dynamic> pagination = {};
+    if (json.containsKey('pagination')) {
+      pagination = json['pagination'] as Map<String, dynamic>? ?? {};
+    }
+    
     return SwipeHistoryResponse(
-      swipes: (json['swipes'] as List?)
-          ?.map((swipe) => SwipeHistoryModel.fromJson(swipe))
-          .toList() ?? [],
-      totalCount: json['totalCount'] ?? 0,
-      hasMore: json['hasMore'] ?? false,
-      currentPage: json['currentPage'] ?? 1,
+      swipes: swipesList
+          .map((swipe) {
+            try {
+              if (swipe is Map<String, dynamic>) {
+                return SwipeHistoryModel.fromJson(swipe);
+              }
+              return null;
+            } catch (e) {
+              print('Error parsing swipe history item: $e');
+              return null;
+            }
+          })
+          .where((swipe) => swipe != null)
+          .cast<SwipeHistoryModel>()
+          .toList(),
+      totalCount: pagination['total'] ?? json['totalCount'] ?? 0,
+      hasMore: pagination['hasMore'] ?? json['hasMore'] ?? false,
+      currentPage: pagination['page'] ?? json['currentPage'] ?? 1,
     );
   }
 }

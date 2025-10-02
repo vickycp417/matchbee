@@ -10,6 +10,7 @@ class LikesApiService {
   LikesApiService._internal();
 
   final ApiService _apiService = ApiService();
+  final ModeService _modeService = ModeService();
 
   // Helper to get auth headers
   Future<Map<String, String>> _getAuthHeaders() async {
@@ -20,12 +21,27 @@ class LikesApiService {
     };
   }
 
-  /// Get users who liked the current user
-  Future<LikesResponse> getUserLikes({int page = 1, int limit = 20}) async {
+  // Get current active mode
+  Future<String> _getCurrentMode() async {
+    try {
+      final userModes = await _modeService.getUserModes();
+      return userModes?['activeMode'] ?? 'swipeSizzle';
+    } catch (e) {
+      return 'swipeSizzle'; // Default fallback
+    }
+  }
+
+  /// Get users who liked the current user with mode support
+  Future<LikesResponse> getUserLikes({
+    int page = 1, 
+    int limit = 20,
+    String? mode,
+  }) async {
     try {
       final headers = await _getAuthHeaders();
+      final currentMode = mode ?? await _getCurrentMode();
       final response = await _apiService.get(
-        '/api/matches/likes?page=$page&limit=$limit',
+        '/api/matches/likes?mode=$currentMode&page=$page&limit=$limit',
         headers: headers,
       );
 
@@ -79,16 +95,23 @@ class LikesApiService {
     }
   }
 
-  /// Send a super like with optional message
+  /// Send a super like with optional message and mode support
   Future<Map<String, dynamic>> sendSuperLike(
     String targetUserId, {
     String? message,
+    String? mode,
   }) async {
     try {
       final headers = await _getAuthHeaders();
+      final currentMode = mode ?? await _getCurrentMode();
+      final requestBody = {
+        if (message != null) 'message': message,
+        'mode': currentMode,
+      };
+      
       final response = await _apiService.post(
         '/api/matches/super-like/$targetUserId',
-        {if (message != null) 'message': message},
+        requestBody,
         headers: headers,
       );
 

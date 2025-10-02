@@ -1,24 +1,17 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:matchgpt/shared/widgets/modern/modern_app_bar.dart';
-import 'package:provider/provider.dart';
 import 'package:searchfield/searchfield.dart';
 
 import '../../core/constants/app_constants.dart';
 import '../../core/constants/filter_options.dart';
 import '../../core/services/api_service.dart';
-import '../../core/services/home/filter_api_service.dart';
-import '../../shared/widgets/modern/modern_button.dart';
-import '../../core/theme/theme_manager.dart';
+import '../../core/services/filter/filter_api_service.dart';
 
 // Import the new components
-import 'components/filter_welcome_card.dart';
-import 'components/filter_active_summary.dart';
 import 'components/filter_basic_section.dart';
 import 'components/filter_lifestyle_section.dart';
 import 'components/filter_interests_section.dart';
 import 'components/filter_appearance_section.dart';
-import 'components/filter_loading_screen.dart';
 
 class FilterScreen extends StatefulWidget {
   const FilterScreen({super.key});
@@ -388,7 +381,9 @@ class _FilterScreenState extends State<FilterScreen> {
 
       bool isSuccess =
           response['success'] == true ||
-          (response.containsKey('_id') && response['_id'] != null);
+          (response.containsKey('_id') && response['_id'] != null) ||
+          (response.containsKey('filter') && response['filter'] != null) ||
+          (response.containsKey('message') && response['message'].toString().contains('successfully'));
 
       debugPrint('Is success: $isSuccess');
 
@@ -418,68 +413,71 @@ class _FilterScreenState extends State<FilterScreen> {
   }
 
   Future<void> _resetFilters() async {
-    final themeManager = Provider.of<ThemeManager>(context, listen: false);
-
     final confirmed = await showDialog<bool>(
       context: context,
-      builder:
-          (context) => AlertDialog(
-            backgroundColor: themeManager.cardColor,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(20),
-            ),
-            title: Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: Colors.orange.withOpacity(0.2),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Icon(Icons.refresh, color: Colors.orange, size: 24),
-                ),
-                const SizedBox(width: 12),
-                Text(
-                  'Reset Filters',
-                  style: TextStyle(
-                    color: themeManager.currentThemeData.colorScheme.onSurface,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ],
-            ),
-            content: Text(
-              'Are you sure you want to reset all filters to default values? This action cannot be undone.',
-              style: TextStyle(
-                color:
-                    themeManager.currentThemeData.colorScheme.onSurfaceVariant,
-                fontSize: 16,
-              ),
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(context, false),
-                child: Text(
-                  'Cancel',
-                  style: TextStyle(
-                    color:
-                        themeManager.currentThemeData.colorScheme.onSurfaceVariant,
-                  ),
-                ),
-              ),
-              ElevatedButton(
-                onPressed: () => Navigator.pop(context, true),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.orange,
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-                child: const Text('Reset'),
-              ),
-            ],
+      builder: (context) => AlertDialog(
+        backgroundColor: const Color(0xFF1a1a2e),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(
+            color: const Color(0xFF00ffff).withOpacity(0.3),
+            width: 1,
           ),
+        ),
+        title: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: Colors.orange.withOpacity(0.2),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(
+                  color: Colors.orange.withOpacity(0.3),
+                  width: 1,
+                ),
+              ),
+              child: const Icon(Icons.refresh, color: Colors.orange, size: 24),
+            ),
+            const SizedBox(width: 12),
+            const Text(
+              'Reset Filters',
+              style: TextStyle(
+                color: Color(0xFF00ffff),
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ],
+        ),
+        content: const Text(
+          'Are you sure you want to reset all filters to default values? This action cannot be undone.',
+          style: TextStyle(
+            color: Color(0xFF9CABBA),
+            fontSize: 16,
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text(
+              'Cancel',
+              style: TextStyle(
+                color: Color(0xFF9CABBA),
+              ),
+            ),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(context, true),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.orange,
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+            ),
+            child: const Text('Reset'),
+          ),
+        ],
+      ),
     );
 
     if (confirmed != true) return;
@@ -545,213 +543,735 @@ class _FilterScreenState extends State<FilterScreen> {
     });
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final themeManager = Provider.of<ThemeManager>(context);
+  Widget _buildModernLoadingWidget() {
+    return Center(
+      child: Container(
+        padding: const EdgeInsets.all(32),
+        margin: const EdgeInsets.symmetric(horizontal: 24),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              const Color(0xFF1a1a2e).withOpacity(0.3),
+              const Color(0xFF111418).withOpacity(0.3),
+            ],
+          ),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(
+            color: const Color(0xFF00ffff).withOpacity(0.3),
+            width: 1,
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: const Color(0xFF00ffff).withOpacity(0.1),
+              blurRadius: 20,
+              spreadRadius: 0,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 60,
+              height: 60,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    const Color(0xFF00ffff),
+                    const Color(0xFF00ffff).withOpacity(0.6),
+                  ],
+                ),
+                borderRadius: BorderRadius.circular(30),
+              ),
+              child: const CircularProgressIndicator(
+                valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF111418)),
+                strokeWidth: 3,
+              ),
+            ),
+            const SizedBox(height: 20),
+            const Text(
+              'Loading Filters...',
+              style: TextStyle(
+                color: Color(0xFF00ffff),
+                fontSize: 18,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              'Please wait while we fetch your preferences',
+              style: TextStyle(
+                color: Color(0xFF9CABBA),
+                fontSize: 14,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 
-    return Scaffold(
-      appBar: ModernAppBar(
-        title: 'Filters ${_hasActiveFilters ? '(Active)' : ''}',
-        showGradient: true,
-        actions: [
-          IconButton(
-            onPressed: _isLoading || _isSaving ? null : _resetFilters,
-            icon: const Icon(Icons.refresh),
-            tooltip: 'Reset Filters',
+  Widget _buildModernWelcomeCard() {
+    return Container(
+      padding: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            const Color(0xFF1a1a2e).withOpacity(0.3),
+            const Color(0xFF111418).withOpacity(0.3),
+          ],
+        ),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: const Color(0xFF00ffff).withOpacity(0.3),
+          width: 1,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFF00ffff).withOpacity(0.1),
+            blurRadius: 20,
+            spreadRadius: 0,
+            offset: const Offset(0, 4),
           ),
         ],
       ),
-      body: _isLoading
-          ? FilterLoadingScreen()
-          : Column(
-              children: [
-                Expanded(
-                  child: ListView(
-                    padding: const EdgeInsets.all(16),
-                    physics: const BouncingScrollPhysics(),
-                    children: [
-                      // Welcome message for first-time users
-                      if (!_hasActiveFilters) ...[
-                        FilterWelcomeCard(),
-                        const SizedBox(height: 20),
-                      ],
-
-                      // Active filters summary
-                      if (_hasActiveFilters) ...[
-                        FilterActiveSummary(
-                          selectedGender: _selectedGender,
-                          ageRange: _ageRange,
-                          distanceRange: _distanceRange,
-                          heightRange: _heightRange,
-                          weightRange: _weightRange,
-                          selectedHometown: _selectedHometown,
-                          selectedJob: _selectedJob,
-                          selectedEducation: _selectedEducation,
-                          selectedExercise: _selectedExercise,
-                          selectedDrinking: _selectedDrinking,
-                          selectedSmoking: _selectedSmoking,
-                          selectedLookingFor: _selectedLookingFor,
-                          selectedKids: _selectedKids,
-                          selectedZodiac: _selectedZodiac,
-                          selectedReligion: _selectedReligion,
-                          selectedInterests: _selectedInterests,
-                          nearbyOnly: _nearbyOnly,
-                          faceShape: _faceShape,
-                          noseLengthType: _noseLengthType,
-                          eyeColor: _eyeColor,
-                        ),
-                        const SizedBox(height: 20),
-                      ],
-
-                      FilterBasicSection(
-                        selectedGender: _selectedGender,
-                        ageRange: _ageRange,
-                        distanceRange: _distanceRange,
-                        heightRange: _heightRange,
-                        weightRange: _weightRange,
-                        nearbyOnly: _nearbyOnly,
-                        hometownController: _hometownController,
-                        jobController: _jobController,
-                        educationController: _educationController,
-                        citySuggestions: _citySuggestions,
-                        onGenderChanged: (value) => setState(() {
-                          _selectedGender = value;
-                          _checkActiveFilters();
-                        }),
-                        onAgeRangeChanged: (range) => setState(() {
-                          _ageRange = range;
-                          _checkActiveFilters();
-                        }),
-                        onDistanceRangeChanged: (range) => setState(() {
-                          _distanceRange = range;
-                          _checkActiveFilters();
-                        }),
-                        onHeightRangeChanged: (range) => setState(() {
-                          _heightRange = range;
-                          _checkActiveFilters();
-                        }),
-                        onWeightRangeChanged: (range) => setState(() {
-                          _weightRange = range;
-                          _checkActiveFilters();
-                        }),
-                        onNearbyOnlyChanged: (value) => setState(() {
-                          _nearbyOnly = value;
-                          _checkActiveFilters();
-                        }),
-                        onJobChanged: (value) => setState(() {
-                          _selectedJob = value.isEmpty ? null : value;
-                          _checkActiveFilters();
-                        }),
-                        onEducationChanged: (value) => setState(() {
-                          _selectedEducation = value.isEmpty ? null : value;
-                          _checkActiveFilters();
-                        }),
-                      ),
-                      const SizedBox(height: 20),
-                      
-                      FilterLifestyleSection(
-                        selectedExercise: _selectedExercise,
-                        selectedDrinking: _selectedDrinking,
-                        selectedSmoking: _selectedSmoking,
-                        selectedLookingFor: _selectedLookingFor,
-                        selectedKids: _selectedKids,
-                        selectedZodiac: _selectedZodiac,
-                        selectedReligion: _selectedReligion,
-                        onExerciseChanged: (value) => setState(() {
-                          _selectedExercise = value;
-                          _checkActiveFilters();
-                        }),
-                        onDrinkingChanged: (value) => setState(() {
-                          _selectedDrinking = value;
-                          _checkActiveFilters();
-                        }),
-                        onSmokingChanged: (value) => setState(() {
-                          _selectedSmoking = value;
-                          _checkActiveFilters();
-                        }),
-                        onLookingForChanged: (value) => setState(() {
-                          _selectedLookingFor = value;
-                          _checkActiveFilters();
-                        }),
-                        onKidsChanged: (value) => setState(() {
-                          _selectedKids = value;
-                          _checkActiveFilters();
-                        }),
-                        onZodiacChanged: (value) => setState(() {
-                          _selectedZodiac = value;
-                          _checkActiveFilters();
-                        }),
-                        onReligionChanged: (value) => setState(() {
-                          _selectedReligion = value;
-                          _checkActiveFilters();
-                        }),
-                      ),
-                      const SizedBox(height: 20),
-                      
-                      FilterInterestsSection(
-                        selectedInterests: _selectedInterests,
-                        onInterestToggle: _onInterestToggle,
-                      ),
-                      const SizedBox(height: 20),
-                      
-                      FilterAppearanceSection(
-                        faceShape: _faceShape,
-                        noseLengthType: _noseLengthType,
-                        eyeColor: _eyeColor,
-                        mouthWidthType: _mouthWidthType,
-                        eyebrowDistance: _eyebrowDistance,
-                        lipFullness: _lipFullness,
-                        eyeOpenness: _eyeOpenness,
-                        foreheadHeight: _foreheadHeight,
-                        onFaceShapeChanged: (value) => setState(() {
-                          _faceShape = value;
-                          _checkActiveFilters();
-                        }),
-                        onNoseLengthTypeChanged: (value) => setState(() {
-                          _noseLengthType = value;
-                          _checkActiveFilters();
-                        }),
-                        onEyeColorChanged: (value) => setState(() {
-                          _eyeColor = value;
-                          _checkActiveFilters();
-                        }),
-                        onMouthWidthTypeChanged: (value) => setState(() {
-                          _mouthWidthType = value;
-                          _checkActiveFilters();
-                        }),
-                        onEyebrowDistanceChanged: (value) => setState(() {
-                          _eyebrowDistance = value;
-                          _checkActiveFilters();
-                        }),
-                        onLipFullnessChanged: (value) => setState(() {
-                          _lipFullness = value;
-                          _checkActiveFilters();
-                        }),
-                        onEyeOpennessChanged: (value) => setState(() {
-                          _eyeOpenness = value;
-                          _checkActiveFilters();
-                        }),
-                        onForeheadHeightChanged: (value) => setState(() {
-                          _foreheadHeight = value;
-                          _checkActiveFilters();
-                        }),
-                      ),
-                      const SizedBox(height: 100), // Space for floating button
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [
+                      const Color(0xFF00ffff).withOpacity(0.2),
+                      const Color(0xFF00ffff).withOpacity(0.1),
                     ],
+                  ),
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(
+                    color: const Color(0xFF00ffff).withOpacity(0.3),
+                    width: 1,
+                  ),
+                ),
+                child: const Icon(
+                  Icons.tune,
+                  color: Color(0xFF00ffff),
+                  size: 28,
+                ),
+              ),
+              const SizedBox(width: 16),
+              const Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Welcome to Smart Filters',
+                      style: TextStyle(
+                        color: Color(0xFF00ffff),
+                        fontSize: 20,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    SizedBox(height: 4),
+                    Text(
+                      'Find your perfect match with precision',
+                      style: TextStyle(
+                        color: Color(0xFF9CABBA),
+                        fontSize: 14,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: const Color(0xFF1a1a2e).withOpacity(0.4),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(
+                color: const Color(0xFF00ffff).withOpacity(0.2),
+                width: 1,
+              ),
+            ),
+            child: const Text(
+              'Customize your search preferences to discover profiles that match your ideal partner. Set age ranges, location preferences, lifestyle choices, and more to find meaningful connections.',
+              style: TextStyle(
+                color: Color(0xFFFFFFFF),
+                fontSize: 15,
+                height: 1.4,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildModernActiveSummary() {
+    List<String> activeFilters = [];
+    
+    if (_selectedGender != null) activeFilters.add('Gender: $_selectedGender');
+    if (_ageRange != const RangeValues(18, 40)) {
+      activeFilters.add('Age: ${_ageRange.start.round()}-${_ageRange.end.round()}');
+    }
+    if (_distanceRange != const RangeValues(1, 50)) {
+      activeFilters.add('Distance: ${_distanceRange.start.round()}-${_distanceRange.end.round()} km');
+    }
+    if (_selectedInterests.isNotEmpty) {
+      activeFilters.add('${_selectedInterests.length} interests');
+    }
+    
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            const Color(0xFF00ffff).withOpacity(0.1),
+            const Color(0xFF00ffff).withOpacity(0.05),
+          ],
+        ),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: const Color(0xFF00ffff).withOpacity(0.4),
+          width: 1,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFF00ffff).withOpacity(0.15),
+            blurRadius: 20,
+            spreadRadius: 0,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [
+                      const Color(0xFF00ffff),
+                      const Color(0xFF00ffff).withOpacity(0.8),
+                    ],
+                  ),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Icon(
+                  Icons.filter_alt,
+                  color: Color(0xFF111418),
+                  size: 20,
+                ),
+              ),
+              const SizedBox(width: 12),
+              const Text(
+                'Active Filters',
+                style: TextStyle(
+                  color: Color(0xFF00ffff),
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const Spacer(),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF00ffff).withOpacity(0.2),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(
+                    color: const Color(0xFF00ffff).withOpacity(0.3),
+                    width: 1,
+                  ),
+                ),
+                child: Text(
+                  '${activeFilters.length}',
+                  style: const TextStyle(
+                    color: Color(0xFF00ffff),
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: activeFilters.take(6).map((filter) {
+              return Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF1a1a2e).withOpacity(0.6),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: const Color(0xFF00ffff).withOpacity(0.2),
+                    width: 1,
+                  ),
+                ),
+                child: Text(
+                  filter,
+                  style: const TextStyle(
+                    color: Color(0xFFFFFFFF),
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              );
+            }).toList(),
+          ),
+          if (activeFilters.length > 6) ...[
+            const SizedBox(height: 8),
+            Text(
+              '+${activeFilters.length - 6} more filters active',
+              style: const TextStyle(
+                color: Color(0xFF9CABBA),
+                fontSize: 12,
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildModernFilterSection(String title, IconData icon, Widget child) {
+    return Container(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            const Color(0xFF1a1a2e).withOpacity(0.3),
+            const Color(0xFF111418).withOpacity(0.3),
+          ],
+        ),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: const Color(0xFF00ffff).withOpacity(0.3),
+          width: 1,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFF00ffff).withOpacity(0.1),
+            blurRadius: 20,
+            spreadRadius: 0,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.centerLeft,
+                end: Alignment.centerRight,
+                colors: [
+                  const Color(0xFF00ffff).withOpacity(0.1),
+                  const Color(0xFF00ffff).withOpacity(0.05),
+                ],
+              ),
+              borderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(20),
+                topRight: Radius.circular(20),
+              ),
+              border: Border(
+                bottom: BorderSide(
+                  color: const Color(0xFF00ffff).withOpacity(0.2),
+                  width: 1,
+                ),
+              ),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [
+                        const Color(0xFF00ffff).withOpacity(0.2),
+                        const Color(0xFF00ffff).withOpacity(0.1),
+                      ],
+                    ),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: const Color(0xFF00ffff).withOpacity(0.3),
+                      width: 1,
+                    ),
+                  ),
+                  child: Icon(
+                    icon,
+                    color: const Color(0xFF00ffff),
+                    size: 24,
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Text(
+                  title,
+                  style: const TextStyle(
+                    color: Color(0xFF00ffff),
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
               ],
             ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(20),
+            child: child,
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFF111418),
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        title: Text(
+          'Filters ${_hasActiveFilters ? '(Active)' : ''}',
+          style: const TextStyle(
+            color: Color(0xFF00ffff),
+            fontSize: 24,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        leading: IconButton(
+          icon: Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: const Color(0xFF00ffff).withOpacity(0.1),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(
+                color: const Color(0xFF00ffff).withOpacity(0.3),
+                width: 1,
+              ),
+            ),
+            child: const Icon(
+              Icons.arrow_back_ios_new,
+              color: Color(0xFF00ffff),
+              size: 18,
+            ),
+          ),
+          onPressed: () => Navigator.pop(context),
+        ),
+        actions: [
+          Container(
+            margin: const EdgeInsets.only(right: 16),
+            child: IconButton(
+              onPressed: _isLoading || _isSaving ? null : _resetFilters,
+              icon: Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF00ffff).withOpacity(0.1),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: const Color(0xFF00ffff).withOpacity(0.3),
+                    width: 1,
+                  ),
+                ),
+                child: const Icon(
+                  Icons.refresh,
+                  color: Color(0xFF00ffff),
+                  size: 20,
+                ),
+              ),
+              tooltip: 'Reset Filters',
+            ),
+          ),
+        ],
+        flexibleSpace: Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                const Color(0xFF1a1a2e).withOpacity(0.95),
+                const Color(0xFF111418).withOpacity(0.95),
+              ],
+            ),
+          ),
+        ),
+      ),
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Color(0xFF111418),
+              Color(0xFF1a1a2e),
+              Color(0xFF111418),
+            ],
+            stops: [0.0, 0.5, 1.0],
+          ),
+        ),
+        child: _isLoading
+            ? _buildModernLoadingWidget()
+            : Column(
+                children: [
+                  Expanded(
+                    child: ListView(
+                      padding: const EdgeInsets.only(
+                        top: 100, // Account for app bar
+                        left: 16,
+                        right: 16,
+                        bottom: 16,
+                      ),
+                      physics: const BouncingScrollPhysics(),
+                      children: [
+                        // Welcome message for first-time users
+                        if (!_hasActiveFilters) ...[
+                          _buildModernWelcomeCard(),
+                          const SizedBox(height: 20),
+                        ],
+
+                        // Active filters summary
+                        if (_hasActiveFilters) ...[
+                          _buildModernActiveSummary(),
+                          const SizedBox(height: 20),
+                        ],
+
+                        // Filter sections with modern containers
+                        _buildModernFilterSection(
+                          'Basic Filters',
+                          Icons.person_outline,
+                          FilterBasicSection(
+                            selectedGender: _selectedGender,
+                            ageRange: _ageRange,
+                            distanceRange: _distanceRange,
+                            heightRange: _heightRange,
+                            weightRange: _weightRange,
+                            nearbyOnly: _nearbyOnly,
+                            hometownController: _hometownController,
+                            jobController: _jobController,
+                            educationController: _educationController,
+                            citySuggestions: _citySuggestions,
+                            onGenderChanged: (value) => setState(() {
+                              _selectedGender = value;
+                              _checkActiveFilters();
+                            }),
+                            onAgeRangeChanged: (range) => setState(() {
+                              _ageRange = range;
+                              _checkActiveFilters();
+                            }),
+                            onDistanceRangeChanged: (range) => setState(() {
+                              _distanceRange = range;
+                              _checkActiveFilters();
+                            }),
+                            onHeightRangeChanged: (range) => setState(() {
+                              _heightRange = range;
+                              _checkActiveFilters();
+                            }),
+                            onWeightRangeChanged: (range) => setState(() {
+                              _weightRange = range;
+                              _checkActiveFilters();
+                            }),
+                            onNearbyOnlyChanged: (value) => setState(() {
+                              _nearbyOnly = value;
+                              _checkActiveFilters();
+                            }),
+                            onJobChanged: (value) => setState(() {
+                              _selectedJob = value.isEmpty ? null : value;
+                              _checkActiveFilters();
+                            }),
+                            onEducationChanged: (value) => setState(() {
+                              _selectedEducation = value.isEmpty ? null : value;
+                              _checkActiveFilters();
+                            }),
+                          ),
+                        ),
+                        const SizedBox(height: 20),
+                        
+                        _buildModernFilterSection(
+                          'Lifestyle & Preferences',
+                          Icons.favorite_outline,
+                          FilterLifestyleSection(
+                            selectedExercise: _selectedExercise,
+                            selectedDrinking: _selectedDrinking,
+                            selectedSmoking: _selectedSmoking,
+                            selectedLookingFor: _selectedLookingFor,
+                            selectedKids: _selectedKids,
+                            selectedZodiac: _selectedZodiac,
+                            selectedReligion: _selectedReligion,
+                            onExerciseChanged: (value) => setState(() {
+                              _selectedExercise = value;
+                              _checkActiveFilters();
+                            }),
+                            onDrinkingChanged: (value) => setState(() {
+                              _selectedDrinking = value;
+                              _checkActiveFilters();
+                            }),
+                            onSmokingChanged: (value) => setState(() {
+                              _selectedSmoking = value;
+                              _checkActiveFilters();
+                            }),
+                            onLookingForChanged: (value) => setState(() {
+                              _selectedLookingFor = value;
+                              _checkActiveFilters();
+                            }),
+                            onKidsChanged: (value) => setState(() {
+                              _selectedKids = value;
+                              _checkActiveFilters();
+                            }),
+                            onZodiacChanged: (value) => setState(() {
+                              _selectedZodiac = value;
+                              _checkActiveFilters();
+                            }),
+                            onReligionChanged: (value) => setState(() {
+                              _selectedReligion = value;
+                              _checkActiveFilters();
+                            }),
+                          ),
+                        ),
+                        const SizedBox(height: 20),
+                        
+                        _buildModernFilterSection(
+                          'Interests',
+                          Icons.interests_outlined,
+                          FilterInterestsSection(
+                            selectedInterests: _selectedInterests,
+                            onInterestToggle: _onInterestToggle,
+                          ),
+                        ),
+                        const SizedBox(height: 20),
+                        
+                        _buildModernFilterSection(
+                          'Appearance Features',
+                          Icons.face_outlined,
+                          FilterAppearanceSection(
+                            faceShape: _faceShape,
+                            noseLengthType: _noseLengthType,
+                            eyeColor: _eyeColor,
+                            mouthWidthType: _mouthWidthType,
+                            eyebrowDistance: _eyebrowDistance,
+                            lipFullness: _lipFullness,
+                            eyeOpenness: _eyeOpenness,
+                            foreheadHeight: _foreheadHeight,
+                            onFaceShapeChanged: (value) => setState(() {
+                              _faceShape = value;
+                              _checkActiveFilters();
+                            }),
+                            onNoseLengthTypeChanged: (value) => setState(() {
+                              _noseLengthType = value;
+                              _checkActiveFilters();
+                            }),
+                            onEyeColorChanged: (value) => setState(() {
+                              _eyeColor = value;
+                              _checkActiveFilters();
+                            }),
+                            onMouthWidthTypeChanged: (value) => setState(() {
+                              _mouthWidthType = value;
+                              _checkActiveFilters();
+                            }),
+                            onEyebrowDistanceChanged: (value) => setState(() {
+                              _eyebrowDistance = value;
+                              _checkActiveFilters();
+                            }),
+                            onLipFullnessChanged: (value) => setState(() {
+                              _lipFullness = value;
+                              _checkActiveFilters();
+                            }),
+                            onEyeOpennessChanged: (value) => setState(() {
+                              _eyeOpenness = value;
+                              _checkActiveFilters();
+                            }),
+                            onForeheadHeightChanged: (value) => setState(() {
+                              _foreheadHeight = value;
+                              _checkActiveFilters();
+                            }),
+                          ),
+                        ),
+                        const SizedBox(height: 120), // Space for floating button
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+      ),
       floatingActionButton: Container(
         width: double.infinity,
         margin: const EdgeInsets.symmetric(horizontal: 20),
-        child: ModernButton(
-          text: _isSaving ? 'Saving Filters...' : 'Apply Filters',
-          onPressed: _isSaving ? null : _saveFilters,
-          style: ModernButtonStyle.gradient,
-          size: ModernButtonSize.large,
-          icon: _isSaving ? null : Icons.check,
-          isFullWidth: true,
+        child: Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.centerLeft,
+              end: Alignment.centerRight,
+              colors: [
+                const Color(0xFF00ffff),
+                const Color(0xFF00ffff).withOpacity(0.8),
+              ],
+            ),
+            borderRadius: BorderRadius.circular(16),
+            boxShadow: [
+              BoxShadow(
+                color: const Color(0xFF00ffff).withOpacity(0.3),
+                blurRadius: 20,
+                spreadRadius: 0,
+                offset: const Offset(0, 8),
+              ),
+            ],
+          ),
+          child: ElevatedButton(
+            onPressed: _isSaving ? null : _saveFilters,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.transparent,
+              foregroundColor: const Color(0xFF111418),
+              elevation: 0,
+              padding: const EdgeInsets.symmetric(vertical: 18),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                if (_isSaving) ...[
+                  const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                      valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF111418)),
+                      strokeWidth: 2,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                ] else ...[
+                  const Icon(Icons.check, size: 24),
+                  const SizedBox(width: 12),
+                ],
+                Text(
+                  _isSaving ? 'Saving Filters...' : 'Apply Filters',
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
