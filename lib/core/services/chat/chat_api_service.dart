@@ -1,6 +1,9 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
+import 'package:http_parser/http_parser.dart';
 import 'package:matchgpt/core/core.dart';
 
 /// Chat system API service for dating app
@@ -219,5 +222,143 @@ class ChatApiService {
       headers: headers,
     );
     return jsonDecode(response.body);
+  }
+
+  // ==================== MEDIA MESSAGING ====================
+
+  /// Send image message in chat
+  Future<Map<String, dynamic>> sendImageMessage(
+    String chatId,
+    String imagePath, {
+    String? caption,
+  }) async {
+    try {
+      print('[API] 📸 Sending image message to chat: $chatId');
+      print('[API] 📁 Image path: $imagePath');
+      print('[API] 💬 Caption: "$caption"');
+      
+      final token = await TokenManager().getValidToken();
+      if (token == null) {
+        throw Exception('No authentication token available');
+      }
+
+      final uri = Uri.parse('${_apiService.baseUrl}/api/chats/$chatId/image');
+      print('[API] 🌐 Request URL: $uri');
+      
+      final request = http.MultipartRequest('POST', uri);
+      
+      // Add headers
+      request.headers['Authorization'] = 'Bearer $token';
+      print('[API] 🔑 Added authorization header');
+      
+      // Add image file with explicit MIME type
+      String extension = imagePath.split('.').last.toLowerCase();
+      MediaType contentType;
+      switch (extension) {
+        case 'jpg':
+        case 'jpeg':
+          contentType = MediaType('image', 'jpeg');
+          break;
+        case 'png':
+          contentType = MediaType('image', 'png');
+          break;
+        default:
+          contentType = MediaType('image', 'jpeg'); // Default to JPEG
+      }
+      
+      final file = await http.MultipartFile.fromPath(
+        'image', 
+        imagePath,
+        contentType: contentType,
+      );
+      request.files.add(file);
+      print('[API] 📎 Added image file: ${file.filename}, size: ${file.length} bytes, MIME: ${file.contentType}');
+      
+      // Add caption if provided
+      if (caption != null && caption.isNotEmpty) {
+        request.fields['caption'] = caption;
+        print('[API] 📝 Added caption field');
+      }
+      
+      print('[API] 🚀 Sending request...');
+      final streamedResponse = await request.send();
+      final response = await http.Response.fromStream(streamedResponse);
+      
+      print('[API] 📥 Response status: ${response.statusCode}');
+      print('[API] 📄 Response body: ${response.body}');
+      
+      if (response.statusCode >= 200 && response.statusCode < 300) {
+        final result = jsonDecode(response.body);
+        print('[API] ✅ Image upload successful: $result');
+        return result;
+      } else {
+        print('[API] ❌ Image upload failed: ${response.statusCode}');
+        throw Exception('HTTP ${response.statusCode}: ${response.body}');
+      }
+    } catch (e) {
+      print('[API] 💥 Exception in sendImageMessage: $e');
+      throw Exception('Failed to send image: $e');
+    }
+  }
+
+  /// Send voice message in chat
+  Future<Map<String, dynamic>> sendVoiceMessage(
+    String chatId,
+    String voicePath,
+  ) async {
+    try {
+      print('[API] 🎤 Sending voice message to chat: $chatId');
+      print('[API] 📁 Voice path: $voicePath');
+      
+      final token = await TokenManager().getValidToken();
+      if (token == null) {
+        throw Exception('No authentication token available');
+      }
+
+      final uri = Uri.parse('${_apiService.baseUrl}/api/chats/$chatId/voice');
+      print('[API] 🌐 Request URL: $uri');
+      
+      final request = http.MultipartRequest('POST', uri);
+      
+      // Add headers
+      request.headers['Authorization'] = 'Bearer $token';
+      print('[API] 🔑 Added authorization header');
+      
+      // Add voice file with explicit MIME type
+      final file = await http.MultipartFile.fromPath(
+        'voice', 
+        voicePath,
+        contentType: MediaType('audio', 'aac'), // Explicitly set MIME type
+      );
+      request.files.add(file);
+      
+      // Log detailed file information
+      final fileSize = await File(voicePath).length();
+      final fileExtension = voicePath.split('.').last;
+      print('[API] 📎 Added voice file: ${file.filename}');
+      print('[API] 📏 File size: $fileSize bytes');
+      print('[API] 📋 File extension: .$fileExtension');
+      print('[API] 🎵 MIME type: ${file.contentType}');
+      print('[API] 📁 Full path: $voicePath');
+      
+      print('[API] 🚀 Sending request...');
+      final streamedResponse = await request.send();
+      final response = await http.Response.fromStream(streamedResponse);
+      
+      print('[API] 📥 Response status: ${response.statusCode}');
+      print('[API] 📄 Response body: ${response.body}');
+      
+      if (response.statusCode >= 200 && response.statusCode < 300) {
+        final result = jsonDecode(response.body);
+        print('[API] ✅ Voice upload successful: $result');
+        return result;
+      } else {
+        print('[API] ❌ Voice upload failed: ${response.statusCode}');
+        throw Exception('HTTP ${response.statusCode}: ${response.body}');
+      }
+    } catch (e) {
+      print('[API] 💥 Exception in sendVoiceMessage: $e');
+      throw Exception('Failed to send voice message: $e');
+    }
   }
 }

@@ -1,7 +1,13 @@
 import 'dart:async';
+import 'dart:io';
+import 'package:image_picker/image_picker.dart';
+import 'package:permission_handler/permission_handler.dart';
+import 'package:flutter_sound/flutter_sound.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:matchgpt/core/core.dart';
 import 'package:matchgpt/core/services/chat/chat_api_service.dart';
 import 'package:matchgpt/shared/widgets/chat/ai_suggestion_widget.dart';
+import 'package:matchgpt/shared/widgets/chat/media_message_widgets.dart';
 import 'package:matchgpt/shared/widgets/home/profile_preview_sheet.dart';
 import 'package:matchgpt/shared/models/models.dart';
 import 'package:flutter/material.dart';
@@ -36,6 +42,13 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   Timer? _messagePollingTimer;
   bool _isAppInForeground = true;
 
+  // Media messaging states
+  final ImagePicker _imagePicker = ImagePicker();
+  final FlutterSoundRecorder _audioRecorder = FlutterSoundRecorder();
+  bool _isRecording = false;
+  bool _isSendingMedia = false;
+  String? _recordingPath;
+
   @override
   void initState() {
     super.initState();
@@ -43,6 +56,11 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     _initializeChat();
     _loadSupportedEmojis();
     _startMessagePolling();
+    _initializeAudioRecorder();
+  }
+
+  Future<void> _initializeAudioRecorder() async {
+    await _audioRecorder.openRecorder();
   }
 
   void _startMessagePolling() {
@@ -116,16 +134,27 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
 
   Future<void> _loadMessages() async {
     try {
+      print('🔄 Loading messages for chat: ${widget.chat.id}');
       final response = await _chatService.getChatHistory(widget.chat.id);
+      print('📥 Received response: ${response.toString()}');
       
       if (mounted) {
         setState(() {
           if (response['messages'] != null) {
-            _messages = (response['messages'] as List)
-                .map((msg) => MessageModel.fromJson(msg))
+            final messagesList = response['messages'] as List;
+            print('📋 Processing ${messagesList.length} messages');
+            
+            _messages = messagesList
+                .map((msg) {
+                  print('🔍 Processing message: $msg');
+                  return MessageModel.fromJson(msg);
+                })
                 .toList();
             
             _messages.sort((a, b) => a.timestamp.compareTo(b.timestamp));
+            print('✅ Loaded ${_messages.length} messages successfully');
+          } else {
+            print('⚠️ No messages in response');
           }
           _isLoading = false;
         });
@@ -133,6 +162,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
         _scrollToBottom();
       }
     } catch (e) {
+      print('❌ Error loading messages: $e');
       if (mounted) {
         setState(() {
           _isLoading = false;
@@ -697,45 +727,50 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                 ],
               ),
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                padding: EdgeInsets.symmetric(
+                  horizontal: message.messageType == 'image' ? 0 : 16, 
+                  vertical: message.messageType == 'image' ? 0 : 12,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      message.content,
-                      style: TextStyle(
-                        color: isMyMessage
-                            ? const Color(0xFF111418)
-                            : const Color(0xFFFFFFFF),
-                        fontSize: 16,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          _formatModernMessageTime(message.timestamp),
-                          style: TextStyle(
-                            color: isMyMessage
-                                ? const Color(0xFF111418).withOpacity(0.7)
-                                : const Color(0xFF9CABBA),
-                            fontSize: 12,
-                          ),
+                    // Unified message rendering based on type
+                    _buildMessageContent(message, isMyMessage),
+                    
+                    // Time and status - only show for non-media or if message has text content
+                    if (_shouldShowTimestamp(message))
+                      Padding(
+                        padding: EdgeInsets.only(
+                          top: message.messageType == 'image' || message.messageType == 'voice' ? 8 : 4,
+                          left: message.messageType == 'image' ? 16 : 0,
+                          right: message.messageType == 'image' ? 16 : 0,
+                          bottom: message.messageType == 'image' ? 12 : 0,
                         ),
-                        if (isMyMessage) ...[
-                          const SizedBox(width: 4),
-                          Icon(
-                            message.status == 'seen' ? Icons.done_all : Icons.done,
-                            size: 14,
-                            color: message.status == 'seen'
-                                ? const Color(0xFF111418)
-                                : const Color(0xFF111418).withOpacity(0.7),
-                          ),
-                        ],
-                      ],
-                    ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              _formatModernMessageTime(message.timestamp),
+                              style: TextStyle(
+                                color: isMyMessage
+                                    ? const Color(0xFF111418).withOpacity(0.7)
+                                    : const Color(0xFF9CABBA),
+                                fontSize: 12,
+                              ),
+                            ),
+                            if (isMyMessage) ...[
+                              const SizedBox(width: 4),
+                              Icon(
+                                message.status == 'seen' ? Icons.done_all : Icons.done,
+                                size: 14,
+                                color: message.status == 'seen'
+                                    ? const Color(0xFF111418)
+                                    : const Color(0xFF111418).withOpacity(0.7),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
                   ],
                 ),
               ),
@@ -744,6 +779,75 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
         ],
       ),
     );
+  }
+
+  /// Build message content based on message type
+  Widget _buildMessageContent(MessageModel message, bool isMyMessage) {
+    print('🎨 Rendering message: ID=${message.id}, Type=${message.messageType}, MediaUrl=${message.mediaUrl}, Content="${message.content}"');
+    
+    switch (message.messageType.toLowerCase()) {
+      case 'image':
+        if (message.mediaUrl != null && message.mediaUrl!.isNotEmpty) {
+          print('🖼️ Rendering ImageMessageWidget for: ${message.mediaUrl}');
+          return ImageMessageWidget(
+            message: message,
+            isMyMessage: isMyMessage,
+          );
+        } else {
+          print('⚠️ Image message missing mediaUrl, falling back to text: ${message.id}');
+          return _buildTextMessage(message, isMyMessage);
+        }
+      case 'voice':
+        if (message.mediaUrl != null && message.mediaUrl!.isNotEmpty) {
+          print('🎤 Rendering VoiceMessageWidget for: ${message.mediaUrl}');
+          return VoiceMessageWidget(
+            message: message,
+            isMyMessage: isMyMessage,
+          );
+        } else {
+          print('⚠️ Voice message missing mediaUrl, falling back to text: ${message.id}');
+          return _buildTextMessage(message, isMyMessage);
+        }
+      case 'text':
+      case 'emoji':
+      default:
+        print('📝 Rendering text message: "${message.content}"');
+        return _buildTextMessage(message, isMyMessage);
+    }
+  }
+
+  /// Build text message widget
+  Widget _buildTextMessage(MessageModel message, bool isMyMessage) {
+    return Text(
+      message.content,
+      style: TextStyle(
+        color: isMyMessage
+            ? const Color(0xFF111418)
+            : const Color(0xFFFFFFFF),
+        fontSize: 16,
+        fontWeight: FontWeight.w500,
+      ),
+    );
+  }
+
+  /// Check if timestamp should be shown for this message
+  bool _shouldShowTimestamp(MessageModel message) {
+    // Show timestamp for text messages always
+    if (message.messageType == 'text' || message.messageType == 'emoji') {
+      return true;
+    }
+    
+    // For image messages, show timestamp if there's a caption
+    if (message.messageType == 'image') {
+      return message.content.isNotEmpty && message.content != 'Image message';
+    }
+    
+    // For voice messages, show timestamp if there's text content
+    if (message.messageType == 'voice') {
+      return message.content.isNotEmpty && message.content != 'Voice message';
+    }
+    
+    return false;
   }
 
   String _formatModernMessageTime(DateTime timestamp) {
@@ -910,114 +1014,276 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
         ),
       ),
       child: SafeArea(
-        child: Row(
+        child: Column(
           children: [
-            // AI Emoji Button
-            Container(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [
-                    const Color(0xFF00ffff).withOpacity(0.2),
-                    const Color(0xFF00ffff).withOpacity(0.1),
-                  ],
-                ),
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                  color: const Color(0xFF00ffff).withOpacity(0.3),
-                  width: 1,
-                ),
-              ),
-              child: IconButton(
-                icon: const Icon(
-                  Icons.psychology,
-                  color: Color(0xFF00ffff),
-                  size: 20,
-                ),
-                onPressed: _showEmojiSelector,
-                tooltip: 'AI Mood Emojis',
-              ),
-            ),
-            const SizedBox(width: 12),
-            // Message Input Field
-            Expanded(
-              child: Container(
+            // Media attachments preview (if any)
+            if (_isSendingMedia)
+              Container(
+                padding: const EdgeInsets.all(12),
+                margin: const EdgeInsets.only(bottom: 8),
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
                     colors: [
                       const Color(0xFF1a1a2e).withOpacity(0.5),
                       const Color(0xFF111418).withOpacity(0.5),
                     ],
                   ),
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(12),
                   border: Border.all(
                     color: const Color(0xFF00ffff).withOpacity(0.3),
                     width: 1,
                   ),
                 ),
-                child: TextField(
-                  controller: _messageController,
-                  onChanged: _handleMessageInput,
-                  onSubmitted: (_) => _sendMessage(),
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 16,
-                  ),
-                  decoration: InputDecoration(
-                    hintText: 'Type a message or use /😉 for AI help...',
-                    hintStyle: TextStyle(
-                      color: const Color(0xFF9CABBA).withOpacity(0.7),
-                      fontSize: 16,
+                child: Row(
+                  children: [
+                    const CircularProgressIndicator(
+                      valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF00ffff)),
+                      strokeWidth: 2,
                     ),
-                    border: InputBorder.none,
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 12,
+                    const SizedBox(width: 12),
+                    Text(
+                      'Sending media...',
+                      style: TextStyle(
+                        color: const Color(0xFF00ffff),
+                        fontSize: 14,
+                      ),
                     ),
-                  ),
-                  maxLines: 4,
-                  minLines: 1,
-                ),
-              ),
-            ),
-            const SizedBox(width: 12),
-            // Send Button
-            Container(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [
-                    const Color(0xFF00ffff),
-                    const Color(0xFF00ffff).withOpacity(0.8),
                   ],
                 ),
-                borderRadius: BorderRadius.circular(12),
-                boxShadow: [
-                  BoxShadow(
-                    color: const Color(0xFF00ffff).withOpacity(0.3),
-                    blurRadius: 8,
-                    spreadRadius: 0,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
               ),
-              child: IconButton(
-                icon: _isSending
-                    ? const SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF111418)),
+            
+            // Voice recording indicator
+            if (_isRecording)
+              Container(
+                padding: const EdgeInsets.all(12),
+                margin: const EdgeInsets.only(bottom: 8),
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [
+                      Colors.red.withOpacity(0.2),
+                      Colors.red.withOpacity(0.1),
+                    ],
+                  ),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: Colors.red.withOpacity(0.3),
+                    width: 1,
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 8,
+                      height: 8,
+                      decoration: BoxDecoration(
+                        color: Colors.red,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    const Text(
+                      'Recording voice message... Tap to stop',
+                      style: TextStyle(
+                        color: Colors.red,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    const Spacer(),
+                    GestureDetector(
+                      onTap: _stopRecording,
+                      child: Container(
+                        padding: const EdgeInsets.all(4),
+                        decoration: BoxDecoration(
+                          color: Colors.red,
+                          borderRadius: BorderRadius.circular(4),
                         ),
-                      )
-                    : const Icon(
-                        Icons.send,
-                        color: Color(0xFF111418),
+                        child: const Icon(
+                          Icons.stop,
+                          color: Colors.white,
+                          size: 16,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            
+            // Main input row
+            Row(
+              children: [
+                // Media buttons
+                if (!_isRecording) ...[
+                  // Image button
+                  Container(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [
+                          const Color(0xFF00ffff).withOpacity(0.2),
+                          const Color(0xFF00ffff).withOpacity(0.1),
+                        ],
+                      ),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: const Color(0xFF00ffff).withOpacity(0.3),
+                        width: 1,
+                      ),
+                    ),
+                    child: IconButton(
+                      icon: const Icon(
+                        Icons.image,
+                        color: Color(0xFF00ffff),
                         size: 20,
                       ),
-                onPressed: _isSending ? null : _sendMessage,
-              ),
+                      onPressed: _isSendingMedia ? null : _showImagePicker,
+                      tooltip: 'Send Image',
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  
+                  // Voice button
+                  Container(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [
+                          const Color(0xFF00ffff).withOpacity(0.2),
+                          const Color(0xFF00ffff).withOpacity(0.1),
+                        ],
+                      ),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: const Color(0xFF00ffff).withOpacity(0.3),
+                        width: 1,
+                      ),
+                    ),
+                    child: IconButton(
+                      icon: const Icon(
+                        Icons.mic,
+                        color: Color(0xFF00ffff),
+                        size: 20,
+                      ),
+                      onPressed: _isSendingMedia ? null : _startRecording,
+                      tooltip: 'Record Voice Message',
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                ],
+                
+                // AI Emoji Button
+                if (!_isRecording)
+                  Container(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [
+                          const Color(0xFF00ffff).withOpacity(0.2),
+                          const Color(0xFF00ffff).withOpacity(0.1),
+                        ],
+                      ),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: const Color(0xFF00ffff).withOpacity(0.3),
+                        width: 1,
+                      ),
+                    ),
+                    child: IconButton(
+                      icon: const Icon(
+                        Icons.psychology,
+                        color: Color(0xFF00ffff),
+                        size: 20,
+                      ),
+                      onPressed: _showEmojiSelector,
+                      tooltip: 'AI Mood Emojis',
+                    ),
+                  ),
+                
+                if (!_isRecording) const SizedBox(width: 12),
+                
+                // Message Input Field
+                Expanded(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [
+                          const Color(0xFF1a1a2e).withOpacity(0.5),
+                          const Color(0xFF111418).withOpacity(0.5),
+                        ],
+                      ),
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(
+                        color: const Color(0xFF00ffff).withOpacity(0.3),
+                        width: 1,
+                      ),
+                    ),
+                    child: TextField(
+                      controller: _messageController,
+                      onChanged: _handleMessageInput,
+                      onSubmitted: (_) => _sendMessage(),
+                      enabled: !_isRecording && !_isSendingMedia,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 16,
+                      ),
+                      decoration: InputDecoration(
+                        hintText: _isRecording 
+                            ? 'Recording...' 
+                            : 'Type a message or use /😉 for AI help...',
+                        hintStyle: TextStyle(
+                          color: const Color(0xFF9CABBA).withOpacity(0.7),
+                          fontSize: 16,
+                        ),
+                        border: InputBorder.none,
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 12,
+                        ),
+                      ),
+                      maxLines: 4,
+                      minLines: 1,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                
+                // Send Button
+                Container(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [
+                        const Color(0xFF00ffff),
+                        const Color(0xFF00ffff).withOpacity(0.8),
+                      ],
+                    ),
+                    borderRadius: BorderRadius.circular(12),
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0xFF00ffff).withOpacity(0.3),
+                        blurRadius: 8,
+                        spreadRadius: 0,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
+                  ),
+                  child: IconButton(
+                    icon: _isSending || _isSendingMedia
+                        ? const SizedBox(
+                            width: 20,
+                            height: 20,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF111418)),
+                            ),
+                          )
+                        : const Icon(
+                            Icons.send,
+                            color: Color(0xFF111418),
+                            size: 20,
+                          ),
+                    onPressed: (_isSending || _isSendingMedia || _isRecording) ? null : _sendMessage,
+                  ),
+                ),
+              ],
             ),
           ],
         ),
@@ -1121,11 +1387,347 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     );
   }
 
+  // ==================== MEDIA MESSAGING FUNCTIONS ====================
+
+  Future<void> _showImagePicker() async {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (context) => Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              const Color(0xFF1a1a2e).withOpacity(0.95),
+              const Color(0xFF111418).withOpacity(0.95),
+            ],
+          ),
+          borderRadius: const BorderRadius.only(
+            topLeft: Radius.circular(24),
+            topRight: Radius.circular(24),
+          ),
+          border: Border.all(
+            color: const Color(0xFF00ffff).withOpacity(0.3),
+            width: 1,
+          ),
+        ),
+        child: SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                margin: const EdgeInsets.symmetric(vertical: 12),
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: const Color(0xFF00ffff).withOpacity(0.3),
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Text(
+                  'Send Image',
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600,
+                    color: const Color(0xFF00ffff),
+                  ),
+                ),
+              ),
+              ListTile(
+                leading: Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [
+                        const Color(0xFF00ffff).withOpacity(0.2),
+                        const Color(0xFF00ffff).withOpacity(0.1),
+                      ],
+                    ),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: const Icon(Icons.camera_alt, color: Color(0xFF00ffff)),
+                ),
+                title: const Text(
+                  'Take Photo',
+                  style: TextStyle(color: Colors.white),
+                ),
+                subtitle: const Text(
+                  'Capture a new photo',
+                  style: TextStyle(color: Color(0xFF9CABBA)),
+                ),
+                onTap: () {
+                  Navigator.pop(context);
+                  _pickImage(ImageSource.camera);
+                },
+              ),
+              ListTile(
+                leading: Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [
+                        const Color(0xFF00ffff).withOpacity(0.2),
+                        const Color(0xFF00ffff).withOpacity(0.1),
+                      ],
+                    ),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: const Icon(Icons.photo_library, color: Color(0xFF00ffff)),
+                ),
+                title: const Text(
+                  'Choose from Gallery',
+                  style: TextStyle(color: Colors.white),
+                ),
+                subtitle: const Text(
+                  'Select from your photos',
+                  style: TextStyle(color: Color(0xFF9CABBA)),
+                ),
+                onTap: () {
+                  Navigator.pop(context);
+                  _pickImage(ImageSource.gallery);
+                },
+              ),
+              const SizedBox(height: 20),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _pickImage(ImageSource source) async {
+    try {
+      final XFile? image = await _imagePicker.pickImage(
+        source: source,
+        maxWidth: 1200,
+        maxHeight: 1200,
+        imageQuality: 80,
+      );
+
+      if (image != null) {
+        await _sendImageMessage(image.path);
+      }
+    } catch (e) {
+      _showSnackBar('Failed to pick image: ${e.toString()}', isError: true);
+    }
+  }
+
+  Future<void> _sendImageMessage(String imagePath, {String? caption}) async {
+    print('📤 Starting image send: $imagePath');
+    setState(() {
+      _isSendingMedia = true;
+    });
+
+    try {
+      // Show caption dialog if needed
+      String? finalCaption = caption;
+      if (finalCaption == null) {
+        print('💬 Showing caption dialog');
+        finalCaption = await _showCaptionDialog();
+      }
+      print('📝 Using caption: "$finalCaption"');
+
+      print('🚀 Sending image to API...');
+      final response = await _chatService.sendImageMessage(
+        widget.chat.id,
+        imagePath,
+        caption: finalCaption,
+      );
+      print('📥 Image API response: $response');
+
+      if (response['success'] == true || response['message'] != null) {
+        print('✅ Image sent successfully, refreshing messages');
+        await _loadMessages();
+        _showSnackBar('Image sent successfully!');
+      } else {
+        print('❌ Image send failed: $response');
+        _showSnackBar('Failed to send image', isError: true);
+      }
+    } catch (e) {
+      print('❌ Error sending image: $e');
+      _showSnackBar('Error sending image: ${e.toString()}', isError: true);
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isSendingMedia = false;
+        });
+      }
+    }
+  }
+
+  Future<String?> _showCaptionDialog() async {
+    final controller = TextEditingController();
+    
+    return showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: const Color(0xFF1a1a2e),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(
+            color: const Color(0xFF00ffff).withOpacity(0.3),
+            width: 1,
+          ),
+        ),
+        title: const Text(
+          'Add Caption (Optional)',
+          style: TextStyle(
+            color: Color(0xFF00ffff),
+            fontSize: 18,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        content: TextField(
+          controller: controller,
+          style: const TextStyle(color: Colors.white),
+          decoration: InputDecoration(
+            hintText: 'Write a caption...',
+            hintStyle: TextStyle(
+              color: const Color(0xFF9CABBA).withOpacity(0.7),
+            ),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide(
+                color: const Color(0xFF00ffff).withOpacity(0.3),
+              ),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: const BorderSide(
+                color: Color(0xFF00ffff),
+              ),
+            ),
+          ),
+          maxLines: 3,
+          minLines: 1,
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, ''),
+            child: const Text(
+              'Skip',
+              style: TextStyle(color: Color(0xFF9CABBA)),
+            ),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, controller.text.trim()),
+            child: const Text(
+              'Send',
+              style: TextStyle(color: Color(0xFF00ffff)),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _startRecording() async {
+    try {
+      // Request microphone permission
+      final status = await Permission.microphone.request();
+      if (status != PermissionStatus.granted) {
+        _showSnackBar('Microphone permission is required for voice messages', isError: true);
+        return;
+      }
+
+      // Get temporary directory for recording
+      final directory = await getTemporaryDirectory();
+      final fileName = 'voice_${DateTime.now().millisecondsSinceEpoch}.aac';
+      _recordingPath = '${directory.path}/$fileName';
+
+      print('🎤 Recording to: $_recordingPath');
+
+      // Start recording with flutter_sound - using AAC format for better server compatibility
+      await _audioRecorder.startRecorder(
+        toFile: _recordingPath!,
+        codec: Codec.aacADTS, // Changed from aacMP4 to aacADTS for better compatibility
+      );
+
+      setState(() {
+        _isRecording = true;
+      });
+
+      _showSnackBar('Voice recording started - using AAC format');
+    } catch (e) {
+      _showSnackBar('Failed to start recording: ${e.toString()}', isError: true);
+    }
+  }
+
+  Future<void> _stopRecording() async {
+    try {
+      final path = await _audioRecorder.stopRecorder();
+      
+      setState(() {
+        _isRecording = false;
+      });
+
+      if (path != null && await File(path).exists()) {
+        await _sendVoiceMessage(path);
+      } else {
+        _showSnackBar('Recording failed or file not found', isError: true);
+      }
+    } catch (e) {
+      setState(() {
+        _isRecording = false;
+      });
+      _showSnackBar('Failed to stop recording: ${e.toString()}', isError: true);
+    }
+  }
+
+  Future<void> _sendVoiceMessage(String voicePath) async {
+    print('🎤 Starting voice send: $voicePath');
+    setState(() {
+      _isSendingMedia = true;
+    });
+
+    try {
+      print('🚀 Sending voice to API...');
+      final response = await _chatService.sendVoiceMessage(
+        widget.chat.id,
+        voicePath,
+      );
+      print('📥 Voice API response: $response');
+
+      if (response['success'] == true || response['message'] != null) {
+        print('✅ Voice sent successfully, refreshing messages');
+        await _loadMessages();
+        _showSnackBar('Voice message sent successfully!');
+      } else {
+        print('❌ Voice send failed: $response');
+        _showSnackBar('Failed to send voice message', isError: true);
+      }
+    } catch (e) {
+      print('❌ Error sending voice: $e');
+      _showSnackBar('Error sending voice message: ${e.toString()}', isError: true);
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isSendingMedia = false;
+        });
+      }
+      
+      // Clean up the temporary file
+      try {
+        print('🗑️ Cleaning up temporary voice file');
+        if (await File(voicePath).exists()) {
+          await File(voicePath).delete();
+          print('✅ Temporary file deleted');
+        }
+      } catch (e) {
+        print('⚠️ Failed to delete temporary file: $e');
+      }
+    }
+  }
+
   @override
   void dispose() {
     _messageController.dispose();
     _scrollController.dispose();
     _messagePollingTimer?.cancel();
+    _audioRecorder.closeRecorder();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }

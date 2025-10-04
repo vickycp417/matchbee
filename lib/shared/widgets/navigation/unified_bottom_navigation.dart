@@ -4,6 +4,7 @@ import '../../../features/home/home_screen.dart';
 import '../../../features/discovery/discovery_screen.dart';
 import '../../../features/matching/matches_screen.dart';
 import '../../../features/chat/chat_list_screen.dart';
+import '../../../features/dating_posts/dating_posts_screen.dart';
 import '../../../features/profile/profile_screen.dart';
 import '../../../core/services/match/likes_notification_service.dart';
 
@@ -39,7 +40,8 @@ class UnifiedBottomNavigation extends StatelessWidget {
               _buildNavItem(Icons.explore_rounded, 'Discover', 1, context),
               _buildMatchesNavItem(context),
               _buildNavItem(Icons.chat_bubble_rounded, 'Messages', 3, context),
-              _buildNavItem(Icons.person_rounded, 'Profile', 4, context),
+              _buildNavItem(Icons.favorite_rounded, 'Posts', 4, context),
+              _buildNavItem(Icons.person_rounded, 'Profile', 5, context),
             ],
           ),
         ),
@@ -239,6 +241,9 @@ class UnifiedBottomNavigation extends StatelessWidget {
           targetScreen = const ChatListScreen(showBottomNav: true);
           break;
         case 4:
+          targetScreen = const DatingPostsScreen(showBottomNav: true);
+          break;
+        case 5:
           targetScreen = const ProfileScreen(showBottomNav: true);
           break;
         default:

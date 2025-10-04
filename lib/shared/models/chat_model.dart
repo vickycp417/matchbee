@@ -132,6 +132,14 @@ class MessageModel {
   final DateTime timestamp;
   final String status; // 'sent', 'delivered', 'seen'
   final bool isAISuggestion;
+  
+  // Media metadata fields
+  final String? mediaUrl;
+  final String? mediaPublicId;
+  final int? imageWidth;
+  final int? imageHeight;
+  final double? voiceDuration;
+  final String? voiceFormat;
 
   MessageModel({
     required this.id,
@@ -142,6 +150,12 @@ class MessageModel {
     required this.timestamp,
     this.status = 'sent',
     this.isAISuggestion = false,
+    this.mediaUrl,
+    this.mediaPublicId,
+    this.imageWidth,
+    this.imageHeight,
+    this.voiceDuration,
+    this.voiceFormat,
   });
 
   factory MessageModel.fromJson(Map<String, dynamic> json) {
@@ -172,6 +186,12 @@ class MessageModel {
       timestamp: ChatModel._parseDateTime(json['timestamp']),
       status: json['status']?.toString() ?? 'sent',
       isAISuggestion: json['isAISuggestion'] ?? false,
+      mediaUrl: json['mediaUrl']?.toString(),
+      mediaPublicId: json['mediaPublicId']?.toString(),
+      imageWidth: json['imageWidth']?.toInt(),
+      imageHeight: json['imageHeight']?.toInt(),
+      voiceDuration: json['voiceDuration']?.toDouble(),
+      voiceFormat: json['voiceFormat']?.toString(),
     );
   }
 
@@ -185,6 +205,12 @@ class MessageModel {
       'timestamp': timestamp.toIso8601String(),
       'status': status,
       'isAISuggestion': isAISuggestion,
+      'mediaUrl': mediaUrl,
+      'mediaPublicId': mediaPublicId,
+      'imageWidth': imageWidth,
+      'imageHeight': imageHeight,
+      'voiceDuration': voiceDuration,
+      'voiceFormat': voiceFormat,
     };
   }
 
@@ -197,6 +223,12 @@ class MessageModel {
     DateTime? timestamp,
     String? status,
     bool? isAISuggestion,
+    String? mediaUrl,
+    String? mediaPublicId,
+    int? imageWidth,
+    int? imageHeight,
+    double? voiceDuration,
+    String? voiceFormat,
   }) {
     return MessageModel(
       id: id ?? this.id,
@@ -207,6 +239,12 @@ class MessageModel {
       timestamp: timestamp ?? this.timestamp,
       status: status ?? this.status,
       isAISuggestion: isAISuggestion ?? this.isAISuggestion,
+      mediaUrl: mediaUrl ?? this.mediaUrl,
+      mediaPublicId: mediaPublicId ?? this.mediaPublicId,
+      imageWidth: imageWidth ?? this.imageWidth,
+      imageHeight: imageHeight ?? this.imageHeight,
+      voiceDuration: voiceDuration ?? this.voiceDuration,
+      voiceFormat: voiceFormat ?? this.voiceFormat,
     );
   }
 }

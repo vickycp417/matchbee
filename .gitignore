@@ -67,9 +67,6 @@ backend/package-lock.json
 /ios/Flutter/Flutter.framework
 /ios/Flutter/Flutter.podspec
 /ios/Runner.xcworkspace/
-/macos/Flutter/ephemeral/
-/linux/flutter/ephemeral/
-/windows/flutter/ephemeral/
 
 # Web
 /web/icons/Icon-*

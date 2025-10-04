@@ -3,6 +3,7 @@ import '../../../features/home/home_screen.dart';
 import '../../../features/discovery/discovery_screen.dart';
 import '../../../features/matching/matches_screen.dart';
 import '../../../features/chat/chat_list_screen.dart';
+import '../../../features/dating_posts/dating_posts_screen.dart';
 import '../../../features/profile/profile_screen.dart';
 
 class MainAppScaffold extends StatefulWidget {
@@ -23,6 +24,7 @@ class _MainAppScaffoldState extends State<MainAppScaffold> {
     const DiscoveryScreen(showBottomNav: false),
     const MatchesScreen(showBottomNav: false),
     const ChatListScreen(showBottomNav: false),
+    const DatingPostsScreen(showBottomNav: false),
     const ProfileScreen(showBottomNav: false),
   ];
 
@@ -31,6 +33,7 @@ class _MainAppScaffoldState extends State<MainAppScaffold> {
     NavItem(icon: Icons.explore_rounded, label: 'Discover'),
     NavItem(icon: Icons.people_rounded, label: 'Matches'),
     NavItem(icon: Icons.chat_bubble_rounded, label: 'Messages'),
+    NavItem(icon: Icons.favorite_rounded, label: 'Posts'),
     NavItem(icon: Icons.person_rounded, label: 'Profile'),
   ];
 
@@ -179,5 +182,6 @@ class GlobalNavigation {
   static const int discoveryTab = 1;
   static const int matchesTab = 2;
   static const int messagesTab = 3;
-  static const int profileTab = 4;
+  static const int datingPostsTab = 4;
+  static const int profileTab = 5;
 }

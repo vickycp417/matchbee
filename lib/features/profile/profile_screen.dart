@@ -205,7 +205,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                 : _buildModernProfileContent(themeManager),
       ),
       bottomNavigationBar: (!_isViewMode && widget.showBottomNav) 
-          ? const UnifiedBottomNavigation(currentIndex: 4) 
+          ? const UnifiedBottomNavigation(currentIndex: 5) 
           : null,
     );
   }
