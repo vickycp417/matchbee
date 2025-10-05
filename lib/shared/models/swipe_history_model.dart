@@ -20,7 +20,7 @@ class SwipeHistoryModel {
   factory SwipeHistoryModel.fromJson(Map<String, dynamic> json) {
     return SwipeHistoryModel(
       id: json['id'] ?? json['_id'] ?? '',
-      targetUser: UserModel.fromJson(json['targetUser'] ?? json['user']),
+      targetUser: UserModel.fromJson(json['targetUserId'] ?? json['targetUser'] ?? json['user']),
       swipeType: json['swipeType'] ?? 'pass',
       swipedAt: DateTime.parse(json['swipedAt'] ?? json['createdAt']),
       isMatch: json['isMatch'] ?? false,

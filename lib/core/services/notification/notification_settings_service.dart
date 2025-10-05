@@ -1,5 +1,7 @@
 import '../../../shared/models/notification/notification_settings.dart';
 import 'notification_api_service.dart';
+import 'package:flutter/foundation.dart';
+
 
 class NotificationSettingsService {
   static final NotificationApiService _apiService = NotificationApiService();
@@ -12,7 +14,9 @@ class NotificationSettingsService {
       }
       return null;
     } catch (e) {
-      print('Error getting notification settings: $e');
+      if (kDebugMode) {
+        print('Error getting notification settings: $e');
+      }
       return null;
     }
   }
@@ -24,7 +28,9 @@ class NotificationSettingsService {
       );
       return response['success'] == true;
     } catch (e) {
-      print('Error updating notification settings: $e');
+      if (kDebugMode) {
+        print('Error updating notification settings: $e');
+      }
       return false;
     }
   }

@@ -6,8 +6,6 @@ class ModeService {
   factory ModeService() => _instance;
   ModeService._internal();
 
-  final TokenManager _tokenManager = TokenManager();
-
   // Get user's current modes
   Future<Map<String, dynamic>?> getUserModes() async {
     try {
@@ -22,16 +20,12 @@ class ModeService {
         },
       );
 
-      print('getUserModes Response [${response.statusCode}]: ${response.body}');
-
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
-        print('getUserModes Data: $data');
         return data['data'];
       }
       return null;
     } catch (e) {
-      print('Error fetching user modes: $e');
       return null;
     }
   }
@@ -54,16 +48,12 @@ class ModeService {
         },
       );
 
-      print('toggleMode Response [${response.statusCode}]: ${response.body}');
-
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
-        print('toggleMode Data: $data');
         return data;
       }
       return null;
     } catch (e) {
-      print('Error toggling mode: $e');
       return null;
     }
   }
@@ -85,16 +75,12 @@ class ModeService {
         },
       );
 
-      print('switchActiveMode Response [${response.statusCode}]: ${response.body}');
-
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
-        print('switchActiveMode Data: $data');
         return data;
       }
       return null;
     } catch (e) {
-      print('Error switching mode: $e');
       return null;
     }
   }

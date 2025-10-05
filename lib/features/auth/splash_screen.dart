@@ -3,8 +3,7 @@ import 'package:matchgpt/features/home/home_screen.dart';
 import 'package:matchgpt/core/services/notification/notification_service.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
-
+import 'package:flutter/foundation.dart';
 import 'email_input_screen.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -68,17 +67,25 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
       final isAuthenticated = await tokenManager.isUserAuthenticated();
       final tokenInfo = await tokenManager.getTokenInfo();
       
-      print('Splash Debug - Authenticated: $isAuthenticated');
-      print('Splash Debug - Token Info: $tokenInfo');
+      if (kDebugMode) {
+        print('Splash Debug - Authenticated: $isAuthenticated');
+      }
+      if (kDebugMode) {
+        print('Splash Debug - Token Info: $tokenInfo');
+      }
 
       if (isAuthenticated) {
         // Register FCM token for authenticated user
         try {
           final notificationService = NotificationService();
           await notificationService.registerFCMToken();
-          print('FCM token registration completed');
+          if (kDebugMode) {
+            print('FCM token registration completed');
+          }
         } catch (e) {
-          print('FCM token registration failed: $e');
+          if (kDebugMode) {
+            print('FCM token registration failed: $e');
+          }
         }
         
         // User is fully authenticated and onboarded, go to home
@@ -98,7 +105,9 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
         }
       }
     } catch (e) {
-      print('Splash error: $e');
+      if (kDebugMode) {
+        print('Splash error: $e');
+      }
       // If there's an error, navigate to login
       if (mounted) {
         Navigator.pushReplacement(

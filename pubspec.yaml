@@ -29,6 +29,10 @@ dependencies:
   path_provider: ^2.1.2
   cached_network_image: ^3.3.1
   
+  # Camera and Filter dependencies
+  camerawesome: ^2.0.2
+  image: ^4.1.7
+  
   # Firebase & Notifications
   firebase_core: ^2.24.2
   firebase_messaging: ^14.7.10

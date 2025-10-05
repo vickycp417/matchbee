@@ -1,6 +1,8 @@
 import 'package:matchgpt/core/core.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:flutter/foundation.dart';
+
 
 class LocationService {
   static final LocationService _instance = LocationService._internal();
@@ -15,14 +17,18 @@ class LocationService {
     try {
       // Check if we should update location (avoid too frequent updates)
       if (!await _shouldUpdateLocation()) {
-        print('Location update skipped - too recent');
+        if (kDebugMode) {
+          print('Location update skipped - too recent');
+        }
         return true;
       }
 
       // Get current position
       final position = await _getCurrentPosition();
       if (position == null) {
-        print('Failed to get current position');
+        if (kDebugMode) {
+          print('Failed to get current position');
+        }
         return false;
       }
 
@@ -31,7 +37,9 @@ class LocationService {
       final token = prefs.getString('token') ?? prefs.getString('auth_token');
       
       if (token == null) {
-        print('No auth token found for location update');
+        if (kDebugMode) {
+          print('No auth token found for location update');
+        }
         return false;
       }
 
@@ -53,18 +61,26 @@ class LocationService {
         await prefs.setDouble('user_latitude', position.latitude);
         await prefs.setDouble('user_longitude', position.longitude);
         
-        print('Location updated successfully: ${position.latitude}, ${position.longitude}');
+        if (kDebugMode) {
+          print('Location updated successfully: ${position.latitude}, ${position.longitude}');
+        }
         return true;
       } else if (response.statusCode == 401 || response.statusCode == 400) {
-        print('Token invalid for location update: ${response.statusCode} - ${response.body}');
+        if (kDebugMode) {
+          print('Token invalid for location update: ${response.statusCode} - ${response.body}');
+        }
         // Token refresh will be handled automatically by ApiService
         return false;
       } else {
-        print('Failed to update location on backend: ${response.statusCode}');
+        if (kDebugMode) {
+          print('Failed to update location on backend: ${response.statusCode}');
+        }
         return false;
       }
     } catch (e) {
-      print('Error updating location: $e');
+      if (kDebugMode) {
+        print('Error updating location: $e');
+      }
       return false;
     }
   }
@@ -75,7 +91,9 @@ class LocationService {
       // Check if location services are enabled
       bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
       if (!serviceEnabled) {
-        print('Location services are disabled');
+        if (kDebugMode) {
+          print('Location services are disabled');
+        }
         return null;
       }
 
@@ -84,13 +102,17 @@ class LocationService {
       if (permission == LocationPermission.denied) {
         permission = await Geolocator.requestPermission();
         if (permission == LocationPermission.denied) {
-          print('Location permissions are denied');
+          if (kDebugMode) {
+            print('Location permissions are denied');
+          }
           return null;
         }
       }
 
       if (permission == LocationPermission.deniedForever) {
-        print('Location permissions are permanently denied');
+        if (kDebugMode) {
+          print('Location permissions are permanently denied');
+        }
         return null;
       }
 
@@ -98,11 +120,15 @@ class LocationService {
       try {
         final lastPosition = await Geolocator.getLastKnownPosition();
         if (lastPosition != null) {
-          print('Using last known position');
+          if (kDebugMode) {
+            print('Using last known position');
+          }
           return lastPosition;
         }
       } catch (e) {
-        print('Failed to get last known position: $e');
+        if (kDebugMode) {
+          print('Failed to get last known position: $e');
+        }
       }
 
       // Try to get medium accuracy position with short timeout
@@ -112,7 +138,9 @@ class LocationService {
           timeLimit: const Duration(seconds: 5),
         );
       } catch (e) {
-        print('Medium accuracy location failed: $e');
+        if (kDebugMode) {
+          print('Medium accuracy location failed: $e');
+        }
         
         // Final fallback to low accuracy with very short timeout
         try {
@@ -121,13 +149,17 @@ class LocationService {
             timeLimit: const Duration(seconds: 3),
           );
         } catch (e) {
-          print('Low accuracy location failed: $e');
+          if (kDebugMode) {
+            print('Low accuracy location failed: $e');
+          }
         }
       }
       
       return null;
     } catch (e) {
-      print('Error getting current position: $e');
+      if (kDebugMode) {
+        print('Error getting current position: $e');
+      }
       return null;
     }
   }
@@ -147,7 +179,9 @@ class LocationService {
       
       return now.difference(lastUpdateTime) >= _locationUpdateInterval;
     } catch (e) {
-      print('Error checking location update interval: $e');
+      if (kDebugMode) {
+        print('Error checking location update interval: $e');
+      }
       return true; // Default to updating on error
     }
   }
@@ -158,9 +192,13 @@ class LocationService {
     BackgroundService().executeWithTimeout(() async {
       final success = await updateUserLocation();
       if (success) {
-        print('Background location update completed');
+        if (kDebugMode) {
+          print('Background location update completed');
+        }
       } else {
-        print('Background location update failed');
+        if (kDebugMode) {
+          print('Background location update failed');
+        }
       }
     }, timeout: const Duration(seconds: 10));
   }
@@ -180,7 +218,9 @@ class LocationService {
       }
       return null;
     } catch (e) {
-      print('Error getting stored location: $e');
+      if (kDebugMode) {
+        print('Error getting stored location: $e');
+      }
       return null;
     }
   }
@@ -192,7 +232,9 @@ class LocationService {
       await prefs.remove(_lastLocationUpdateKey); // Remove last update time
       return await updateUserLocation();
     } catch (e) {
-      print('Error forcing location update: $e');
+      if (kDebugMode) {
+        print('Error forcing location update: $e');
+      }
       return false;
     }
   }
@@ -218,7 +260,9 @@ class LocationService {
 
       return LocationStatus.available;
     } catch (e) {
-      print('Error checking location status: $e');
+      if (kDebugMode) {
+        print('Error checking location status: $e');
+      }
       return LocationStatus.error;
     }
   }
@@ -228,7 +272,9 @@ class LocationService {
     try {
       return await Geolocator.openLocationSettings();
     } catch (e) {
-      print('Error opening location settings: $e');
+      if (kDebugMode) {
+        print('Error opening location settings: $e');
+      }
       return false;
     }
   }
@@ -238,7 +284,9 @@ class LocationService {
     try {
       return await Geolocator.openAppSettings();
     } catch (e) {
-      print('Error opening app settings: $e');
+      if (kDebugMode) {
+        print('Error opening app settings: $e');
+      }
       return false;
     }
   }

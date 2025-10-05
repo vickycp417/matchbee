@@ -3,7 +3,6 @@ import '../../shared/models/discovery_models.dart';
 import '../../core/services/discovery/discovery_api_service.dart';
 import '../profile/view/profile_view_screen.dart';
 import '../../shared/models/user_model.dart';
-import '../../shared/widgets/home/profile_preview_sheet.dart';
 import '../../shared/widgets/navigation/unified_bottom_navigation.dart';
 
 class DiscoveryScreen extends StatefulWidget {
@@ -144,86 +143,18 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
   }
 
   void _showProfilePreview(UserModel user) {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder:
-          (context) => ProfilePreviewSheet(
-            user: user,
-            onLike: () {
-              Navigator.pop(context);
-              _handleLike(user);
-            },
-            onPass: () {
-              Navigator.pop(context);
-              _handlePass(user);
-            },
-            onViewFull: () {
-              Navigator.pop(context);
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (_) => ProfileViewScreen(user: user),
-                ),
-              );
-            },
-          ),
+    print('=== BYPASSING PREVIEW - GOING DIRECTLY TO PROFILE VIEW ===');
+    print('User: ${user.name}');
+    
+    // Temporarily bypass ProfilePreviewSheet and go directly to ProfileViewScreen
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ProfileViewScreen(user: user),
+      ),
     );
-  }
-
-  void _handleLike(UserModel user) {
-    // Handle like action
-    print('=== LIKE ACTION ===');
-    print('Liked user: ${user.name}');
-    print('=== END LIKE ACTION ===');
-
-    // Show feedback to user
-    _showSnackBar(
-      'Liked ${user.name}!',
-      backgroundColor: Colors.green,
-      icon: Icons.favorite,
-    );
-
-    // TODO: Implement actual like API call here
-    // await _matchingService.swipeProfile(user.id, 'like');
-  }
-
-  void _handlePass(UserModel user) {
-    // Handle pass action
-    print('=== PASS ACTION ===');
-    print('Passed user: ${user.name}');
-    print('=== END PASS ACTION ===');
-
-    // Show feedback to user
-    _showSnackBar(
-      'Passed ${user.name}',
-      backgroundColor: Colors.grey,
-      icon: Icons.close,
-    );
-
-    // TODO: Implement actual pass API call here
-    // await _matchingService.swipeProfile(user.id, 'pass');
-  }
-
-  void _showSnackBar(String message, {Color? backgroundColor, IconData? icon}) {
-    if (mounted && !_disposed && context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Row(
-            children: [
-              if (icon != null) ...[
-                Icon(icon, color: Colors.white),
-                const SizedBox(width: 8),
-              ],
-              Text(message),
-            ],
-          ),
-          backgroundColor: backgroundColor,
-          duration: const Duration(seconds: 2),
-        ),
-      );
-    }
+    
+    print('=== END DIRECT PROFILE VIEW NAVIGATION ===');
   }
 
   @override

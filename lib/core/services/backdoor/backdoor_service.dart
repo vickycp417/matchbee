@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:matchgpt/core/core.dart';
 
 class BackdoorService {
@@ -34,7 +35,9 @@ class BackdoorService {
         'sexualPreferences': sexualPreferences,
       };
 
-      print('Backdoor setup request: $requestBody');
+      if (kDebugMode) {
+        print('Backdoor setup request: $requestBody');
+      }
 
       final response = await ApiService().post(
         '/api/modes/setup/backdoor',
@@ -45,16 +48,22 @@ class BackdoorService {
         },
       );
 
-      print('Backdoor setup response [${response.statusCode}]: ${response.body}');
+      if (kDebugMode) {
+        print('Backdoor setup response [${response.statusCode}]: ${response.body}');
+      }
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         final data = json.decode(response.body);
-        print('Backdoor setup data: $data');
+        if (kDebugMode) {
+          print('Backdoor setup data: $data');
+        }
         return data;
       }
       return null;
     } catch (e) {
-      print('Error setting up backdoor profile: $e');
+      if (kDebugMode) {
+        print('Error setting up backdoor profile: $e');
+      }
       return null;
     }
   }
@@ -73,7 +82,9 @@ class BackdoorService {
         },
       );
 
-      print('Get backdoor profile response [${response.statusCode}]: ${response.body}');
+      if (kDebugMode) {
+        print('Get backdoor profile response [${response.statusCode}]: ${response.body}');
+      }
 
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
@@ -81,7 +92,9 @@ class BackdoorService {
       }
       return null;
     } catch (e) {
-      print('Error getting backdoor profile: $e');
+      if (kDebugMode) {
+        print('Error getting backdoor profile: $e');
+      }
       return null;
     }
   }
@@ -123,7 +136,9 @@ class BackdoorService {
         },
       );
 
-      print('Update backdoor profile response [${response.statusCode}]: ${response.body}');
+      if (kDebugMode) {
+        print('Update backdoor profile response [${response.statusCode}]: ${response.body}');
+      }
 
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
@@ -131,7 +146,9 @@ class BackdoorService {
       }
       return null;
     } catch (e) {
-      print('Error updating backdoor profile: $e');
+      if (kDebugMode) {
+        print('Error updating backdoor profile: $e');
+      }
       return null;
     }
   }
@@ -146,7 +163,9 @@ class BackdoorService {
         'pillowTalkLetter': userText,
       };
 
-      print('Pillow talk generation request: $requestBody');
+      if (kDebugMode) {
+        print('Pillow talk generation request: $requestBody');
+      }
 
       final response = await ApiService().post(
         '/api/modes/pillowTalkLetter/textgeneration',
@@ -157,11 +176,15 @@ class BackdoorService {
         },
       );
 
-      print('Pillow talk generation response [${response.statusCode}]: ${response.body}');
+      if (kDebugMode) {
+        print('Pillow talk generation response [${response.statusCode}]: ${response.body}');
+      }
 
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
-        print('Pillow talk generation data: $data');
+        if (kDebugMode) {
+          print('Pillow talk generation data: $data');
+        }
         
         // Check if the response indicates success
         if (data['success'] == true) {
@@ -178,7 +201,9 @@ class BackdoorService {
         } else {
           // Handle error response: {success: false, error: "error message"}
           final errorMessage = data['error'] ?? 'Unknown error occurred';
-          print('Pillow talk generation error: $errorMessage');
+          if (kDebugMode) {
+            print('Pillow talk generation error: $errorMessage');
+          }
           throw Exception(errorMessage);
         }
         
@@ -221,7 +246,9 @@ class BackdoorService {
       }
       return null;
     } catch (e) {
-      print('Error generating pillow talk suggestions: $e');
+      if (kDebugMode) {
+        print('Error generating pillow talk suggestions: $e');
+      }
       return null;
     }
   }
@@ -246,7 +273,9 @@ class BackdoorService {
         },
       );
 
-      print('Get discreet profiles response [${response.statusCode}]: ${response.body}');
+      if (kDebugMode) {
+        print('Get discreet profiles response [${response.statusCode}]: ${response.body}');
+      }
 
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
@@ -254,7 +283,9 @@ class BackdoorService {
       }
       return null;
     } catch (e) {
-      print('Error getting discreet profiles: $e');
+      if (kDebugMode) {
+        print('Error getting discreet profiles: $e');
+      }
       throw Exception('Failed to load profiles');
     }
   }
@@ -283,7 +314,9 @@ class BackdoorService {
         },
       );
 
-      print('Swipe profile response [${response.statusCode}]: ${response.body}');
+      if (kDebugMode) {
+        print('Swipe profile response [${response.statusCode}]: ${response.body}');
+      }
 
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
@@ -291,7 +324,9 @@ class BackdoorService {
       }
       return null;
     } catch (e) {
-      print('Error swiping profile: $e');
+      if (kDebugMode) {
+        print('Error swiping profile: $e');
+      }
       throw Exception('Failed to swipe');
     }
   }
@@ -311,7 +346,9 @@ class BackdoorService {
         },
       );
 
-      print('Get backdoor matches response [${response.statusCode}]: ${response.body}');
+      if (kDebugMode) {
+        print('Get backdoor matches response [${response.statusCode}]: ${response.body}');
+      }
 
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
@@ -319,7 +356,9 @@ class BackdoorService {
       }
       return null;
     } catch (e) {
-      print('Error getting backdoor matches: $e');
+      if (kDebugMode) {
+        print('Error getting backdoor matches: $e');
+      }
       throw Exception('Failed to load matches');
     }
   }
@@ -353,7 +392,9 @@ class BackdoorService {
         },
       );
 
-      print('Update privacy settings response [${response.statusCode}]: ${response.body}');
+      if (kDebugMode) {
+        print('Update privacy settings response [${response.statusCode}]: ${response.body}');
+      }
 
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
@@ -361,7 +402,9 @@ class BackdoorService {
       }
       return null;
     } catch (e) {
-      print('Error updating privacy settings: $e');
+      if (kDebugMode) {
+        print('Error updating privacy settings: $e');
+      }
       throw Exception('Failed to update privacy settings');
     }
   }
@@ -388,7 +431,9 @@ class BackdoorService {
         },
       );
 
-      print('Emergency delete response [${response.statusCode}]: ${response.body}');
+      if (kDebugMode) {
+        print('Emergency delete response [${response.statusCode}]: ${response.body}');
+      }
 
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
@@ -396,7 +441,9 @@ class BackdoorService {
       }
       return null;
     } catch (e) {
-      print('Error performing emergency delete: $e');
+      if (kDebugMode) {
+        print('Error performing emergency delete: $e');
+      }
       throw Exception('Failed to delete data');
     }
   }
@@ -416,7 +463,9 @@ class BackdoorService {
         },
       );
 
-      print('Get backdoor chats response [${response.statusCode}]: ${response.body}');
+      if (kDebugMode) {
+        print('Get backdoor chats response [${response.statusCode}]: ${response.body}');
+      }
 
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
@@ -424,7 +473,9 @@ class BackdoorService {
       }
       return null;
     } catch (e) {
-      print('Error getting backdoor chats: $e');
+      if (kDebugMode) {
+        print('Error getting backdoor chats: $e');
+      }
       throw Exception('Failed to load chats');
     }
   }

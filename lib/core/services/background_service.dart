@@ -7,8 +7,8 @@ class BackgroundService {
   factory BackgroundService() => _instance;
   BackgroundService._internal();
 
-  final List<Completer<void>> _pendingTasks = [];
-  final bool _isProcessing = false;
+  // final List<Completer<void>> _pendingTasks = [];
+  // final bool _isProcessing = false;
 
   /// Executes a task in the background without blocking the UI
   Future<T?> executeInBackground<T>(Future<T> Function() task) async {

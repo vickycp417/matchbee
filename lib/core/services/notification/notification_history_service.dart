@@ -1,5 +1,7 @@
 import '../../../shared/models/notification/notification_item.dart';
 import 'notification_api_service.dart';
+import 'package:flutter/foundation.dart';
+
 
 class NotificationHistoryService {
   static final NotificationApiService _apiService = NotificationApiService();
@@ -23,7 +25,9 @@ class NotificationHistoryService {
       }
       return [];
     } catch (e) {
-      print('Error getting notification history: $e');
+      if (kDebugMode) {
+        print('Error getting notification history: $e');
+      }
       return [];
     }
   }
@@ -33,7 +37,9 @@ class NotificationHistoryService {
       final response = await _apiService.markNotificationAsOpened(notificationId);
       return response['success'] == true;
     } catch (e) {
-      print('Error marking notification as opened: $e');
+      if (kDebugMode) {
+        print('Error marking notification as opened: $e');
+      }
       return false;
     }
   }

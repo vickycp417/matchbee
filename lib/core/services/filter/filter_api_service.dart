@@ -35,20 +35,23 @@ class FilterApiService {
   // ==================== FILTERS ====================
 
   /// Get user filters
-  Future<Map<String, dynamic>> getUserFilters() async {
+  Future<Map<String, dynamic>> getUserFilters({String? mode}) async {
     final headers = await _getAuthHeaders();
-    final response = await _apiService.get('/api/filters', headers: headers);
+    final currentMode = mode ?? await _getCurrentMode();
+    final response = await _apiService.get('/api/filters?mode=$currentMode', headers: headers);
     return jsonDecode(response.body);
   }
 
   /// Create or update user filters
   Future<Map<String, dynamic>> createOrUpdateFilters(
-    Map<String, dynamic> filters,
-  ) async {
+    Map<String, dynamic> filters, {
+    String? mode,
+  }) async {
     try {
       final headers = await _getAuthHeaders();
+      final currentMode = mode ?? await _getCurrentMode();
       final response = await _apiService.post(
-        '/api/filters',
+        '/api/filters?mode=$currentMode',
         filters,
         headers: headers,
       );
@@ -68,9 +71,10 @@ class FilterApiService {
   }
 
   /// Delete user filters (reset to defaults)
-  Future<Map<String, dynamic>> deleteUserFilters() async {
+  Future<Map<String, dynamic>> deleteUserFilters({String? mode}) async {
     final headers = await _getAuthHeaders();
-    final response = await _apiService.delete('/api/filters', headers: headers);
+    final currentMode = mode ?? await _getCurrentMode();
+    final response = await _apiService.delete('/api/filters?mode=$currentMode', headers: headers);
     return jsonDecode(response.body);
   }
 

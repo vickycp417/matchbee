@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
 import 'token_manager.dart';
@@ -29,10 +30,18 @@ class DatingPostApiService {
     DatingLocation? location,
   }) async {
     try {
-      print('[DatingPostAPI] 📝 Creating dating post');
-      print('[DatingPostAPI] 👥 Partner ID: $partnerId');
-      print('[DatingPostAPI] 💬 Caption: "$caption"');
-      print('[DatingPostAPI] 📸 Media files: ${mediaFiles.length}');
+      if (kDebugMode) {
+        print('[DatingPostAPI] 📝 Creating dating post');
+      }
+      if (kDebugMode) {
+        print('[DatingPostAPI] 👥 Partner ID: $partnerId');
+      }
+      if (kDebugMode) {
+        print('[DatingPostAPI] 💬 Caption: "$caption"');
+      }
+      if (kDebugMode) {
+        print('[DatingPostAPI] 📸 Media files: ${mediaFiles.length}');
+      }
       
       final token = await TokenManager().getValidToken();
       if (token == null) {
@@ -40,7 +49,9 @@ class DatingPostApiService {
       }
 
       final uri = Uri.parse('$baseUrl/api/dating-posts/create');
-      print('[DatingPostAPI] 🌐 Request URL: $uri');
+      if (kDebugMode) {
+        print('[DatingPostAPI] 🌐 Request URL: $uri');
+      }
       
       final request = http.MultipartRequest('POST', uri);
       
@@ -84,26 +95,40 @@ class DatingPostApiService {
         );
         
         request.files.add(multipartFile);
-        print('[DatingPostAPI] 📎 Added media file ${i + 1}: ${file.path.split('/').last}, MIME: ${multipartFile.contentType}');
+        if (kDebugMode) {
+          print('[DatingPostAPI] 📎 Added media file ${i + 1}: ${file.path.split('/').last}, MIME: ${multipartFile.contentType}');
+        }
       }
       
-      print('[DatingPostAPI] 🚀 Sending request...');
+      if (kDebugMode) {
+        print('[DatingPostAPI] 🚀 Sending request...');
+      }
       final streamedResponse = await request.send();
       final response = await http.Response.fromStream(streamedResponse);
       
-      print('[DatingPostAPI] 📥 Response status: ${response.statusCode}');
-      print('[DatingPostAPI] 📄 Response body: ${response.body}');
+      if (kDebugMode) {
+        print('[DatingPostAPI] 📥 Response status: ${response.statusCode}');
+      }
+      if (kDebugMode) {
+        print('[DatingPostAPI] 📄 Response body: ${response.body}');
+      }
       
       if (response.statusCode >= 200 && response.statusCode < 300) {
         final result = jsonDecode(response.body);
-        print('[DatingPostAPI] ✅ Post creation successful');
+        if (kDebugMode) {
+          print('[DatingPostAPI] ✅ Post creation successful');
+        }
         return result;
       } else {
-        print('[DatingPostAPI] ❌ Post creation failed: ${response.statusCode}');
+        if (kDebugMode) {
+          print('[DatingPostAPI] ❌ Post creation failed: ${response.statusCode}');
+        }
         throw Exception('HTTP ${response.statusCode}: ${response.body}');
       }
     } catch (e) {
-      print('[DatingPostAPI] 💥 Exception in createDatingPost: $e');
+      if (kDebugMode) {
+        print('[DatingPostAPI] 💥 Exception in createDatingPost: $e');
+      }
       throw Exception('Failed to create dating post: $e');
     }
   }
@@ -116,7 +141,9 @@ class DatingPostApiService {
     int limit = 20,
   }) async {
     try {
-      print('[DatingPostAPI] 📰 Getting dating posts feed');
+      if (kDebugMode) {
+        print('[DatingPostAPI] 📰 Getting dating posts feed');
+      }
       
       final headers = await _getAuthHeaders();
       
@@ -138,22 +165,32 @@ class DatingPostApiService {
         queryParameters: queryParams,
       );
       
-      print('[DatingPostAPI] 🌐 Request URL: $uri');
+      if (kDebugMode) {
+        print('[DatingPostAPI] 🌐 Request URL: $uri');
+      }
       
       final response = await http.get(uri, headers: headers);
       
-      print('[DatingPostAPI] 📥 Response status: ${response.statusCode}');
+      if (kDebugMode) {
+        print('[DatingPostAPI] 📥 Response status: ${response.statusCode}');
+      }
       
       if (response.statusCode == 200) {
         final result = jsonDecode(response.body);
-        print('[DatingPostAPI] ✅ Feed retrieved: ${result['posts']?.length ?? 0} posts');
+        if (kDebugMode) {
+          print('[DatingPostAPI] ✅ Feed retrieved: ${result['posts']?.length ?? 0} posts');
+        }
         return result;
       } else {
-        print('[DatingPostAPI] ❌ Failed to get feed: ${response.statusCode}');
+        if (kDebugMode) {
+          print('[DatingPostAPI] ❌ Failed to get feed: ${response.statusCode}');
+        }
         throw Exception('HTTP ${response.statusCode}: ${response.body}');
       }
     } catch (e) {
-      print('[DatingPostAPI] 💥 Exception in getDatingPostsFeed: $e');
+      if (kDebugMode) {
+        print('[DatingPostAPI] 💥 Exception in getDatingPostsFeed: $e');
+      }
       throw Exception('Failed to get dating posts feed: $e');
     }
   }
@@ -164,7 +201,9 @@ class DatingPostApiService {
     int limit = 20,
   }) async {
     try {
-      print('[DatingPostAPI] 👤 Getting user dating posts');
+      if (kDebugMode) {
+        print('[DatingPostAPI] 👤 Getting user dating posts');
+      }
       
       final headers = await _getAuthHeaders();
       
@@ -179,18 +218,26 @@ class DatingPostApiService {
       
       final response = await http.get(uri, headers: headers);
       
-      print('[DatingPostAPI] 📥 Response status: ${response.statusCode}');
+      if (kDebugMode) {
+        print('[DatingPostAPI] 📥 Response status: ${response.statusCode}');
+      }
       
       if (response.statusCode == 200) {
         final result = jsonDecode(response.body);
-        print('[DatingPostAPI] ✅ User posts retrieved: ${result['posts']?.length ?? 0} posts');
+        if (kDebugMode) {
+          print('[DatingPostAPI] ✅ User posts retrieved: ${result['posts']?.length ?? 0} posts');
+        }
         return result;
       } else {
-        print('[DatingPostAPI] ❌ Failed to get user posts: ${response.statusCode}');
+        if (kDebugMode) {
+          print('[DatingPostAPI] ❌ Failed to get user posts: ${response.statusCode}');
+        }
         throw Exception('HTTP ${response.statusCode}: ${response.body}');
       }
     } catch (e) {
-      print('[DatingPostAPI] 💥 Exception in getUserDatingPosts: $e');
+      if (kDebugMode) {
+        print('[DatingPostAPI] 💥 Exception in getUserDatingPosts: $e');
+      }
       throw Exception('Failed to get user dating posts: $e');
     }
   }
@@ -198,7 +245,9 @@ class DatingPostApiService {
   /// Approve partner's post
   Future<Map<String, dynamic>> approvePost(String postId) async {
     try {
-      print('[DatingPostAPI] ✅ Approving post: $postId');
+      if (kDebugMode) {
+        print('[DatingPostAPI] ✅ Approving post: $postId');
+      }
       
       final headers = await _getAuthHeaders();
       
@@ -210,18 +259,26 @@ class DatingPostApiService {
         body: jsonEncode({}),
       );
       
-      print('[DatingPostAPI] 📥 Response status: ${response.statusCode}');
+      if (kDebugMode) {
+        print('[DatingPostAPI] 📥 Response status: ${response.statusCode}');
+      }
       
       if (response.statusCode >= 200 && response.statusCode < 300) {
         final result = jsonDecode(response.body);
-        print('[DatingPostAPI] ✅ Post approved successfully');
+        if (kDebugMode) {
+          print('[DatingPostAPI] ✅ Post approved successfully');
+        }
         return result;
       } else {
-        print('[DatingPostAPI] ❌ Failed to approve post: ${response.statusCode}');
+        if (kDebugMode) {
+          print('[DatingPostAPI] ❌ Failed to approve post: ${response.statusCode}');
+        }
         throw Exception('HTTP ${response.statusCode}: ${response.body}');
       }
     } catch (e) {
-      print('[DatingPostAPI] 💥 Exception in approvePost: $e');
+      if (kDebugMode) {
+        print('[DatingPostAPI] 💥 Exception in approvePost: $e');
+      }
       throw Exception('Failed to approve post: $e');
     }
   }
@@ -229,7 +286,9 @@ class DatingPostApiService {
   /// Like/unlike a post
   Future<Map<String, dynamic>> toggleLikePost(String postId) async {
     try {
-      print('[DatingPostAPI] ❤️ Toggling like for post: $postId');
+      if (kDebugMode) {
+        print('[DatingPostAPI] ❤️ Toggling like for post: $postId');
+      }
       
       final headers = await _getAuthHeaders();
       
@@ -241,18 +300,26 @@ class DatingPostApiService {
         body: jsonEncode({}),
       );
       
-      print('[DatingPostAPI] 📥 Response status: ${response.statusCode}');
+      if (kDebugMode) {
+        print('[DatingPostAPI] 📥 Response status: ${response.statusCode}');
+      }
       
       if (response.statusCode >= 200 && response.statusCode < 300) {
         final result = jsonDecode(response.body);
-        print('[DatingPostAPI] ✅ Like toggled successfully');
+        if (kDebugMode) {
+          print('[DatingPostAPI] ✅ Like toggled successfully');
+        }
         return result;
       } else {
-        print('[DatingPostAPI] ❌ Failed to toggle like: ${response.statusCode}');
+        if (kDebugMode) {
+          print('[DatingPostAPI] ❌ Failed to toggle like: ${response.statusCode}');
+        }
         throw Exception('HTTP ${response.statusCode}: ${response.body}');
       }
     } catch (e) {
-      print('[DatingPostAPI] 💥 Exception in toggleLikePost: $e');
+      if (kDebugMode) {
+        print('[DatingPostAPI] 💥 Exception in toggleLikePost: $e');
+      }
       throw Exception('Failed to toggle like: $e');
     }
   }
@@ -260,7 +327,9 @@ class DatingPostApiService {
   /// Add comment to post
   Future<Map<String, dynamic>> addComment(String postId, String comment) async {
     try {
-      print('[DatingPostAPI] 💬 Adding comment to post: $postId');
+      if (kDebugMode) {
+        print('[DatingPostAPI] 💬 Adding comment to post: $postId');
+      }
       
       final headers = await _getAuthHeaders();
       
@@ -272,18 +341,26 @@ class DatingPostApiService {
         body: jsonEncode({'content': comment}),
       );
       
-      print('[DatingPostAPI] 📥 Response status: ${response.statusCode}');
+      if (kDebugMode) {
+        print('[DatingPostAPI] 📥 Response status: ${response.statusCode}');
+      }
       
       if (response.statusCode >= 200 && response.statusCode < 300) {
         final result = jsonDecode(response.body);
-        print('[DatingPostAPI] ✅ Comment added successfully');
+        if (kDebugMode) {
+          print('[DatingPostAPI] ✅ Comment added successfully');
+        }
         return result;
       } else {
-        print('[DatingPostAPI] ❌ Failed to add comment: ${response.statusCode}');
+        if (kDebugMode) {
+          print('[DatingPostAPI] ❌ Failed to add comment: ${response.statusCode}');
+        }
         throw Exception('HTTP ${response.statusCode}: ${response.body}');
       }
     } catch (e) {
-      print('[DatingPostAPI] 💥 Exception in addComment: $e');
+      if (kDebugMode) {
+        print('[DatingPostAPI] 💥 Exception in addComment: $e');
+      }
       throw Exception('Failed to add comment: $e');
     }
   }
@@ -291,7 +368,9 @@ class DatingPostApiService {
   /// Get user rewards profile
   Future<Map<String, dynamic>> getUserRewards() async {
     try {
-      print('[DatingPostAPI] 🏆 Getting user rewards');
+      if (kDebugMode) {
+        print('[DatingPostAPI] 🏆 Getting user rewards');
+      }
       
       final headers = await _getAuthHeaders();
       
@@ -299,18 +378,26 @@ class DatingPostApiService {
       
       final response = await http.get(uri, headers: headers);
       
-      print('[DatingPostAPI] 📥 Response status: ${response.statusCode}');
+      if (kDebugMode) {
+        print('[DatingPostAPI] 📥 Response status: ${response.statusCode}');
+      }
       
       if (response.statusCode == 200) {
         final result = jsonDecode(response.body);
-        print('[DatingPostAPI] ✅ Rewards retrieved successfully');
+        if (kDebugMode) {
+          print('[DatingPostAPI] ✅ Rewards retrieved successfully');
+        }
         return result;
       } else {
-        print('[DatingPostAPI] ❌ Failed to get rewards: ${response.statusCode}');
+        if (kDebugMode) {
+          print('[DatingPostAPI] ❌ Failed to get rewards: ${response.statusCode}');
+        }
         throw Exception('HTTP ${response.statusCode}: ${response.body}');
       }
     } catch (e) {
-      print('[DatingPostAPI] 💥 Exception in getUserRewards: $e');
+      if (kDebugMode) {
+        print('[DatingPostAPI] 💥 Exception in getUserRewards: $e');
+      }
       throw Exception('Failed to get user rewards: $e');
     }
   }
@@ -318,28 +405,40 @@ class DatingPostApiService {
   /// Get matched partners for post creation
   Future<Map<String, dynamic>> getMatchedPartners() async {
     try {
-      print('[DatingPostAPI] 👥 Getting matched partners');
+      if (kDebugMode) {
+        print('[DatingPostAPI] 👥 Getting matched partners');
+      }
       
       final headers = await _getAuthHeaders();
       
       final uri = Uri.parse('$baseUrl/api/dating-posts/matched-partners');
       
-      print('[DatingPostAPI] 🌐 Request URL: $uri');
+      if (kDebugMode) {
+        print('[DatingPostAPI] 🌐 Request URL: $uri');
+      }
       
       final response = await http.get(uri, headers: headers);
       
-      print('[DatingPostAPI] 📥 Response status: ${response.statusCode}');
+      if (kDebugMode) {
+        print('[DatingPostAPI] 📥 Response status: ${response.statusCode}');
+      }
       
       if (response.statusCode == 200) {
         final result = jsonDecode(response.body);
-        print('[DatingPostAPI] ✅ Partners retrieved: ${result['partners']?.length ?? 0} matches');
+        if (kDebugMode) {
+          print('[DatingPostAPI] ✅ Partners retrieved: ${result['partners']?.length ?? 0} matches');
+        }
         return result;
       } else {
-        print('[DatingPostAPI] ❌ Failed to get partners: ${response.statusCode}');
+        if (kDebugMode) {
+          print('[DatingPostAPI] ❌ Failed to get partners: ${response.statusCode}');
+        }
         throw Exception('HTTP ${response.statusCode}: ${response.body}');
       }
     } catch (e) {
-      print('[DatingPostAPI] 💥 Exception in getMatchedPartners: $e');
+      if (kDebugMode) {
+        print('[DatingPostAPI] 💥 Exception in getMatchedPartners: $e');
+      }
       throw Exception('Failed to get matched partners: $e');
     }
   }
@@ -350,7 +449,9 @@ class DatingPostApiService {
     int limit = 10,
   }) async {
     try {
-      print('[DatingPostAPI] ⏳ Getting pending approvals');
+      if (kDebugMode) {
+        print('[DatingPostAPI] ⏳ Getting pending approvals');
+      }
       
       final headers = await _getAuthHeaders();
       
@@ -363,23 +464,35 @@ class DatingPostApiService {
         queryParameters: queryParams,
       );
       
-      print('[DatingPostAPI] 🌐 Request URL: $uri');
+      if (kDebugMode) {
+        print('[DatingPostAPI] 🌐 Request URL: $uri');
+      }
       
       final response = await http.get(uri, headers: headers);
       
-      print('[DatingPostAPI] 📥 Response status: ${response.statusCode}');
+      if (kDebugMode) {
+        print('[DatingPostAPI] 📥 Response status: ${response.statusCode}');
+      }
       
       if (response.statusCode == 200) {
         final result = jsonDecode(response.body);
-        print('[DatingPostAPI] ✅ Pending approvals retrieved: ${result['pendingPosts']?.length ?? 0} posts');
-        print('[DatingPostAPI] 📊 Total pending: ${result['summary']?['totalPending'] ?? 0}');
+        if (kDebugMode) {
+          print('[DatingPostAPI] ✅ Pending approvals retrieved: ${result['pendingPosts']?.length ?? 0} posts');
+        }
+        if (kDebugMode) {
+          print('[DatingPostAPI] 📊 Total pending: ${result['summary']?['totalPending'] ?? 0}');
+        }
         return result;
       } else {
-        print('[DatingPostAPI] ❌ Failed to get pending approvals: ${response.statusCode}');
+        if (kDebugMode) {
+          print('[DatingPostAPI] ❌ Failed to get pending approvals: ${response.statusCode}');
+        }
         throw Exception('HTTP ${response.statusCode}: ${response.body}');
       }
     } catch (e) {
-      print('[DatingPostAPI] 💥 Exception in getPendingApprovals: $e');
+      if (kDebugMode) {
+        print('[DatingPostAPI] 💥 Exception in getPendingApprovals: $e');
+      }
       throw Exception('Failed to get pending approvals: $e');
     }
   }
@@ -387,7 +500,9 @@ class DatingPostApiService {
   /// Get rewards leaderboard
   Future<Map<String, dynamic>> getLeaderboard() async {
     try {
-      print('[DatingPostAPI] 🏅 Getting rewards leaderboard');
+      if (kDebugMode) {
+        print('[DatingPostAPI] 🏅 Getting rewards leaderboard');
+      }
       
       final headers = await _getAuthHeaders();
       
@@ -395,18 +510,26 @@ class DatingPostApiService {
       
       final response = await http.get(uri, headers: headers);
       
-      print('[DatingPostAPI] 📥 Response status: ${response.statusCode}');
+      if (kDebugMode) {
+        print('[DatingPostAPI] 📥 Response status: ${response.statusCode}');
+      }
       
       if (response.statusCode == 200) {
         final result = jsonDecode(response.body);
-        print('[DatingPostAPI] ✅ Leaderboard retrieved successfully');
+        if (kDebugMode) {
+          print('[DatingPostAPI] ✅ Leaderboard retrieved successfully');
+        }
         return result;
       } else {
-        print('[DatingPostAPI] ❌ Failed to get leaderboard: ${response.statusCode}');
+        if (kDebugMode) {
+          print('[DatingPostAPI] ❌ Failed to get leaderboard: ${response.statusCode}');
+        }
         throw Exception('HTTP ${response.statusCode}: ${response.body}');
       }
     } catch (e) {
-      print('[DatingPostAPI] 💥 Exception in getLeaderboard: $e');
+      if (kDebugMode) {
+        print('[DatingPostAPI] 💥 Exception in getLeaderboard: $e');
+      }
       throw Exception('Failed to get leaderboard: $e');
     }
   }

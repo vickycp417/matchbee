@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:matchgpt/core/core.dart';
 import '../../../shared/models/discovery_models.dart';
 
@@ -36,12 +37,24 @@ class DiscoveryApiService {
 
       if (response.statusCode == 200) {
         // Print the entire raw API response
-        print('=== RAW DISCOVERY API RESPONSE ===');
-        print('Status Code: ${response.statusCode}');
-        print('Mode: $currentMode');
-        print('Response Headers: ${response.headers}');
-        print('Response Body Length: ${response.body.length} characters');
-        print('Response Body:');
+        if (kDebugMode) {
+          print('=== RAW DISCOVERY API RESPONSE ===');
+        }
+        if (kDebugMode) {
+          print('Status Code: ${response.statusCode}');
+        }
+        if (kDebugMode) {
+          print('Mode: $currentMode');
+        }
+        if (kDebugMode) {
+          print('Response Headers: ${response.headers}');
+        }
+        if (kDebugMode) {
+          print('Response Body Length: ${response.body.length} characters');
+        }
+        if (kDebugMode) {
+          print('Response Body:');
+        }
 
         // Print the full response body, handling large responses
         final responseBody = response.body;
@@ -58,20 +71,32 @@ class DiscoveryApiService {
           }
         } else {
           // Print normally for smaller responses
-          print(responseBody);
+          if (kDebugMode) {
+            print(responseBody);
+          }
         }
 
-        print('=== END RAW RESPONSE ===');
+        if (kDebugMode) {
+          print('=== END RAW RESPONSE ===');
+        }
 
         final data = json.decode(response.body);
         // Fix image URLs before parsing
         _fixImageUrls(data);
         return DiscoveryResponse.fromJson(data);
       } else {
-        print('=== DISCOVERY API ERROR ===');
-        print('Status Code: ${response.statusCode}');
-        print('Response Body: ${response.body}');
-        print('=== END ERROR ===');
+        if (kDebugMode) {
+          print('=== DISCOVERY API ERROR ===');
+        }
+        if (kDebugMode) {
+          print('Status Code: ${response.statusCode}');
+        }
+        if (kDebugMode) {
+          print('Response Body: ${response.body}');
+        }
+        if (kDebugMode) {
+          print('=== END ERROR ===');
+        }
 
         throw Exception(
           'Failed to load discovery matches: ${response.statusCode}',

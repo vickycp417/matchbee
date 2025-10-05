@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import '../../core/services/mode_service.dart';
 import '../backdoor/backdoor_setup_screen.dart';
+import '../ninja/ninja_setup_screen.dart';
 
 class ModeSelectionScreen extends StatefulWidget {
   const ModeSelectionScreen({super.key});
@@ -31,7 +33,9 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
   Future<void> _loadModes() async {
     setState(() => _isLoading = true);
     final data = await _modeService.getUserModes();
-    print('_loadModes received data: $data');
+    if (kDebugMode) {
+      print('_loadModes received data: $data');
+    }
     if (mounted) {
       setState(() {
         _modesData = data;
@@ -100,6 +104,19 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
         // Setup completed successfully, reload modes and navigate to dashboard
         await _loadModes();
         // Note: Navigation to dashboard is now handled by the BackdoorSetupScreen itself
+      }
+    } else if (mode == 'ninja') {
+      final result = await Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => const NinjaSetupScreen(),
+        ),
+      );
+      
+      if (result == true) {
+        // Setup completed successfully, reload modes and navigate to dashboard
+        await _loadModes();
+        // Note: Navigation to dashboard is now handled by the NinjaSetupScreen itself
       }
     } else {
       // Handle other mode setups
@@ -448,9 +465,11 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
   }
 
   Widget _buildModernModeCard(String mode) {
-    print('Building modern mode card for: $mode');
-    print('Modes data: ${_modesData?['modes']}');
-    print('Setup completed: ${_modesData?['setupCompleted']}');
+    if (kDebugMode) {
+      print('Building modern mode card for: $mode');
+      print('Modes data: ${_modesData?['modes']}');
+      print('Setup completed: ${_modesData?['setupCompleted']}');
+    }
     
     final modes = _modesData?['modes'] as Map<String, dynamic>? ?? {};
     final isEnabled = modes[mode] == true;
@@ -458,7 +477,9 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
     final setupCompleted = _modesData?['setupCompleted'] as Map<String, dynamic>? ?? {};
     final needsSetup = isEnabled && setupCompleted[mode] != true;
 
-    print('Mode: $mode, Enabled: $isEnabled, Active: $isActive, NeedsSetup: $needsSetup');
+    if (kDebugMode) {
+      print('Mode: $mode, Enabled: $isEnabled, Active: $isActive, NeedsSetup: $needsSetup');
+    }
 
     return Container(
       margin: const EdgeInsets.only(bottom: 16),

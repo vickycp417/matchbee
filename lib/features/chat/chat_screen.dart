@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
-import 'package:image_picker/image_picker.dart';
+import 'package:flutter/foundation.dart';
+import 'package:matchgpt/features/profile/view/profile_preview_screen.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:flutter_sound/flutter_sound.dart';
 import 'package:path_provider/path_provider.dart';
@@ -8,7 +9,7 @@ import 'package:matchgpt/core/core.dart';
 import 'package:matchgpt/core/services/chat/chat_api_service.dart';
 import 'package:matchgpt/shared/widgets/chat/ai_suggestion_widget.dart';
 import 'package:matchgpt/shared/widgets/chat/media_message_widgets.dart';
-import 'package:matchgpt/shared/widgets/home/profile_preview_sheet.dart';
+import 'package:matchgpt/shared/widgets/camera/enhanced_image_picker.dart';
 import 'package:matchgpt/shared/models/models.dart';
 import 'package:flutter/material.dart';
 
@@ -43,7 +44,6 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   bool _isAppInForeground = true;
 
   // Media messaging states
-  final ImagePicker _imagePicker = ImagePicker();
   final FlutterSoundRecorder _audioRecorder = FlutterSoundRecorder();
   bool _isRecording = false;
   bool _isSendingMedia = false;
@@ -134,27 +134,41 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
 
   Future<void> _loadMessages() async {
     try {
-      print('🔄 Loading messages for chat: ${widget.chat.id}');
+      if (kDebugMode) {
+        if (kDebugMode) {
+          print('🔄 Loading messages for chat: ${widget.chat.id}');
+        }
+      }
       final response = await _chatService.getChatHistory(widget.chat.id);
-      print('📥 Received response: ${response.toString()}');
+      if (kDebugMode) {
+        print('📥 Received response: ${response.toString()}');
+      }
       
       if (mounted) {
         setState(() {
           if (response['messages'] != null) {
             final messagesList = response['messages'] as List;
-            print('📋 Processing ${messagesList.length} messages');
+            if (kDebugMode) {
+              print('📋 Processing ${messagesList.length} messages');
+            }
             
             _messages = messagesList
                 .map((msg) {
-                  print('🔍 Processing message: $msg');
+                  if (kDebugMode) {
+                    print('🔍 Processing message: $msg');
+                  }
                   return MessageModel.fromJson(msg);
                 })
                 .toList();
             
             _messages.sort((a, b) => a.timestamp.compareTo(b.timestamp));
-            print('✅ Loaded ${_messages.length} messages successfully');
+            if (kDebugMode) {
+              print('✅ Loaded ${_messages.length} messages successfully');
+            }
           } else {
-            print('⚠️ No messages in response');
+            if (kDebugMode) {
+              print('⚠️ No messages in response');
+            }
           }
           _isLoading = false;
         });
@@ -162,7 +176,9 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
         _scrollToBottom();
       }
     } catch (e) {
-      print('❌ Error loading messages: $e');
+      if (kDebugMode) {
+        print('❌ Error loading messages: $e');
+      }
       if (mounted) {
         setState(() {
           _isLoading = false;
@@ -783,35 +799,47 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
 
   /// Build message content based on message type
   Widget _buildMessageContent(MessageModel message, bool isMyMessage) {
-    print('🎨 Rendering message: ID=${message.id}, Type=${message.messageType}, MediaUrl=${message.mediaUrl}, Content="${message.content}"');
+    if (kDebugMode) {
+      print('🎨 Rendering message: ID=${message.id}, Type=${message.messageType}, MediaUrl=${message.mediaUrl}, Content="${message.content}"');
+    }
     
     switch (message.messageType.toLowerCase()) {
       case 'image':
         if (message.mediaUrl != null && message.mediaUrl!.isNotEmpty) {
-          print('🖼️ Rendering ImageMessageWidget for: ${message.mediaUrl}');
+          if (kDebugMode) {
+            print('🖼️ Rendering ImageMessageWidget for: ${message.mediaUrl}');
+          }
           return ImageMessageWidget(
             message: message,
             isMyMessage: isMyMessage,
           );
         } else {
-          print('⚠️ Image message missing mediaUrl, falling back to text: ${message.id}');
+          if (kDebugMode) {
+            print('⚠️ Image message missing mediaUrl, falling back to text: ${message.id}');
+          }
           return _buildTextMessage(message, isMyMessage);
         }
       case 'voice':
         if (message.mediaUrl != null && message.mediaUrl!.isNotEmpty) {
-          print('🎤 Rendering VoiceMessageWidget for: ${message.mediaUrl}');
+          if (kDebugMode) {
+            print('🎤 Rendering VoiceMessageWidget for: ${message.mediaUrl}');
+          }
           return VoiceMessageWidget(
             message: message,
             isMyMessage: isMyMessage,
           );
         } else {
-          print('⚠️ Voice message missing mediaUrl, falling back to text: ${message.id}');
+          if (kDebugMode) {
+            print('⚠️ Voice message missing mediaUrl, falling back to text: ${message.id}');
+          }
           return _buildTextMessage(message, isMyMessage);
         }
       case 'text':
       case 'emoji':
       default:
-        print('📝 Rendering text message: "${message.content}"');
+        if (kDebugMode) {
+          print('📝 Rendering text message: "${message.content}"');
+        }
         return _buildTextMessage(message, isMyMessage);
     }
   }
@@ -1292,24 +1320,23 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   }
 
   void _viewUserProfile() {
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      isScrollControlled: true,
-      builder: (context) => ProfilePreviewSheet(
-        user: widget.otherUser,
-        onLike: () {
-          Navigator.pop(context);
-        },
-        onPass: () {
-          Navigator.pop(context);
-        },
-        onViewFull: () {
-          Navigator.pop(context);
-        },
-        showActionButtons: false,
+    if (kDebugMode) {
+      print('=== BYPASSING PREVIEW - GOING DIRECTLY TO PROFILE VIEW ===');
+    }
+    if (kDebugMode) {
+      print('User: ${widget.otherUser.name}');
+    }
+    
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ProfilePreviewScreen(user: widget.otherUser),
       ),
     );
+    
+    if (kDebugMode) {
+      print('=== END DIRECT PROFILE VIEW NAVIGATION ===');
+    }
   }
 
   void _showChatOptions() {
@@ -1390,133 +1417,21 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   // ==================== MEDIA MESSAGING FUNCTIONS ====================
 
   Future<void> _showImagePicker() async {
-    showModalBottomSheet(
+    showEnhancedImagePicker(
       context: context,
-      backgroundColor: Colors.transparent,
-      builder: (context) => Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              const Color(0xFF1a1a2e).withOpacity(0.95),
-              const Color(0xFF111418).withOpacity(0.95),
-            ],
-          ),
-          borderRadius: const BorderRadius.only(
-            topLeft: Radius.circular(24),
-            topRight: Radius.circular(24),
-          ),
-          border: Border.all(
-            color: const Color(0xFF00ffff).withOpacity(0.3),
-            width: 1,
-          ),
-        ),
-        child: SafeArea(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                margin: const EdgeInsets.symmetric(vertical: 12),
-                width: 40,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: const Color(0xFF00ffff).withOpacity(0.3),
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.all(16),
-                child: Text(
-                  'Send Image',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w600,
-                    color: const Color(0xFF00ffff),
-                  ),
-                ),
-              ),
-              ListTile(
-                leading: Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [
-                        const Color(0xFF00ffff).withOpacity(0.2),
-                        const Color(0xFF00ffff).withOpacity(0.1),
-                      ],
-                    ),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: const Icon(Icons.camera_alt, color: Color(0xFF00ffff)),
-                ),
-                title: const Text(
-                  'Take Photo',
-                  style: TextStyle(color: Colors.white),
-                ),
-                subtitle: const Text(
-                  'Capture a new photo',
-                  style: TextStyle(color: Color(0xFF9CABBA)),
-                ),
-                onTap: () {
-                  Navigator.pop(context);
-                  _pickImage(ImageSource.camera);
-                },
-              ),
-              ListTile(
-                leading: Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [
-                        const Color(0xFF00ffff).withOpacity(0.2),
-                        const Color(0xFF00ffff).withOpacity(0.1),
-                      ],
-                    ),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: const Icon(Icons.photo_library, color: Color(0xFF00ffff)),
-                ),
-                title: const Text(
-                  'Choose from Gallery',
-                  style: TextStyle(color: Colors.white),
-                ),
-                subtitle: const Text(
-                  'Select from your photos',
-                  style: TextStyle(color: Color(0xFF9CABBA)),
-                ),
-                onTap: () {
-                  Navigator.pop(context);
-                  _pickImage(ImageSource.gallery);
-                },
-              ),
-              const SizedBox(height: 20),
-            ],
-          ),
-        ),
-      ),
+      onImageSelected: (imagePath) async {
+        await _sendImageMessage(imagePath);
+      },
+      enableLiveCamera: true,
+      enableFilters: true,
+      enableVideo: false,
     );
   }
 
-  Future<void> _pickImage(ImageSource source) async {
-    try {
-      final XFile? image = await _imagePicker.pickImage(
-        source: source,
-        maxWidth: 1200,
-        maxHeight: 1200,
-        imageQuality: 80,
-      );
-
-      if (image != null) {
-        await _sendImageMessage(image.path);
-      }
-    } catch (e) {
-      _showSnackBar('Failed to pick image: ${e.toString()}', isError: true);
-    }
-  }
-
   Future<void> _sendImageMessage(String imagePath, {String? caption}) async {
-    print('📤 Starting image send: $imagePath');
+    if (kDebugMode) {
+      print('📤 Starting image send: $imagePath');
+    }
     setState(() {
       _isSendingMedia = true;
     });
@@ -1525,29 +1440,43 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
       // Show caption dialog if needed
       String? finalCaption = caption;
       if (finalCaption == null) {
-        print('💬 Showing caption dialog');
+        if (kDebugMode) {
+          print('💬 Showing caption dialog');
+        }
         finalCaption = await _showCaptionDialog();
       }
-      print('📝 Using caption: "$finalCaption"');
+      if (kDebugMode) {
+        print('📝 Using caption: "$finalCaption"');
+      }
 
-      print('🚀 Sending image to API...');
+      if (kDebugMode) {
+        print('🚀 Sending image to API...');
+      }
       final response = await _chatService.sendImageMessage(
         widget.chat.id,
         imagePath,
         caption: finalCaption,
       );
-      print('📥 Image API response: $response');
+      if (kDebugMode) {
+        print('📥 Image API response: $response');
+      }
 
       if (response['success'] == true || response['message'] != null) {
-        print('✅ Image sent successfully, refreshing messages');
+        if (kDebugMode) {
+          print('✅ Image sent successfully, refreshing messages');
+        }
         await _loadMessages();
         _showSnackBar('Image sent successfully!');
       } else {
-        print('❌ Image send failed: $response');
+        if (kDebugMode) {
+          print('❌ Image send failed: $response');
+        }
         _showSnackBar('Failed to send image', isError: true);
       }
     } catch (e) {
-      print('❌ Error sending image: $e');
+      if (kDebugMode) {
+        print('❌ Error sending image: $e');
+      }
       _showSnackBar('Error sending image: ${e.toString()}', isError: true);
     } finally {
       if (mounted) {
@@ -1638,7 +1567,9 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
       final fileName = 'voice_${DateTime.now().millisecondsSinceEpoch}.aac';
       _recordingPath = '${directory.path}/$fileName';
 
-      print('🎤 Recording to: $_recordingPath');
+      if (kDebugMode) {
+        print('🎤 Recording to: $_recordingPath');
+      }
 
       // Start recording with flutter_sound - using AAC format for better server compatibility
       await _audioRecorder.startRecorder(
@@ -1678,29 +1609,41 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   }
 
   Future<void> _sendVoiceMessage(String voicePath) async {
-    print('🎤 Starting voice send: $voicePath');
+    if (kDebugMode) {
+      print('🎤 Starting voice send: $voicePath');
+    }
     setState(() {
       _isSendingMedia = true;
     });
 
     try {
-      print('🚀 Sending voice to API...');
+      if (kDebugMode) {
+        print('🚀 Sending voice to API...');
+      }
       final response = await _chatService.sendVoiceMessage(
         widget.chat.id,
         voicePath,
       );
-      print('📥 Voice API response: $response');
+      if (kDebugMode) {
+        print('📥 Voice API response: $response');
+      }
 
       if (response['success'] == true || response['message'] != null) {
-        print('✅ Voice sent successfully, refreshing messages');
+        if (kDebugMode) {
+          print('✅ Voice sent successfully, refreshing messages');
+        }
         await _loadMessages();
         _showSnackBar('Voice message sent successfully!');
       } else {
-        print('❌ Voice send failed: $response');
+        if (kDebugMode) {
+          print('❌ Voice send failed: $response');
+        }
         _showSnackBar('Failed to send voice message', isError: true);
       }
     } catch (e) {
-      print('❌ Error sending voice: $e');
+      if (kDebugMode) {
+        print('❌ Error sending voice: $e');
+      }
       _showSnackBar('Error sending voice message: ${e.toString()}', isError: true);
     } finally {
       if (mounted) {
@@ -1711,13 +1654,19 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
       
       // Clean up the temporary file
       try {
-        print('🗑️ Cleaning up temporary voice file');
+        if (kDebugMode) {
+          print('🗑️ Cleaning up temporary voice file');
+        }
         if (await File(voicePath).exists()) {
           await File(voicePath).delete();
-          print('✅ Temporary file deleted');
+          if (kDebugMode) {
+            print('✅ Temporary file deleted');
+          }
         }
       } catch (e) {
-        print('⚠️ Failed to delete temporary file: $e');
+        if (kDebugMode) {
+          print('⚠️ Failed to delete temporary file: $e');
+        }
       }
     }
   }

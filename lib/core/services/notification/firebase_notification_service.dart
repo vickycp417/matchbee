@@ -7,10 +7,14 @@ import 'package:flutter/material.dart';
 import 'notification_api_service.dart';
 import '../token_manager.dart';
 import '../../utils/logger_util.dart';
+import 'package:flutter/foundation.dart';
+
 
 // Background message handler
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  print('Handling a background message: ${message.messageId}');
+  if (kDebugMode) {
+    print('Handling a background message: ${message.messageId}');
+  }
 }
 
 class FirebaseNotificationService {
@@ -92,7 +96,9 @@ class FirebaseNotificationService {
       final token = await messaging.getToken();
 
       if (token != null) {
-        print('FCM Token: $token');
+        if (kDebugMode) {
+          print('FCM Token: $token');
+        }
         LoggerUtil.info('FCM Token: $token');
 
         final deviceType = Platform.isIOS ? 'ios' : 'android';
@@ -109,7 +115,9 @@ class FirebaseNotificationService {
 
       // Listen for token refresh
       messaging.onTokenRefresh.listen((newToken) async {
-        print('FCM Token Refreshed: $newToken');
+        if (kDebugMode) {
+          print('FCM Token Refreshed: $newToken');
+        }
         LoggerUtil.info('FCM Token Refreshed: $newToken');
 
         final deviceType = Platform.isIOS ? 'ios' : 'android';
@@ -131,13 +139,17 @@ class FirebaseNotificationService {
 
     // Foreground messages
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-      print('Received foreground message: ${message.notification?.title}');
+      if (kDebugMode) {
+        print('Received foreground message: ${message.notification?.title}');
+      }
       _showLocalNotification(message);
     });
 
     // App opened from notification
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
-      print('App opened from notification: ${message.data}');
+      if (kDebugMode) {
+        print('App opened from notification: ${message.data}');
+      }
       _handleNotificationTap(message);
     });
 
@@ -146,7 +158,9 @@ class FirebaseNotificationService {
       RemoteMessage? message,
     ) {
       if (message != null) {
-        print('App opened from terminated state: ${message.data}');
+        if (kDebugMode) {
+          print('App opened from terminated state: ${message.data}');
+        }
         _handleNotificationTap(message);
       }
     });
@@ -270,7 +284,9 @@ class FirebaseNotificationService {
       final token = await messaging.getToken();
       
       if (token != null) {
-        print('Manual FCM Token Request: $token');
+        if (kDebugMode) {
+          print('Manual FCM Token Request: $token');
+        }
         LoggerUtil.info('Manual FCM Token Request: $token');
       }
       
@@ -288,17 +304,29 @@ class FirebaseNotificationService {
       final token = await tokenManager.getValidToken();
       final tokenInfo = await tokenManager.getTokenInfo();
       
-      print('=== AUTH TOKEN DEBUG ===');
-      print('Token exists: ${token != null}');
-      if (token != null) {
-        print('Token (first 50 chars): ${token.substring(0, token.length > 50 ? 50 : token.length)}...');
+      if (kDebugMode) {
+        print('=== AUTH TOKEN DEBUG ===');
       }
-      print('Token info: $tokenInfo');
-      print('========================');
+      if (kDebugMode) {
+        print('Token exists: ${token != null}');
+      }
+      if (token != null) {
+        if (kDebugMode) {
+          print('Token (first 50 chars): ${token.substring(0, token.length > 50 ? 50 : token.length)}...');
+        }
+      }
+      if (kDebugMode) {
+        print('Token info: $tokenInfo');
+      }
+      if (kDebugMode) {
+        print('========================');
+      }
       
       LoggerUtil.info('Auth token debug completed');
     } catch (e) {
-      print('Error debugging auth token: $e');
+      if (kDebugMode) {
+        print('Error debugging auth token: $e');
+      }
       LoggerUtil.error('Error debugging auth token: $e');
     }
   }

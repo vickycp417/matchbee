@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../shared/models/user_model.dart';
@@ -234,11 +235,19 @@ class _ModernProfileCardState extends State<ModernProfileCard>
                 onTapCancel: () => _animationController.reverse(),
                 onTap: () {
                   HapticFeedback.mediumImpact();
-                  print('=== PROFILE CARD TAPPED ===');
-                  print('User: ${widget.user.name}');
-                  print('onTap callback exists: ${widget.onTap != null}');
+                  if (kDebugMode) {
+                    print('=== PROFILE CARD TAPPED ===');
+                  }
+                  if (kDebugMode) {
+                    print('User: ${widget.user.name}');
+                  }
+                  if (kDebugMode) {
+                    print('onTap callback exists: ${widget.onTap != null}');
+                  }
                   widget.onTap?.call();
-                  print('=== END PROFILE CARD TAP ===');
+                  if (kDebugMode) {
+                    print('=== END PROFILE CARD TAP ===');
+                  }
                 },
                 onPanStart: _onPanStart,
                 onPanUpdate: _onPanUpdate,

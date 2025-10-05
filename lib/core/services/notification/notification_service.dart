@@ -6,6 +6,8 @@ import '../../../shared/models/notification/notification_settings.dart';
 import '../../../shared/models/notification/notification_stats.dart';
 import 'notification_api_service.dart';
 import 'firebase_notification_service.dart';
+import 'package:flutter/foundation.dart';
+
 
 class NotificationService {
   static final NotificationService _instance = NotificationService._internal();
@@ -24,7 +26,9 @@ class NotificationService {
     try {
       // Check if Firebase is available
       if (Firebase.apps.isEmpty) {
-        print('Firebase not initialized, skipping FCM token registration');
+        if (kDebugMode) {
+          print('Firebase not initialized, skipping FCM token registration');
+        }
         return false;
       }
 
@@ -38,7 +42,9 @@ class NotificationService {
       }
       return false;
     } catch (e) {
-      print('Error registering FCM token: $e');
+      if (kDebugMode) {
+        print('Error registering FCM token: $e');
+      }
       return false;
     }
   }
@@ -52,7 +58,9 @@ class NotificationService {
       }
       return null;
     } catch (e) {
-      print('Error getting notification settings: $e');
+      if (kDebugMode) {
+        print('Error getting notification settings: $e');
+      }
       return null;
     }
   }
@@ -65,7 +73,9 @@ class NotificationService {
       );
       return response['success'] == true;
     } catch (e) {
-      print('Error updating notification settings: $e');
+      if (kDebugMode) {
+        print('Error updating notification settings: $e');
+      }
       return false;
     }
   }
@@ -90,7 +100,9 @@ class NotificationService {
       }
       return [];
     } catch (e) {
-      print('Error getting notification history: $e');
+      if (kDebugMode) {
+        print('Error getting notification history: $e');
+      }
       return [];
     }
   }
@@ -103,7 +115,9 @@ class NotificationService {
       );
       return response['success'] == true;
     } catch (e) {
-      print('Error marking notification as opened: $e');
+      if (kDebugMode) {
+        print('Error marking notification as opened: $e');
+      }
       return false;
     }
   }
@@ -117,7 +131,9 @@ class NotificationService {
       }
       return null;
     } catch (e) {
-      print('Error getting notification stats: $e');
+      if (kDebugMode) {
+        print('Error getting notification stats: $e');
+      }
       return null;
     }
   }
@@ -164,7 +180,9 @@ class NotificationService {
     try {
       // Check if Firebase is available
       if (Firebase.apps.isEmpty) {
-        print('Firebase not initialized, cannot register FCM token');
+        if (kDebugMode) {
+          print('Firebase not initialized, cannot register FCM token');
+        }
         return false;
       }
 
@@ -177,12 +195,16 @@ class NotificationService {
       if (newToken != null) {
         final deviceType = Platform.isIOS ? 'ios' : 'android';
         final response = await _apiService.registerFCMToken(newToken, deviceType);
-        print('Force FCM token registration result: ${response['success']}');
+        if (kDebugMode) {
+          print('Force FCM token registration result: ${response['success']}');
+        }
         return response['success'] == true;
       }
       return false;
     } catch (e) {
-      print('Error force registering FCM token: $e');
+      if (kDebugMode) {
+        print('Error force registering FCM token: $e');
+      }
       return false;
     }
   }
