@@ -251,22 +251,29 @@ class _EmailInputScreenState extends State<EmailInputScreen> {
     return Scaffold(
       backgroundColor: themeManager.backgroundColor,
       body: SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
           child: Form(
             key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const SizedBox(height: 60),
-                Text(
-                  'Enter your\nemail address',
-                  style: TextStyle(
-                    fontSize: 32,
-                    fontWeight: FontWeight.bold,
-                    color: themeManager.textColor,
-                  ),
-                ),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                minHeight: MediaQuery.of(context).size.height - 
+                          MediaQuery.of(context).padding.top - 
+                          MediaQuery.of(context).padding.bottom - 48, // 24 padding * 2
+              ),
+              child: IntrinsicHeight(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const SizedBox(height: 40), // Reduced from 60
+                    Text(
+                      'Enter your\nemail address',
+                      style: TextStyle(
+                        fontSize: 32,
+                        fontWeight: FontWeight.bold,
+                        color: themeManager.textColor,
+                      ),
+                    ),
                 const SizedBox(height: 16),
                 Text(
                   _otpSent
@@ -416,8 +423,10 @@ class _EmailInputScreenState extends State<EmailInputScreen> {
                     ),
                   ),
                 ),
-                const SizedBox(height: 24),
-              ],
+                const SizedBox(height: 20), // Reduced from 24
+                  ],
+                ),
+              ),
             ),
           ),
         ),

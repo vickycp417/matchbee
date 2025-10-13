@@ -52,6 +52,11 @@ class UnifiedBottomNavigation extends StatelessWidget {
   Widget _buildMatchesNavItem(BuildContext context) {
     return Consumer<LikesNotificationService>(
       builder: (context, likesService, child) {
+        // Safety check for disposed service
+        if (likesService.isDisposed) {
+          return _buildMatchesNavItemFallback(context);
+        }
+        
         final isActive = currentIndex == 2;
         
         return GestureDetector(
@@ -152,6 +157,10 @@ class UnifiedBottomNavigation extends StatelessWidget {
         );
       },
     );
+  }
+
+  Widget _buildMatchesNavItemFallback(BuildContext context) {
+    return _buildNavItem(Icons.people_rounded, 'Matches', 2, context);
   }
 
   Widget _buildNavItem(

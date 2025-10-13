@@ -9,10 +9,10 @@ class FilterSelectionScreen extends StatefulWidget {
   final Function(String filteredPath) onFilterApplied;
 
   const FilterSelectionScreen({
-    Key? key,
+    super.key,
     required this.imagePath,
     required this.onFilterApplied,
-  }) : super(key: key);
+  });
 
   @override
   State<FilterSelectionScreen> createState() => _FilterSelectionScreenState();

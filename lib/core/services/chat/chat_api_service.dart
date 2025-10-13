@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'dart:io';
+import 'dart:developer' as developer;
 
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
@@ -28,11 +28,13 @@ class ChatApiService {
   Future<String> _getCurrentMode() async {
     try {
       final userModes = await _modeService.getUserModes();
-      // ModeService.getUserModes() already returns data['data'], so directly access currentActiveMode
-      return userModes?['currentActiveMode'] ?? 'swipeSizzle';
+      debugPrint('🔄 User modes from service: $userModes');
+      final mode = userModes?['currentActiveMode'] ?? 'swipeSizzle';
+      debugPrint('📋 Current active mode: $mode');
+      return mode;
     } catch (e) {
       debugPrint('Error getting current mode: $e');
-      return 'swipeSizzle'; // Default fallback
+      return 'swipeSizzle';
     }
   }
   
@@ -81,6 +83,327 @@ class ChatApiService {
     return jsonDecode(response.body);
   }
 
+  // ==================== NINJA CHAT REQUESTS ====================
+
+  /// Send first message (creates chat request)
+  Future<Map<String, dynamic>> sendFirstMessage(
+    String toUserId,
+    String message, {
+    String messageType = 'text',
+    String? mediaUrl,
+    int? imageWidth,
+    int? imageHeight,
+    double? voiceDuration,
+    String? voiceFormat,
+  }) async {
+    final endpoint = '/api/ninja/chat/first-message';
+    final headers = await _getAuthHeaders();
+    final payload = {
+      'toUserId': toUserId,
+      'firstMessage': message,
+      'messageType': messageType,
+      if (mediaUrl != null) 'mediaUrl': mediaUrl,
+      if (imageWidth != null) 'imageWidth': imageWidth,
+      if (imageHeight != null) 'imageHeight': imageHeight,
+      if (voiceDuration != null) 'voiceDuration': voiceDuration,
+      if (voiceFormat != null) 'voiceFormat': voiceFormat,
+    };
+
+    developer.log('[ChatApiService] Sending first message to user: $toUserId', name: 'ChatApiService');
+
+    try {
+      final response = await _apiService.post(endpoint, payload, headers: headers);
+      developer.log('[ChatApiService] Response status: ${response.statusCode}', name: 'ChatApiService');
+      
+      if (response.statusCode == 200) {
+        final responseData = jsonDecode(response.body);
+        developer.log('[ChatApiService] Success: First message sent', name: 'ChatApiService');
+        return responseData;
+      } else {
+        final errorData = jsonDecode(response.body);
+        return {
+          'error': true,
+          'statusCode': response.statusCode,
+          'message': errorData['message'] ?? 'Failed to send first message',
+          'data': errorData,
+        };
+      }
+    } catch (e) {
+      developer.log('[ChatApiService] Failed to send first message: $e', name: 'ChatApiService');
+      return {
+        'error': true,
+        'message': 'Network error occurred',
+        'exception': e.toString(),
+      };
+    }
+  }
+
+  /// Respond to chat request (accept/reject)
+  Future<Map<String, dynamic>> respondToChatRequest(
+    String requestId,
+    String response,
+  ) async {
+    final endpoint = '/api/ninja/chat/respond';
+    final headers = await _getAuthHeaders();
+    final payload = {
+      'requestId': requestId,
+      'decision': response,
+    };
+
+    developer.log('[ChatApiService] Responding to chat request: $requestId with $response', name: 'ChatApiService');
+
+    try {
+      final apiResponse = await _apiService.post(endpoint, payload, headers: headers);
+      developer.log('[ChatApiService] Response status: ${apiResponse.statusCode}', name: 'ChatApiService');
+      
+      if (apiResponse.statusCode == 200) {
+        final responseData = jsonDecode(apiResponse.body);
+        developer.log('[ChatApiService] Success: Chat request responded', name: 'ChatApiService');
+        return responseData;
+      } else {
+        final errorData = jsonDecode(apiResponse.body);
+        return {
+          'error': true,
+          'statusCode': apiResponse.statusCode,
+          'message': errorData['message'] ?? 'Failed to respond to chat request',
+          'data': errorData,
+        };
+      }
+    } catch (e) {
+      developer.log('[ChatApiService] Failed to respond to chat request: $e', name: 'ChatApiService');
+      return {
+        'error': true,
+        'message': 'Network error occurred',
+        'exception': e.toString(),
+      };
+    }
+  }
+
+  /// Get chat requests (sent or received)
+  Future<Map<String, dynamic>> getChatRequests({
+    String type = 'received',
+    int page = 1,
+    int limit = 20,
+  }) async {
+    final endpoint = '/api/ninja/chat/requests?type=$type&page=$page&limit=$limit';
+    final headers = await _getAuthHeaders();
+
+    developer.log('[ChatApiService] Getting $type chat requests (page: $page)', name: 'ChatApiService');
+
+    try {
+      final response = await _apiService.get(endpoint, headers: headers);
+      developer.log('[ChatApiService] Response status: ${response.statusCode}', name: 'ChatApiService');
+      
+      if (response.statusCode == 200) {
+        final responseData = jsonDecode(response.body);
+        developer.log('[ChatApiService] Success: Got ${responseData['requests']?.length ?? 0} chat requests', name: 'ChatApiService');
+        return responseData;
+      } else {
+        final errorData = jsonDecode(response.body);
+        return {
+          'error': true,
+          'statusCode': response.statusCode,
+          'message': errorData['message'] ?? 'Failed to get chat requests',
+          'data': errorData,
+        };
+      }
+    } catch (e) {
+      developer.log('[ChatApiService] Failed to get chat requests: $e', name: 'ChatApiService');
+      return {
+        'error': true,
+        'message': 'Network error occurred',
+        'exception': e.toString(),
+      };
+    }
+  }
+
+  /// Fetch ninja chat metadata and messages
+  Future<Map<String, dynamic>> getNinjaChat(String matchId, {int page = 1, int limit = 50}) async {
+    final endpoint = '/api/ninja/chat/$matchId?page=$page&limit=$limit';
+    final headers = await _getAuthHeaders();
+
+    developer.log('[ChatApiService] Fetching ninja chat for matchId: $matchId (page: $page, limit: $limit)', name: 'ChatApiService');
+
+    try {
+      final response = await _apiService.get(endpoint, headers: headers);
+      developer.log('[ChatApiService] Response status: ${response.statusCode}', name: 'ChatApiService');
+      
+      if (response.statusCode == 200) {
+        final responseData = jsonDecode(response.body);
+        developer.log('[ChatApiService] Success: Ninja chat fetched', name: 'ChatApiService');
+        return responseData;
+      } else {
+        developer.log('[ChatApiService] Error response: ${response.body}', name: 'ChatApiService');
+        final errorData = jsonDecode(response.body);
+        return {
+          'error': true,
+          'statusCode': response.statusCode,
+          'message': errorData['message'] ?? 'Failed to fetch ninja chat',
+          'data': errorData,
+        };
+      }
+    } catch (e) {
+      developer.log('[ChatApiService] Failed to parse getNinjaChat response: $e', name: 'ChatApiService');
+      return {
+        'error': true,
+        'message': 'Failed to parse response',
+        'exception': e.toString(),
+      };
+    }
+  }
+
+  // ==================== PROFILE REVEALS ====================
+
+  /// Request profile reveal
+  Future<Map<String, dynamic>> requestProfileReveal(String targetUserId) async {
+    final endpoint = '/api/ninja/reveal/request';
+    final headers = await _getAuthHeaders();
+    final payload = {
+      'targetUserId': targetUserId,
+    };
+
+    developer.log('[ChatApiService] Requesting profile reveal for user: $targetUserId', name: 'ChatApiService');
+
+    try {
+      final response = await _apiService.post(endpoint, payload, headers: headers);
+      developer.log('[ChatApiService] Response status: ${response.statusCode}', name: 'ChatApiService');
+      
+      if (response.statusCode == 200) {
+        final responseData = jsonDecode(response.body);
+        developer.log('[ChatApiService] Success: Profile reveal requested', name: 'ChatApiService');
+        return responseData;
+      } else {
+        final errorData = jsonDecode(response.body);
+        return {
+          'error': true,
+          'statusCode': response.statusCode,
+          'message': errorData['message'] ?? 'Failed to request profile reveal',
+          'data': errorData,
+        };
+      }
+    } catch (e) {
+      developer.log('[ChatApiService] Failed to request profile reveal: $e', name: 'ChatApiService');
+      return {
+        'error': true,
+        'message': 'Network error occurred',
+        'exception': e.toString(),
+      };
+    }
+  }
+
+  /// Respond to profile reveal request
+  Future<Map<String, dynamic>> respondToProfileReveal(
+    String revealId,
+    String response,
+  ) async {
+    final endpoint = '/api/ninja/reveal/respond';
+    final headers = await _getAuthHeaders();
+    final payload = {
+      'revealId': revealId,
+      'decision': response,
+    };
+
+    developer.log('[ChatApiService] Responding to profile reveal: $revealId with $response', name: 'ChatApiService');
+
+    try {
+      final apiResponse = await _apiService.post(endpoint, payload, headers: headers);
+      developer.log('[ChatApiService] Response status: ${apiResponse.statusCode}', name: 'ChatApiService');
+      
+      if (apiResponse.statusCode == 200) {
+        final responseData = jsonDecode(apiResponse.body);
+        developer.log('[ChatApiService] Success: Profile reveal responded', name: 'ChatApiService');
+        return responseData;
+      } else {
+        final errorData = jsonDecode(apiResponse.body);
+        return {
+          'error': true,
+          'statusCode': apiResponse.statusCode,
+          'message': errorData['message'] ?? 'Failed to respond to profile reveal',
+          'data': errorData,
+        };
+      }
+    } catch (e) {
+      developer.log('[ChatApiService] Failed to respond to profile reveal: $e', name: 'ChatApiService');
+      return {
+        'error': true,
+        'message': 'Network error occurred',
+        'exception': e.toString(),
+      };
+    }
+  }
+
+  /// Get profile reveal requests
+  Future<Map<String, dynamic>> getProfileRevealRequests({
+    String type = 'received',
+    int page = 1,
+    int limit = 20,
+  }) async {
+    final endpoint = '/api/ninja/reveal/requests?type=$type&page=$page&limit=$limit';
+    final headers = await _getAuthHeaders();
+
+    developer.log('[ChatApiService] Getting $type profile reveal requests (page: $page)', name: 'ChatApiService');
+
+    try {
+      final response = await _apiService.get(endpoint, headers: headers);
+      developer.log('[ChatApiService] Response status: ${response.statusCode}', name: 'ChatApiService');
+      
+      if (response.statusCode == 200) {
+        final responseData = jsonDecode(response.body);
+        developer.log('[ChatApiService] Success: Got ${responseData['requests']?.length ?? 0} reveal requests', name: 'ChatApiService');
+        return responseData;
+      } else {
+        final errorData = jsonDecode(response.body);
+        return {
+          'error': true,
+          'statusCode': response.statusCode,
+          'message': errorData['message'] ?? 'Failed to get reveal requests',
+          'data': errorData,
+        };
+      }
+    } catch (e) {
+      developer.log('[ChatApiService] Failed to get reveal requests: $e', name: 'ChatApiService');
+      return {
+        'error': true,
+        'message': 'Network error occurred',
+        'exception': e.toString(),
+      };
+    }
+  }
+
+  /// Check if can see full profile
+  Future<Map<String, dynamic>> canSeeFullProfile(String targetUserId) async {
+    final endpoint = '/api/ninja/profile/visibility/$targetUserId';
+    final headers = await _getAuthHeaders();
+
+    developer.log('[ChatApiService] Checking profile visibility for user: $targetUserId', name: 'ChatApiService');
+
+    try {
+      final response = await _apiService.get(endpoint, headers: headers);
+      developer.log('[ChatApiService] Response status: ${response.statusCode}', name: 'ChatApiService');
+      
+      if (response.statusCode == 200) {
+        final responseData = jsonDecode(response.body);
+        developer.log('[ChatApiService] Success: Profile visibility checked', name: 'ChatApiService');
+        return responseData;
+      } else {
+        final errorData = jsonDecode(response.body);
+        return {
+          'error': true,
+          'statusCode': response.statusCode,
+          'message': errorData['message'] ?? 'Failed to check profile visibility',
+          'data': errorData,
+        };
+      }
+    } catch (e) {
+      developer.log('[ChatApiService] Failed to check profile visibility: $e', name: 'ChatApiService');
+      return {
+        'error': true,
+        'message': 'Network error occurred',
+        'exception': e.toString(),
+      };
+    }
+  }
+
   /// Generate AI wingman suggestions
   Future<Map<String, dynamic>> getAISuggestions(
     String chatId,
@@ -110,24 +433,31 @@ class ChatApiService {
   Future<Map<String, dynamic>> getAllChats({String? mode}) async {
     try {
       final headers = await _getAuthHeaders();
-      
-      // Use provided mode or get current active mode - mode is now required
       final targetMode = mode ?? await _getCurrentMode();
+      debugPrint('📡 Getting chats for mode: $targetMode');
       
-      // Mode parameter is now required by the API
-      final endpoint = '/api/chats?mode=$targetMode';
+      String endpoint = '/api/chats?mode=$targetMode';
+      debugPrint('🌐 Chat API endpoint: $endpoint');
       
-      final response = await _apiService.get(
-        endpoint, 
-        headers: headers,
-      );
+      var response = await _apiService.get(endpoint, headers: headers);
+      debugPrint('📥 Chat API response status: ${response.statusCode}');
+      
+      if (response.statusCode != 200) {
+        debugPrint('⚠️ Mode-specific request failed, trying without mode parameter...');
+        endpoint = '/api/chats';
+        response = await _apiService.get(endpoint, headers: headers);
+      }
       
       if (response.statusCode >= 200 && response.statusCode < 300) {
-        return jsonDecode(response.body);
+        final decodedResponse = jsonDecode(response.body);
+        debugPrint('✅ Chat API success response: $decodedResponse');
+        return decodedResponse;
       } else {
+        debugPrint('❌ Chat API error ${response.statusCode}: ${response.body}');
         throw Exception('HTTP ${response.statusCode}: ${response.body}');
       }
     } catch (e) {
+      debugPrint('❌ Chat API exception: $e');
       return {
         'chats': [],
         'count': 0,
@@ -215,13 +545,20 @@ class ChatApiService {
 
   /// Get or create chat with a specific user
   Future<Map<String, dynamic>> getOrCreateChat(String userId) async {
+    final endpoint = '/api/chats/user/$userId';
     final headers = await _getAuthHeaders();
-    final response = await _apiService.post(
-      '/api/chats/user/$userId',
-      {},
-      headers: headers,
-    );
-    return jsonDecode(response.body);
+
+    developer.log('[ChatApiService] Creating or fetching chat for user: $userId', name: 'ChatApiService');
+
+    final response = await _apiService.post(endpoint, {}, headers: headers);
+
+    try {
+      developer.log('[ChatApiService] Response status: ${response.statusCode}', name: 'ChatApiService');
+      return jsonDecode(response.body);
+    } catch (e) {
+      developer.log('[ChatApiService] Failed to parse response: $e', name: 'ChatApiService');
+      return {'error': 'Failed to parse response', 'raw': response.body};
+    }
   }
 
   // ==================== MEDIA MESSAGING ====================
@@ -234,13 +571,7 @@ class ChatApiService {
   }) async {
     try {
       if (kDebugMode) {
-        print('[API] 📸 Sending image message to chat: $chatId');
-      }
-      if (kDebugMode) {
-        print('[API] 📁 Image path: $imagePath');
-      }
-      if (kDebugMode) {
-        print('[API] 💬 Caption: "$caption"');
+        debugPrint('[API] 📸 Sending image message to chat: $chatId');
       }
       
       final token = await TokenManager().getValidToken();
@@ -249,19 +580,10 @@ class ChatApiService {
       }
 
       final uri = Uri.parse('${_apiService.baseUrl}/api/chats/$chatId/image');
-      if (kDebugMode) {
-        print('[API] 🌐 Request URL: $uri');
-      }
-      
       final request = http.MultipartRequest('POST', uri);
       
-      // Add headers
       request.headers['Authorization'] = 'Bearer $token';
-      if (kDebugMode) {
-        print('[API] 🔑 Added authorization header');
-      }
       
-      // Add image file with explicit MIME type
       String extension = imagePath.split('.').last.toLowerCase();
       MediaType contentType;
       switch (extension) {
@@ -273,7 +595,7 @@ class ChatApiService {
           contentType = MediaType('image', 'png');
           break;
         default:
-          contentType = MediaType('image', 'jpeg'); // Default to JPEG
+          contentType = MediaType('image', 'jpeg');
       }
       
       final file = await http.MultipartFile.fromPath(
@@ -282,46 +604,29 @@ class ChatApiService {
         contentType: contentType,
       );
       request.files.add(file);
-      if (kDebugMode) {
-        print('[API] 📎 Added image file: ${file.filename}, size: ${file.length} bytes, MIME: ${file.contentType}');
-      }
       
-      // Add caption if provided
       if (caption != null && caption.isNotEmpty) {
         request.fields['caption'] = caption;
-        if (kDebugMode) {
-          print('[API] 📝 Added caption field');
-        }
       }
       
-      if (kDebugMode) {
-        print('[API] 🚀 Sending request...');
-      }
       final streamedResponse = await request.send();
       final response = await http.Response.fromStream(streamedResponse);
-      
-      if (kDebugMode) {
-        print('[API] 📥 Response status: ${response.statusCode}');
-      }
-      if (kDebugMode) {
-        print('[API] 📄 Response body: ${response.body}');
-      }
       
       if (response.statusCode >= 200 && response.statusCode < 300) {
         final result = jsonDecode(response.body);
         if (kDebugMode) {
-          print('[API] ✅ Image upload successful: $result');
+          debugPrint('[API] ✅ Image upload successful: $result');
         }
         return result;
       } else {
         if (kDebugMode) {
-          print('[API] ❌ Image upload failed: ${response.statusCode}');
+          debugPrint('[API] ❌ Image upload failed: ${response.statusCode}');
         }
         throw Exception('HTTP ${response.statusCode}: ${response.body}');
       }
     } catch (e) {
       if (kDebugMode) {
-        print('[API] 💥 Exception in sendImageMessage: $e');
+        debugPrint('[API] 💥 Exception in sendImageMessage: $e');
       }
       throw Exception('Failed to send image: $e');
     }
@@ -334,10 +639,7 @@ class ChatApiService {
   ) async {
     try {
       if (kDebugMode) {
-        print('[API] 🎤 Sending voice message to chat: $chatId');
-      }
-      if (kDebugMode) {
-        print('[API] 📁 Voice path: $voicePath');
+        debugPrint('[API] 🎤 Sending voice message to chat: $chatId');
       }
       
       final token = await TokenManager().getValidToken();
@@ -346,73 +648,35 @@ class ChatApiService {
       }
 
       final uri = Uri.parse('${_apiService.baseUrl}/api/chats/$chatId/voice');
-      if (kDebugMode) {
-        print('[API] 🌐 Request URL: $uri');
-      }
-      
       final request = http.MultipartRequest('POST', uri);
       
-      // Add headers
       request.headers['Authorization'] = 'Bearer $token';
-      if (kDebugMode) {
-        print('[API] 🔑 Added authorization header');
-      }
       
-      // Add voice file with explicit MIME type
       final file = await http.MultipartFile.fromPath(
         'voice', 
         voicePath,
-        contentType: MediaType('audio', 'aac'), // Explicitly set MIME type
+        contentType: MediaType('audio', 'aac'),
       );
       request.files.add(file);
       
-      // Log detailed file information
-      final fileSize = await File(voicePath).length();
-      final fileExtension = voicePath.split('.').last;
-      if (kDebugMode) {
-        print('[API] 📎 Added voice file: ${file.filename}');
-      }
-      if (kDebugMode) {
-        print('[API] 📏 File size: $fileSize bytes');
-      }
-      if (kDebugMode) {
-        print('[API] 📋 File extension: .$fileExtension');
-      }
-      if (kDebugMode) {
-        print('[API] 🎵 MIME type: ${file.contentType}');
-      }
-      if (kDebugMode) {
-        print('[API] 📁 Full path: $voicePath');
-      }
-      
-      if (kDebugMode) {
-        print('[API] 🚀 Sending request...');
-      }
       final streamedResponse = await request.send();
       final response = await http.Response.fromStream(streamedResponse);
-      
-      if (kDebugMode) {
-        print('[API] 📥 Response status: ${response.statusCode}');
-      }
-      if (kDebugMode) {
-        print('[API] 📄 Response body: ${response.body}');
-      }
       
       if (response.statusCode >= 200 && response.statusCode < 300) {
         final result = jsonDecode(response.body);
         if (kDebugMode) {
-          print('[API] ✅ Voice upload successful: $result');
+          debugPrint('[API] ✅ Voice upload successful: $result');
         }
         return result;
       } else {
         if (kDebugMode) {
-          print('[API] ❌ Voice upload failed: ${response.statusCode}');
+          debugPrint('[API] ❌ Voice upload failed: ${response.statusCode}');
         }
         throw Exception('HTTP ${response.statusCode}: ${response.body}');
       }
     } catch (e) {
       if (kDebugMode) {
-        print('[API] 💥 Exception in sendVoiceMessage: $e');
+        debugPrint('[API] 💥 Exception in sendVoiceMessage: $e');
       }
       throw Exception('Failed to send voice message: $e');
     }

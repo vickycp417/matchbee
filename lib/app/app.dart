@@ -8,12 +8,22 @@ import 'routes/app_routes.dart';
 class MatchGPTApp extends StatelessWidget {
   const MatchGPTApp({super.key});
 
+  // Global static instance that persists across hot reloads
+  static LikesNotificationService? _globalLikesService;
+  
+  static LikesNotificationService get likesService {
+    if (_globalLikesService == null || _globalLikesService!.isDisposed) {
+      _globalLikesService = LikesNotificationService();
+    }
+    return _globalLikesService!;
+  }
+
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => ThemeManager()),
-        ChangeNotifierProvider(create: (_) => LikesNotificationService()),
+        ChangeNotifierProvider.value(value: likesService),
       ],
       child: Consumer<ThemeManager>(
         builder: (context, themeManager, _) {

@@ -216,3 +216,4 @@ out/
 .project
 .settings/
 .classpath
+*.md

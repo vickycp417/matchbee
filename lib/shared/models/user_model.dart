@@ -25,6 +25,8 @@ class UserModel {
   final String? religion;
   final bool faceMatching;
   final String profileStatus;
+  final Map<String, dynamic>? modeProfile;
+  final double? distance;
 
   UserModel({
     required this.id,
@@ -53,6 +55,8 @@ class UserModel {
     this.religion,
     this.faceMatching = false,
     this.profileStatus = 'pending',
+    this.modeProfile,
+    this.distance,
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
@@ -83,6 +87,8 @@ class UserModel {
       religion: json['religion'],
       faceMatching: json['faceMatching'] ?? false,
       profileStatus: json['profileStatus'] ?? 'pending',
+      modeProfile: json['modeProfile'],
+      distance: json['distance']?.toDouble(),
     );
   }
 
@@ -114,6 +120,8 @@ class UserModel {
       'religion': religion,
       'faceMatching': faceMatching,
       'profileStatus': profileStatus,
+      'modeProfile': modeProfile,
+      'distance': distance,
     };
   }
 
@@ -144,6 +152,8 @@ class UserModel {
     String? religion,
     bool? faceMatching,
     String? profileStatus,
+    Map<String, dynamic>? modeProfile,
+    double? distance,
   }) {
     return UserModel(
       id: id ?? this.id,
@@ -172,6 +182,8 @@ class UserModel {
       religion: religion ?? this.religion,
       faceMatching: faceMatching ?? this.faceMatching,
       profileStatus: profileStatus ?? this.profileStatus,
+      modeProfile: modeProfile ?? this.modeProfile,
+      distance: distance ?? this.distance,
     );
   }
 

@@ -9,7 +9,6 @@ import '../token_manager.dart';
 import '../../utils/logger_util.dart';
 import 'package:flutter/foundation.dart';
 
-
 // Background message handler
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   if (kDebugMode) {
@@ -223,6 +222,11 @@ class FirebaseNotificationService {
       case 'new_message':
         _navigateToChat(data);
         break;
+      case 'ninja_secret_message':
+      case 'ninja_chat_request':
+      case 'ninja_profile_reveal':
+        _navigateToNinjaChat(data);
+        break;
       case 'someone_liked_you':
       case 'super_like_received':
         _navigateToLikes(data);
@@ -247,6 +251,16 @@ class FirebaseNotificationService {
     final chatId = data['chatId'];
     if (context != null && chatId != null) {
       Navigator.of(context).pushNamed('/chat', arguments: {'chatId': chatId});
+    }
+  }
+
+  static void _navigateToNinjaChat(Map<String, dynamic> data) {
+    final context = navigatorKey.currentContext;
+
+    if (context != null) {
+      // For ninja notifications, navigate to chat list where user can see their ninja chats
+      // The unified system will handle showing the appropriate chat
+      Navigator.of(context).pushNamed('/chats');
     }
   }
 
@@ -282,14 +296,14 @@ class FirebaseNotificationService {
 
       final messaging = FirebaseMessaging.instance;
       final token = await messaging.getToken();
-      
+
       if (token != null) {
         if (kDebugMode) {
           print('Manual FCM Token Request: $token');
         }
         LoggerUtil.info('Manual FCM Token Request: $token');
       }
-      
+
       return token;
     } catch (e) {
       LoggerUtil.error('Error getting FCM token manually: $e');
@@ -303,7 +317,7 @@ class FirebaseNotificationService {
       final tokenManager = TokenManager();
       final token = await tokenManager.getValidToken();
       final tokenInfo = await tokenManager.getTokenInfo();
-      
+
       if (kDebugMode) {
         print('=== AUTH TOKEN DEBUG ===');
       }
@@ -312,7 +326,9 @@ class FirebaseNotificationService {
       }
       if (token != null) {
         if (kDebugMode) {
-          print('Token (first 50 chars): ${token.substring(0, token.length > 50 ? 50 : token.length)}...');
+          print(
+            'Token (first 50 chars): ${token.substring(0, token.length > 50 ? 50 : token.length)}...',
+          );
         }
       }
       if (kDebugMode) {
@@ -321,7 +337,7 @@ class FirebaseNotificationService {
       if (kDebugMode) {
         print('========================');
       }
-      
+
       LoggerUtil.info('Auth token debug completed');
     } catch (e) {
       if (kDebugMode) {

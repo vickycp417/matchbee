@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'package:matchgpt/core/core.dart';
-import 'package:matchgpt/core/services/mode_service.dart';
 import 'package:matchgpt/shared/models/unified_match_models.dart';
 import 'package:flutter/foundation.dart';
 

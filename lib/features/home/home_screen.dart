@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import '../../shared/models/user_model.dart';
 import '../../core/services/location_service.dart';
 import '../../core/services/token_manager.dart';
@@ -35,10 +36,16 @@ class _HomeScreenState extends State<HomeScreen>
   bool _isLoading = true;
   String? _errorMessage;
   bool _isSwipeInProgress = false;
+  bool _disposed = false; // Track if widget has been disposed
 
   @override
   void initState() {
     super.initState();
+    
+    // Disable debug painting to prevent render tree output
+    debugPaintSizeEnabled = false;
+    debugRepaintRainbowEnabled = false;
+    
     LocationService().updateLocationSilently();
     _loadMatches();
   }
@@ -81,22 +88,28 @@ class _HomeScreenState extends State<HomeScreen>
               .toList() ??
           [];
 
-      setState(() {
-        _matches = users;
-        _currentMatch = 0;
-        _isLoading = false;
-      });
-
-      if (_matches.isEmpty) {
+      // Only call setState if the widget is still mounted and not disposed
+      if (mounted && !_disposed) {
         setState(() {
-          _errorMessage = 'No matches found. Try adjusting your filters!';
+          _matches = users;
+          _currentMatch = 0;
+          _isLoading = false;
         });
+
+        if (_matches.isEmpty) {
+          setState(() {
+            _errorMessage = 'No matches found. Try adjusting your filters!';
+          });
+        }
       }
     } catch (e) {
-      setState(() {
-        _errorMessage = 'Failed to load matches: ${e.toString()}';
-        _isLoading = false;
-      });
+      // Only call setState if the widget is still mounted and not disposed
+      if (mounted && !_disposed) {
+        setState(() {
+          _errorMessage = 'Failed to load matches: ${e.toString()}';
+          _isLoading = false;
+        });
+      }
     }
   }
 
@@ -107,20 +120,24 @@ class _HomeScreenState extends State<HomeScreen>
       return;
     }
 
-    setState(() {
-      _isSwipeInProgress = true;
-    });
+    if (mounted && !_disposed) {
+      setState(() {
+        _isSwipeInProgress = true;
+      });
+    }
 
     await _recordSwipe(isLike);
 
-    setState(() {
-      _currentMatch++;
-      _isSwipeInProgress = false;
+    if (mounted && !_disposed) {
+      setState(() {
+        _currentMatch++;
+        _isSwipeInProgress = false;
 
-      if (_currentMatch >= _matches.length - 3) {
-        _loadMoreMatches();
-      }
-    });
+        if (_currentMatch >= _matches.length - 3) {
+          _loadMoreMatches();
+        }
+      });
+    }
   }
 
   Future<void> _loadMoreMatches() async {
@@ -145,9 +162,11 @@ class _HomeScreenState extends State<HomeScreen>
               .toList() ??
           [];
 
-      setState(() {
-        _matches.addAll(newUsers);
-      });
+      if (mounted && !_disposed) {
+        setState(() {
+          _matches.addAll(newUsers);
+        });
+      }
     } catch (e) {
       debugPrint('Failed to load more matches: $e');
     }
@@ -170,7 +189,6 @@ class _HomeScreenState extends State<HomeScreen>
       debugPrint('Failed to record swipe: $e');
     }
   }
-
   void _showMatchDialog(UserModel matchedUser) {
     showDialog(
       context: context,
@@ -264,12 +282,14 @@ class _HomeScreenState extends State<HomeScreen>
         'super_like',
       );
 
-      setState(() {
-        _currentMatch++;
-        if (_currentMatch >= _matches.length - 3) {
-          _loadMoreMatches();
-        }
-      });
+      if (mounted && !_disposed) {
+        setState(() {
+          _currentMatch++;
+          if (_currentMatch >= _matches.length - 3) {
+            _loadMoreMatches();
+          }
+        });
+      }
 
       if (response['isMatch'] == true) {
         _showMatchDialog(currentUser);
@@ -753,31 +773,47 @@ class _HomeScreenState extends State<HomeScreen>
         ),
       ),
       drawer: HomeDrawer(onLogout: _handleLogout, onLoadMatches: _loadMatches),
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFF111418),
-              Color(0xFF1a1a2e),
-              Color(0xFF111418),
-            ],
-            stops: [0.0, 0.5, 1.0],
+      body: SafeArea(
+        child: Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Color(0xFF111418),
+                Color(0xFF1a1a2e),
+                Color(0xFF111418),
+              ],
+              stops: [0.0, 0.5, 1.0],
+            ),
           ),
-        ),
-        child: HomeBody(
-          matches: _matches,
-          currentMatch: _currentMatch,
-          isLoading: _isLoading,
-          errorMessage: _errorMessage,
-          onLoadMatches: _loadMatches,
-          onShowProfilePreview: _showProfilePreview,
-          onHandleSwipe: _handleSwipe,
-          onHandleSuperLike: _handleSuperLike,
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              return SizedBox(
+                width: constraints.maxWidth,
+                height: constraints.maxHeight,
+                child: HomeBody(
+                  matches: _matches,
+                  currentMatch: _currentMatch,
+                  isLoading: _isLoading,
+                  errorMessage: _errorMessage,
+                  onLoadMatches: _loadMatches,
+                  onShowProfilePreview: _showProfilePreview,
+                  onHandleSwipe: _handleSwipe,
+                  onHandleSuperLike: _handleSuperLike,
+                ),
+              );
+            },
+          ),
         ),
       ),
       bottomNavigationBar: widget.showBottomNav ? const UnifiedBottomNavigation(currentIndex: 0) : null,
     );
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
   }
 }

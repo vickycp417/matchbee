@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../shared/models/user_model.dart';
+import '../../../core/utils/blur_utils.dart';
 
 class ModernProfileCard extends StatefulWidget {
   final UserModel user;
@@ -47,6 +48,67 @@ class _ModernProfileCardState extends State<ModernProfileCard>
   Offset _swipeOffset = Offset.zero;
   bool _isSwipeActive = false;
   String _swipeDirection = '';
+  
+  // Ninja mode detection
+  bool get _isNinjaMode => widget.user.modeProfile != null;
+  Map<String, dynamic>? get _ninjaProfile => widget.user.modeProfile;
+  
+  // Check if this is a matched user where reveal is allowed
+  bool get _canRevealProfile => _isNinjaMode && 
+      (_ninjaProfile?['revealAfterMatch'] == true) && 
+      _isMatchedAndRevealed; // This would come from match status
+  
+  // For now, assume not matched/revealed (this should be passed from parent or fetched)
+  bool get _isMatchedAndRevealed => false;
+  
+  // Get display name (anonymized for ninja mode)
+  String get _displayName {
+    if (_isNinjaMode && !_canRevealProfile) {
+      return _ninjaProfile?['anonymousName'] ?? 'Anonymous';
+    }
+    return widget.user.name;
+  }
+  
+  // Get display age (ninja age range for ninja mode)
+  String get _displayAge {
+    if (_isNinjaMode && !_canRevealProfile) {
+      final ageRange = _ninjaProfile?['ageRange'] ?? '25-30';
+      return ageRange;
+    }
+    return '${widget.user.age}';
+  }
+  
+  // Get display bio (ninja intro for ninja mode)
+  String? get _displayBio {
+    if (_isNinjaMode && !_canRevealProfile) {
+      return _ninjaProfile?['shortIntro'] ?? 'Mysterious soul...';
+    }
+    return widget.user.bio;
+  }
+  
+  // Get display job (hidden for ninja mode)
+  String? get _displayJob {
+    if (_isNinjaMode && !_canRevealProfile) {
+      return '🤫 Secret';
+    }
+    return widget.user.job;
+  }
+  
+  // Get display education (hidden for ninja mode)
+  String? get _displayEducation {
+    if (_isNinjaMode && !_canRevealProfile) {
+      return '🎓 School of Mystery';
+    }
+    return widget.user.education;
+  }
+  
+  // Get display interests (ninja interests for ninja mode)
+  List<String> get _displayInterests {
+    if (_isNinjaMode && !_canRevealProfile) {
+      return ['Mystery', 'Adventure', 'Secrets'];
+    }
+    return widget.user.interests;
+  }
 
   @override
   void initState() {
@@ -374,21 +436,80 @@ class _ModernProfileCardState extends State<ModernProfileCard>
                       fit: BoxFit.cover,
                     ),
                   ),
-                  // Add trendy overlay effects
-                  child: Container(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          Colors.transparent,
-                          Colors.cyan.withOpacity(0.05),
-                          Colors.purple.withOpacity(0.1),
-                          Colors.transparent,
-                        ],
-                        stops: const [0.0, 0.3, 0.7, 1.0],
+                  child: Stack(
+                    children: [
+                      // Apply blur effect for ninja mode
+                      if (_isNinjaMode && !_canRevealProfile)
+                        Positioned.fill(
+                          child: BlurUtils.createNinjaBlur(
+                            child: Container(),
+                          ),
+                        ),
+                      
+                      // Trendy overlay effects
+                      Container(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [
+                              Colors.transparent,
+                              Colors.cyan.withOpacity(0.05),
+                              Colors.purple.withOpacity(0.1),
+                              Colors.transparent,
+                            ],
+                            stops: const [0.0, 0.3, 0.7, 1.0],
+                          ),
+                        ),
                       ),
-                    ),
+                      
+                      // Ninja mode indicator
+                      if (_isNinjaMode && !_canRevealProfile)
+                        Positioned(
+                          top: 16,
+                          left: 16,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                colors: [
+                                  const Color(0xFF6a4c93).withOpacity(0.9),
+                                  const Color(0xFF9b59b6).withOpacity(0.8),
+                                ],
+                              ),
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(
+                                color: Colors.white.withOpacity(0.3),
+                              ),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: const Color(0xFF6a4c93).withOpacity(0.5),
+                                  blurRadius: 8,
+                                  spreadRadius: 1,
+                                ),
+                              ],
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Text('🥷', style: TextStyle(fontSize: 10)),
+                                const SizedBox(width: 3),
+                                const Text(
+                                  'Ninja',
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                    ],
                   ),
                 );
               },
@@ -548,7 +669,7 @@ class _ModernProfileCardState extends State<ModernProfileCard>
               children: [
                 Expanded(
                   child: Text(
-                    '${widget.user.name}, ${widget.user.age}',
+                    '$_displayName, $_displayAge',
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 28,
@@ -601,7 +722,7 @@ class _ModernProfileCardState extends State<ModernProfileCard>
             const SizedBox(height: 12),
             
             // Job and Education with gradient text
-            if (widget.user.job != null || widget.user.education != null)
+            if (_displayJob != null || _displayEducation != null)
               ShaderMask(
                 shaderCallback: (bounds) => LinearGradient(
                   colors: [
@@ -610,7 +731,7 @@ class _ModernProfileCardState extends State<ModernProfileCard>
                   ],
                 ).createShader(bounds),
                 child: Text(
-                  [widget.user.job, widget.user.education]
+                  [_displayJob, _displayEducation]
                       .where((item) => item != null)
                       .join(' • '),
                   style: const TextStyle(
@@ -624,9 +745,9 @@ class _ModernProfileCardState extends State<ModernProfileCard>
             const SizedBox(height: 12),
             
             // Bio with soft glow
-            if (widget.user.bio?.isNotEmpty == true)
+            if (_displayBio?.isNotEmpty == true)
               Text(
-                widget.user.bio!,
+                _displayBio!,
                 style: TextStyle(
                   color: Colors.white.withOpacity(0.9),
                   fontSize: 15,
@@ -646,11 +767,11 @@ class _ModernProfileCardState extends State<ModernProfileCard>
             const SizedBox(height: 16),
             
             // Interests with neon styling
-            if (widget.user.interests.isNotEmpty)
+            if (_displayInterests.isNotEmpty)
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
-                children: widget.user.interests.take(3).map((interest) {
+                children: _displayInterests.take(3).map((interest) {
                   return Container(
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                     decoration: BoxDecoration(

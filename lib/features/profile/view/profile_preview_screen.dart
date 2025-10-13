@@ -35,15 +35,15 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
   
   // Photo management
   int _currentPhotoIndex = 0;
-  PageController _photoPageController = PageController();
+  final PageController _photoPageController = PageController();
   
   // Interactive states
-  bool _showBioExpanded = false;
-  bool _isLiking = false;
-  bool _isPassing = false;
+  final bool _showBioExpanded = false;
+  final bool _isLiking = false;
+  final bool _isPassing = false;
   
   // Scroll controller for parallax effect
-  ScrollController _scrollController = ScrollController();
+  final ScrollController _scrollController = ScrollController();
   double _scrollOffset = 0.0;
   
   @override
@@ -285,7 +285,7 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
 
     return FadeTransition(
       opacity: _photoAnimation,
-      child: Container(
+      child: SizedBox(
         height: 600,
         child: Stack(
           children: [

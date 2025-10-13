@@ -13,6 +13,16 @@ class ChatModel {
   final int unreadCount;
   final DateTime updatedAt;
   final UserModel? participant; // The other user in the chat
+  final String mode; // Chat mode: 'swipeSizzle', 'ninja', 'backdoor', 'roam'
+  
+  // Ninja mode properties
+  final bool chatAccepted; // For ninja mode - whether chat has been accepted
+  final DateTime? chatAcceptedAt; // When the chat was accepted
+  
+  // Legacy secret chat properties (for backward compatibility)
+  final bool isSecretChat;
+  final String? secretChatType;
+  final Map<String, dynamic>? anonymousParticipant;
 
   ChatModel({
     required this.id,
@@ -24,6 +34,12 @@ class ChatModel {
     this.unreadCount = 0,
     required this.updatedAt,
     this.participant,
+    this.mode = 'swipeSizzle',
+    this.chatAccepted = true, // Default to true for non-ninja chats
+    this.chatAcceptedAt,
+    this.isSecretChat = false,
+    this.secretChatType,
+    this.anonymousParticipant,
   });
 
   factory ChatModel.fromJson(Map<String, dynamic> json) {
@@ -70,6 +86,14 @@ class ChatModel {
       participant: json['participant'] != null 
           ? UserModel.fromJson(json['participant']) 
           : otherParticipant,
+      mode: json['mode']?.toString() ?? 'swipeSizzle',
+      chatAccepted: json['chatAccepted'] ?? true,
+      chatAcceptedAt: json['chatAcceptedAt'] != null 
+          ? _parseDateTime(json['chatAcceptedAt']) 
+          : null,
+      isSecretChat: json['type'] == 'profile_secret' || json['isSecretChat'] == true,
+      secretChatType: json['type']?.toString(),
+      anonymousParticipant: json['participant'] as Map<String, dynamic>?,
     );
   }
   
@@ -119,6 +143,12 @@ class ChatModel {
       'unreadCount': unreadCount,
       'updatedAt': updatedAt.toIso8601String(),
       'participant': participant?.toJson(),
+      'mode': mode,
+      'chatAccepted': chatAccepted,
+      'chatAcceptedAt': chatAcceptedAt?.toIso8601String(),
+      'isSecretChat': isSecretChat,
+      'secretChatType': secretChatType,
+      'anonymousParticipant': anonymousParticipant,
     };
   }
 }

@@ -173,7 +173,11 @@ class ApiService {
     final url = Uri.parse('$baseUrl$endpoint');
     developer.log('GET $url', name: 'ApiService');
     if (headers != null) {
-      developer.log('Headers: $headers', name: 'ApiService');
+      final safeHeaders = Map<String, String>.from(headers);
+      if (ApiConfig.enableVerboseLogging && safeHeaders.containsKey('Authorization')) {
+        safeHeaders['Authorization'] = 'REDACTED';
+      }
+      developer.log('Headers: $safeHeaders', name: 'ApiService');
     }
 
     try {
@@ -210,8 +214,16 @@ class ApiService {
     final requestHeaders = {'Content-Type': 'application/json', ...?headers};
 
     developer.log('POST $url', name: 'ApiService');
-    developer.log('Headers: $requestHeaders', name: 'ApiService');
-    developer.log('Body: ${jsonEncode(body)}', name: 'ApiService');
+    final safeHeaders = Map<String, String>.from(requestHeaders);
+    if (ApiConfig.enableVerboseLogging && safeHeaders.containsKey('Authorization')) {
+      safeHeaders['Authorization'] = 'REDACTED';
+    }
+    developer.log('Headers: $safeHeaders', name: 'ApiService');
+    if (ApiConfig.enableVerboseLogging) {
+      developer.log('Body: ${jsonEncode(body)}', name: 'ApiService');
+    } else {
+      developer.log('Body: <omitted due to logging settings>', name: 'ApiService');
+    }
 
     try {
       // Check if this request has an Authorization header
@@ -255,8 +267,16 @@ class ApiService {
     final requestHeaders = {'Content-Type': 'application/json', ...?headers};
 
     developer.log('PUT $url', name: 'ApiService');
-    developer.log('Headers: $requestHeaders', name: 'ApiService');
-    developer.log('Body: ${jsonEncode(body)}', name: 'ApiService');
+    final safePutHeaders = Map<String, String>.from(requestHeaders);
+    if (ApiConfig.enableVerboseLogging && safePutHeaders.containsKey('Authorization')) {
+      safePutHeaders['Authorization'] = 'REDACTED';
+    }
+    developer.log('Headers: $safePutHeaders', name: 'ApiService');
+    if (ApiConfig.enableVerboseLogging) {
+      developer.log('Body: ${jsonEncode(body)}', name: 'ApiService');
+    } else {
+      developer.log('Body: <omitted due to logging settings>', name: 'ApiService');
+    }
 
     try {
       // Check if this request has an Authorization header
@@ -300,8 +320,16 @@ class ApiService {
     final requestHeaders = {'Content-Type': 'application/json', ...?headers};
 
     developer.log('PATCH $url', name: 'ApiService');
-    developer.log('Headers: $requestHeaders', name: 'ApiService');
-    developer.log('Body: ${jsonEncode(body)}', name: 'ApiService');
+    final safePatchHeaders = Map<String, String>.from(requestHeaders);
+    if (ApiConfig.enableVerboseLogging && safePatchHeaders.containsKey('Authorization')) {
+      safePatchHeaders['Authorization'] = 'REDACTED';
+    }
+    developer.log('Headers: $safePatchHeaders', name: 'ApiService');
+    if (ApiConfig.enableVerboseLogging) {
+      developer.log('Body: ${jsonEncode(body)}', name: 'ApiService');
+    } else {
+      developer.log('Body: <omitted due to logging settings>', name: 'ApiService');
+    }
 
     try {
       // Check if this request has an Authorization header
@@ -369,10 +397,14 @@ class ApiService {
   }) async {
     final url = Uri.parse('$baseUrl$endpoint');
     developer.log('MULTIPART POST $url', name: 'ApiService');
-    developer.log('Fields: $fields', name: 'ApiService');
-    developer.log('Files: $filePaths', name: 'ApiService');
-    if (selfiePath != null) {
-      developer.log('Selfie: $selfiePath', name: 'ApiService');
+    if (ApiConfig.enableVerboseLogging) {
+      developer.log('Fields: $fields', name: 'ApiService');
+      developer.log('Files: $filePaths', name: 'ApiService');
+      if (selfiePath != null) {
+        developer.log('Selfie: $selfiePath', name: 'ApiService');
+      }
+    } else {
+      developer.log('Multipart payload omitted due to logging settings', name: 'ApiService');
     }
 
     try {

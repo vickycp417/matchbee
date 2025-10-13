@@ -24,7 +24,7 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
   final TextEditingController _locationController = TextEditingController();
   final ImagePicker _imagePicker = ImagePicker();
   
-  List<File> _selectedMedia = [];
+  final List<File> _selectedMedia = [];
   String _selectedDateType = 'dinner';
   int _experienceRating = 5;
   String _selectedPartnerId = '';

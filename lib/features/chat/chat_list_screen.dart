@@ -1,10 +1,13 @@
 import 'package:matchgpt/core/core.dart';
 import 'package:matchgpt/core/services/chat/chat_api_service.dart';
 import 'package:matchgpt/shared/models/chat_model.dart';
+import 'package:matchgpt/shared/widgets/common/safe_network_image.dart';
 import 'package:flutter/material.dart';
 import '../../shared/widgets/navigation/unified_bottom_navigation.dart';
 
 import 'chat_screen.dart';
+import 'chat_debug_screen.dart';
+import '../ninja/ninja_requests_screen.dart';
 
 class ChatListScreen extends StatefulWidget {
   final bool showBottomNav;
@@ -21,11 +24,61 @@ class _ChatListScreenState extends State<ChatListScreen> {
   String? _errorMessage;
   final ChatApiService _chatService = ChatApiService();
   bool _disposed = false;
+  String _currentMode = 'swipeSizzle'; // Track current mode
 
   @override
   void initState() {
     super.initState();
-    _loadChats();
+    _checkAuthAndLoadChats();
+  }
+
+  Future<void> _checkAuthAndLoadChats() async {
+    try {
+      final token = await TokenManager().getValidToken();
+      print('🔑 Current token: ${token != null ? '${token.substring(0, 20)}...' : 'null'}');
+      if (token == null) {
+        print('❌ No valid token found');
+        setState(() {
+          _errorMessage = 'Not authenticated - please login';
+          _isLoading = false;
+        });
+        return;
+      }
+      
+      // Test basic API connectivity first
+      await _testApiConnectivity();
+      
+      await _loadChats();
+    } catch (e) {
+      print('❌ Auth check failed: $e');
+      setState(() {
+        _errorMessage = 'Authentication error: ${e.toString()}';
+        _isLoading = false;
+      });
+    }
+  }
+  
+  Future<void> _testApiConnectivity() async {
+    try {
+      print('🌐 Testing API connectivity...');
+      final headers = await _chatService.getAuthHeaders();
+      final response = await ApiService().get(
+        '/api/users/me', // Simple user info endpoint
+        headers: headers,
+      );
+      print('✅ API connectivity test: ${response.statusCode}');
+    } catch (e) {
+      print('❌ API connectivity test failed: $e');
+    }
+  }
+
+  void _loadTestChats() {
+    // Load some test chat data to verify the UI works
+    setState(() {
+      _chats = [];
+      _isLoading = false;
+      _errorMessage = 'No chats available. The API is returning 0 chats. This could mean:\n\n1. No matches have been created yet\n2. No messages have been sent\n3. Current mode filter is excluding chats\n4. User needs to match with other users first\n\nTry matching with users in the Discovery section to create chats.';
+    });
   }
 
   @override
@@ -43,21 +96,58 @@ class _ChatListScreenState extends State<ChatListScreen> {
     });
 
     try {
-      // Load chats for current active mode
-      final response = await _chatService.getAllChats();
+      print('🔄 Loading chats...');
+      // Capture current mode for empty state
+      final modeService = ModeService();
+      final userModes = await modeService.getUserModes();
+      _currentMode = userModes?['currentActiveMode'] ?? 'swipeSizzle';
+      
+      print('🔄 User modes from service: $userModes');
+      print('📋 Current active mode: $_currentMode');
       
       List<ChatModel> chats = [];
       
-      // Handle response format based on Chat.md - primary format is 'chats'
-      if (response['chats'] != null) {
-        chats = (response['chats'] as List)
-            .map((chat) => ChatModel.fromJson(chat))
-            .toList();
-      } else if (response['data'] != null) {
-        // Fallback format
-        chats = (response['data'] as List)
-            .map((chat) => ChatModel.fromJson(chat))
-            .toList();
+      // Special handling for ninja mode - load both secret chats and regular ninja chats
+      if (_currentMode == 'ninja') {
+        print('🥷 Loading ninja chats (both secret and regular)...');
+        chats = await _loadNinjaChats();
+      } else {
+        // Load regular chats for other modes
+        print('💬 Loading regular chats for mode: $_currentMode');
+        final response = await _chatService.getAllChats();
+        print('📥 Chat API response: $response');
+        
+        // If there's an error in response, show it but don't throw - let user access debug
+        if (response['error'] != null) {
+          print('⚠️ API returned error: ${response['error']}');
+          setState(() {
+            _errorMessage = 'API Error: ${response['error']}';
+            _isLoading = false;
+          });
+          return;
+        }
+        
+        // Handle response format based on Chat.md - primary format is 'chats'
+        if (response['chats'] != null) {
+          print('📋 Found ${(response['chats'] as List).length} chats in response["chats"]');
+          chats = (response['chats'] as List)
+              .map((chat) => ChatModel.fromJson(chat))
+              .toList();
+        } else if (response['data'] != null) {
+          // Fallback format
+          print('📋 Found ${(response['data'] as List).length} chats in response["data"]');
+          chats = (response['data'] as List)
+              .map((chat) => ChatModel.fromJson(chat))
+              .toList();
+        } else {
+          print('⚠️ No chats found in response - keys: ${response.keys.toList()}');
+          // Show response keys to help with debugging
+          setState(() {
+            _errorMessage = 'Unexpected response format. Found keys: ${response.keys.join(', ')}';
+            _isLoading = false;
+          });
+          return;
+        }
       }
       
       // Sort chats by last message timestamp (most recent first)
@@ -77,12 +167,45 @@ class _ChatListScreenState extends State<ChatListScreen> {
     } catch (e) {
       if (!mounted || _disposed) return;
       
+      print('❌ Error loading chats: $e');
       setState(() {
         _errorMessage = 'Failed to load chats: ${e.toString()}';
         _isLoading = false;
       });
     }
   }
+
+  /// Load ninja mode chats - uses unified chat system
+  Future<List<ChatModel>> _loadNinjaChats() async {
+    List<ChatModel> allNinjaChats = [];
+    
+    try {
+      // Load all ninja chats using unified system - /api/chats?mode=ninja
+      print('🔍 Loading ninja chats via unified system...');
+      final response = await _chatService.getChatsByMode('ninja');
+      print('📥 Ninja chats response: $response');
+
+      // Support both response formats
+      List<dynamic>? chatList;
+      if (response['chats'] != null && response['chats'] is List) {
+        chatList = response['chats'] as List<dynamic>;
+      } else if (response['data'] != null && response['data']['chats'] is List) {
+        chatList = response['data']['chats'] as List<dynamic>;
+      }
+
+      if (chatList != null && chatList.isNotEmpty) {
+        allNinjaChats = chatList.map((chat) => ChatModel.fromJson(chat as Map<String, dynamic>)).toList();
+        print('✅ Loaded ${allNinjaChats.length} ninja chats');
+      }
+      
+    } catch (e) {
+      print('❌ Error loading ninja chats: $e');
+    }
+    
+    return allNinjaChats;
+  }
+
+
 
   /// Load chats for a specific mode
   Future<void> loadChatsForMode(String mode) async {
@@ -273,19 +396,54 @@ class _ChatListScreenState extends State<ChatListScreen> {
       backgroundColor: const Color(0xFF111418),
       extendBodyBehindAppBar: true,
       appBar: AppBar(
-        title: const Text(
-          'Messages',
-          style: TextStyle(
-            color: Color(0xFF00ffff),
-            fontSize: 24,
-            fontWeight: FontWeight.w600,
-            shadows: [
-              Shadow(
-                color: Color(0xFF00ffff),
-                blurRadius: 10,
+        title: Row(
+          children: [
+            const Expanded(
+              child: Text(
+                'Messages',
+                style: TextStyle(
+                  color: Color(0xFF00ffff),
+                  fontSize: 24,
+                  fontWeight: FontWeight.w600,
+                  shadows: [
+                    Shadow(
+                      color: Color(0xFF00ffff),
+                      blurRadius: 10,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            if (_currentMode == 'ninja') ...[
+              const SizedBox(width: 8),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF00ffff).withOpacity(0.2),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: const Color(0xFF00ffff).withOpacity(0.3),
+                    width: 1,
+                  ),
+                ),
+                child: const Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.masks, color: Color(0xFF00ffff), size: 16),
+                    SizedBox(width: 4),
+                    Text(
+                      'NINJA',
+                      style: TextStyle(
+                        color: Color(0xFF00ffff),
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ],
-          ),
+          ],
         ),
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -313,9 +471,47 @@ class _ChatListScreenState extends State<ChatListScreen> {
               size: 18,
             ),
           ),
-          onPressed: () => Navigator.pop(context),
+          onPressed: () {
+            // Check if we can pop, otherwise navigate to main app
+            if (Navigator.canPop(context)) {
+              Navigator.pop(context);
+            } else {
+              // Navigate to main app home screen
+              Navigator.pushReplacementNamed(context, '/main-app', arguments: 0);
+            }
+          },
         ),
         actions: [
+          if (_currentMode == 'ninja')
+            IconButton(
+              icon: const Icon(Icons.notifications, color: Color(0xFF00ffff)),
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const NinjaRequestsScreen(),
+                ),
+              ),
+              tooltip: 'Ninja Requests',
+            ),
+          if (_currentMode == 'ninja')
+            IconButton(
+              icon: const Icon(Icons.switch_account, color: Color(0xFF00ffff)),
+              onPressed: () {
+                // Quick switch out of ninja mode
+                Navigator.pushReplacementNamed(context, '/main-app', arguments: 5); // Profile tab to change mode
+              },
+              tooltip: 'Switch Mode',
+            ),
+          IconButton(
+            icon: const Icon(Icons.bug_report, color: Color(0xFF00ffff)),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => const ChatDebugScreen(),
+              ),
+            ),
+            tooltip: 'Debug Chat Issues',
+          ),
           Container(
             margin: const EdgeInsets.only(right: 16),
             child: IconButton(
@@ -374,7 +570,12 @@ class _ChatListScreenState extends State<ChatListScreen> {
         ),
         child: Padding(
           padding: const EdgeInsets.only(top: 100), // Account for app bar
-          child: _buildBody(),
+          child: Column(
+            children: [
+              if (_currentMode == 'ninja' && _chats.isEmpty) _buildNinjaModeBanner(),
+              Expanded(child: _buildBody()),
+            ],
+          ),
         ),
       ),
       bottomNavigationBar: widget.showBottomNav ? const UnifiedBottomNavigation(currentIndex: 3) : null,
@@ -391,7 +592,7 @@ class _ChatListScreenState extends State<ChatListScreen> {
     }
 
     if (_chats.isEmpty) {
-      return _buildEmptyState();
+      return _buildModeAwareEmptyState();
     }
 
     return RefreshIndicator(
@@ -471,18 +672,20 @@ class _ChatListScreenState extends State<ChatListScreen> {
               child: CircleAvatar(
                 radius: 28,
                 backgroundColor: const Color(0xFF1a1a2e),
-                backgroundImage:
-                    participant.profilePictures.isNotEmpty
-                        ? NetworkImage(participant.profilePictures.first)
-                        : null,
-                child:
-                    participant.profilePictures.isEmpty
-                        ? const Icon(
-                            Icons.person,
-                            color: Color(0xFF00ffff),
-                            size: 28,
-                          )
-                        : null,
+                child: participant.profilePictures.isNotEmpty
+                    ? ClipOval(
+                        child: SafeNetworkImage(
+                          imageUrl: participant.profilePictures.first,
+                          width: 56,
+                          height: 56,
+                          fit: BoxFit.cover,
+                        ),
+                      )
+                    : const Icon(
+                        Icons.person,
+                        color: Color(0xFF00ffff),
+                        size: 28,
+                      ),
               ),
             ),
             if (participant.isOnline)
@@ -621,7 +824,69 @@ class _ChatListScreenState extends State<ChatListScreen> {
     );
   }
 
-  Widget _buildEmptyState() {
+  Widget _buildNinjaModeBanner() {
+    return Container(
+      margin: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            const Color(0xFF1a1a2e).withOpacity(0.8),
+            const Color(0xFF111418).withOpacity(0.8),
+          ],
+        ),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: const Color(0xFF00ffff).withOpacity(0.3),
+          width: 1,
+        ),
+      ),
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: const Color(0xFF00ffff).withOpacity(0.2),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: const Icon(
+              Icons.masks,
+              color: Color(0xFF00ffff),
+              size: 24,
+            ),
+          ),
+          const SizedBox(width: 12),
+          const Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Ninja Mode Active 🥷',
+                  style: TextStyle(
+                    color: Color(0xFF00ffff),
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                SizedBox(height: 4),
+                Text(
+                  'Anonymous conversations only. Send secret messages to start ninja chats!',
+                  style: TextStyle(
+                    color: Color(0xFF9CABBA),
+                    fontSize: 12,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildModeAwareEmptyState() {
     return Center(
       child: Container(
         padding: const EdgeInsets.all(32),
@@ -674,18 +939,22 @@ class _ChatListScreenState extends State<ChatListScreen> {
               ),
             ),
             const SizedBox(height: 24),
-            const Text(
-              'No conversations yet',
-              style: TextStyle(
+            Text(
+              _currentMode == 'ninja' 
+                  ? 'No ninja conversations yet 🥷'
+                  : 'No conversations yet',
+              style: const TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.w600,
                 color: Color(0xFF00ffff),
               ),
             ),
             const SizedBox(height: 12),
-            const Text(
-              'Start matching to begin conversations!\nConnect with people and make meaningful connections.',
-              style: TextStyle(
+            Text(
+              _currentMode == 'ninja'
+                  ? 'You\'re in Ninja Mode! 🥷\n\nTo start ninja conversations:\n\n• Send secret messages anonymously\n• Receive secret messages from matches\n• Messages stay anonymous until revealed\n\nSwitch to other modes to see regular chats!'
+                  : 'To start chatting, you need to:\n\n• Match with other users in Discovery\n• Send or receive messages\n• Make sure you\'re in the right mode\n\nOnce you match and message, chats will appear here!',
+              style: const TextStyle(
                 fontSize: 16,
                 color: Color(0xFF9CABBA),
                 height: 1.4,
@@ -712,7 +981,15 @@ class _ChatListScreenState extends State<ChatListScreen> {
                 ],
               ),
               child: ElevatedButton(
-                onPressed: () => Navigator.pop(context),
+                onPressed: () {
+                  if (_currentMode == 'ninja') {
+                    // In ninja mode, go to matches to send secret messages
+                    Navigator.pushReplacementNamed(context, '/main-app', arguments: 2); // Matches tab index
+                  } else {
+                    // In other modes, go to discovery to start matching
+                    Navigator.pushReplacementNamed(context, '/main-app', arguments: 1); // Discovery tab index
+                  }
+                },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.transparent,
                   foregroundColor: const Color(0xFF111418),
@@ -722,14 +999,14 @@ class _ChatListScreenState extends State<ChatListScreen> {
                     borderRadius: BorderRadius.circular(16),
                   ),
                 ),
-                child: const Row(
+                child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.explore, size: 20),
-                    SizedBox(width: 8),
+                    Icon(_currentMode == 'ninja' ? Icons.masks : Icons.explore, size: 20),
+                    const SizedBox(width: 8),
                     Text(
-                      'Find Matches',
-                      style: TextStyle(
+                      _currentMode == 'ninja' ? 'Send Secret Messages' : 'Find Matches',
+                      style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
                       ),
@@ -847,6 +1124,37 @@ class _ChatListScreenState extends State<ChatListScreen> {
                   ),
                 ),
               ),
+            ),
+            const SizedBox(height: 12),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                TextButton(
+                  onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const ChatDebugScreen(),
+                    ),
+                  ),
+                  child: const Text(
+                    'Debug Chat Issues',
+                    style: TextStyle(
+                      color: Color(0xFF00ffff),
+                      fontSize: 14,
+                    ),
+                  ),
+                ),
+                TextButton(
+                  onPressed: _loadTestChats,
+                  child: const Text(
+                    'Load Test Data',
+                    style: TextStyle(
+                      color: Color(0xFF9CABBA),
+                      fontSize: 14,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ],
         ),
