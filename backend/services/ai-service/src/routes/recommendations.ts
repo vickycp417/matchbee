@@ -1,5 +1,5 @@
-import { Router, Request, Response, NextFunction } from 'express';
-import { body, validationResult } from 'express-validator';
+import { Router } from 'express';
+import { body } from 'express-validator';
 import serviceAuthMiddleware from '../middleware/auth';
 import recommendationController from '../controllers/recommendationController';
 
@@ -105,7 +105,7 @@ const validateRecommendationRequest = [
  */
 router.post(
   '/recommendations',
-  serviceAuthMiddleware,
+  serviceAuthMiddleware('recommendations'),
   validateRecommendationRequest,
   recommendationController.getRecommendations
 );

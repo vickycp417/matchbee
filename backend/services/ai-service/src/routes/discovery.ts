@@ -1,5 +1,5 @@
-import { Router, Request, Response, NextFunction } from 'express';
-import { query, body, validationResult } from 'express-validator';
+import { Router } from 'express';
+import { query, body } from 'express-validator';
 import serviceAuthMiddleware from '../middleware/auth';
 import discoveryController from '../controllers/discoveryController';
 
@@ -12,8 +12,8 @@ const validateGetDiscoveryCategoriesRequest = [
   query('userId')
     .isString()
     .trim()
-    .notEmpty()
-    .withMessage('userId is required and must be a string'),
+    .isMongoId()
+    .withMessage('userId must be a valid MongoDB ID'),
 ];
 
 /**
@@ -23,8 +23,8 @@ const validateResetDiscoveryCategoriesRequest = [
   body('userId')
     .isString()
     .trim()
-    .notEmpty()
-    .withMessage('userId is required and must be a string'),
+    .isMongoId()
+    .withMessage('userId must be a valid MongoDB ID'),
 ];
 
 /**
@@ -60,7 +60,7 @@ const validateResetDiscoveryCategoriesRequest = [
  */
 router.get(
   '/discovery/categories',
-  serviceAuthMiddleware,
+  serviceAuthMiddleware('discovery'),
   validateGetDiscoveryCategoriesRequest,
   discoveryController.getDiscoveryCategories
 );
@@ -82,7 +82,7 @@ router.get(
  */
 router.post(
   '/discovery/reset',
-  serviceAuthMiddleware,
+  serviceAuthMiddleware('discovery'),
   validateResetDiscoveryCategoriesRequest,
   discoveryController.resetDiscoveryCategories
 );

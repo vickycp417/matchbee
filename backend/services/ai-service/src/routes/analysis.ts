@@ -1,5 +1,5 @@
-import { Router, Request, Response, NextFunction } from 'express';
-import { body, validationResult } from 'express-validator';
+import { Router } from 'express';
+import { body } from 'express-validator';
 import serviceAuthMiddleware from '../middleware/auth';
 import analysisController from '../controllers/analysisController';
 
@@ -65,7 +65,7 @@ const validateFaceAnalysisRequest = [
  */
 router.post(
   '/analysis/photos',
-  serviceAuthMiddleware,
+  serviceAuthMiddleware('analysis'),
   validatePhotoAnalysisRequest,
   analysisController.analyzePhotos
 );
@@ -104,7 +104,7 @@ router.post(
  */
 router.post(
   '/analysis/faces',
-  serviceAuthMiddleware,
+  serviceAuthMiddleware('analysis'),
   validateFaceAnalysisRequest,
   analysisController.analyzeFaces
 );

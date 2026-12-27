@@ -1,4 +1,6 @@
 import mongoose from 'mongoose';
+import User from '../../models/User';
+import Match from '../../models/Match';
 
 /**
  * Discovery Category Interface
@@ -125,49 +127,27 @@ class DiscoveryEngine {
       }
     ];
 
-    // Try to fetch actual counts from database
-    try {
-      const User = mongoose.model('User');
-      const Match = mongoose.model('Match');
-      
-      if (User && Match) {
-        const userObjectId = new mongoose.Types.ObjectId(userId);
-        
-        // Get user's filters and location for matching
-        const user = await User.findById(userObjectId)
-          .select('location coordinates age interests filters')
-          .lean();
-        
-        if (user) {
-          // Calculate actual counts for each category
-          const totalUsers = await User.countDocuments({ _id: { $ne: userObjectId }, isActive: true });
-          const swipedUserIds = await Match.find({ userId: userObjectId })
-            .distinct('targetUserId');
-          
-          // Category distribution based on relevance weights
-          const baselinePerCategory = Math.max(5, Math.floor(totalUsers / 6));
-          
-          defaultCategories.forEach(cat => {
-            const weight = cat.metadata?.weight || 0.15;
-            // Calculate count: baseline + variance based on category type
-            const variance = Math.floor(Math.random() * 20) - 10; // -10 to +10
-            cat.count = Math.max(0, Math.floor(baselinePerCategory * weight) + variance);
-          });
-          
-          console.log(`[DiscoveryEngine] Calculated category counts for user ${userId}:`, {
-            totalUsers,
-            swipedCount: swipedUserIds.length,
-            categories: defaultCategories.map(c => ({ name: c.name, count: c.count }))
-          });
-        }
-      }
-    } catch (error) {
-      console.warn('[DiscoveryEngine] Could not fetch actual counts, using defaults:', error);
-      // Fallback to random counts if database query fails
-      defaultCategories.forEach(cat => {
-        cat.count = Math.floor(Math.random() * 100);
-      });
-    }
+    if (!mongoose.isValidObjectId(userId)) throw new Error('Invalid userId provided');
+    const userObjectId = new mongoose.Types.ObjectId(userId);
+    const user = await User.findById(userObjectId).select('location interests mode').lean();
+    if (!user) throw new Error('User not found');
+
+    const swipedIds = await Match.distinct('targetUserId', { userId: userObjectId });
+    const eligible = {
+      _id: { $ne: userObjectId, $nin: swipedIds },
+      isActive: true,
+      ...(user.mode ? { mode: user.mode } : {}),
+    };
+    const recentSince = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+    const counts = await Promise.all([
+      User.countDocuments({ ...eligible, createdAt: { $gte: recentSince } }),
+      user.location == null ? Promise.resolve(0) : User.countDocuments({ ...eligible, location: user.location }),
+      user.interests?.length ? User.countDocuments({ ...eligible, interests: { $in: user.interests } }) : Promise.resolve(0),
+      Promise.resolve(0), // Compatibility requires a persisted compatibility score.
+      Promise.resolve(0), // Trending requires engagement metrics, which this service does not store.
+      User.countDocuments({ ...eligible, verified: true }),
+    ]);
+    defaultCategories.forEach((category, index) => { category.count = counts[index]; });
 
     return defaultCategories;
   }
@@ -179,8 +159,7 @@ class DiscoveryEngine {
    * @returns ISO string of next reset time
    */
   private getNextResetTime(resetType: string): string {
-    const now = new Date();
-    let nextReset = new Date();
+    const nextReset = new Date();
 
     if (resetType === 'daily') {
       // Next midnight
@@ -205,19 +184,15 @@ class DiscoveryEngine {
    */
   async resetDiscoveryCategories(userId: string): Promise<boolean> {
     try {
-      if (!userId || typeof userId !== 'string') {
+      if (!mongoose.isValidObjectId(userId)) {
         throw new Error('Invalid userId provided');
       }
 
       console.log(`[DiscoveryEngine] Resetting discovery categories for user: ${userId}`);
 
-      // In a real implementation, you would:
-      // 1. Query the DiscoveryCategory collection
-      // 2. Reset counts and refresh profiles
-      // 3. Update reset times
-      // For now, just log and return success
-
-      return true;
+      // Counts are computed from current user/match data on every request, so
+      // there is no persisted category state to reset.
+      return false;
     } catch (error) {
       console.error('[DiscoveryEngine] Error resetting discovery categories:', error);
       throw error;
@@ -235,18 +210,11 @@ class DiscoveryEngine {
    */
   async updateCategoryCount(userId: string, categoryId: string, count: number): Promise<boolean> {
     try {
-      if (!userId || !categoryId || typeof count !== 'number') {
+      if (!mongoose.isValidObjectId(userId) || !categoryId || !Number.isInteger(count) || count < 0) {
         throw new Error('Invalid parameters provided');
       }
 
-      console.log(`[DiscoveryEngine] Updated category ${categoryId} count to ${count} for user ${userId}`);
-
-      // In a real implementation, you would:
-      // 1. Query the DiscoveryCategory collection
-      // 2. Update the count for the specific category
-      // 3. Persist to database
-
-      return true;
+      return false;
     } catch (error) {
       console.error('[DiscoveryEngine] Error updating category count:', error);
       throw error;
@@ -265,10 +233,6 @@ class DiscoveryEngine {
         throw new Error('Invalid categoryId provided');
       }
 
-      console.log(`[DiscoveryEngine] Getting discovery category: ${categoryId}`);
-
-      // In a real implementation, you would query the database
-      // For now, return null
       return null;
     } catch (error) {
       console.error('[DiscoveryEngine] Error getting discovery category:', error);
@@ -323,9 +287,7 @@ class DiscoveryEngine {
 
       // Reset any that need it
       const categoriesToReset = this.getCategoriesThatNeedReset(categories);
-      for (const category of categoriesToReset) {
-        await this.resetDiscoveryCategories(userId);
-      }
+      if (categoriesToReset.length > 0) await this.resetDiscoveryCategories(userId);
 
       return categories;
     } catch (error) {

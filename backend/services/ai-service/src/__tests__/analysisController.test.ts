@@ -6,9 +6,15 @@ import analysisRouter from '../routes/analysis';
 import { errorHandler } from '../middleware/errorHandler';
 
 // Mock the face analysis service
-jest.mock('../services/analysis/faceAnalysisService');
+jest.mock('../services/analysis/faceAnalysisService', () => ({
+  __esModule: true,
+  processImage: jest.fn(),
+}));
 jest.mock('../services/analysis/photoQualityService');
-jest.mock('../middleware/auth', () => (req: any, res: any, next: any) => next());
+jest.mock('../middleware/auth', () => ({
+  __esModule: true,
+  default: () => (_req: any, _res: any, next: any) => next(),
+}));
 
 // Create a test app
 const createTestApp = (): Express => {

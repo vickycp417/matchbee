@@ -88,6 +88,9 @@ class RecommendationService {
       };
     } catch (error) {
       logger.error('[AI Service] Error getting recommendations:', error);
+      if (error && typeof error === 'object' && 'statusCode' in error) {
+        throw error;
+      }
       throw createApiError('Failed to generate recommendations', 500, 'RECOMMENDATION_ERROR');
     }
   }

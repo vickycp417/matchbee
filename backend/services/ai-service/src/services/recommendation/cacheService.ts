@@ -105,7 +105,9 @@ class CacheService {
     if (client && await connectRedis(client)) {
       try {
         let count = 0;
-        for await (const _key of client.scanIterator({ MATCH: `${PREFIX}*`, COUNT: 250 })) count++;
+        for await (const key of client.scanIterator({ MATCH: `${PREFIX}*`, COUNT: 250 })) {
+          if (typeof key === 'string') count++;
+        }
         return { count, size: 0 };
       } catch (error) {
         console.warn('[AI Service] Redis cache stats failed:', error);

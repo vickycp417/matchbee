@@ -14,7 +14,7 @@ export const errorHandler = (
   error: ApiError,
   req: Request,
   res: Response,
-  next: NextFunction
+  _next: NextFunction
 ): void => {
   const statusCode = error.statusCode || 500;
   const code = error.code || 'INTERNAL_ERROR';
@@ -51,8 +51,8 @@ export const asyncHandler = (
  */
 export const createApiError = (
   message: string,
-  statusCode: number = 500,
-  code: string = 'ERROR',
+  statusCode = 500,
+  code = 'ERROR',
   details?: any
 ): ApiError => {
   const error = new Error(message) as ApiError;

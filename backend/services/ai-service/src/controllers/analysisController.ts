@@ -1,4 +1,4 @@
-import { Request, Response, NextFunction } from 'express';
+import { Request, Response } from 'express';
 import { validationResult } from 'express-validator';
 import { asyncHandler, createApiError } from '../middleware/errorHandler';
 import { processImage } from '../services/analysis/faceAnalysisService';
@@ -33,7 +33,7 @@ class AnalysisController {
    * }
    */
   analyzePhotos = asyncHandler(
-    async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    async (req: Request, res: Response): Promise<void> => {
       // Validate request
       const errors = validationResult(req);
       if (!errors.isEmpty()) {
@@ -119,7 +119,7 @@ class AnalysisController {
    * }
    */
   analyzeFaces = asyncHandler(
-    async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    async (req: Request, res: Response): Promise<void> => {
       // Validate request
       const errors = validationResult(req);
       if (!errors.isEmpty()) {

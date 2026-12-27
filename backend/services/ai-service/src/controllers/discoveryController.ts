@@ -1,8 +1,7 @@
-import { Request, Response, NextFunction } from 'express';
+import { Request, Response } from 'express';
 import { validationResult } from 'express-validator';
 import { asyncHandler, createApiError } from '../middleware/errorHandler';
 import DiscoveryService from '../services/discovery/discoveryService';
-import { DiscoveryCategory } from '../services/discovery/discoveryEngine';
 
 /**
  * Discovery Controller
@@ -30,7 +29,7 @@ class DiscoveryController {
    * }
    */
   getDiscoveryCategories = asyncHandler(
-    async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    async (req: Request, res: Response): Promise<void> => {
       // Validate request
       const errors = validationResult(req);
       if (!errors.isEmpty()) {
@@ -52,7 +51,7 @@ class DiscoveryController {
       const stats = {
         totalCategories: categories.length,
         totalProfiles: totalCount,
-        averagePerCategory: Math.round(totalCount / categories.length)
+        averagePerCategory: categories.length ? Math.round(totalCount / categories.length) : 0
       };
 
       res.status(200).json({
@@ -81,7 +80,7 @@ class DiscoveryController {
    * }
    */
   getCategoryStats = asyncHandler(
-    async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    async (req: Request, res: Response): Promise<void> => {
       const { userId } = req.query;
 
       // Get discovery categories
@@ -93,7 +92,7 @@ class DiscoveryController {
         id: cat.id,
         name: cat.name,
         count: cat.count,
-        percentage: Math.round((cat.count / totalCount) * 100),
+        percentage: totalCount ? Math.round((cat.count / totalCount) * 100) : 0,
         resetAt: cat.resetAt,
         priority: cat.metadata?.priority
       }));
@@ -101,7 +100,7 @@ class DiscoveryController {
       const stats = {
         totalCategories: categories.length,
         totalProfiles: totalCount,
-        averagePerCategory: Math.round(totalCount / categories.length),
+        averagePerCategory: categories.length ? Math.round(totalCount / categories.length) : 0,
         nextReset: categories.length > 0 ? categories[0].resetAt : null,
         categories: categoryStats
       };
@@ -129,7 +128,7 @@ class DiscoveryController {
    * }
    */
   resetDiscoveryCategories = asyncHandler(
-    async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    async (req: Request, res: Response): Promise<void> => {
       // Validate request
       const errors = validationResult(req);
       if (!errors.isEmpty()) {
@@ -148,9 +147,9 @@ class DiscoveryController {
 
       if (!success) {
         throw createApiError(
-          'Failed to reset discovery categories',
-          500,
-          'RESET_FAILED'
+          'Discovery categories are computed from current profile data and do not have persisted state to reset',
+          501,
+          'RESET_NOT_SUPPORTED'
         );
       }
 

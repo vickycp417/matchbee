@@ -1,9 +1,19 @@
 import request from 'supertest';
 import jwt from 'jsonwebtoken';
-import mongoose from 'mongoose';
-import connectDB from '../config/database';
 import config from '../config/environment';
 import JWTHandler from '../utils/jwt';
+import { app as testApp } from '../app';
+
+jest.mock('../services/recommendation/recommendationService', () => ({
+  __esModule: true,
+  default: {
+    getRecommendations: jest.fn().mockResolvedValue({ results: [], cached: false, ttl: 300 }),
+  },
+}));
+jest.mock('../services/analysis/faceAnalysisService', () => ({
+  __esModule: true,
+  processImage: jest.fn(),
+}));
 
 /**
  * AI Service Authentication Tests
@@ -22,28 +32,8 @@ let jwtHandler: JWTHandler;
 
 describe('AI Service Authentication', () => {
   beforeAll(async () => {
-    try {
-      await connectDB();
-      let retries = 0;
-      while (mongoose.connection.readyState !== 1 && retries < 10) {
-        await new Promise(resolve => setTimeout(resolve, 500));
-        retries++;
-      }
-      const appModule = require('../app');
-      app = appModule.app;
-      jwtHandler = new JWTHandler(config.serviceJwtSecret);
-    } catch (error) {
-      console.error('Failed to connect to database:', error);
-      throw error;
-    }
-  });
-
-  afterAll(async () => {
-    try {
-      await mongoose.connection.close();
-    } catch (error) {
-      console.error('Cleanup error:', error);
-    }
+    app = testApp;
+    jwtHandler = new JWTHandler(config.serviceJwtSecret);
   });
 
   describe('7.2 - Service JWT Token Validation in AI Service', () => {
@@ -178,7 +168,7 @@ describe('AI Service Authentication', () => {
         });
 
       expect(response.status).toBe(401);
-      expect(response.body.code).toBe('SERVICE_AUTH_ERROR');
+      expect(response.body.code).toBe('INVALID_TOKEN');
     });
 
     it('WHEN an invalid Authorization header format is provided, THEN it should return 401', async () => {
@@ -227,7 +217,7 @@ describe('AI Service Authentication', () => {
     });
 
     it('WHEN a valid service token is provided, THEN it should be accepted', async () => {
-      const token = generateServiceToken(['recommendations', 'analysis'], 'user123');
+      const token = jwtHandler.generateServiceToken('core-api', ['recommendations', 'analysis'], 'user123');
 
       const response = await request(app)
         .post('/api/recommendations')
@@ -273,7 +263,7 @@ describe('AI Service Authentication', () => {
         .post('/api/analysis/photos')
         .set('Authorization', `Bearer ${token}`)
         .send({
-          photoUrls: ['http://example.com/photo.jpg']
+          photoUrls: []
         });
 
       // Should not be auth error (might fail for other reasons)

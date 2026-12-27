@@ -28,12 +28,8 @@ export const connectDB = async (): Promise<void> => {
       console.log('[AI Service] MongoDB reconnected successfully');
     });
   } catch (error) {
-    console.error('[AI Service] MongoDB connection error:', error);
-    console.error('[AI Service] Retrying connection in 5 seconds...');
-
-    setTimeout(() => {
-      connectDB();
-    }, 5000);
+    console.error('[AI Service] MongoDB connection failed:', error);
+    throw error;
   }
 };
 

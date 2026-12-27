@@ -1,11 +1,11 @@
 import { Router } from 'express';
+import healthRouterDefault from '../health';
 
 describe('Health Check Route', () => {
   let healthRouter: Router;
 
   beforeAll(() => {
-    // Import the health router
-    healthRouter = require('../health').default;
+    healthRouter = healthRouterDefault;
   });
 
   it('should export a router', () => {

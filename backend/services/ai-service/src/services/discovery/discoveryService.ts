@@ -1,5 +1,4 @@
 import DiscoveryEngine, { DiscoveryCategory } from './discoveryEngine';
-import { discoveryResetService } from './discoveryResetService';
 
 /**
  * Discovery Service
@@ -164,61 +163,6 @@ class DiscoveryService {
     }
   }
 
-  /**
-   * Trigger manual reset (for testing or emergency)
-   * 
-   * @returns Promise that resolves when reset is complete
-   */
-  async triggerManualReset(): Promise<void> {
-    try {
-      console.log('[DiscoveryService] Triggering manual discovery reset');
-
-      // Delegate to reset service
-      await discoveryResetService.triggerManualReset();
-    } catch (error) {
-      console.error('[DiscoveryService] Error triggering manual reset:', error);
-      throw error;
-    }
-  }
-
-  /**
-   * Get reset service status
-   * 
-   * @returns Status object with isRunning and nextReset
-   */
-  getResetServiceStatus(): { isRunning: boolean; nextReset: string } {
-    try {
-      console.log('[DiscoveryService] Getting reset service status');
-
-      // Delegate to reset service
-      return discoveryResetService.getStatus();
-    } catch (error) {
-      console.error('[DiscoveryService] Error getting reset service status:', error);
-      return {
-        isRunning: false,
-        nextReset: new Date().toISOString()
-      };
-    }
-  }
-
-  /**
-   * Health check for discovery services
-   * 
-   * @returns Promise with health status
-   */
-  async healthCheck(): Promise<boolean> {
-    try {
-      console.log('[DiscoveryService] Performing health check');
-
-      // Check reset service health
-      const resetServiceHealthy = await discoveryResetService.healthCheck();
-
-      return resetServiceHealthy;
-    } catch (error) {
-      console.error('[DiscoveryService] Health check failed:', error);
-      return false;
-    }
-  }
 }
 
 export default new DiscoveryService();

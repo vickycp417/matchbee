@@ -2,6 +2,28 @@ import request from 'supertest';
 import { app } from '../../app';
 import jwt from 'jsonwebtoken';
 
+jest.mock('../../services/recommendation/recommendationService', () => ({
+  __esModule: true,
+  default: {
+    getRecommendations: jest.fn().mockResolvedValue({
+      results: [{
+        userId: 'candidate-1',
+        score: 0.82,
+        photoScores: [0.8],
+        faceAnalysis: { quality: 0.8, features: {} },
+        modeAdjustment: 0,
+        reasons: ['Strong profile compatibility'],
+      }],
+      cached: false,
+      ttl: 300,
+    }),
+  },
+}));
+jest.mock('../../services/analysis/faceAnalysisService', () => ({
+  __esModule: true,
+  processImage: jest.fn(),
+}));
+
 describe('Recommendations Routes', () => {
   let serviceToken: string;
 

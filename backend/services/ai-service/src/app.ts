@@ -52,31 +52,6 @@ app.get('/health', (req: Request, res: Response) => {
 });
 
 /**
- * Initialize Face Detection Models
- */
-const initializeFaceModels = async (): Promise<void> => {
-  try {
-    console.log('[AI Service] Initializing face detection models...');
-    
-    // Import the face analysis service to trigger model loading
-    const { processImage } = require('./services/analysis/faceAnalysisService');
-    
-    // Pre-load models by processing a dummy request
-    // This ensures models are ready when the service starts
-    console.log('[AI Service] Pre-loading face detection models on startup...');
-    
-    // Models will be loaded on first request, but we can trigger it here
-    // by calling ensureModelsLoaded indirectly through processImage
-    // For now, we'll just log that models will be loaded on first request
-    console.log('[AI Service] Face detection models will be loaded on first request');
-  } catch (error) {
-    console.warn('[AI Service] Warning: Face model initialization encountered an issue:', error);
-    // Don't fail startup if models can't be pre-loaded
-    // They will be loaded on first request
-  }
-};
-
-/**
  * Initialize Application
  */
 const initializeApp = async (): Promise<void> => {
@@ -85,9 +60,7 @@ const initializeApp = async (): Promise<void> => {
     await connectDB();
     console.log('[AI Service] Database initialization complete');
 
-    // Initialize face detection models
-    await initializeFaceModels();
-    console.log('[AI Service] Face detection models initialization complete');
+    console.log('[AI Service] Face detection models will load on the first analysis request');
 
     console.log('[AI Service] Routes initialized');
   } catch (error) {

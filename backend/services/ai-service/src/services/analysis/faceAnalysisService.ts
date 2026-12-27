@@ -1,6 +1,9 @@
-import * as faceapi from 'face-api.js';
+const faceapi = require('@vladmandic/face-api/dist/face-api.node-wasm.js') as typeof import('@vladmandic/face-api');
 import fetch from 'node-fetch';
 import * as canvas from 'canvas';
+import * as tf from '@tensorflow/tfjs';
+import { setFaceModelStatus } from './faceModelStatus';
+import config from '../../config/environment';
 
 // Type assertions for the monkeyPatch
 const { Canvas, Image, ImageData } = canvas;
@@ -15,11 +18,23 @@ faceapi.env.monkeyPatch({
  * Fetches an image from a URL and returns a Canvas image.
  */
 async function fetchImage(url: string): Promise<canvas.Canvas> {
-  console.log(`[FaceAnalysis] Fetching image from URL: ${url}`);
-  const res = await fetch(url);
+  let parsed: URL;
+  try { parsed = new URL(url); } catch { throw new Error('Image URL is invalid'); }
+  if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') throw new Error('Image URL must use HTTP or HTTPS');
+  const host = parsed.hostname.toLowerCase();
+  if (host === 'localhost' || host === '::1' || host.startsWith('[') || host.endsWith('.localhost') ||
+      /^(127\.|10\.|192\.168\.|169\.254\.|0\.)/.test(host) ||
+      /^172\.(1[6-9]|2\d|3[01])\./.test(host)) {
+    throw new Error('Image URL host must be publicly reachable');
+  }
+  const res = await fetch(parsed.toString(), { timeout: 10000, size: 10 * 1024 * 1024 });
+  if (!res.ok) throw new Error(`Image request failed with status ${res.status}`);
+  const contentType = res.headers.get('content-type') || '';
+  if (!contentType.startsWith('image/')) throw new Error('URL did not return an image');
   const buffer = await res.buffer();
   const img = new Image();
   img.src = buffer;
+  if (!img.width || !img.height || img.width * img.height > 16_000_000) throw new Error('Image dimensions exceed the supported limit');
   const c = canvas.createCanvas(img.width, img.height);
   const ctx = c.getContext('2d');
   ctx.drawImage(img, 0, 0, img.width, img.height);
@@ -53,9 +68,6 @@ function classifyFaceShape(landmarks: any): string {
 
   // Ratios
   const jawToFace = jawWidth / faceHeight;
-  const cheekToFace = cheekboneWidth / faceHeight;
-  const foreheadToFace = foreheadWidth / faceHeight;
-
   // Heuristic rules for face shape
   if (Math.abs(jawWidth - cheekboneWidth) < 10 && Math.abs(cheekboneWidth - foreheadWidth) < 10) {
     if (jawToFace > 0.95) return 'Round';
@@ -222,36 +234,41 @@ function estimateForeheadHeight(landmarks: any): string {
   return 'Average';
 }
 
-let modelsLoaded = false;
+let modelLoadPromise: Promise<void> | undefined;
 
 /**
- * Ensure face-api.js models are loaded
+ * Ensure face detection models are loaded
  */
 async function ensureModelsLoaded() {
-  if (!modelsLoaded) {
-    try {
-      console.log('[FaceAnalysis] Loading face-api.js models...');
+  if (!modelLoadPromise) {
+    modelLoadPromise = (async () => {
+      setFaceModelStatus('loading');
+      await tf.setBackend('wasm');
+      await tf.ready();
+      console.log('[FaceAnalysis] Loading face analysis models...');
       
       // Try to load from models directory
       try {
-        await faceapi.nets.ssdMobilenetv1.loadFromDisk('./models');
-        await faceapi.nets.faceLandmark68Net.loadFromDisk('./models');
-        await faceapi.nets.faceRecognitionNet.loadFromDisk('./models');
+        await faceapi.nets.ssdMobilenetv1.loadFromDisk(config.faceModelsPath);
+        await faceapi.nets.faceLandmark68Net.loadFromDisk(config.faceModelsPath);
+        await faceapi.nets.faceRecognitionNet.loadFromDisk(config.faceModelsPath);
       } catch (diskError) {
         console.warn('[FaceAnalysis] Failed to load from disk, attempting to load from web...');
         // Fallback to loading from web
-        await faceapi.nets.ssdMobilenetv1.loadFromUri('https://cdn.jsdelivr.net/npm/@vladmandic/face-api/model/');
-        await faceapi.nets.faceLandmark68Net.loadFromUri('https://cdn.jsdelivr.net/npm/@vladmandic/face-api/model/');
-        await faceapi.nets.faceRecognitionNet.loadFromUri('https://cdn.jsdelivr.net/npm/@vladmandic/face-api/model/');
+        await faceapi.nets.ssdMobilenetv1.loadFromUri(config.faceModelsUri);
+        await faceapi.nets.faceLandmark68Net.loadFromUri(config.faceModelsUri);
+        await faceapi.nets.faceRecognitionNet.loadFromUri(config.faceModelsUri);
       }
 
-      modelsLoaded = true;
+      setFaceModelStatus('loaded');
       console.log('[FaceAnalysis] All models loaded successfully');
-    } catch (error: any) {
+    })().catch((error: unknown) => {
+      setFaceModelStatus('failed');
       console.error('[FaceAnalysis] Failed to load models:', error);
       throw new Error(`Model loading failed: ${error instanceof Error ? error.message : String(error)}`);
-    }
+    });
   }
+  return modelLoadPromise;
 }
 
 /**
@@ -259,8 +276,6 @@ async function ensureModelsLoaded() {
  */
 export async function processImage(url: string) {
   try {
-    console.log(`[FaceAnalysis] Processing image: ${url}`);
-
     await ensureModelsLoaded();
     const image = await fetchImage(url);
 
@@ -271,7 +286,6 @@ export async function processImage(url: string) {
       .withFaceDescriptor();
 
     if (!detection) {
-      console.log(`[FaceAnalysis] No face detected in: ${url}`);
       return {
         url,
         faceRatio: null,
@@ -304,8 +318,6 @@ export async function processImage(url: string) {
     const eyeOpenness = estimateEyeOpenness(landmarks);
     const foreheadHeight = estimateForeheadHeight(landmarks);
 
-    console.log(`[FaceAnalysis] Successfully processed: ${url}`);
-
     return {
       url,
       faceRatio,
@@ -321,24 +333,8 @@ export async function processImage(url: string) {
         foreheadHeight
       }
     };
-  } catch (error: any) {
-    console.error(`[FaceAnalysis] Error processing ${url}:`, error);
-
-    // Return default values on error
-    return {
-      url,
-      faceRatio: null,
-      descriptor: null,
-      features: {
-        faceShape: 'Unknown',
-        noseLengthType: 'Unknown',
-        eyeColor: 'Unknown',
-        mouthWidthType: 'Unknown',
-        eyebrowDistance: 'Unknown',
-        lipFullness: 'Unknown',
-        eyeOpenness: 'Unknown',
-        foreheadHeight: 'Unknown'
-      }
-    };
+  } catch (error: unknown) {
+    console.error('[FaceAnalysis] Image analysis failed:', error);
+    throw error;
   }
 }

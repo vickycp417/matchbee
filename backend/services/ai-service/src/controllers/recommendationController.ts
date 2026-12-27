@@ -1,4 +1,4 @@
-import { Request, Response, NextFunction } from 'express';
+import { Request, Response } from 'express';
 import { validationResult } from 'express-validator';
 import { asyncHandler, createApiError } from '../middleware/errorHandler';
 import RecommendationService from '../services/recommendation/recommendationService';
@@ -27,7 +27,7 @@ class RecommendationController {
    * }
    */
   getRecommendations = asyncHandler(
-    async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    async (req: Request, res: Response): Promise<void> => {
       // Validate request
       const errors = validationResult(req);
       if (!errors.isEmpty()) {

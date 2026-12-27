@@ -19,17 +19,23 @@ export async function calculatePhotoQuality(photoUrl: string): Promise<{
   saturation: number;
 }> {
   try {
-    console.log(`[PhotoQuality] Analyzing photo: ${photoUrl}`);
-
-    // Fetch the image
-    const response = await fetch(photoUrl);
-    if (!response.ok) {
-      throw new Error(`Failed to fetch image: ${response.statusText}`);
+    let imageUrl: URL;
+    try { imageUrl = new URL(photoUrl); } catch { throw new Error('Image URL is invalid'); }
+    const host = imageUrl.hostname.toLowerCase();
+    if (!['http:', 'https:'].includes(imageUrl.protocol) || host === 'localhost' || host === '::1' || host.startsWith('[') || host.endsWith('.localhost') ||
+        /^(127\.|10\.|192\.168\.|169\.254\.|0\.)/.test(host) || /^172\.(1[6-9]|2\d|3[01])\./.test(host)) {
+      throw new Error('Image URL host must be publicly reachable over HTTP or HTTPS');
     }
+    const response = await fetch(imageUrl.toString(), { timeout: 10000, size: 10 * 1024 * 1024 });
+    if (!response.ok) {
+      throw new Error(`Failed to fetch image: HTTP ${response.status}`);
+    }
+    if (!(response.headers.get('content-type') || '').startsWith('image/')) throw new Error('URL did not return an image');
 
     const buffer = await response.buffer();
     const img = new canvas.Image();
     img.src = buffer;
+    if (!img.width || !img.height || img.width * img.height > 16_000_000) throw new Error('Image dimensions exceed the supported limit');
 
     // Create canvas and draw image
     const c = canvas.createCanvas(img.width, img.height);
@@ -43,19 +49,10 @@ export async function calculatePhotoQuality(photoUrl: string): Promise<{
     // Calculate quality metrics
     const metrics = calculateMetrics(data, img.width, img.height);
 
-    console.log(`[PhotoQuality] Analysis complete for ${photoUrl}:`, metrics);
-
     return metrics;
   } catch (error) {
-    console.error(`[PhotoQuality] Error analyzing photo ${photoUrl}:`, error);
-    // Return default values on error
-    return {
-      overallQuality: 0.5,
-      brightness: 0.5,
-      clarity: 0.5,
-      contrast: 0.5,
-      saturation: 0.5
-    };
+    console.error('[PhotoQuality] Image quality analysis failed:', error);
+    throw error;
   }
 }
 

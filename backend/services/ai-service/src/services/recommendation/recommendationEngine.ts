@@ -51,7 +51,7 @@ export class RecommendationEngine {
     currentUser: any,
     candidates: any[],
     swipeHistory: any[],
-    mode: string = 'swipeSizzle'
+    mode = 'swipeSizzle'
   ): Promise<RecommendationScore[]> {
     try {
       logger.info(`[AI Service] Calculating personalized scores for ${candidates.length} candidates`);
@@ -181,7 +181,7 @@ export class RecommendationEngine {
         .map((swipe) => swipe.targetUserId as any);
 
       // Analyze age preferences
-      const preferredAgeRange = this.analyzeAgePreferences(likedProfiles, passedProfiles);
+      const preferredAgeRange = this.analyzeAgePreferences(likedProfiles);
 
       // Analyze interest preferences
       const preferredInterests = this.analyzeInterestPreferences(likedProfiles, passedProfiles);
@@ -189,17 +189,11 @@ export class RecommendationEngine {
       // Analyze lifestyle preferences
       const preferredLifestyle = this.analyzeLifestylePreferences(likedProfiles, passedProfiles);
 
-      // Analyze physical trait preferences
-      const preferredPhysicalTraits = this.analyzePhysicalTraitPreferences(
-        likedProfiles,
-        passedProfiles
-      );
-
       return {
         preferredAgeRange,
         preferredInterests,
         preferredLifestyle,
-        preferredPhysicalTraits
+        preferredPhysicalTraits: []
       };
     } catch (error) {
       logger.error('[AI Service] Error analyzing user preferences:', error);
@@ -288,7 +282,7 @@ export class RecommendationEngine {
     let adjustment = 0;
 
     switch (mode) {
-      case 'ninja':
+      case 'ninja': {
         // Ninja mode: prioritize anonymity and mystery
         // Boost score if candidate has minimal profile info (mystery factor)
         const profileCompleteness = this.calculateProfileCompleteness(candidate);
@@ -300,6 +294,7 @@ export class RecommendationEngine {
           adjustment += 3;
         }
         break;
+      }
 
       case 'roam':
         // Roam mode: prioritize activity compatibility
@@ -331,7 +326,7 @@ export class RecommendationEngine {
         break;
 
       case 'swipeSizzle':
-      default:
+      default: {
         // SwipeSizzle mode: standard compatibility scoring
         // Boost score for complete profiles
         const completeness = this.calculateProfileCompleteness(candidate);
@@ -339,6 +334,7 @@ export class RecommendationEngine {
           adjustment += 3;
         }
         break;
+      }
     }
 
     return adjustment;
@@ -705,10 +701,7 @@ export class RecommendationEngine {
     );
   }
 
-  private analyzeAgePreferences(
-    likedProfiles: any[],
-    passedProfiles: any[]
-  ): { min: number; max: number; confidence: number } {
+  private analyzeAgePreferences(likedProfiles: any[]): { min: number; max: number; confidence: number } {
     const likedAges = likedProfiles
       .map((profile) => this.calculateAge(profile.dateOfBirth))
       .filter((age) => age > 0);
@@ -814,15 +807,6 @@ export class RecommendationEngine {
     });
 
     return preferences;
-  }
-
-  private analyzePhysicalTraitPreferences(
-    likedProfiles: any[],
-    passedProfiles: any[]
-  ): { trait: string; preference: any; weight: number }[] {
-    // Placeholder for physical trait analysis
-    // Can be enhanced with more sophisticated ML algorithms
-    return [];
   }
 
   private calculateConfidenceScore(userProfile: any): number {
