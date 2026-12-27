@@ -1,4 +1,6 @@
-import { logger } from '../../middleware/errorHandler';
+import Logger from '../../utils/logger';
+
+const logger = new Logger('ScoringService');
 
 /**
  * Scoring Service

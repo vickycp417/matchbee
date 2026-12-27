@@ -3,6 +3,9 @@ import { createApiError } from '../../middleware/errorHandler';
 import CacheService from './cacheService';
 import RecommendationEngine, { RecommendationScore } from './recommendationEngine';
 import Logger from '../../utils/logger';
+import User from '../../models/User';
+import Match from '../../models/Match';
+import config from '../../config/environment';
 
 const logger = new Logger('RecommendationService');
 
@@ -61,13 +64,13 @@ class RecommendationService {
 
     try {
       // Check cache first
-      const cachedRecommendations = await CacheService.get(cacheKey);
+      const cachedRecommendations = await CacheService.get<RecommendationResult[]>(cacheKey);
       if (cachedRecommendations) {
         logger.info(`[AI Service] Cache hit for recommendations: ${request.userId}`);
         return {
           results: cachedRecommendations,
           cached: true,
-          ttl: 300
+          ttl: config.cacheTtl
         };
       }
 
@@ -76,12 +79,12 @@ class RecommendationService {
       const recommendations = await this.generateRecommendations(request, limit);
 
       // Cache the results
-      await CacheService.set(cacheKey, recommendations, 300); // 5 minute TTL
+      await CacheService.set(cacheKey, recommendations, config.cacheTtl);
 
       return {
         results: recommendations,
         cached: false,
-        ttl: 300
+        ttl: config.cacheTtl
       };
     } catch (error) {
       logger.error('[AI Service] Error getting recommendations:', error);
@@ -102,12 +105,45 @@ class RecommendationService {
     limit: number
   ): Promise<RecommendationResult[]> {
     try {
-      // Stub implementation - return empty recommendations
-      // In production, this would query the User and Match collections
-      logger.info(`[AI Service] Generating recommendations for user: ${request.userId}`);
-      
-      // Return empty array for now
-      return [];
+      if (!mongoose.isValidObjectId(request.userId)) {
+        throw createApiError('Invalid user ID', 400, 'INVALID_USER_ID');
+      }
+
+      const currentUser = await User.findById(request.userId).lean();
+      if (!currentUser) {
+        throw createApiError('User not found', 404, 'USER_NOT_FOUND');
+      }
+
+      const alreadySeen = await Match.distinct('targetUserId', {
+        userId: new mongoose.Types.ObjectId(request.userId),
+      });
+      const candidateQuery = this.buildFilterQuery(currentUser, request);
+      candidateQuery._id = {
+        ...(candidateQuery._id || {}),
+        $ne: new mongoose.Types.ObjectId(request.userId),
+        ...(alreadySeen.length ? { $nin: alreadySeen } : {}),
+      };
+
+      const candidates = await User.find(candidateQuery)
+        .select('-password -email -phone -googleId')
+        .limit(Math.min(100, Math.max(limit * 5, limit)))
+        .lean();
+      if (!candidates.length) return [];
+
+      const swipeHistory = await Match.find({
+        userId: new mongoose.Types.ObjectId(request.userId),
+      }).sort({ createdAt: -1 }).limit(100).lean();
+
+      const scores = await RecommendationEngine.calculatePersonalizedScores(
+        currentUser,
+        candidates,
+        swipeHistory,
+        request.mode,
+      );
+      return scores
+        .sort((a, b) => b.score - a.score)
+        .slice(0, limit)
+        .map((score) => this.convertScoreToResult(score));
     } catch (error) {
       logger.error('[AI Service] Error generating recommendations:', error);
       throw error;

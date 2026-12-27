@@ -1,4 +1,5 @@
 import cron from 'node-cron';
+import { ScheduledTask } from 'node-cron';
 
 /**
  * Discovery Reset Service
@@ -16,7 +17,7 @@ import cron from 'node-cron';
 export class DiscoveryResetService {
   private static instance: DiscoveryResetService;
   private isRunning: boolean = false;
-  private cronJob: cron.ScheduledTask | null = null;
+  private cronJob: ScheduledTask | null = null;
 
   private constructor() {
     this.initializeCronJob();

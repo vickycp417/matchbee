@@ -6,7 +6,7 @@ services:
     image: mongo:7-alpine
     container_name: dating-app-mongodb
     ports:
-      - "27017:27017"
+      - "127.0.0.1:27017:27017"
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER:-admin}
       MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:-password}
@@ -34,7 +34,7 @@ services:
     environment:
       - NODE_ENV=${NODE_ENV:-development}
       - PORT=5000
-      - DATABASE_URL=mongodb://${MONGO_ROOT_USER:-admin}:${MONGO_ROOT_PASSWORD:-password}@mongodb:27017/dating-app?authSource=admin
+      - MONGODB_URI=mongodb://${MONGO_ROOT_USER:-admin}:${MONGO_ROOT_PASSWORD:-password}@mongodb:27017/dating-app?authSource=admin
       - JWT_SECRET=${JWT_SECRET:-your-secret-key-change-in-production}
       - SERVICE_JWT_SECRET=${SERVICE_JWT_SECRET:-your-service-secret-key-change-in-production}
       - AI_SERVICE_URL=http://ai-service:5001
@@ -72,13 +72,16 @@ services:
     environment:
       - NODE_ENV=${NODE_ENV:-development}
       - PORT=5001
-      - DATABASE_URL=mongodb://${MONGO_ROOT_USER:-admin}:${MONGO_ROOT_PASSWORD:-password}@mongodb:27017/dating-app?authSource=admin
+      - MONGODB_URI=mongodb://${MONGO_ROOT_USER:-admin}:${MONGO_ROOT_PASSWORD:-password}@mongodb:27017/dating-app?authSource=admin
       - SERVICE_JWT_SECRET=${SERVICE_JWT_SECRET:-your-service-secret-key-change-in-production}
       - CACHE_TTL=${CACHE_TTL:-300}
+      - REDIS_URL=${REDIS_URL:-redis://redis:6379}
     env_file:
       - .env
     depends_on:
       mongodb:
+        condition: service_healthy
+      redis:
         condition: service_healthy
     restart: unless-stopped
     networks:
@@ -101,7 +104,7 @@ services:
     environment:
       - NODE_ENV=${NODE_ENV:-development}
       - PORT=5002
-      - DATABASE_URL=mongodb://${MONGO_ROOT_USER:-admin}:${MONGO_ROOT_PASSWORD:-password}@mongodb:27017/dating-app?authSource=admin
+      - MONGODB_URI=mongodb://${MONGO_ROOT_USER:-admin}:${MONGO_ROOT_PASSWORD:-password}@mongodb:27017/dating-app?authSource=admin
       - SERVICE_JWT_SECRET=${SERVICE_JWT_SECRET:-your-service-secret-key-change-in-production}
       - FIREBASE_CONFIG=${FIREBASE_CONFIG:-}
       - SMTP_CONFIG=${SMTP_CONFIG:-}
@@ -120,12 +123,12 @@ services:
       retries: 3
       start_period: 10s
 
-  # Redis Cache (optional, for future use)
+  # Shared application cache
   redis:
     image: redis:7-alpine
     container_name: dating-app-redis
     ports:
-      - "6379:6379"
+      - "127.0.0.1:6379:6379"
     volumes:
       - redis_data:/data
     restart: unless-stopped

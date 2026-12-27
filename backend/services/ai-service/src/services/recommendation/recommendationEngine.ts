@@ -1,5 +1,7 @@
 import mongoose from 'mongoose';
 import Logger from '../../utils/logger';
+import Match from '../../models/Match';
+import UserPreferenceProfile from '../../models/UserPreferenceProfile';
 
 const logger = new Logger('RecommendationEngine');
 
