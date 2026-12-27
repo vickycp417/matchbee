@@ -2326,8 +2326,9 @@ class RoamActivityService {
     if (request.recipientId.isEmpty) return false;
 
     // Check duration limits (minimum 15 minutes, maximum 24 hours)
-    if (request.duration.inMinutes < 15 || request.duration.inHours > 24)
+    if (request.duration.inMinutes < 15 || request.duration.inHours > 24) {
       return false;
+    }
 
     // Validate permission level
     if (request.permission == LocationSharePermission.realtime &&

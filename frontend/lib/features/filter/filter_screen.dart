@@ -47,7 +47,7 @@ class _FilterScreenState extends State<FilterScreen> {
   final AISuggestionService _aiSuggestionService = AISuggestionService();
   List<AISuggestion> _aiSuggestions = [];
   bool _isLoadingSuggestions = false;
-  bool _showAISuggestions = false;
+  final bool _showAISuggestions = false;
 
   // Landmark features
   String? _faceShape;

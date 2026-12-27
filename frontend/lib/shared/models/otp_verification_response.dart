@@ -15,7 +15,7 @@ class OtpVerificationResponse {
 
   factory OtpVerificationResponse.fromJson(Map<String, dynamic> json) {
     // Handle type casting for the response data
-    final responseMap = json is Map<String, dynamic> ? json : Map<String, dynamic>.from(json);
+    final responseMap = json;
     final userData = responseMap['user'] ?? {};
     final userDataMap = userData is Map<String, dynamic> ? userData : Map<String, dynamic>.from(userData);
     
@@ -49,7 +49,7 @@ class UserData {
 
   factory UserData.fromJson(Map<String, dynamic> json) {
     // Handle type casting for nested data
-    final userMap = json is Map<String, dynamic> ? json : Map<String, dynamic>.from(json);
+    final userMap = json;
     
     return UserData(
       id: userMap['id'] ?? userMap['_id'] ?? '',

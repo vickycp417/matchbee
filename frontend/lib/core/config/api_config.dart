@@ -1,12 +1,12 @@
 class ApiConfig {
-  // Development URLs
-  static const String backendBaseUrl = 'http://10.241.117.53:5000';
-  // static const String backendBaseUrl = 'http://52.87.218.117:5000';
+  // Override for physical devices, iOS simulators, web, and production builds:
+  // flutter run --dart-define=API_BASE_URL=http://<host>:5000
+  static const String backendBaseUrl = String.fromEnvironment(
+    'API_BASE_URL',
+    defaultValue: 'http://10.0.2.2:5000',
+  );
 
   static const String localBaseUrl = 'http://10.0.2.2:5000';
-
-  // Production URL (update when deploying)
-  static const String productionBaseUrl = 'https://api.dating-app.com';
 
   // API Endpoints - Dating App
   static const String authEndpoint = '/api/auth';
@@ -42,6 +42,9 @@ class ApiConfig {
   static const int chatHistoryPageSize = 50;
 
   // Logging
-  // Set to true to enable verbose API logging (hide tokens in logs)
-  static const bool enableVerboseLogging = true;
+  // Opt in only during local debugging. Keep request details off by default.
+  static const bool enableVerboseLogging = bool.fromEnvironment(
+    'ENABLE_VERBOSE_API_LOGGING',
+    defaultValue: false,
+  );
 }

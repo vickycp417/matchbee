@@ -195,8 +195,7 @@ Colors.green.withOpacity(0.6),
                                 borderRadius: BorderRadius.circular(16),
                                 border: Border.all(
                                   color: profile['isOnline'] == true
-                                      ? // ignore: deprecated_member_use
-Colors.green.withOpacity(0.5)
+                                      ? Colors.green.withOpacity(0.5)
                                       : const Color(0xFF9CABBA).withOpacity(0.3),
                                   width: 1,
                                 ),

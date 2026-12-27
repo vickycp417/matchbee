@@ -389,7 +389,7 @@ class ApiService {
           token = await _refreshToken();
           
           if (token != null) {
-            print('✅ TOKEN REFRESH SUCCESSFUL: ${token.length > 50 ? token.substring(0, 50) + '...' : token}');
+            print('✅ TOKEN REFRESH SUCCESSFUL: ${token.length > 50 ? '${token.substring(0, 50)}...' : token}');
           } else {
             print('❌ TOKEN REFRESH FAILED - user needs to login again');
           }
@@ -398,7 +398,7 @@ class ApiService {
         if (token != null) {
           requestHeaders['Authorization'] = 'Bearer $token';
           // Print JWT token for debugging
-          print('🔑 JWT TOKEN for $endpoint: ${token.length > 50 ? token.substring(0, 50) + '...' : token}');
+          print('🔑 JWT TOKEN for $endpoint: ${token.length > 50 ? '${token.substring(0, 50)}...' : token}');
           developer.log('Added JWT token to request for $endpoint', name: 'ApiService');
         } else {
           print('❌ NO JWT TOKEN available for protected endpoint: $endpoint');
@@ -455,7 +455,7 @@ class ApiService {
           );
           print('📥 RAW GET RESPONSE (token refresh) [${response.statusCode}] for $endpoint');
           print('📄 GET Response body length: ${response.body.length} characters');
-          print('📄 GET Response body preview: ${response.body.length > 200 ? response.body.substring(0, 200) + '...' : response.body}');
+          print('📄 GET Response body preview: ${response.body.length > 200 ? '${response.body.substring(0, 200)}...' : response.body}');
           return response;
         }, token);
       } else {
@@ -524,7 +524,7 @@ class ApiService {
           );
           print('📥 RAW RESPONSE (token refresh) [${response.statusCode}] for $endpoint');
           print('📄 Response body length: ${response.body.length} characters');
-          print('📄 Response body preview: ${response.body.length > 200 ? response.body.substring(0, 200) + '...' : response.body}');
+          print('📄 Response body preview: ${response.body.length > 200 ? '${response.body.substring(0, 200)}...' : response.body}');
           return response;
         }, token);
       } else {
@@ -542,7 +542,7 @@ class ApiService {
         );
         print('📥 RAW RESPONSE [${response.statusCode}] for $endpoint');
         print('📄 Response body length: ${response.body.length} characters');
-        print('📄 Response body preview: ${response.body.length > 200 ? response.body.substring(0, 200) + '...' : response.body}');
+        print('📄 Response body preview: ${response.body.length > 200 ? '${response.body.substring(0, 200)}...' : response.body}');
         developer.log(
           'Response [${response.statusCode}]: ${response.body}',
           name: 'ApiService',

@@ -31,12 +31,12 @@ class TokenManager {
       
       // Check if token is expired
       if (TokenUtils.isTokenExpired(token)) {
-        print('⏰ JWT TOKEN EXPIRED, needs refresh: ${token.length > 50 ? token.substring(0, 50) + '...' : token}');
+        print('⏰ JWT TOKEN EXPIRED, needs refresh: ${token.length > 50 ? '${token.substring(0, 50)}...' : token}');
         developer.log('Token is expired, needs refresh', name: 'TokenManager');
         return null; // Let ApiService handle the refresh
       }
       
-      print('✅ VALID JWT TOKEN RETRIEVED: ${token.length > 50 ? token.substring(0, 50) + '...' : token}');
+      print('✅ VALID JWT TOKEN RETRIEVED: ${token.length > 50 ? '${token.substring(0, 50)}...' : token}');
       return token;
     } catch (e) {
       print('❌ ERROR GETTING JWT TOKEN: $e');

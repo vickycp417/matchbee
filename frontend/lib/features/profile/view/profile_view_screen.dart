@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'dart:ui';
 import 'package:matchgpt/shared/models/models.dart';
 import 'package:matchgpt/core/services/profile/user_api_service.dart';
 import 'package:matchgpt/core/services/chat/chat_api_service.dart';

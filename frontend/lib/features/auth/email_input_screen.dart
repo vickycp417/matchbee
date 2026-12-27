@@ -213,7 +213,7 @@ class _EmailInputScreenState extends State<EmailInputScreen> {
           token: otpResponse.token,
           userId: otpResponse.user.id,
           userData: otpResponse.user.toJson(),
-          email: otpResponse.user.email ?? '',
+          email: otpResponse.user.email,
         );
 
         // Register FCM token after successful authentication
@@ -232,7 +232,7 @@ class _EmailInputScreenState extends State<EmailInputScreen> {
           context: context,
           statusCode: 200, // Assume success for Google login
           otpResponse: otpResponse,
-          email: otpResponse.user.email ?? '',
+          email: otpResponse.user.email,
         );
       }
     } catch (e) {

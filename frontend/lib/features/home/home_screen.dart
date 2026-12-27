@@ -43,7 +43,7 @@ class _HomeScreenState extends State<HomeScreen>
   String? _errorMessage;
   bool _isSwipeInProgress = false;
   bool _disposed = false; // Track if widget has been disposed
-  Set<String> _swipedProfileIds = {}; // Track profiles already swiped
+  final Set<String> _swipedProfileIds = {}; // Track profiles already swiped
   
   // Gamification data
   PointsInfo? _pointsInfo;

@@ -209,7 +209,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
         var responseBody = await response.stream.bytesToString();
         print('📄 Response body length: ${responseBody.length} characters');
         print(
-          '📄 Response body preview: ${responseBody.length > 200 ? responseBody.substring(0, 200) + '...' : responseBody}',
+          '📄 Response body preview: ${responseBody.length > 200 ? '${responseBody.substring(0, 200)}...' : responseBody}',
         );
 
         final data = jsonDecode(responseBody);

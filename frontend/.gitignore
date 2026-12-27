@@ -55,10 +55,6 @@ firebase_options.dart
 .env.production
 *.keystore
 
-# Backend node_modules (if any)
-backend/node_modules/
-backend/.env
-backend/package-lock.json
 
 # Platform specific
 /ios/Pods/
@@ -154,7 +150,6 @@ bower_components/
 .flutter-plugins-dependencies
 .packages
 .pub/
-pubspec.lock
 
 # Android specific
 *.ap_
@@ -215,4 +210,3 @@ out/
 .project
 .settings/
 .classpath
-*.md

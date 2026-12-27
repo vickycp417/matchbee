@@ -857,7 +857,7 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
               ),
             ),
           );
-        }).toList(),
+        }),
       ],
     );
   }

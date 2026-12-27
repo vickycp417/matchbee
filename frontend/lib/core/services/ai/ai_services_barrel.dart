@@ -1,5 +1,5 @@
 /// AI services barrel file for easy imports
-library ai_services;
+library;
 
 // AI Services
 export 'ai_suggestion_service.dart';

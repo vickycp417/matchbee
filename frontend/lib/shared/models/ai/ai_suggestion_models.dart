@@ -1,5 +1,5 @@
 /// AI suggestion models for filter optimization, bio improvement, and interest expansion
-library ai_suggestion_models;
+library;
 
 /// Base class for all AI suggestions
 abstract class AISuggestion {

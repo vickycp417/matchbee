@@ -317,8 +317,6 @@ class QuizService {
         // Open ended questions require manual review or keyword matching
         return question.correctAnswer?.toLowerCase().contains(userAnswer.toString().toLowerCase()) ?? false;
       
-      default:
-        return false;
     }
   }
 

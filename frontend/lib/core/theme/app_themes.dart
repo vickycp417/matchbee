@@ -125,7 +125,7 @@ class AppThemes {
         ),
       ),
     ),
-    cardTheme: CardTheme(
+    cardTheme: CardThemeData(
       color: Colors.white,
       elevation: 8,
       shadowColor: const Color(0x10FF4458),
@@ -215,7 +215,7 @@ class AppThemes {
         ),
       ),
     ),
-    cardTheme: CardTheme(
+    cardTheme: CardThemeData(
       color: const Color(0xFF1A1A1A),
       elevation: 12,
       shadowColor: const Color(0x20000000),
@@ -306,7 +306,7 @@ class AppThemes {
         ),
       ),
     ),
-    cardTheme: CardTheme(
+    cardTheme: CardThemeData(
       color: Colors.white,
       elevation: 6,
       shadowColor: const Color(0x08000000),
@@ -396,7 +396,7 @@ class AppThemes {
         ),
       ),
     ),
-    cardTheme: CardTheme(
+    cardTheme: CardThemeData(
       color: const Color(0xFF1A1A1A),
       elevation: 12,
       shadowColor: const Color(0x20000000),
@@ -487,7 +487,7 @@ class AppThemes {
         ),
       ),
     ),
-    cardTheme: CardTheme(
+    cardTheme: CardThemeData(
       color: Colors.white,
       elevation: 4,
       shadowColor: const Color(0x0A000000),
@@ -577,7 +577,7 @@ class AppThemes {
         ),
       ),
     ),
-    cardTheme: CardTheme(
+    cardTheme: CardThemeData(
       color: const Color(0xFF1E293B),
       elevation: 8,
       shadowColor: const Color(0x20000000),
@@ -668,7 +668,7 @@ class AppThemes {
         ),
       ),
     ),
-    cardTheme: CardTheme(
+    cardTheme: CardThemeData(
       color: Colors.white,
       elevation: 6,
       shadowColor: const Color(0x10E91E63),
@@ -758,7 +758,7 @@ class AppThemes {
         ),
       ),
     ),
-    cardTheme: CardTheme(
+    cardTheme: CardThemeData(
       color: const Color(0xFF1F1B1F),
       elevation: 12,
       shadowColor: const Color(0x20000000),
@@ -849,7 +849,7 @@ class AppThemes {
         ),
       ),
     ),
-    cardTheme: CardTheme(
+    cardTheme: CardThemeData(
       color: Colors.white,
       elevation: 2,
       shadowColor: const Color(0x0510B981),
@@ -939,7 +939,7 @@ class AppThemes {
         ),
       ),
     ),
-    cardTheme: CardTheme(
+    cardTheme: CardThemeData(
       color: const Color(0xFF1F2937),
       elevation: 4,
       shadowColor: const Color(0x20000000),
@@ -1030,7 +1030,7 @@ class AppThemes {
         ),
       ),
     ),
-    cardTheme: CardTheme(
+    cardTheme: CardThemeData(
       color: Colors.white,
       elevation: 6,
       shadowColor: const Color(0x08FF6B6B),
@@ -1120,7 +1120,7 @@ class AppThemes {
         ),
       ),
     ),
-    cardTheme: CardTheme(
+    cardTheme: CardThemeData(
       color: const Color(0xFF1A202C),
       elevation: 10,
       shadowColor: const Color(0x20000000),
