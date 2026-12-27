@@ -1,8 +1,6 @@
 import 'dart:io';
-import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import '../../../core/services/camera/unified_camera_service.dart';
-import '../../../core/services/camera/image_filters.dart';
 
 class FilterSelectionScreen extends StatefulWidget {
   final String imagePath;

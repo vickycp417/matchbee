@@ -72,6 +72,25 @@ class ChatModel {
       }
     }
     
+    // Try to get participant from multiple possible fields
+    UserModel? participant;
+    if (json['participant'] != null) {
+      try {
+        participant = UserModel.fromJson(json['participant']);
+      } catch (e) {
+        // Silently handle parsing errors
+      }
+    } else if (json['otherUser'] != null) {
+      // API returns 'otherUser' instead of 'participant'
+      try {
+        participant = UserModel.fromJson(json['otherUser']);
+      } catch (e) {
+        // Silently handle parsing errors
+      }
+    } else {
+      participant = otherParticipant;
+    }
+    
     return ChatModel(
       id: id,
       matchId: json['matchId']?.toString() ?? '',
@@ -83,9 +102,7 @@ class ChatModel {
       createdAt: _parseDateTime(json['createdAt']),
       unreadCount: json['unreadCount'] ?? 0,
       updatedAt: _parseDateTime(json['updatedAt']),
-      participant: json['participant'] != null 
-          ? UserModel.fromJson(json['participant']) 
-          : otherParticipant,
+      participant: participant,
       mode: json['mode']?.toString() ?? 'swipeSizzle',
       chatAccepted: json['chatAccepted'] ?? true,
       chatAcceptedAt: json['chatAcceptedAt'] != null 

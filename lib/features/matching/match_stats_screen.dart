@@ -412,7 +412,8 @@ class _MatchStatsScreenState extends State<MatchStatsScreen> {
         borderRadius: BorderRadius.circular(16),
         side: BorderSide(
           color: _stats!.fatigueTriggered 
-              ? Colors.orange.withOpacity(0.3)
+              ? // ignore: deprecated_member_use
+Colors.orange.withOpacity(0.3)
               : themeManager.primaryColor.withOpacity(0.1),
         ),
       ),

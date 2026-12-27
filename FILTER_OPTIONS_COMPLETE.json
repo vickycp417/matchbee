@@ -1,0 +1,614 @@
+{
+  "filterCategories": {
+    "basic": {
+      "name": "Basic Filters",
+      "description": "Core demographic and location filters",
+      "fields": {
+        "gender": {
+          "type": "select",
+          "label": "Gender",
+          "required": false,
+          "options": [
+            "Male",
+            "Bearded Guy",
+            "Superhero Man",
+            "Female",
+            "Princess",
+            "Superhero Woman",
+            "Non-binary",
+            "Unicorn",
+            "Robot",
+            "Alien",
+            "Gen Z",
+            "It's Complicated",
+            "Prefer Not to Say",
+            "Custom"
+          ]
+        },
+        "ageRange": {
+          "type": "range",
+          "label": "Age Range",
+          "required": false,
+          "min": 18,
+          "max": 99,
+          "default": {
+            "min": 18,
+            "max": 40
+          },
+          "unit": "years"
+        },
+        "distanceRange": {
+          "type": "range",
+          "label": "Distance Range",
+          "required": false,
+          "min": 1,
+          "max": 100,
+          "default": {
+            "min": 1,
+            "max": 50
+          },
+          "unit": "km"
+        },
+        "nearbyOnly": {
+          "type": "boolean",
+          "label": "Nearby Only",
+          "required": false,
+          "default": false
+        }
+      }
+    },
+    "appearance": {
+      "name": "Appearance Filters",
+      "description": "Physical characteristics and appearance preferences",
+      "fields": {
+        "heightRange": {
+          "type": "range",
+          "label": "Height Range",
+          "required": false,
+          "min": 140,
+          "max": 220,
+          "default": {
+            "min": 140,
+            "max": 200
+          },
+          "unit": "cm"
+        },
+        "weightRange": {
+          "type": "range",
+          "label": "Weight Range",
+          "required": false,
+          "min": 40,
+          "max": 120,
+          "default": {
+            "min": 40,
+            "max": 120
+          },
+          "unit": "kg"
+        },
+        "faceShape": {
+          "type": "select",
+          "label": "Face Shape",
+          "required": false,
+          "options": [
+            "Oval",
+            "Round",
+            "Square",
+            "Oblong",
+            "Heart",
+            "Diamond"
+          ]
+        },
+        "eyeColor": {
+          "type": "select",
+          "label": "Eye Color",
+          "required": false,
+          "options": [
+            "Brown",
+            "Blue",
+            "Green",
+            "Hazel",
+            "Gray",
+            "Unknown"
+          ]
+        },
+        "noseLength": {
+          "type": "select",
+          "label": "Nose Length",
+          "required": false,
+          "options": [
+            "Short",
+            "Average",
+            "Long"
+          ]
+        },
+        "mouthWidth": {
+          "type": "select",
+          "label": "Mouth Width",
+          "required": false,
+          "options": [
+            "Narrow",
+            "Average",
+            "Wide"
+          ]
+        },
+        "eyebrowDistance": {
+          "type": "select",
+          "label": "Eyebrow Distance",
+          "required": false,
+          "options": [
+            "Close",
+            "Average",
+            "Wide"
+          ]
+        },
+        "lipFullness": {
+          "type": "select",
+          "label": "Lip Fullness",
+          "required": false,
+          "options": [
+            "Thin",
+            "Average",
+            "Full"
+          ]
+        },
+        "eyeOpenness": {
+          "type": "select",
+          "label": "Eye Openness",
+          "required": false,
+          "options": [
+            "Small",
+            "Average",
+            "Large"
+          ]
+        },
+        "foreheadHeight": {
+          "type": "select",
+          "label": "Forehead Height",
+          "required": false,
+          "options": [
+            "Low",
+            "Average",
+            "High"
+          ]
+        }
+      }
+    },
+    "lifestyle": {
+      "name": "Lifestyle Filters",
+      "description": "Habits and lifestyle preferences",
+      "fields": {
+        "exercise": {
+          "type": "select",
+          "label": "Exercise Habits",
+          "required": false,
+          "options": [
+            "I do",
+            "Not into it",
+            "Rarely",
+            "Only if running from a bear",
+            "Depends on my mood"
+          ]
+        },
+        "drinking": {
+          "type": "select",
+          "label": "Drinking Habits",
+          "required": false,
+          "options": [
+            "Cheers!",
+            "Not my thing",
+            "Socially",
+            "Only on weekends",
+            "Only if it's free"
+          ]
+        },
+        "smoking": {
+          "type": "select",
+          "label": "Smoking Habits",
+          "required": false,
+          "options": [
+            "Nope",
+            "Occasionally",
+            "Only at parties",
+            "Only when my food is on fire",
+            "Trying to quit"
+          ]
+        },
+        "kids": {
+          "type": "select",
+          "label": "Kids",
+          "required": false,
+          "options": [
+            "Yes",
+            "No",
+            "Maybe someday",
+            "Only if they're puppies",
+            "I am the kid"
+          ]
+        }
+      }
+    },
+    "interests": {
+      "name": "Interests & Hobbies",
+      "description": "Shared interests and hobbies",
+      "fields": {
+        "interests": {
+          "type": "multiselect",
+          "label": "Interests",
+          "required": false,
+          "options": [
+            "Fishing",
+            "Hiking",
+            "Music",
+            "Reading",
+            "Travel",
+            "Cooking",
+            "Photography",
+            "Sports",
+            "Movies",
+            "Art"
+          ]
+        }
+      }
+    },
+    "relationship": {
+      "name": "Relationship Preferences",
+      "description": "What you're looking for in a relationship",
+      "fields": {
+        "lookingFor": {
+          "type": "select",
+          "label": "Looking For",
+          "required": false,
+          "options": [
+            "Life partner",
+            "Something casual",
+            "Just friends",
+            "One night adventure",
+            "Intimacy",
+            "Partner in crime",
+            "Someone to share memes with"
+          ]
+        }
+      }
+    },
+    "personal": {
+      "name": "Personal Preferences",
+      "description": "Personal beliefs and characteristics",
+      "fields": {
+        "zodiac": {
+          "type": "select",
+          "label": "Zodiac Sign",
+          "required": false,
+          "options": [
+            "Aries",
+            "Taurus",
+            "Gemini",
+            "Cancer",
+            "Leo",
+            "Virgo",
+            "Libra",
+            "Scorpio",
+            "Sagittarius",
+            "Capricorn",
+            "Aquarius",
+            "Pisces"
+          ]
+        },
+        "religion": {
+          "type": "select",
+          "label": "Religion/Beliefs",
+          "required": false,
+          "options": [
+            "Spiritual-ish",
+            "Jedi",
+            "Believer in good vibes",
+            "Pastafarian",
+            "Coffee is my religion",
+            "Universe enthusiast",
+            "Memeology",
+            "Looking for answers in pizza"
+          ]
+        }
+      }
+    },
+    "location": {
+      "name": "Location Preferences",
+      "description": "Geographic and location-based filters",
+      "fields": {
+        "hometown": {
+          "type": "text_search",
+          "label": "Hometown",
+          "required": false,
+          "placeholder": "Search for a city",
+          "searchEndpoint": "/api/places"
+        }
+      }
+    },
+    "professional": {
+      "name": "Professional Information",
+      "description": "Career and education preferences",
+      "fields": {
+        "job": {
+          "type": "text",
+          "label": "Job/Profession",
+          "required": false,
+          "placeholder": "e.g., Software Engineer, Teacher"
+        },
+        "education": {
+          "type": "text",
+          "label": "Education",
+          "required": false,
+          "placeholder": "e.g., Bachelor's in Computer Science"
+        }
+      }
+    }
+  },
+  "filterModel": {
+    "id": "string",
+    "userId": "string",
+    "gender": "string | null",
+    "ageRange": {
+      "min": "number",
+      "max": "number"
+    },
+    "distanceRange": {
+      "min": "number",
+      "max": "number"
+    },
+    "heightRange": {
+      "min": "number",
+      "max": "number"
+    },
+    "interests": "string[]",
+    "exercise": "string | null",
+    "drinking": "string | null",
+    "smoking": "string | null",
+    "lookingFor": "string | null",
+    "kids": "string | null",
+    "nearbyOnly": "boolean",
+    "landmarkFeatures": {
+      "faceShape": "string | null",
+      "eyeColor": "string | null",
+      "noseLength": "string | null",
+      "mouthWidth": "string | null",
+      "eyebrowDistance": "string | null",
+      "lipFullness": "string | null",
+      "eyeOpenness": "string | null",
+      "foreheadHeight": "string | null"
+    }
+  },
+  "apiEndpoints": {
+    "getUserFilters": {
+      "method": "GET",
+      "path": "/api/filters",
+      "queryParams": {
+        "mode": "string (optional, default: swipeSizzle)"
+      },
+      "description": "Get current user's active filters"
+    },
+    "getFilterByMode": {
+      "method": "GET",
+      "path": "/api/filters/mode/:mode",
+      "pathParams": {
+        "mode": "string (e.g., swipeSizzle, ninjaMode, backdoor)"
+      },
+      "description": "Get filters for a specific mode"
+    },
+    "createOrUpdateFilters": {
+      "method": "POST",
+      "path": "/api/filters",
+      "queryParams": {
+        "mode": "string (optional, default: swipeSizzle)"
+      },
+      "requestBody": "FilterModel",
+      "description": "Create or update user filters"
+    },
+    "deleteUserFilters": {
+      "method": "DELETE",
+      "path": "/api/filters",
+      "queryParams": {
+        "mode": "string (optional, default: swipeSizzle)"
+      },
+      "description": "Delete/reset user filters to defaults"
+    },
+    "getFilteredUsers": {
+      "method": "GET",
+      "path": "/api/filters/users",
+      "queryParams": {
+        "mode": "string (optional, default: swipeSizzle)",
+        "page": "number (default: 1)",
+        "limit": "number (default: 20)"
+      },
+      "description": "Get users matching current filters"
+    },
+    "getFilterOptions": {
+      "method": "GET",
+      "path": "/api/filters/options",
+      "description": "Get all available filter options for dropdowns"
+    }
+  },
+  "exampleFilterRequest": {
+    "gender": "Female",
+    "ageRange": {
+      "min": 22,
+      "max": 35
+    },
+    "distanceRange": {
+      "min": 5,
+      "max": 50
+    },
+    "heightRange": {
+      "min": 160,
+      "max": 180
+    },
+    "interests": [
+      "Hiking",
+      "Music",
+      "Travel"
+    ],
+    "exercise": "I do",
+    "drinking": "Socially",
+    "smoking": "Nope",
+    "lookingFor": "Life partner",
+    "kids": "Maybe someday",
+    "nearbyOnly": false,
+    "landmarkFeatures": {
+      "faceShape": "Oval",
+      "eyeColor": "Blue",
+      "noseLength": "Average",
+      "mouthWidth": "Average",
+      "eyebrowDistance": "Average",
+      "lipFullness": "Average",
+      "eyeOpenness": "Average",
+      "foreheadHeight": "Average"
+    }
+  },
+  "exampleFilterResponse": {
+    "success": true,
+    "message": "Filters retrieved successfully",
+    "filter": {
+      "id": "filter_123abc",
+      "userId": "user_456def",
+      "gender": "Female",
+      "ageRange": {
+        "min": 22,
+        "max": 35
+      },
+      "distanceRange": {
+        "min": 5,
+        "max": 50
+      },
+      "heightRange": {
+        "min": 160,
+        "max": 180
+      },
+      "interests": [
+        "Hiking",
+        "Music",
+        "Travel"
+      ],
+      "exercise": "I do",
+      "drinking": "Socially",
+      "smoking": "Nope",
+      "lookingFor": "Life partner",
+      "kids": "Maybe someday",
+      "nearbyOnly": false,
+      "landmarkFeatures": {
+        "faceShape": "Oval",
+        "eyeColor": "Blue",
+        "noseLength": "Average",
+        "mouthWidth": "Average",
+        "eyebrowDistance": "Average",
+        "lipFullness": "Average",
+        "eyeOpenness": "Average",
+        "foreheadHeight": "Average"
+      },
+      "createdAt": "2026-01-15T10:30:00Z",
+      "updatedAt": "2026-01-31T14:45:00Z"
+    }
+  },
+  "filterValidationRules": {
+    "ageRange": {
+      "minValue": 18,
+      "maxValue": 99,
+      "rule": "min must be less than max"
+    },
+    "distanceRange": {
+      "minValue": 1,
+      "maxValue": 100,
+      "rule": "min must be less than max",
+      "unit": "kilometers"
+    },
+    "heightRange": {
+      "minValue": 140,
+      "maxValue": 220,
+      "rule": "min must be less than max",
+      "unit": "centimeters"
+    },
+    "interests": {
+      "maxItems": 10,
+      "rule": "Select up to 10 interests"
+    },
+    "gender": {
+      "rule": "Must be one of the predefined gender options"
+    }
+  },
+  "filterModes": {
+    "swipeSizzle": {
+      "name": "Swipe Sizzle",
+      "description": "Standard swiping mode with full filter support",
+      "filterSupport": true
+    },
+    "ninjaMode": {
+      "name": "Ninja Mode",
+      "description": "Anonymous mode with limited profile visibility",
+      "filterSupport": true
+    },
+    "backdoor": {
+      "name": "Backdoor",
+      "description": "Secret mode with special filters",
+      "filterSupport": true
+    }
+  },
+  "aiFilterFeatures": {
+    "getFiltersWithSuggestions": {
+      "method": "GET",
+      "path": "/api/filters/with-suggestions",
+      "description": "Get filters with AI optimization suggestions",
+      "returns": {
+        "filters": "FilterModel",
+        "aiSuggestions": "AISuggestion[]",
+        "effectiveness": "object",
+        "hasAISuggestions": "boolean"
+      }
+    },
+    "applyAIFilterSuggestion": {
+      "method": "POST",
+      "path": "/api/filters/apply-suggestion",
+      "requestBody": {
+        "suggestionId": "string"
+      },
+      "description": "Apply an AI filter suggestion"
+    },
+    "getFilterOptimizationRecommendations": {
+      "method": "GET",
+      "path": "/api/filters/optimization-recommendations",
+      "description": "Get AI-powered filter optimization recommendations"
+    },
+    "dismissFilterSuggestion": {
+      "method": "POST",
+      "path": "/api/filters/dismiss-suggestion",
+      "requestBody": {
+        "suggestionId": "string"
+      },
+      "description": "Dismiss an AI filter suggestion"
+    },
+    "getFilterSuggestionHistory": {
+      "method": "GET",
+      "path": "/api/filters/suggestion-history",
+      "description": "Get history of filter suggestions and their effectiveness"
+    },
+    "refreshFilterSuggestions": {
+      "method": "POST",
+      "path": "/api/filters/refresh-suggestions",
+      "description": "Refresh AI filter suggestions"
+    },
+    "provideSuggestionFeedback": {
+      "method": "POST",
+      "path": "/api/filters/suggestion-feedback",
+      "requestBody": {
+        "suggestionId": "string",
+        "feedback": "string",
+        "effectivenessRating": "number (optional)",
+        "metrics": "object (optional)"
+      },
+      "description": "Provide feedback on filter suggestion effectiveness"
+    }
+  },
+  "notes": {
+    "encryption": "Filter data is encrypted in transit when using the API",
+    "modeSupport": "All filter operations support mode-specific filtering (swipeSizzle, ninjaMode, backdoor)",
+    "aiIntegration": "AI suggestions are available for filter optimization",
+    "validation": "All range values are validated on both client and server",
+    "defaults": "If no filters are set, system uses default values for discovery"
+  }
+}

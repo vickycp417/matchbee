@@ -79,12 +79,17 @@ class FilterAppearanceSection extends StatelessWidget {
           child: Icon(icon, color: themeManager.primaryColor, size: 20),
         ),
         const SizedBox(width: 12),
-        Text(
-          title,
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.w700,
-            color: themeManager.primaryColor,
+        // Make the title flexible so it won't cause Row overflow on narrow screens
+        Expanded(
+          child: Text(
+            title,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.w700,
+              color: themeManager.primaryColor,
+            ),
           ),
         ),
       ],

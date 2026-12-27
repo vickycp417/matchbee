@@ -436,7 +436,8 @@ class _FilterScreenState extends State<FilterScreen> {
                 Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: Colors.orange.withOpacity(0.2),
+                    color: // ignore: deprecated_member_use
+Colors.orange.withOpacity(0.2),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Icon(Icons.refresh, color: Colors.orange, size: 24),
@@ -583,7 +584,8 @@ class _FilterScreenState extends State<FilterScreen> {
                           borderRadius: BorderRadius.circular(20),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.1),
+                              color: // ignore: deprecated_member_use
+Colors.black.withOpacity(0.1),
                               blurRadius: 20,
                               offset: const Offset(0, 10),
                             ),
@@ -1330,7 +1332,8 @@ class _FilterScreenState extends State<FilterScreen> {
                                 ]
                                 : [
                                   BoxShadow(
-                                    color: Colors.black.withOpacity(0.05),
+                                    color: // ignore: deprecated_member_use
+Colors.black.withOpacity(0.05),
                                     blurRadius: 4,
                                     offset: const Offset(0, 2),
                                   ),

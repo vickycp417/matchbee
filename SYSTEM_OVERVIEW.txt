@@ -1,0 +1,334 @@
+# MatchGPT - Complete System Overview
+
+## APPLICATION ARCHITECTURE LAYERS
+
+```
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                         PRESENTATION LAYER                               ║
+║                    (Flutter UI & Navigation)                             ║
+╠═══════════════════════════════════════════════════════════════════════════╣
+║                                                                           ║
+║  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐    ║
+║  │   Auth      │  │   Home      │  │ Discovery   │  │  Matching   │    ║
+║  │  Screens    │  │  Screens    │  │  Screens    │  │  Screens    │    ║
+║  └─────────────┘  └─────────────┘  └─────────────┘  └─────────────┘    ║
+║                                                                           ║
+║  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐    ║
+║  │   Chat      │  │  Profile    │  │Gamification │  │   Ninja     │    ║
+║  │  Screens    │  │  Screens    │  │  Screens    │  │  Screens    │    ║
+║  └─────────────┘  └─────────────┘  └─────────────┘  └─────────────┘    ║
+║                                                                           ║
+║  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐    ║
+║  │   Roam      │  │Notification │  │  Onboarding │  │   Modes     │    ║
+║  │  Screens    │  │  Screens    │  │  Screens    │  │  Screens    │    ║
+║  └─────────────┘  └─────────────┘  └─────────────┘  └─────────────┘    ║
+║                                                                           ║
+║  ┌──────────────────────────────────────────────────────────────────┐   ║
+║  │              Theme Manager & Navigation Service                 │   ║
+║  │  - Dark/Light theme switching                                   │   ║
+║  │  - Route management                                             │   ║
+║  │  - State persistence                                            │   ║
+║  └──────────────────────────────────────────────────────────────────┘   ║
+║                                                                           ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+                                    ↓
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                      BUSINESS LOGIC LAYER                                ║
+║                    (Services & State Management)                         ║
+╠═══════════════════════════════════════════════════════════════════════════╣
+║                                                                           ║
+║  ┌──────────────────────────────────────────────────────────────────┐   ║
+║  │                    AUTHENTICATION SERVICES                       │   ║
+║  │  ┌────────────────────┐  ┌────────────────────┐                │   ║
+║  │  │ GoogleAuthService  │  │ AuthApiService     │                │   ║
+║  │  │ - OAuth 2.0        │  │ - Login/Register   │                │   ║
+║  │  │ - Profile fetch    │  │ - OTP verification │                │   ║
+║  │  │ - Token handling   │  │ - Token refresh    │                │   ║
+║  │  └────────────────────┘  └────────────────────┘                │   ║
+║  └──────────────────────────────────────────────────────────────────┘   ║
+║                                                                           ║
+║  ┌──────────────────────────────────────────────────────────────────┐   ║
+║  │                    MATCHING SERVICES                             │   ║
+║  │  ┌────────────────────┐  ┌────────────────────┐                │   ║
+║  │  │MatchingApiService │  │ LikesApiService    │                │   ║
+║  │  │ - Get matches      │  │ - Get likes        │                │   ║
+║  │  │ - Swipe profiles   │  │ - Send likes       │                │   ║
+║  │  │ - Match stats      │  │ - Pass profiles    │                │   ║
+║  │  └────────────────────┘  └────────────────────┘                │   ║
+║  │  ┌────────────────────┐                                         │   ║
+║  │  │LikesNotificationSvc│                                         │   ║
+║  │  │ - Listen for likes │                                         │   ║
+║  │  │ - Update counts    │                                         │   ║
+║  │  │ - Mark as viewed   │                                         │   ║
+║  │  └────────────────────┘                                         │   ║
+║  └──────────────────────────────────────────────────────────────────┘   ║
+║                                                                           ║
+║  ┌──────────────────────────────────────────────────────────────────┐   ║
+║  │                    CHAT SERVICES                                 │   ║
+║  │  ┌────────────────────┐  ┌────────────────────┐                │   ║
+║  │  │ ChatApiService     │  │E2EEncryptionSvc   │                │   ║
+║  │  │ - Send messages    │  │ - Encrypt messages │                │   ║
+║  │  │ - Get history      │  │ - Decrypt messages │                │   ║
+║  │  │ - AI suggestions   │  │ - Key management   │                │   ║
+║  │  │ - Mark as seen     │  │ - Verify integrity │                │   ║
+║  │  └────────────────────┘  └────────────────────┘                │   ║
+║  └──────────────────────────────────────────────────────────────────┘   ║
+║                                                                           ║
+║  ┌──────────────────────────────────────────────────────────────────┐   ║
+║  │                    DISCOVERY SERVICES                            │   ║
+║  │  ┌────────────────────────────────────────────────────────────┐ │   ║
+║  │  │ DiscoveryApiService                                        │ │   ║
+║  │  │ - Get discovery matches                                    │ │   ║
+║  │  │ - Calculate compatibility %                               │ │   ║
+║  │  │ - Categorize matches                                      │ │   ║
+║  │  │ - Apply filters                                           │ │   ║
+║  │  └────────────────────────────────────────────────────────────┘ │   ║
+║  └──────────────────────────────────────────────────────────────────┘   ║
+║                                                                           ║
+║  ┌──────────────────────────────────────────────────────────────────┐   ║
+║  │                    GAMIFICATION SERVICES                         │   ║
+║  │  ┌────────────────────┐  ┌────────────────────┐                │   ║
+║  │  │ ChallengeService   │  │ StreakService      │                │   ║
+║  │  │ - Get challenges   │  │ - Get streak data  │                │   ║
+║  │  │ - Complete tasks   │  │ - Update streaks   │                │   ║
+║  │  │ - Award points     │  │ - Calculate bonus  │                │   ║
+║  │  └────────────────────┘  └────────────────────┘                │   ║
+║  │  ┌────────────────────┐  ┌────────────────────┐                │   ║
+║  │  │ QuizService        │  │EmergencySwipeSvc  │                │   ║
+║  │  │ - Get quizzes      │  │ - Get swipes      │                │   ║
+║  │  │ - Submit answers   │  │ - Use swipes      │                │   ║
+║  │  │ - Get results      │  │ - Track usage     │                │   ║
+║  │  └────────────────────┘  └────────────────────┘                │   ║
+║  └──────────────────────────────────────────────────────────────────┘   ║
+║                                                                           ║
+║  ┌──────────────────────────────────────────────────────────────────┐   ║
+║  │                    PROFILE SERVICES                              │   ║
+║  │  ┌────────────────────────────────────────────────────────────┐ │   ║
+║  │  │ UserApiService                                             │ │   ║
+║  │  │ - Get user profile                                         │ │   ║
+║  │  │ - Update profile                                           │ │   ║
+║  │  │ - Upload/delete photos                                     │ │   ║
+║  │  │ - Update interests & lifestyle                             │ │   ║
+║  │  └────────────────────────────────────────────────────────────┘ │   ║
+║  └──────────────────────────────────────────────────────────────────┘   ║
+║                                                                           ║
+║  ┌──────────────────────────────────────────────────────────────────┐   ║
+║  │                    LOCATION SERVICES                             │   ║
+║  │  ┌────────────────────┐  ┌────────────────────┐                │   ║
+║  │  │ LocationService    │  │LocationSharingService              │   ║
+║  │  │ - Check status     │  │ - Start sharing    │                │   ║
+║  │  │ - Request perms    │  │ - Stop sharing     │                │   ║
+║  │  │ - Get location     │  │ - Get shared locs  │                │   ║
+║  │  └────────────────────┘  └────────────────────┘                │   ║
+║  │  ┌────────────────────┐  ┌────────────────────┐                │   ║
+║  │  │SecureLocationSvc   │  │RoamActivityService │                │   ║
+║  │  │ - Encrypt location │  │ - Get activity     │                │   ║
+║  │  │ - Decrypt location │  │ - Log activity     │                │   ║
+║  │  │ - Secure storage   │  │ - Get stats        │                │   ║
+║  │  └────────────────────┘  └────────────────────┘                │   ║
+║  └──────────────────────────────────────────────────────────────────┘   ║
+║                                                                           ║
+║  ┌──────────────────────────────────────────────────────────────────┐   ║
+║  │                    NOTIFICATION SERVICES                         │   ║
+║  │  ┌────────────────────┐  ┌────────────────────┐                │   ║
+║  │  │FirebaseNotifSvc    │  │NotificationService │                │   ║
+║  │  │ - Initialize FCM   │  │ - Show notif       │                │   ║
+║  │  │ - Get FCM token    │  │ - Schedule notif   │                │   ║
+║  │  │ - Handle messages  │  │ - Handle taps      │                │   ║
+║  │  └────────────────────┘  └────────────────────┘                │   ║
+║  │  ┌────────────────────┐  ┌────────────────────┐                │   ║
+║  │  │NotificationHistory │  │NotificationSettings               │   ║
+║  │  │ - Get history      │  │ - Get settings     │                │   ║
+║  │  │ - Mark as read     │  │ - Update settings  │                │   ║
+║  │  │ - Delete notif     │  │ - Mute notif       │                │   ║
+║  │  └────────────────────┘  └────────────────────┘                │   ║
+║  └──────────────────────────────────────────────────────────────────┘   ║
+║                                                                           ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+                                    ↓
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                        DATA ACCESS LAYER                                 ║
+║                    (API Client & Local Storage)                          ║
+╠═══════════════════════════════════════════════════════════════════════════╣
+║                                                                           ║
+║  ┌──────────────────────────────────────────────────────────────────┐   ║
+║  │                    API SERVICE (HTTP Client)                     │   ║
+║  │  - Base URL: https://api.matchgpt.com                           │   ║
+║  │  - Request interceptors (add auth headers)                      │   ║
+║  │  - Response interceptors (handle errors)                        │   ║
+║  │  - Retry logic for failed requests                             │   ║
+║  │  - Request/response logging                                    │   ║
+║  │  - Timeout handling                                            │   ║
+║  └──────────────────────────────────────────────────────────────────┘   ║
+║                                                                           ║
+║  ┌──────────────────────────────────────────────────────────────────┐   ║
+║  │                    TOKEN MANAGER                                 │   ║
+║  │  - Store auth tokens                                            │   ║
+║  │  - Retrieve tokens                                              │   ║
+║  │  - Refresh tokens                                               │   ║
+║  │  - Store user ID                                                │   ║
+║  │  - Clear on logout                                              │   ║
+║  └──────────────────────────────────────────────────────────────────┘   ║
+║                                                                           ║
+║  ┌──────────────────────────────────────────────────────────────────┐   ║
+║  │                    PREFERENCES SERVICE                           │   ║
+║  │  - Store user preferences                                       │   ║
+║  │  - Store app settings                                           │   ║
+║  │  - Cache frequently accessed data                               │   ║
+║  │  - Persist theme selection                                      │   ║
+║  │  - Store notification settings                                  │   ║
+║  └──────────────────────────────────────────────────────────────────┘   ║
+║                                                                           ║
+║  ┌──────────────────────────────────────────────────────────────────┐   ║
+║  │                    BACKGROUND SERVICE                            │   ║
+║  │  - Execute tasks with timeout                                   │   ║
+║  │  - Prevent ANR (Application Not Responding)                     │   ║
+║  │  - Handle long-running operations                               │   ║
+║  └──────────────────────────────────────────────────────────────────┘   ║
+║                                                                           ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+                                    ↓
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                      EXTERNAL SERVICES LAYER                             ║
+║                    (Third-party APIs & Services)                         ║
+╠═══════════════════════════════════════════════════════════════════════════╣
+║                                                                           ║
+║  ┌──────────────────────────────────────────────────────────────────┐   ║
+║  │                    BACKEND API                                   │   ║
+║  │  - REST endpoints for all operations                            │   ║
+║  │  - WebSocket for real-time messaging                            │   ║
+║  │  - Database: MongoDB/PostgreSQL                                 │   ║
+║  │  - Authentication: JWT tokens                                   │   ║
+║  └──────────────────────────────────────────────────────────────────┘   ║
+║                                                                           ║
+║  ┌──────────────────────────────────────────────────────────────────┐   ║
+║  │                    FIREBASE SERVICES                             │   ║
+║  │  - Cloud Messaging (FCM) for push notifications                 │   ║
+║  │  - Analytics for user behavior tracking                         │   ║
+║  │  - Crashlytics for error reporting                              │   ║
+║  │  - Remote Config for feature flags                              │   ║
+║  └──────────────────────────────────────────────────────────────────┘   ║
+║                                                                           ║
+║  ┌──────────────────────────────────────────────────────────────────┐   ║
+║  │                    GOOGLE SERVICES                               │   ║
+║  │  - Google Sign-In for authentication                            │   ║
+║  │  - Google Maps for location services                            │   ║
+║  │  - Google Play Services for device info                         │   ║
+║  └──────────────────────────────────────────────────────────────────┘   ║
+║                                                                           ║
+║  ┌──────────────────────────────────────────────────────────────────┐   ║
+║  │                    STORAGE SERVICES                              │   ║
+║  │  - Cloud Storage for profile pictures                           │   ║
+║  │  - CDN for image delivery                                       │   ║
+║  │  - Image compression & optimization                            │   ║
+║  └──────────────────────────────────────────────────────────────────┘   ║
+║                                                                           ║
+║  ┌──────────────────────────────────────────────────────────────────┐   ║
+║  │                    DEVICE SERVICES                               │   ║
+║  │  - GPS/Location provider                                        │   ║
+║  │  - Camera for photo capture                                     │   ║
+║  │  - Microphone for audio recording                               │   ║
+║  │  - Permissions handler                                          │   ║
+║  └──────────────────────────────────────────────────────────────────┘   ║
+║                                                                           ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+```
+
+## KEY INTEGRATION POINTS
+
+### 1. Authentication Flow
+- User → GoogleAuthService → Backend → JWT Token → TokenManager → Stored Locally
+
+### 2. Discovery Flow
+- User → DiscoveryScreen → DiscoveryApiService → Backend Algorithm → Categorized Results → UI
+
+### 3. Matching Flow
+- User Swipe → MatchingApiService → Backend Check → Match/Like → Notification → UI Update
+
+### 4. Chat Flow
+- User Message → ChatApiService → Encryption (if Ninja) → Backend → WebSocket → Recipient
+
+### 5. Notification Flow
+- Backend Event → Firebase FCM → Device → FirebaseNotificationService → UI/Badge Update
+
+### 6. Location Flow
+- LocationService (Background) → GPS → Encryption → Backend → RoamActivityService → UI
+
+## TECHNOLOGY STACK
+
+### Frontend
+- Flutter (Dart)
+- Provider (State Management)
+- HTTP (API Communication)
+- SharedPreferences (Local Storage)
+- Firebase (Notifications, Analytics)
+- Google Sign-In (Authentication)
+- Image Picker (Photo Selection)
+- Permission Handler (Permissions)
+- Flutter Sound (Audio Recording)
+- Path Provider (File Management)
+
+### Backend
+- Node.js/Express or Python/Django
+- MongoDB or PostgreSQL
+- Firebase Cloud Messaging
+- JWT Authentication
+- WebSocket for Real-time Chat
+- Encryption Libraries (AES, RSA)
+
+### Infrastructure
+- Firebase Hosting
+- Cloud Storage
+- CDN for Images
+- Google Cloud Platform or AWS
+
+## SECURITY FEATURES
+
+1. **Authentication**
+   - Google OAuth 2.0
+   - JWT tokens with refresh
+   - OTP verification
+
+2. **Encryption**
+   - E2E encryption for Ninja mode messages
+   - AES-256-GCM for message content
+   - RSA for key exchange
+   - Secure key storage
+
+3. **Data Protection**
+   - HTTPS for all API calls
+   - Encrypted local storage
+   - Secure token management
+   - Permission-based access
+
+4. **Privacy**
+   - Anonymous mode (Ninja)
+   - Profile reveal requests
+   - Location encryption
+   - Activity tracking control
+
+## PERFORMANCE OPTIMIZATIONS
+
+1. **Image Optimization**
+   - Compression before upload
+   - Lazy loading in lists
+   - Caching with CDN
+   - Responsive image sizes
+
+2. **Network Optimization**
+   - Request batching
+   - Response caching
+   - Retry logic
+   - Timeout handling
+
+3. **UI Optimization**
+   - Lazy loading screens
+   - Efficient list rendering
+   - Animation optimization
+   - Memory management
+
+4. **Background Tasks**
+   - Location updates in background
+   - Message polling
+   - Notification handling
+   - ANR prevention

@@ -6,6 +6,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:http/http.dart' as http;
 import '../../core/theme/theme_manager.dart';
 import '../../core/services/api_service.dart';
+import '../../core/services/profile/user_api_service.dart';
 import '../../shared/models/models.dart';
 import '../../shared/widgets/profile/profile_header.dart';
 import '../../shared/widgets/profile/bio_card.dart';
@@ -130,44 +131,41 @@ class _ProfileScreenState extends State<ProfileScreen>
         return;
       }
 
-      final response = await ApiService().get(
-        '/api/users/$finalUserId',
-        headers: {'Authorization': 'Bearer $token'},
-      );
+      // Use UserApiService which handles encryption automatically
+      final profileData = await UserApiService().getUserProfile(finalUserId);
 
-      //print the entire response body for debugging purposes curently it showing only less than 1000 characters
       debugPrint(
-        'Profile API Response Body: ${response.body}',
+        'Profile API Response Data: ${jsonEncode(profileData)}',
         wrapWidth: 1024,
       );
+      
+      print('🔍 Profile Data Keys: ${profileData.keys.toList()}');
+      print('🔍 Profile Data Success: ${profileData['success']}');
+      print('🔍 Profile Data Error: ${profileData['error']}');
+      print('🔍 Profile Data Contains user: ${profileData.containsKey('user')}');
 
-      if (response.statusCode == 200) {
-        final decoded = jsonDecode(response.body);
+      if (profileData['success'] != false && profileData['error'] == null) {
         setState(() {
           // Handle both direct user data and nested response structure
-          if (decoded.containsKey('user')) {
+          if (profileData.containsKey('user')) {
             // API returns: { "user": {...}, "currentActiveMode": "...", "modeProfile": {...} }
-            _userProfile = decoded;
+            print('✅ Using nested user structure');
+            _userProfile = profileData;
           } else {
             // API returns: { "_id": "...", "name": "...", ... }
-            _userProfile = {'user': decoded};
+            print('✅ Using direct user data structure');
+            _userProfile = {'user': profileData};
           }
+          print('✅ Profile loaded successfully');
           _isLoading = false;
         });
         _animationController.forward();
-      } else if (response.statusCode == 401) {
-        setState(() {
-          _error = 'Unauthorized access';
-          _isLoading = false;
-        });
-      } else if (response.statusCode == 404) {
-        setState(() {
-          _error = 'User not found';
-          _isLoading = false;
-        });
       } else {
+        // Handle error response
+        final errorMessage = profileData['message'] ?? profileData['error'] ?? 'Failed to load profile';
+        print('❌ Profile load error: $errorMessage');
         setState(() {
-          _error = 'Failed to load profile';
+          _error = errorMessage.toString();
           _isLoading = false;
         });
       }
@@ -276,7 +274,8 @@ class _ProfileScreenState extends State<ProfileScreen>
           color: const Color(0xFF1a1a2e).withOpacity(0.3),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: Colors.red.withOpacity(0.3),
+            color: // ignore: deprecated_member_use
+Colors.red.withOpacity(0.3),
             width: 1,
           ),
         ),
@@ -287,10 +286,12 @@ class _ProfileScreenState extends State<ProfileScreen>
               width: 80,
               height: 80,
               decoration: BoxDecoration(
-                color: Colors.red.withOpacity(0.1),
+                color: // ignore: deprecated_member_use
+Colors.red.withOpacity(0.1),
                 borderRadius: BorderRadius.circular(40),
                 border: Border.all(
-                  color: Colors.red.withOpacity(0.3),
+                  color: // ignore: deprecated_member_use
+Colors.red.withOpacity(0.3),
                   width: 2,
                 ),
               ),
@@ -355,6 +356,16 @@ class _ProfileScreenState extends State<ProfileScreen>
     final responseData = _userProfile!;
     // Extract user data from the response structure
     final profile = responseData['user'] ?? responseData;
+    
+    print('🔍 Building profile content with data: ${profile.keys.toList()}');
+    
+    // Check if profile has required fields
+    if (profile.isEmpty || profile['_id'] == null) {
+      print('❌ Profile data is empty or missing _id');
+      return _buildModernErrorWidget();
+    }
+    
+    print('✅ Profile has valid data, rendering UI');
 
     return FadeTransition(
       opacity: _fadeAnimation,

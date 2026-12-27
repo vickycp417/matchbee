@@ -232,7 +232,8 @@ class PhotoManager {
                       return Container(
                         width: 300,
                         height: 300,
-                        color: Colors.grey.withOpacity(0.3),
+                        color: // ignore: deprecated_member_use
+Colors.grey.withOpacity(0.3),
                         child: const Icon(
                           Icons.image_not_supported,
                           color: Colors.white,
@@ -252,7 +253,8 @@ class PhotoManager {
                 child: Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: Colors.black.withOpacity(0.5),
+                    color: // ignore: deprecated_member_use
+Colors.black.withOpacity(0.5),
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(
@@ -275,7 +277,8 @@ class PhotoManager {
                   child: Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: Colors.red.withOpacity(0.8),
+                      color: // ignore: deprecated_member_use
+Colors.red.withOpacity(0.8),
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(

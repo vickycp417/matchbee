@@ -1,7 +1,7 @@
-import 'dart:convert';
 import 'dart:developer' as developer;
 
 import 'package:matchgpt/core/core.dart';
+import 'package:matchgpt/core/services/auth/auth_api_service.dart';
 import 'package:matchgpt/core/services/auth/google_auth_service.dart';
 import 'package:matchgpt/core/services/notification/notification_service.dart';
 import 'package:matchgpt/shared/models/models.dart';
@@ -118,28 +118,35 @@ class _EmailInputScreenState extends State<EmailInputScreen> {
       setState(() => _isLoading = true);
 
       try {
-        final response = await ApiService().post('/api/auth/otp/verify', {
-          'email': _email,
-          'otp': otp,
-        });
+        // Use AuthApiService to handle encrypted responses properly
+        final responseData = await AuthApiService().verifyOTP(_email!, otp);
 
         if (!mounted) return;
 
-        // Handle different status codes based on user type
-        if (response.statusCode == 200 || response.statusCode == 201) {
+        // Handle successful verification
+        if (responseData['success'] == true) {
           try {
-            final responseData = jsonDecode(response.body);
-            final otpResponse = OtpVerificationResponse.fromJson(responseData);
+            // Ensure proper type casting for the response data
+            final responseMap = Map<String, dynamic>.from(responseData);
+            final otpResponse = OtpVerificationResponse.fromJson(responseMap);
 
-            developer.log('OTP Verification - Status: ${response.statusCode}, ProfileStatus: ${otpResponse.profileStatus}');
+            developer.log('OTP Verification - Success: ${responseData['success']}, ProfileStatus: ${otpResponse.profileStatus}');
 
             // Store auth data
+            print('💾 STORING AUTH DATA:');
+            print('💾 Token: ${otpResponse.token}');
+            print('💾 User ID: ${otpResponse.user.id}');
+            print('💾 Profile Status: ${otpResponse.profileStatus}');
+            print('💾 User Profile Status: ${otpResponse.user.profileStatus}');
+            
             await TokenManager().storeAuthData(
               token: otpResponse.token,
               userId: otpResponse.user.id,
               userData: otpResponse.user.toJson(),
               email: _email!,
             );
+            
+            print('✅ AUTH DATA STORED SUCCESSFULLY');
 
             // Register FCM token after successful authentication
             try {
@@ -155,7 +162,7 @@ class _EmailInputScreenState extends State<EmailInputScreen> {
             // Use navigation service to handle routing
             NavigationService.handleOtpVerificationNavigation(
               context: context,
-              statusCode: response.statusCode,
+              statusCode: 200, // Success status for decrypted response
               otpResponse: otpResponse,
               email: _email!,
             );

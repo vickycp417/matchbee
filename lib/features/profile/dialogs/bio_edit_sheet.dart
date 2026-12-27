@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'package:matchgpt/core/core.dart';
 import 'package:flutter/material.dart';
 
@@ -50,17 +49,35 @@ class _BioEditSheetState extends State<BioEditSheet> {
       _correctedBios = [];
     });
     try {
-      final response = await ApiService().post('/api/interests/correct-bio', {
+      final data = await ApiService().postDecrypted('/api/interests/correct-bio', {
         'bio': bio,
       });
-      if (response.statusCode == 200) {
-        final data = jsonDecode(response.body);
+      print('🎯 BIO SHEET CORRECT UI RECEIVED DATA: $data');
+      
+      if (data['correctedBio'] != null) {
+        final correctedList = data['correctedBio'];
         setState(() {
-          _correctedBios = List<String>.from(data['correctedBio']);
+          // Handle both string array and object array formats
+          if (correctedList is List) {
+            _correctedBios = correctedList.map((item) {
+              if (item is String) {
+                return item;
+              } else if (item is Map && item['bio'] != null) {
+                return item['bio'] as String;
+              } else {
+                return item.toString();
+              }
+            }).toList();
+          } else {
+            _correctedBios = [];
+          }
         });
+        print('🎯 BIO SHEET UI UPDATED WITH ${_correctedBios.length} CORRECTIONS');
+      } else {
+        print('❌ NO correctedBio FIELD IN BIO SHEET RESPONSE');
       }
     } catch (e) {
-      // Handle error silently
+      print('❌ BIO SHEET CORRECT UI ERROR: $e');
     }
     setState(() => _isCorrecting = false);
   }
@@ -72,17 +89,23 @@ class _BioEditSheetState extends State<BioEditSheet> {
       _generatedBios = [];
     });
     try {
-      final response = await ApiService().post('/api/interests/generate-bio', {
+      final data = await ApiService().postDecrypted('/api/interests/generate-bio', {
         'interests': _selectedInterests,
       });
-      if (response.statusCode == 200) {
-        final data = jsonDecode(response.body);
+      print('🎯 BIO SHEET GENERATE UI RECEIVED DATA: $data');
+      
+      if (data['bios'] != null) {
+        final biosList = data['bios'] as List;
         setState(() {
-          _generatedBios = List<String>.from(data['bios']);
+          // Extract the 'bio' field from each object
+          _generatedBios = biosList.map((item) => item['bio'] as String).toList();
         });
+        print('🎯 BIO SHEET UI UPDATED WITH ${_generatedBios.length} BIOS');
+      } else {
+        print('❌ NO bios FIELD IN BIO SHEET RESPONSE');
       }
     } catch (e) {
-      // Handle error silently
+      print('❌ BIO SHEET GENERATE UI ERROR: $e');
     }
     setState(() => _isGenerating = false);
   }
@@ -93,15 +116,12 @@ class _BioEditSheetState extends State<BioEditSheet> {
       return;
     }
     try {
-      final response = await ApiService().get(
+      final data = await ApiService().getDecrypted(
         '/api/interests/search?prefix=$prefix',
       );
-      if (response.statusCode == 200) {
-        final data = jsonDecode(response.body);
-        setState(() {
-          _searchSuggestions = List<String>.from(data['suggestions']);
-        });
-      }
+      setState(() {
+        _searchSuggestions = List<String>.from(data['suggestions']);
+      });
     } catch (e) {
       // Handle error silently
     }

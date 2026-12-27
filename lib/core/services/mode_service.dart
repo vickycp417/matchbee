@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'package:matchgpt/core/core.dart';
 
 class ModeService {
@@ -12,7 +11,8 @@ class ModeService {
       final token = await TokenManager().getValidToken();
       if (token == null) return null;
 
-      final response = await ApiService().get(
+      // Use getDecrypted to automatically handle encrypted responses
+      final processedData = await ApiService().getDecrypted(
         '/api/modes',
         headers: {
           'Authorization': 'Bearer $token',
@@ -20,12 +20,9 @@ class ModeService {
         },
       );
 
-      if (response.statusCode == 200) {
-        final data = json.decode(response.body);
-        return data['data'];
-      }
-      return null;
+      return processedData['data'];
     } catch (e) {
+      print('❌ Error in getUserModes: $e');
       return null;
     }
   }
@@ -36,7 +33,8 @@ class ModeService {
       final token = await TokenManager().getValidToken();
       if (token == null) return null;
 
-      final response = await ApiService().patch(
+      // Use patchDecrypted to handle potential encrypted responses
+      final data = await ApiService().patchDecrypted(
         '/api/modes/toggle',
         {
           'mode': mode,
@@ -48,12 +46,9 @@ class ModeService {
         },
       );
 
-      if (response.statusCode == 200) {
-        final data = json.decode(response.body);
-        return data;
-      }
-      return null;
+      return data;
     } catch (e) {
+      print('❌ Error in toggleMode: $e');
       return null;
     }
   }
@@ -64,7 +59,8 @@ class ModeService {
       final token = await TokenManager().getValidToken();
       if (token == null) return null;
 
-      final response = await ApiService().patch(
+      // Use patchDecrypted to handle potential encrypted responses
+      final data = await ApiService().patchDecrypted(
         '/api/modes/switch',
         {
           'mode': mode,
@@ -75,12 +71,9 @@ class ModeService {
         },
       );
 
-      if (response.statusCode == 200) {
-        final data = json.decode(response.body);
-        return data;
-      }
-      return null;
+      return data;
     } catch (e) {
+      print('❌ Error in switchActiveMode: $e');
       return null;
     }
   }

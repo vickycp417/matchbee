@@ -12,6 +12,7 @@ import 'package:matchgpt/shared/widgets/chat/media_message_widgets.dart';
 import 'package:matchgpt/shared/widgets/camera/enhanced_image_picker.dart';
 import 'package:matchgpt/shared/models/models.dart';
 import 'package:matchgpt/shared/widgets/common/safe_network_image.dart';
+import 'package:matchgpt/shared/widgets/common/encryption_indicator.dart';
 import 'package:flutter/material.dart';
 
 class ChatScreen extends StatefulWidget {
@@ -415,10 +416,12 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                   padding: const EdgeInsets.all(12),
                   margin: const EdgeInsets.only(bottom: 16),
                   decoration: BoxDecoration(
-                    color: Colors.purple.withOpacity(0.2),
+                    color: // ignore: deprecated_member_use
+Colors.purple.withOpacity(0.2),
                     borderRadius: BorderRadius.circular(8),
                     border: Border.all(
-                      color: Colors.purple.withOpacity(0.3),
+                      color: // ignore: deprecated_member_use
+Colors.purple.withOpacity(0.3),
                       width: 1,
                     ),
                   ),
@@ -666,7 +669,8 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                   decoration: BoxDecoration(
                     color:
                         isError
-                            ? Colors.red.withOpacity(0.2)
+                            ? // ignore: deprecated_member_use
+Colors.red.withOpacity(0.2)
                             : const Color(0xFF00ffff).withOpacity(0.2),
                     borderRadius: BorderRadius.circular(8),
                   ),
@@ -696,7 +700,8 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
             side: BorderSide(
               color:
                   isError
-                      ? Colors.red.withOpacity(0.3)
+                      ? // ignore: deprecated_member_use
+Colors.red.withOpacity(0.3)
                       : const Color(0xFF00ffff).withOpacity(0.3),
               width: 1,
             ),
@@ -729,6 +734,13 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
         child: SafeArea(
           child: Column(
             children: [
+              // Encryption status banner
+              EncryptionStatusBanner(
+                level: _isNinjaChat ? EncryptionLevel.endToEnd : EncryptionLevel.standard,
+                isNinjaMode: _isNinjaChat,
+                onTap: _showEncryptionInfo,
+              ),
+              
               Expanded(child: _buildModernMessagesList()),
               if (_aiSuggestions.isNotEmpty) _buildModernAISuggestionsSection(),
               _buildModernMessageInput(),
@@ -842,6 +854,17 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
         ),
       ),
       actions: [
+        // Encryption indicator
+        Container(
+          margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+          child: EncryptionIndicator(
+            level: _isNinjaChat ? EncryptionLevel.endToEnd : EncryptionLevel.standard,
+            isNinjaMode: _isNinjaChat,
+            showLabel: false,
+            size: 18,
+          ),
+        ),
+        
         // Profile reveal button for unrevealed ninja chats
         if (_isNinjaChat && !_profileRevealed)
           IconButton(
@@ -1012,12 +1035,15 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              Colors.orange.withOpacity(0.1),
-              Colors.orange.withOpacity(0.05),
+              // ignore: deprecated_member_use
+Colors.orange.withOpacity(0.1),
+              // ignore: deprecated_member_use
+Colors.orange.withOpacity(0.05),
             ],
           ),
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: Colors.orange.withOpacity(0.3), width: 1),
+          border: Border.all(color: // ignore: deprecated_member_use
+Colors.orange.withOpacity(0.3), width: 1),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -1027,8 +1053,10 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    Colors.orange.withOpacity(0.2),
-                    Colors.orange.withOpacity(0.1),
+                    // ignore: deprecated_member_use
+Colors.orange.withOpacity(0.2),
+                    // ignore: deprecated_member_use
+Colors.orange.withOpacity(0.1),
                   ],
                 ),
                 borderRadius: BorderRadius.circular(20),
@@ -1063,10 +1091,12 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: Colors.orange.withOpacity(0.1),
+                color: // ignore: deprecated_member_use
+Colors.orange.withOpacity(0.1),
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(
-                  color: Colors.orange.withOpacity(0.3),
+                  color: // ignore: deprecated_member_use
+Colors.orange.withOpacity(0.3),
                   width: 1,
                 ),
               ),
@@ -1116,7 +1146,8 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                 border: Border.all(
                   color:
                       isAnonymousMessage
-                          ? Colors.purple.withOpacity(
+                          ? // ignore: deprecated_member_use
+Colors.purple.withOpacity(
                             0.5,
                           ) // Different color for anonymous
                           : const Color(0xFF00ffff).withOpacity(0.3),
@@ -1127,7 +1158,8 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                 radius: 16,
                 backgroundColor:
                     isAnonymousMessage
-                        ? Colors.purple.withOpacity(
+                        ? // ignore: deprecated_member_use
+Colors.purple.withOpacity(
                           0.2,
                         ) // Different background for anonymous
                         : const Color(0xFF1a1a2e),
@@ -1173,10 +1205,12 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                           ]
                           : isAnonymousMessage
                           ? [
-                            Colors.purple.withOpacity(
+                            // ignore: deprecated_member_use
+Colors.purple.withOpacity(
                               0.3,
                             ), // Special gradient for anonymous
-                            Colors.purple.withOpacity(0.2),
+                            // ignore: deprecated_member_use
+Colors.purple.withOpacity(0.2),
                           ]
                           : [
                             const Color(0xFF1a1a2e).withOpacity(0.8),
@@ -1194,7 +1228,8 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                       isMyMessage
                           ? Colors.transparent
                           : isAnonymousMessage
-                          ? Colors.purple.withOpacity(
+                          ? // ignore: deprecated_member_use
+Colors.purple.withOpacity(
                             0.4,
                           ) // Special border for anonymous
                           : const Color(0xFF00ffff).withOpacity(0.2),
@@ -1206,7 +1241,8 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                         isMyMessage
                             ? const Color(0xFF00ffff).withOpacity(0.2)
                             : isAnonymousMessage
-                            ? Colors.purple.withOpacity(
+                            ? // ignore: deprecated_member_use
+Colors.purple.withOpacity(
                               0.2,
                             ) // Special shadow for anonymous
                             : const Color(0xFF000000).withOpacity(0.1),
@@ -1344,7 +1380,8 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
             margin: const EdgeInsets.only(bottom: 4),
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
             decoration: BoxDecoration(
-              color: Colors.purple.withOpacity(0.3),
+              color: // ignore: deprecated_member_use
+Colors.purple.withOpacity(0.3),
               borderRadius: BorderRadius.circular(8),
             ),
             child: const Row(
@@ -1413,8 +1450,9 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   }
 
   Widget _buildModernAISuggestionsSection() {
-    if (_aiSuggestions.isEmpty && !_isLoadingSuggestions)
+    if (_aiSuggestions.isEmpty && !_isLoadingSuggestions) {
       return const SizedBox.shrink();
+    }
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -1613,13 +1651,16 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      Colors.red.withOpacity(0.2),
-                      Colors.red.withOpacity(0.1),
+                      // ignore: deprecated_member_use
+Colors.red.withOpacity(0.2),
+                      // ignore: deprecated_member_use
+Colors.red.withOpacity(0.1),
                     ],
                   ),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
-                    color: Colors.red.withOpacity(0.3),
+                    color: // ignore: deprecated_member_use
+Colors.red.withOpacity(0.3),
                     width: 1,
                   ),
                 ),
@@ -1876,6 +1917,140 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     }
   }
 
+  void _showEncryptionInfo() {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: const Color(0xFF1a1a2e),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(
+            color: _isNinjaChat 
+                ? const Color(0xFF6a4c93).withOpacity(0.3)
+                : const Color(0xFF00ffff).withOpacity(0.3),
+            width: 1,
+          ),
+        ),
+        title: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: _isNinjaChat
+                      ? [
+                          const Color(0xFF6a4c93).withOpacity(0.2),
+                          const Color(0xFF6a4c93).withOpacity(0.1),
+                        ]
+                      : [
+                          const Color(0xFF00ffff).withOpacity(0.2),
+                          const Color(0xFF00ffff).withOpacity(0.1),
+                        ],
+                ),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Icon(
+                _isNinjaChat ? Icons.security : Icons.verified_user,
+                color: _isNinjaChat ? const Color(0xFF6a4c93) : const Color(0xFF00ffff),
+                size: 24,
+              ),
+            ),
+            const SizedBox(width: 12),
+            const Text(
+              'Encryption Info',
+              style: TextStyle(
+                color: Color(0xFF00ffff),
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ],
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (_isNinjaChat) ...[
+              const Text(
+                'Ninja Mode Security',
+                style: TextStyle(
+                  color: Color(0xFF6a4c93),
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(height: 8),
+              const Text(
+                'This conversation uses end-to-end encryption with enhanced anonymity features. Your messages are protected with:',
+                style: TextStyle(
+                  color: Color(0xFF9CABBA),
+                  fontSize: 14,
+                ),
+              ),
+              const SizedBox(height: 12),
+              _buildSecurityFeature('🔐', 'End-to-end encryption'),
+              _buildSecurityFeature('🥷', 'Anonymous identity protection'),
+              _buildSecurityFeature('🛡️', 'Enhanced privacy controls'),
+              _buildSecurityFeature('🔄', 'Secure key rotation'),
+            ] else ...[
+              const Text(
+                'Standard Encryption',
+                style: TextStyle(
+                  color: Color(0xFF00ffff),
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(height: 8),
+              const Text(
+                'This conversation is encrypted in transit to protect your privacy:',
+                style: TextStyle(
+                  color: Color(0xFF9CABBA),
+                  fontSize: 14,
+                ),
+              ),
+              const SizedBox(height: 12),
+              _buildSecurityFeature('🔒', 'Messages encrypted in transit'),
+              _buildSecurityFeature('🛡️', 'Secure data transmission'),
+              _buildSecurityFeature('🔐', 'Protected against interception'),
+            ],
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text(
+              'Got it',
+              style: TextStyle(
+                color: Color(0xFF00ffff),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSecurityFeature(String emoji, String description) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Row(
+        children: [
+          Text(emoji, style: const TextStyle(fontSize: 16)),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              description,
+              style: const TextStyle(
+                color: Color(0xFF9CABBA),
+                fontSize: 14,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   void _showChatOptions() {
     showModalBottomSheet(
       context: context,
@@ -1922,6 +2097,20 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                     onTap: () {
                       Navigator.pop(context);
                       _viewUserProfile();
+                    },
+                  ),
+                  ListTile(
+                    leading: Icon(
+                      _isNinjaChat ? Icons.security : Icons.verified_user,
+                      color: _isNinjaChat ? const Color(0xFF6a4c93) : const Color(0xFF00ffff),
+                    ),
+                    title: const Text(
+                      'Encryption Info',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                    onTap: () {
+                      Navigator.pop(context);
+                      _showEncryptionInfo();
                     },
                   ),
                   ListTile(

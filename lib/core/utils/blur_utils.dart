@@ -13,12 +13,13 @@ class BlurUtils {
   }) async {
     // Check if blur is disabled in preferences
     final isBlurDisabled = await PerformancePreferences.isBlurDisabled();
-    
+
     // Use simple overlay if blur is disabled or forced
     if (forceSimpleBlur || isBlurDisabled) {
       return _createSimpleBlur(
         child: child,
-        overlayColor: overlayColor ?? Colors.black.withOpacity(0.6),
+        overlayColor: overlayColor ?? // ignore: deprecated_member_use
+Colors.black.withOpacity(0.6),
       );
     }
 
@@ -31,7 +32,8 @@ class BlurUtils {
             sigmaY: sigmaY.clamp(0.0, 12.0),
           ),
           child: Container(
-            color: overlayColor ?? Colors.black.withOpacity(0.2),
+            color: overlayColor ?? // ignore: deprecated_member_use
+Colors.black.withOpacity(0.2),
             child: child,
           ),
         ),
@@ -42,7 +44,8 @@ class BlurUtils {
       await PerformancePreferences.setBlurDisabled(true);
       return _createSimpleBlur(
         child: child,
-        overlayColor: overlayColor ?? Colors.black.withOpacity(0.6),
+        overlayColor: overlayColor ?? // ignore: deprecated_member_use
+Colors.black.withOpacity(0.6),
       );
     }
   }
@@ -59,7 +62,8 @@ class BlurUtils {
     if (forceSimpleBlur) {
       return _createSimpleBlur(
         child: child,
-        overlayColor: overlayColor ?? Colors.black.withOpacity(0.6),
+        overlayColor: overlayColor ?? // ignore: deprecated_member_use
+Colors.black.withOpacity(0.6),
       );
     }
 
@@ -72,7 +76,8 @@ class BlurUtils {
             sigmaY: sigmaY.clamp(0.0, 12.0),
           ),
           child: Container(
-            color: overlayColor ?? Colors.black.withOpacity(0.3),
+            color: overlayColor ?? // ignore: deprecated_member_use
+Colors.black.withOpacity(0.3),
             child: child,
           ),
         ),
@@ -81,7 +86,8 @@ class BlurUtils {
       // Fallback to simple blur if BackdropFilter fails
       return _createSimpleBlur(
         child: child,
-        overlayColor: overlayColor ?? Colors.black.withOpacity(0.6),
+        overlayColor: overlayColor ?? // ignore: deprecated_member_use
+Colors.black.withOpacity(0.6),
       );
     }
   }
@@ -92,9 +98,7 @@ class BlurUtils {
     required Color overlayColor,
   }) {
     return Container(
-      decoration: BoxDecoration(
-        color: overlayColor,
-      ),
+      decoration: BoxDecoration(color: overlayColor),
       child: Stack(
         children: [
           // Darkened background with enhanced privacy
@@ -105,9 +109,12 @@ class BlurUtils {
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                   colors: [
-                    Colors.black.withOpacity(0.4), // Increased opacity
-                    Colors.black.withOpacity(0.6),
-                    Colors.black.withOpacity(0.4),
+                    // ignore: deprecated_member_use
+Colors.black.withOpacity(0.4), // Increased opacity
+                    // ignore: deprecated_member_use
+Colors.black.withOpacity(0.6),
+                    // ignore: deprecated_member_use
+Colors.black.withOpacity(0.4),
                   ],
                 ),
               ),
@@ -121,8 +128,11 @@ class BlurUtils {
                   center: Alignment.center,
                   radius: 1.0,
                   colors: [
-                    Colors.black.withOpacity(0.2),
-                    Colors.black.withOpacity(0.4),
+                    // ignore: deprecated_member_use
+Colors.black.withOpacity(0.2),
+                    
+                    // ignore: deprecated_member_use
+Colors.black.withOpacity(0.4),
                   ],
                 ),
               ),
@@ -141,16 +151,19 @@ class BlurUtils {
     bool isIntenseMode = false, // New option for more blur
   }) {
     double blurIntensity = 8.0; // Default increased blur
-    
+
     if (isIntenseMode) {
       blurIntensity = 12.0; // Maximum safe blur for users who want more
     }
-    
+
     return createSafeBlurSync(
       child: child,
       sigmaX: isSimpleMode ? 0.0 : blurIntensity,
       sigmaY: isSimpleMode ? 0.0 : blurIntensity,
-      overlayColor: Colors.black.withOpacity(isIntenseMode ? 0.3 : 0.4), // Less overlay for intense mode
+      overlayColor: // ignore: deprecated_member_use
+Colors.black.withOpacity(
+        isIntenseMode ? 0.3 : 0.4,
+      ), // Less overlay for intense mode
       forceSimpleBlur: isSimpleMode,
     );
   }
@@ -161,14 +174,18 @@ class BlurUtils {
   }) async {
     final intensity = await PerformancePreferences.getBlurIntensity();
     final isBlurDisabled = await PerformancePreferences.isBlurDisabled();
-    
+
     switch (intensity) {
       case 0: // Disabled
         return createNinjaBlur(child: child, isSimpleMode: true);
       case 1: // Normal
         return createNinjaBlur(child: child, isSimpleMode: isBlurDisabled);
       case 2: // Intense
-        return createNinjaBlur(child: child, isIntenseMode: true, isSimpleMode: isBlurDisabled);
+        return createNinjaBlur(
+          child: child,
+          isIntenseMode: true,
+          isSimpleMode: isBlurDisabled,
+        );
       default:
         return createNinjaBlur(child: child, isSimpleMode: isBlurDisabled);
     }

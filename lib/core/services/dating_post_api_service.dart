@@ -6,9 +6,11 @@ import 'package:http_parser/http_parser.dart';
 import 'token_manager.dart';
 import '../config/api_config.dart';
 import '../../shared/models/dating_post_model.dart';
+import 'api_service.dart';
 
 class DatingPostApiService {
   static const String baseUrl = ApiConfig.backendBaseUrl;
+  final ApiService _apiService = ApiService();
 
   /// Get authorization headers
   Future<Map<String, String>> _getAuthHeaders() async {
@@ -161,32 +163,49 @@ class DatingPostApiService {
         queryParams['minRating'] = minRating.toString();
       }
       
-      final uri = Uri.parse('$baseUrl/api/dating-posts/feed').replace(
-        queryParameters: queryParams,
-      );
+      String endpoint = '/api/dating-posts/feed';
+      if (queryParams.isNotEmpty) {
+        endpoint += '?${queryParams.entries.map((e) => '${e.key}=${e.value}').join('&')}';
+      }
       
       if (kDebugMode) {
-        print('[DatingPostAPI] 🌐 Request URL: $uri');
+        print('[DatingPostAPI] 🌐 Request URL: $baseUrl$endpoint');
       }
       
-      final response = await http.get(uri, headers: headers);
+      // Use getDecrypted to handle encrypted responses
+      final result = await _apiService.getDecrypted(endpoint, headers: headers);
       
       if (kDebugMode) {
-        print('[DatingPostAPI] 📥 Response status: ${response.statusCode}');
+        print('[DatingPostAPI] 🔍 Raw result from getDecrypted: $result');
+        print('[DatingPostAPI] 🔍 result["data"] type: ${result['data'].runtimeType}');
+        print('[DatingPostAPI] 🔍 result["data"] value: ${result['data']}');
       }
       
-      if (response.statusCode == 200) {
-        final result = jsonDecode(response.body);
+      // API returns data nested under 'data.posts'
+      List<dynamic> posts = [];
+      if (result['data'] is Map<String, dynamic>) {
+        final dataMap = result['data'] as Map<String, dynamic>;
         if (kDebugMode) {
-          print('[DatingPostAPI] ✅ Feed retrieved: ${result['posts']?.length ?? 0} posts');
+          print('[DatingPostAPI] 🔍 dataMap keys: ${dataMap.keys.toList()}');
+          print('[DatingPostAPI] 🔍 dataMap["posts"] type: ${dataMap['posts'].runtimeType}');
+          print('[DatingPostAPI] 🔍 dataMap["posts"] value: ${dataMap['posts']}');
         }
-        return result;
-      } else {
-        if (kDebugMode) {
-          print('[DatingPostAPI] ❌ Failed to get feed: ${response.statusCode}');
+        if (dataMap['posts'] is List) {
+          posts = dataMap['posts'] as List<dynamic>;
         }
-        throw Exception('HTTP ${response.statusCode}: ${response.body}');
+      } else if (result['posts'] is List) {
+        posts = result['posts'] as List<dynamic>;
       }
+      
+      if (kDebugMode) {
+        print('[DatingPostAPI] ✅ Feed retrieved: ${posts.length} posts');
+      }
+      
+      return {
+        'posts': posts,
+        'pagination': result['pagination'],
+        'success': true,
+      };
     } catch (e) {
       if (kDebugMode) {
         print('[DatingPostAPI] 💥 Exception in getDatingPostsFeed: $e');
@@ -212,28 +231,45 @@ class DatingPostApiService {
         'limit': limit.toString(),
       };
       
-      final uri = Uri.parse('$baseUrl/api/dating-posts/user').replace(
-        queryParameters: queryParams,
-      );
+      String endpoint = '/api/dating-posts/user';
+      if (queryParams.isNotEmpty) {
+        endpoint += '?${queryParams.entries.map((e) => '${e.key}=${e.value}').join('&')}';
+      }
       
-      final response = await http.get(uri, headers: headers);
+      // Use getDecrypted to handle encrypted responses
+      final result = await _apiService.getDecrypted(endpoint, headers: headers);
       
       if (kDebugMode) {
-        print('[DatingPostAPI] 📥 Response status: ${response.statusCode}');
+        print('[DatingPostAPI] 🔍 Raw result from getDecrypted: $result');
+        print('[DatingPostAPI] 🔍 result["data"] type: ${result['data'].runtimeType}');
+        print('[DatingPostAPI] 🔍 result["data"] value: ${result['data']}');
       }
       
-      if (response.statusCode == 200) {
-        final result = jsonDecode(response.body);
+      // API returns data nested under 'data.posts'
+      List<dynamic> posts = [];
+      if (result['data'] is Map<String, dynamic>) {
+        final dataMap = result['data'] as Map<String, dynamic>;
         if (kDebugMode) {
-          print('[DatingPostAPI] ✅ User posts retrieved: ${result['posts']?.length ?? 0} posts');
+          print('[DatingPostAPI] 🔍 dataMap keys: ${dataMap.keys.toList()}');
+          print('[DatingPostAPI] 🔍 dataMap["posts"] type: ${dataMap['posts'].runtimeType}');
+          print('[DatingPostAPI] 🔍 dataMap["posts"] value: ${dataMap['posts']}');
         }
-        return result;
-      } else {
-        if (kDebugMode) {
-          print('[DatingPostAPI] ❌ Failed to get user posts: ${response.statusCode}');
+        if (dataMap['posts'] is List) {
+          posts = dataMap['posts'] as List<dynamic>;
         }
-        throw Exception('HTTP ${response.statusCode}: ${response.body}');
+      } else if (result['posts'] is List) {
+        posts = result['posts'] as List<dynamic>;
       }
+      
+      if (kDebugMode) {
+        print('[DatingPostAPI] ✅ User posts retrieved: ${posts.length} posts');
+      }
+      
+      return {
+        'posts': posts,
+        'pagination': result['pagination'],
+        'success': true,
+      };
     } catch (e) {
       if (kDebugMode) {
         print('[DatingPostAPI] 💥 Exception in getUserDatingPosts: $e');
@@ -374,26 +410,16 @@ class DatingPostApiService {
       
       final headers = await _getAuthHeaders();
       
-      final uri = Uri.parse('$baseUrl/api/rewards/profile');
+      const endpoint = '/api/rewards/profile';
       
-      final response = await http.get(uri, headers: headers);
+      // Use getDecrypted to handle encrypted responses
+      final result = await _apiService.getDecrypted(endpoint, headers: headers);
       
       if (kDebugMode) {
-        print('[DatingPostAPI] 📥 Response status: ${response.statusCode}');
+        print('[DatingPostAPI] ✅ Rewards retrieved successfully');
       }
       
-      if (response.statusCode == 200) {
-        final result = jsonDecode(response.body);
-        if (kDebugMode) {
-          print('[DatingPostAPI] ✅ Rewards retrieved successfully');
-        }
-        return result;
-      } else {
-        if (kDebugMode) {
-          print('[DatingPostAPI] ❌ Failed to get rewards: ${response.statusCode}');
-        }
-        throw Exception('HTTP ${response.statusCode}: ${response.body}');
-      }
+      return result;
     } catch (e) {
       if (kDebugMode) {
         print('[DatingPostAPI] 💥 Exception in getUserRewards: $e');
@@ -411,30 +437,42 @@ class DatingPostApiService {
       
       final headers = await _getAuthHeaders();
       
-      final uri = Uri.parse('$baseUrl/api/dating-posts/matched-partners');
+      const endpoint = '/api/dating-posts/matched-partners';
       
       if (kDebugMode) {
-        print('[DatingPostAPI] 🌐 Request URL: $uri');
+        print('[DatingPostAPI] 🌐 Request URL: $baseUrl$endpoint');
       }
       
-      final response = await http.get(uri, headers: headers);
+      // Use getDecrypted to handle encrypted responses
+      final result = await _apiService.getDecrypted(endpoint, headers: headers);
       
       if (kDebugMode) {
-        print('[DatingPostAPI] 📥 Response status: ${response.statusCode}');
+        print('[DatingPostAPI] 🔍 Raw result from getDecrypted: $result');
+        print('[DatingPostAPI] 🔍 result["data"] type: ${result['data'].runtimeType}');
+        print('[DatingPostAPI] 🔍 result["data"] value: ${result['data']}');
       }
       
-      if (response.statusCode == 200) {
-        final result = jsonDecode(response.body);
-        if (kDebugMode) {
-          print('[DatingPostAPI] ✅ Partners retrieved: ${result['partners']?.length ?? 0} matches');
+      // Handle both nested and flat response formats
+      List<dynamic> partners = [];
+      if (result['partners'] is List) {
+        partners = result['partners'] as List;
+      } else if (result['data'] is List) {
+        partners = result['data'] as List;
+      } else if (result['data'] is Map<String, dynamic>) {
+        final dataMap = result['data'] as Map<String, dynamic>;
+        if (dataMap['partners'] is List) {
+          partners = dataMap['partners'] as List;
         }
-        return result;
-      } else {
-        if (kDebugMode) {
-          print('[DatingPostAPI] ❌ Failed to get partners: ${response.statusCode}');
-        }
-        throw Exception('HTTP ${response.statusCode}: ${response.body}');
       }
+      
+      if (kDebugMode) {
+        print('[DatingPostAPI] ✅ Partners retrieved: ${partners.length} matches');
+      }
+      
+      return {
+        'partners': partners,
+        'success': true,
+      };
     } catch (e) {
       if (kDebugMode) {
         print('[DatingPostAPI] 💥 Exception in getMatchedPartners: $e');
@@ -460,35 +498,53 @@ class DatingPostApiService {
         'limit': limit.toString(),
       };
       
-      final uri = Uri.parse('$baseUrl/api/dating-posts/pending-approvals').replace(
-        queryParameters: queryParams,
-      );
+      String endpoint = '/api/dating-posts/pending-approvals';
+      if (queryParams.isNotEmpty) {
+        endpoint += '?${queryParams.entries.map((e) => '${e.key}=${e.value}').join('&')}';
+      }
       
       if (kDebugMode) {
-        print('[DatingPostAPI] 🌐 Request URL: $uri');
+        print('[DatingPostAPI] 🌐 Request URL: $baseUrl$endpoint');
       }
       
-      final response = await http.get(uri, headers: headers);
+      // Use getDecrypted to handle encrypted responses
+      final result = await _apiService.getDecrypted(endpoint, headers: headers);
       
       if (kDebugMode) {
-        print('[DatingPostAPI] 📥 Response status: ${response.statusCode}');
+        print('[DatingPostAPI] 🔍 Raw result from getDecrypted: $result');
+        print('[DatingPostAPI] 🔍 result["data"] type: ${result['data'].runtimeType}');
+        print('[DatingPostAPI] 🔍 result["data"] value: ${result['data']}');
       }
       
-      if (response.statusCode == 200) {
-        final result = jsonDecode(response.body);
+      // API returns data nested under 'data.posts'
+      List<dynamic> posts = [];
+      if (result['data'] is Map<String, dynamic>) {
+        final dataMap = result['data'] as Map<String, dynamic>;
         if (kDebugMode) {
-          print('[DatingPostAPI] ✅ Pending approvals retrieved: ${result['pendingPosts']?.length ?? 0} posts');
+          print('[DatingPostAPI] 🔍 dataMap keys: ${dataMap.keys.toList()}');
+          print('[DatingPostAPI] 🔍 dataMap["posts"] type: ${dataMap['posts'].runtimeType}');
+          print('[DatingPostAPI] 🔍 dataMap["posts"] value: ${dataMap['posts']}');
         }
-        if (kDebugMode) {
-          print('[DatingPostAPI] 📊 Total pending: ${result['summary']?['totalPending'] ?? 0}');
+        if (dataMap['posts'] is List) {
+          posts = dataMap['posts'] as List<dynamic>;
         }
-        return result;
-      } else {
-        if (kDebugMode) {
-          print('[DatingPostAPI] ❌ Failed to get pending approvals: ${response.statusCode}');
-        }
-        throw Exception('HTTP ${response.statusCode}: ${response.body}');
+      } else if (result['pendingPosts'] is List) {
+        posts = result['pendingPosts'] as List<dynamic>;
       }
+      
+      if (kDebugMode) {
+        print('[DatingPostAPI] ✅ Pending approvals retrieved: ${posts.length} posts');
+      }
+      if (kDebugMode) {
+        print('[DatingPostAPI] 📊 Total pending: ${result['summary']?['totalPending'] ?? 0}');
+      }
+      
+      return {
+        'pendingPosts': posts,
+        'summary': result['summary'],
+        'pagination': result['pagination'],
+        'success': true,
+      };
     } catch (e) {
       if (kDebugMode) {
         print('[DatingPostAPI] 💥 Exception in getPendingApprovals: $e');
@@ -506,26 +562,41 @@ class DatingPostApiService {
       
       final headers = await _getAuthHeaders();
       
-      final uri = Uri.parse('$baseUrl/api/rewards/leaderboard');
+      const endpoint = '/api/rewards/leaderboard';
       
-      final response = await http.get(uri, headers: headers);
+      // Use getDecrypted to handle encrypted responses
+      final result = await _apiService.getDecrypted(endpoint, headers: headers);
       
       if (kDebugMode) {
-        print('[DatingPostAPI] 📥 Response status: ${response.statusCode}');
+        print('[DatingPostAPI] ✅ Leaderboard retrieved successfully');
       }
       
-      if (response.statusCode == 200) {
-        final result = jsonDecode(response.body);
-        if (kDebugMode) {
-          print('[DatingPostAPI] ✅ Leaderboard retrieved successfully');
+      // Handle encrypted response format
+      if (result['leaderboard'] == null && result['data'] != null) {
+        final data = result['data'];
+        if (data is List) {
+          return {
+            'leaderboard': data,
+            'success': true,
+          };
+        } else if (data is String) {
+          try {
+            final parsed = jsonDecode(data);
+            if (parsed is List) {
+              return {
+                'leaderboard': parsed,
+                'success': true,
+              };
+            }
+          } catch (e) {
+            if (kDebugMode) {
+              print('[DatingPostAPI] ⚠️ Could not parse data field: $e');
+            }
+          }
         }
-        return result;
-      } else {
-        if (kDebugMode) {
-          print('[DatingPostAPI] ❌ Failed to get leaderboard: ${response.statusCode}');
-        }
-        throw Exception('HTTP ${response.statusCode}: ${response.body}');
       }
+      
+      return result;
     } catch (e) {
       if (kDebugMode) {
         print('[DatingPostAPI] 💥 Exception in getLeaderboard: $e');

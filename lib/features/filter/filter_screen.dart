@@ -6,6 +6,9 @@ import '../../core/constants/app_constants.dart';
 import '../../core/constants/filter_options.dart';
 import '../../core/services/api_service.dart';
 import '../../core/services/filter/filter_api_service.dart';
+import '../../core/services/ai/ai_suggestion_service.dart';
+import '../../shared/models/ai/ai_suggestion_models.dart';
+import '../../shared/widgets/ai/ai_suggestion_widgets.dart';
 
 // Import the new components
 import 'components/filter_basic_section.dart';
@@ -39,6 +42,12 @@ class _FilterScreenState extends State<FilterScreen> {
   String? _selectedReligion;
   List<String> _selectedInterests = [];
   bool _nearbyOnly = false;
+  
+  // AI suggestions
+  final AISuggestionService _aiSuggestionService = AISuggestionService();
+  List<AISuggestion> _aiSuggestions = [];
+  bool _isLoadingSuggestions = false;
+  bool _showAISuggestions = false;
 
   // Landmark features
   String? _faceShape;
@@ -64,6 +73,7 @@ class _FilterScreenState extends State<FilterScreen> {
     super.initState();
     _hometownController.addListener(_onCitySearch);
     _loadUserFilters();
+    _loadAISuggestions();
   }
 
   @override
@@ -108,28 +118,84 @@ class _FilterScreenState extends State<FilterScreen> {
       final response = await FilterApiService().getUserFilters();
       debugPrint('Filter API Response: $response');
 
-      if (response.isNotEmpty && response['_id'] != null) {
-        debugPrint('Applying filters to UI: $response');
-        _applyFiltersToUI(response);
-      } else if (response['success'] == true && response['data'] != null) {
-        final filters = response['data'] as Map<String, dynamic>;
-        debugPrint('Applying filters to UI: $filters');
-        _applyFiltersToUI(filters);
+      // Check for errors
+      if (response['error'] != null || response['success'] == false) {
+        debugPrint('API Error: ${response['message'] ?? response['error']}');
+        setState(() {
+          _hasActiveFilters = false;
+        });
+        return;
+      }
+
+      // Handle encrypted response format - check for 'filter' key
+      Map<String, dynamic>? filterData;
+      
+      if (response['filter'] != null) {
+        // Response has 'filter' key (from decrypted data)
+        filterData = response['filter'] as Map<String, dynamic>;
+      } else if (response['_id'] != null) {
+        // Response is the filter object directly
+        filterData = response;
+      } else if (response['data'] != null && response['data'] is Map) {
+        // Response has 'data' key with filter object
+        filterData = response['data'] as Map<String, dynamic>;
+      }
+
+      if (filterData != null && filterData.isNotEmpty) {
+        debugPrint('Applying filters to UI: $filterData');
+        _applyFiltersToUI(filterData);
+        setState(() {
+          _hasActiveFilters = _hasAnyActiveFilters(filterData!);
+        });
       } else {
-        debugPrint(
-          'No filters found or API returned error: ${response['message']}',
-        );
+        debugPrint('No filters found - showing default state');
+        setState(() {
+          _hasActiveFilters = false;
+        });
       }
     } catch (e) {
       debugPrint('Error loading filters: $e');
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Failed to load filters')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Failed to load filters: $e')),
+        );
       }
+      setState(() {
+        _hasActiveFilters = false;
+      });
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
+  }
+
+  /// Check if any filters are actively set (not default values)
+  bool _hasAnyActiveFilters(Map<String, dynamic> filters) {
+    // Check if any filter field has a non-default value
+    if (filters['gender'] != null) return true;
+    if (filters['interests'] != null && (filters['interests'] as List).isNotEmpty) return true;
+    if (filters['lookingFor'] != null && (filters['lookingFor'] as List).isNotEmpty) return true;
+    if (filters['exercise'] != null) return true;
+    if (filters['drinking'] != null) return true;
+    if (filters['smoking'] != null) return true;
+    if (filters['kids'] != null) return true;
+    if (filters['zodiac'] != null) return true;
+    if (filters['religion'] != null) return true;
+    if (filters['hometown'] != null) return true;
+    if (filters['job'] != null) return true;
+    if (filters['education'] != null) return true;
+    if (filters['nearbyOnly'] == true) return true;
+    
+    // Check ranges for non-default values
+    if (filters['ageRange'] != null) {
+      final ageRange = filters['ageRange'] as Map<String, dynamic>;
+      if ((ageRange['min'] ?? 18) != 18 || (ageRange['max'] ?? 40) != 40) return true;
+    }
+    if (filters['distanceRange'] != null) {
+      final distRange = filters['distanceRange'] as Map<String, dynamic>;
+      if ((distRange['min'] ?? 1) != 1 || (distRange['max'] ?? 50) != 50) return true;
+    }
+    
+    return false;
   }
 
   void _applyFiltersToUI(Map<String, dynamic> filters) {
@@ -334,6 +400,75 @@ class _FilterScreenState extends State<FilterScreen> {
     debugPrint('Has active filters: $_hasActiveFilters');
   }
 
+  Future<void> _loadAISuggestions() async {
+    try {
+      setState(() => _isLoadingSuggestions = true);
+      
+      final suggestions = await _aiSuggestionService.getFilterSuggestions();
+      
+      if (mounted) {
+        setState(() {
+          _aiSuggestions = suggestions;
+          _isLoadingSuggestions = false;
+        });
+      }
+    } catch (e) {
+      debugPrint('Error loading AI suggestions: $e');
+      if (mounted) {
+        setState(() => _isLoadingSuggestions = false);
+      }
+    }
+  }
+
+  void _applySuggestion(AISuggestion suggestion) {
+    if (suggestion is FilterSuggestion) {
+      setState(() {
+        switch (suggestion.filterField) {
+          case 'ageRange':
+            if (suggestion.suggestedValue is Map) {
+              final range = suggestion.suggestedValue as Map<String, dynamic>;
+              _ageRange = RangeValues(
+                range['min']?.toDouble() ?? _ageRange.start,
+                range['max']?.toDouble() ?? _ageRange.end,
+              );
+            }
+            break;
+          case 'distanceRange':
+            if (suggestion.suggestedValue is Map) {
+              final range = suggestion.suggestedValue as Map<String, dynamic>;
+              _distanceRange = RangeValues(
+                range['min']?.toDouble() ?? _distanceRange.start,
+                range['max']?.toDouble() ?? _distanceRange.end,
+              );
+            }
+            break;
+          case 'interests':
+            if (suggestion.suggestedValue is List) {
+              _selectedInterests = List<String>.from(suggestion.suggestedValue);
+            }
+            break;
+          default:
+            // Handle other filter fields
+            break;
+        }
+        _checkActiveFilters();
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Applied suggestion: ${suggestion.title}'),
+          backgroundColor: Colors.green,
+        ),
+      );
+    }
+  }
+
+  void _dismissSuggestion(AISuggestion suggestion) {
+    setState(() {
+      _aiSuggestions.removeWhere((s) => s.id == suggestion.id);
+    });
+  }
+
   Future<void> _saveFilters() async {
     setState(() => _isSaving = true);
 
@@ -429,10 +564,12 @@ class _FilterScreenState extends State<FilterScreen> {
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: Colors.orange.withOpacity(0.2),
+                color: // ignore: deprecated_member_use
+Colors.orange.withOpacity(0.2),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: Colors.orange.withOpacity(0.3),
+                  color: // ignore: deprecated_member_use
+Colors.orange.withOpacity(0.3),
                   width: 1,
                 ),
               ),
@@ -666,13 +803,13 @@ class _FilterScreenState extends State<FilterScreen> {
                 ),
               ),
               const SizedBox(width: 16),
-              const Expanded(
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Welcome to Smart Filters',
-                      style: TextStyle(
+                      _hasActiveFilters ? 'Active Filters' : 'No Filters Set',
+                      style: const TextStyle(
                         color: Color(0xFF00ffff),
                         fontSize: 20,
                         fontWeight: FontWeight.w600,
@@ -680,8 +817,10 @@ class _FilterScreenState extends State<FilterScreen> {
                     ),
                     SizedBox(height: 4),
                     Text(
-                      'Find your perfect match with precision',
-                      style: TextStyle(
+                      _hasActiveFilters 
+                          ? 'Your search preferences are active'
+                          : 'Set your preferences to find your perfect match',
+                      style: const TextStyle(
                         color: Color(0xFF9CABBA),
                         fontSize: 14,
                       ),
@@ -702,9 +841,11 @@ class _FilterScreenState extends State<FilterScreen> {
                 width: 1,
               ),
             ),
-            child: const Text(
-              'Customize your search preferences to discover profiles that match your ideal partner. Set age ranges, location preferences, lifestyle choices, and more to find meaningful connections.',
-              style: TextStyle(
+            child: Text(
+              _hasActiveFilters
+                  ? 'Your filters are helping us find better matches for you. You can adjust them anytime to refine your search.'
+                  : 'Customize your search preferences to discover profiles that match your ideal partner. Set age ranges, location preferences, lifestyle choices, and more to find meaningful connections.',
+              style: const TextStyle(
                 color: Color(0xFFFFFFFF),
                 fontSize: 15,
                 height: 1.4,
@@ -979,6 +1120,31 @@ class _FilterScreenState extends State<FilterScreen> {
         ),
         actions: [
           Container(
+            margin: const EdgeInsets.only(right: 8),
+            child: IconButton(
+              onPressed: _loadAISuggestions,
+              icon: Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: _aiSuggestions.isNotEmpty 
+                      ? const Color(0xFF00ffff).withOpacity(0.2)
+                      : const Color(0xFF00ffff).withOpacity(0.1),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: const Color(0xFF00ffff).withOpacity(0.3),
+                    width: 1,
+                  ),
+                ),
+                child: const Icon(
+                  Icons.auto_awesome,
+                  color: Color(0xFF00ffff),
+                  size: 20,
+                ),
+              ),
+              tooltip: 'AI Suggestions',
+            ),
+          ),
+          Container(
             margin: const EdgeInsets.only(right: 16),
             child: IconButton(
               onPressed: _isLoading || _isSaving ? null : _resetFilters,
@@ -1051,6 +1217,22 @@ class _FilterScreenState extends State<FilterScreen> {
                         // Active filters summary
                         if (_hasActiveFilters) ...[
                           _buildModernActiveSummary(),
+                          const SizedBox(height: 20),
+                        ],
+
+                        // AI Suggestions section
+                        if (_aiSuggestions.isNotEmpty || _isLoadingSuggestions) ...[
+                          _buildModernFilterSection(
+                            'AI Suggestions',
+                            Icons.auto_awesome,
+                            AISuggestionsSection(
+                              suggestions: _aiSuggestions,
+                              isLoading: _isLoadingSuggestions,
+                              onApplySuggestion: _applySuggestion,
+                              onDismissSuggestion: _dismissSuggestion,
+                              onRefreshSuggestions: _loadAISuggestions,
+                            ),
+                          ),
                           const SizedBox(height: 20),
                         ],
 

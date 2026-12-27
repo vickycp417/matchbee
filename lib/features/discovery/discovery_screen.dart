@@ -46,6 +46,14 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
 
       if (!mounted || _disposed) return;
 
+      print('=== DISCOVERY SCREEN DATA LOADED ===');
+      print('Total Categories: ${data.categories.length}');
+      for (var i = 0; i < data.categories.length; i++) {
+        final cat = data.categories[i];
+        print('Category $i: ${cat.title} - ${cat.matches.length} matches');
+      }
+      print('=== END DISCOVERY SCREEN DATA ===');
+
       setState(() {
         _discoveryData = data;
         _isLoading = false;
@@ -53,6 +61,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
     } catch (e) {
       print('=== DISCOVERY API ERROR ===');
       print('Error: $e');
+      print('Stack trace: ${StackTrace.current}');
       print('=== END ERROR ===');
 
       if (!mounted || _disposed) return;
@@ -309,7 +318,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
             _buildSummaryHeader(),
 
             // Categories
-            ...(_discoveryData!.categories.allCategories.map(
+            ...(_discoveryData!.categories.map(
               (category) => _buildCategorySection(category),
             )),
 
@@ -571,7 +580,8 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                   color: const Color(0xFF1a1a2e),
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
-                    color: Colors.grey.withOpacity(0.3),
+                    color: // ignore: deprecated_member_use
+Colors.grey.withOpacity(0.3),
                     width: 1,
                   ),
                 ),
@@ -680,7 +690,8 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                             end: Alignment.bottomCenter,
                             colors: [
                               Colors.transparent,
-                              Colors.black.withOpacity(0.7),
+                              // ignore: deprecated_member_use
+Colors.black.withOpacity(0.7),
                             ],
                           ),
                         ),
@@ -822,10 +833,12 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: Colors.purple.withOpacity(0.2),
+                        color: // ignore: deprecated_member_use
+Colors.purple.withOpacity(0.2),
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(
-                          color: Colors.purple.withOpacity(0.5),
+                          color: // ignore: deprecated_member_use
+Colors.purple.withOpacity(0.5),
                           width: 1,
                         ),
                       ),

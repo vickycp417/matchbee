@@ -132,7 +132,8 @@ class FilterInterestsSection extends StatelessWidget {
                     ]
                   : [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.05),
+                        color: // ignore: deprecated_member_use
+Colors.black.withOpacity(0.05),
                         blurRadius: 4,
                         offset: const Offset(0, 2),
                       ),

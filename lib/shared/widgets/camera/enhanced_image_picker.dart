@@ -329,7 +329,8 @@ class EnhancedImagePicker extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: Colors.red.withOpacity(0.2),
+                    color: // ignore: deprecated_member_use
+Colors.red.withOpacity(0.2),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: const Icon(
@@ -356,7 +357,8 @@ class EnhancedImagePicker extends StatelessWidget {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
             side: BorderSide(
-              color: Colors.red.withOpacity(0.3),
+              color: // ignore: deprecated_member_use
+Colors.red.withOpacity(0.3),
               width: 1,
             ),
           ),

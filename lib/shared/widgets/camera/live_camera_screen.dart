@@ -135,7 +135,8 @@ class _LiveCameraScreenState extends State<LiveCameraScreen> {
             },
             previewFit: CameraPreviewFit.cover,
             theme: AwesomeTheme(
-              bottomActionsBackgroundColor: Colors.black.withOpacity(0.5),
+              bottomActionsBackgroundColor: // ignore: deprecated_member_use
+Colors.black.withOpacity(0.5),
               buttonTheme: AwesomeButtonTheme(
                 backgroundColor: Colors.white,
                 foregroundColor: Colors.black,
@@ -157,7 +158,8 @@ class _LiveCameraScreenState extends State<LiveCameraScreen> {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    Colors.black.withOpacity(0.6),
+                    // ignore: deprecated_member_use
+Colors.black.withOpacity(0.6),
                     Colors.transparent,
                   ],
                 ),
@@ -168,7 +170,8 @@ class _LiveCameraScreenState extends State<LiveCameraScreen> {
                     icon: Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: Colors.black.withOpacity(0.5),
+                        color: // ignore: deprecated_member_use
+Colors.black.withOpacity(0.5),
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: const Icon(

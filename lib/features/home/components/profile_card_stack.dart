@@ -24,6 +24,17 @@ class ProfileCardStack extends StatelessWidget {
       return _buildNoMoreMatchesCard();
     }
 
+    print('🎴 ProfileCardStack - Current: $currentMatch, Total: ${matches.length}');
+    if (currentMatch < matches.length) {
+      print('  Current user: ${matches[currentMatch].name}');
+    }
+    if (currentMatch + 1 < matches.length) {
+      print('  Next user: ${matches[currentMatch + 1].name}');
+    }
+    if (currentMatch + 2 < matches.length) {
+      print('  Third user: ${matches[currentMatch + 2].name}');
+    }
+
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
       child: Stack(
@@ -38,6 +49,7 @@ class ProfileCardStack extends StatelessWidget {
                   child: Opacity(
                     opacity: 0.6,
                     child: ModernProfileCard(
+                      key: ValueKey('card_${matches[currentMatch + 1].id}'),
                       user: matches[currentMatch + 1],
                       showActions: false,
                     ),
@@ -56,6 +68,7 @@ class ProfileCardStack extends StatelessWidget {
                   child: Opacity(
                     opacity: 0.3,
                     child: ModernProfileCard(
+                      key: ValueKey('card_${matches[currentMatch + 2].id}'),
                       user: matches[currentMatch + 2],
                       showActions: false,
                     ),
@@ -67,6 +80,7 @@ class ProfileCardStack extends StatelessWidget {
           // Current card (swipeable)
           Positioned.fill(
             child: ModernProfileCard(
+              key: ValueKey('card_${matches[currentMatch].id}'),
               user: matches[currentMatch],
               onLike: () => onHandleSwipe(true),
               onPass: () => onHandleSwipe(false),

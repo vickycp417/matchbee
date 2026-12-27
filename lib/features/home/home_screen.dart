@@ -4,10 +4,13 @@ import '../../shared/models/user_model.dart';
 import '../../core/services/location_service.dart';
 import '../../core/services/token_manager.dart';
 import '../../core/services/match/matching_api_service.dart';
+import '../../core/services/gamification/gamification_service.dart';
+import '../../shared/models/gamification/gamification_models_barrel.dart';
 
 import '../auth/email_input_screen.dart';
 import '../chat/chat_list_screen.dart';
 import '../profile/view/profile_view_screen.dart';
+import '../gamification/gamification_dashboard_screen.dart';
 
 import '../filter/filter_screen.dart';
 
@@ -16,6 +19,8 @@ import 'components/home_drawer.dart';
 import 'components/home_body.dart';
 import 'components/match_dialog.dart';
 import '../../shared/widgets/navigation/unified_bottom_navigation.dart';
+import '../../shared/widgets/gamification/points_display.dart';
+import '../../shared/widgets/gamification/emergency_swipes_button.dart';
 
 class HomeScreen extends StatefulWidget {
   final bool showBottomNav;
@@ -30,6 +35,7 @@ class _HomeScreenState extends State<HomeScreen>
     with SingleTickerProviderStateMixin {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   final MatchingApiService _matchingService = MatchingApiService();
+  final GamificationService _gamificationService = GamificationService();
 
   List<UserModel> _matches = [];
   int _currentMatch = 0;
@@ -37,6 +43,11 @@ class _HomeScreenState extends State<HomeScreen>
   String? _errorMessage;
   bool _isSwipeInProgress = false;
   bool _disposed = false; // Track if widget has been disposed
+  Set<String> _swipedProfileIds = {}; // Track profiles already swiped
+  
+  // Gamification data
+  PointsInfo? _pointsInfo;
+  SwipeStatus? _swipeStatus;
 
   @override
   void initState() {
@@ -48,6 +59,24 @@ class _HomeScreenState extends State<HomeScreen>
     
     LocationService().updateLocationSilently();
     _loadMatches();
+    _loadGamificationData();
+  }
+
+  Future<void> _loadGamificationData() async {
+    try {
+      final pointsInfo = await _gamificationService.getPointsBalance();
+      final swipeStatus = await _gamificationService.getSwipeStatus();
+      
+      if (mounted && !_disposed) {
+        setState(() {
+          _pointsInfo = pointsInfo;
+          _swipeStatus = swipeStatus;
+        });
+      }
+    } catch (e) {
+      // Silently fail - gamification is not critical for core functionality
+      debugPrint('Failed to load gamification data: $e');
+    }
   }
 
   // ...existing code... (all the methods from the original file)
@@ -126,12 +155,32 @@ class _HomeScreenState extends State<HomeScreen>
       });
     }
 
-    await _recordSwipe(isLike);
+    try {
+      final currentUser = _matches[_currentMatch];
+      print('📤 Swiping on: ${currentUser.name} (ID: ${currentUser.id})');
+      
+      await _recordSwipe(isLike);
+      
+      // Mark this profile as swiped
+      _swipedProfileIds.add(currentUser.id);
+      print('✅ Added ${currentUser.name} to swiped profiles');
+    } catch (e) {
+      print('❌ Swipe failed: $e');
+      // Even if swipe fails, we should move to next profile
+      // to avoid showing the same profile repeatedly
+    }
 
     if (mounted && !_disposed) {
       setState(() {
         _currentMatch++;
         _isSwipeInProgress = false;
+
+        // Skip any profiles that have already been swiped
+        while (_currentMatch < _matches.length && 
+               _swipedProfileIds.contains(_matches[_currentMatch].id)) {
+          print('⏭️ Skipping already swiped profile: ${_matches[_currentMatch].name}');
+          _currentMatch++;
+        }
 
         if (_currentMatch >= _matches.length - 3) {
           _loadMoreMatches();
@@ -177,16 +226,37 @@ class _HomeScreenState extends State<HomeScreen>
 
     final currentUser = _matches[_currentMatch];
     try {
+      print('📤 Recording swipe: ${isLike ? "LIKE" : "PASS"} on ${currentUser.name} (ID: ${currentUser.id})');
+      
       final response = await _matchingService.swipeProfile(
         currentUser.id,
         isLike ? 'like' : 'pass',
       );
 
+      print('✅ Swipe recorded successfully: $response');
+
+      // Award points for swipe action
+      await _gamificationService.onUserAction(
+        isLike ? 'swipe_right' : 'swipe_left',
+        context: {'targetUserId': currentUser.id},
+      );
+
       if (isLike && response['isMatch'] == true) {
+        print('🎉 MATCH! Awarding bonus points');
+        // Award bonus points for match
+        await _gamificationService.onUserAction(
+          'match_created',
+          context: {'matchedUserId': currentUser.id},
+        );
         _showMatchDialog(currentUser);
       }
+
+      // Refresh gamification data
+      _loadGamificationData();
     } catch (e) {
-      debugPrint('Failed to record swipe: $e');
+      print('❌ Failed to record swipe: $e');
+      // Re-throw so _handleSwipe knows there was an error
+      rethrow;
     }
   }
   void _showMatchDialog(UserModel matchedUser) {
@@ -348,7 +418,8 @@ class _HomeScreenState extends State<HomeScreen>
                 Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: Colors.red.withOpacity(0.2),
+                    color: // ignore: deprecated_member_use
+Colors.red.withOpacity(0.2),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: const Icon(
@@ -375,7 +446,8 @@ class _HomeScreenState extends State<HomeScreen>
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
             side: BorderSide(
-              color: Colors.red.withOpacity(0.3),
+              color: // ignore: deprecated_member_use
+Colors.red.withOpacity(0.3),
               width: 1,
             ),
           ),
@@ -405,13 +477,16 @@ class _HomeScreenState extends State<HomeScreen>
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      Colors.red.withOpacity(0.2),
-                      Colors.red.withOpacity(0.1),
+                      // ignore: deprecated_member_use
+Colors.red.withOpacity(0.2),
+                      // ignore: deprecated_member_use
+Colors.red.withOpacity(0.1),
                     ],
                   ),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
-                    color: Colors.red.withOpacity(0.3),
+                    color: // ignore: deprecated_member_use
+Colors.red.withOpacity(0.3),
                     width: 1,
                   ),
                 ),
@@ -449,13 +524,15 @@ class _HomeScreenState extends State<HomeScreen>
                 gradient: LinearGradient(
                   colors: [
                     Colors.red,
-                    Colors.red.withOpacity(0.8),
+                    // ignore: deprecated_member_use
+Colors.red.withOpacity(0.8),
                   ],
                 ),
                 borderRadius: BorderRadius.circular(12),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.red.withOpacity(0.3),
+                    color: // ignore: deprecated_member_use
+Colors.red.withOpacity(0.3),
                     blurRadius: 8,
                     spreadRadius: 0,
                     offset: const Offset(0, 2),
@@ -579,7 +656,8 @@ class _HomeScreenState extends State<HomeScreen>
                   Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: Colors.green.withOpacity(0.2),
+                      color: // ignore: deprecated_member_use
+Colors.green.withOpacity(0.2),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: const Icon(
@@ -604,7 +682,8 @@ class _HomeScreenState extends State<HomeScreen>
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),
               side: BorderSide(
-                color: Colors.green.withOpacity(0.3),
+                color: // ignore: deprecated_member_use
+Colors.green.withOpacity(0.3),
                 width: 1,
               ),
             ),
@@ -623,7 +702,8 @@ class _HomeScreenState extends State<HomeScreen>
                   Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: Colors.red.withOpacity(0.2),
+                      color: // ignore: deprecated_member_use
+Colors.red.withOpacity(0.2),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: const Icon(
@@ -650,7 +730,8 @@ class _HomeScreenState extends State<HomeScreen>
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),
               side: BorderSide(
-                color: Colors.red.withOpacity(0.3),
+                color: // ignore: deprecated_member_use
+Colors.red.withOpacity(0.3),
                 width: 1,
               ),
             ),
@@ -718,6 +799,69 @@ class _HomeScreenState extends State<HomeScreen>
           ),
         ),
         actions: [
+          // Points Display
+          if (_pointsInfo != null) ...[
+            Container(
+              margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+              child: GestureDetector(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const GamificationDashboardScreen(),
+                    ),
+                  ).then((_) => _loadGamificationData());
+                },
+                child: PointsDisplay(
+                  points: _pointsInfo!.balance,
+                  compact: true,
+                ),
+              ),
+            ),
+          ],
+          
+          // Swipe Status (if available)
+          if (_swipeStatus != null) ...[
+            Container(
+              margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    Colors.orange.withOpacity(0.2),
+                    Colors.orange.withOpacity(0.1),
+                  ],
+                ),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(
+                  color: Colors.orange.withOpacity(0.3),
+                  width: 1,
+                ),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(
+                    Icons.swipe,
+                    color: Colors.orange,
+                    size: 14,
+                  ),
+                  const SizedBox(width: 4),
+                  Text(
+                    '${_swipeStatus!.maxDailySwipes - _swipeStatus!.dailySwipes}',
+                    style: const TextStyle(
+                      color: Colors.orange,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+          
           Container(
             margin: const EdgeInsets.all(8),
             decoration: BoxDecoration(
@@ -789,19 +933,40 @@ class _HomeScreenState extends State<HomeScreen>
           ),
           child: LayoutBuilder(
             builder: (context, constraints) {
-              return SizedBox(
-                width: constraints.maxWidth,
-                height: constraints.maxHeight,
-                child: HomeBody(
-                  matches: _matches,
-                  currentMatch: _currentMatch,
-                  isLoading: _isLoading,
-                  errorMessage: _errorMessage,
-                  onLoadMatches: _loadMatches,
-                  onShowProfilePreview: _showProfilePreview,
-                  onHandleSwipe: _handleSwipe,
-                  onHandleSuperLike: _handleSuperLike,
-                ),
+              return Stack(
+                children: [
+                  SizedBox(
+                    width: constraints.maxWidth,
+                    height: constraints.maxHeight,
+                    child: HomeBody(
+                      matches: _matches,
+                      currentMatch: _currentMatch,
+                      isLoading: _isLoading,
+                      errorMessage: _errorMessage,
+                      onLoadMatches: _loadMatches,
+                      onShowProfilePreview: _showProfilePreview,
+                      onHandleSwipe: _handleSwipe,
+                      onHandleSuperLike: _handleSuperLike,
+                    ),
+                  ),
+                  
+                  // Emergency swipes button (when running low)
+                  if (_swipeStatus != null && 
+                      (_swipeStatus!.maxDailySwipes - _swipeStatus!.dailySwipes) <= 5 &&
+                      _swipeStatus!.canEarnEmergency) ...[
+                    Positioned(
+                      bottom: widget.showBottomNav ? 100 : 20,
+                      left: 20,
+                      right: 20,
+                      child: Center(
+                        child: EmergencySwipesButton(
+                          swipeStatus: _swipeStatus!,
+                          onRefresh: _loadGamificationData,
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
               );
             },
           ),

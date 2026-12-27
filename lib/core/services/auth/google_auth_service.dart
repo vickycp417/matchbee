@@ -26,10 +26,10 @@ class GoogleAuthService {
       } catch (e) {
         developer.log('Sign out error (ignoring): $e');
       }
-      
+
       // Trigger the authentication flow
       final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
-      
+
       if (googleUser == null) {
         // User cancelled the sign-in
         developer.log('Google Sign-In cancelled by user');
@@ -39,8 +39,9 @@ class GoogleAuthService {
       developer.log('Google user obtained: ${googleUser.email}');
 
       // Obtain the auth details from the request
-      final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
-      
+      final GoogleSignInAuthentication googleAuth =
+          await googleUser.authentication;
+
       if (googleAuth.accessToken == null || googleAuth.idToken == null) {
         throw Exception('Failed to get Google authentication tokens');
       }
@@ -52,7 +53,6 @@ class GoogleAuthService {
       String? idToken;
       String email = '';
       String? name;
-      String? photoUrl;
 
       try {
         // Create a new credential
@@ -63,12 +63,13 @@ class GoogleAuthService {
 
         // Sign in to Firebase with the Google credential
         userCredential = await _firebaseAuth.signInWithCredential(credential);
-        developer.log('Firebase sign-in successful: ${userCredential.user?.email}');
+        developer.log(
+          'Firebase sign-in successful: ${userCredential.user?.email}',
+        );
 
         // Get user info from Firebase
         email = userCredential.user?.email ?? '';
         name = userCredential.user?.displayName;
-        photoUrl = userCredential.user?.photoURL;
 
         // Try to get Firebase ID token
         try {
@@ -79,27 +80,26 @@ class GoogleAuthService {
           idToken = googleAuth.idToken; // Use Google ID token as fallback
         }
       } catch (e) {
-        developer.log('Firebase authentication failed, using Google-only approach: $e');
-        
+        developer.log(
+          'Firebase authentication failed, using Google-only approach: $e',
+        );
+
         // Fall back to using Google user info directly
         email = googleUser.email;
         name = googleUser.displayName;
-        photoUrl = googleUser.photoUrl;
         idToken = googleAuth.idToken; // Use Google ID token directly
       }
-      
+
       if (idToken == null || email.isEmpty) {
         throw Exception('Failed to get authentication token or email');
       }
 
-      // Send the ID token to your backend for verification using AuthApiService
+      // Send the Google token to your backend for verification using AuthApiService
       developer.log('Sending to backend - Email: $email, Name: $name');
-      
+
       final responseData = await _authApiService.authenticateWithGoogle(
-        idToken: idToken,
+        googleToken: idToken,
         email: email,
-        name: name,
-        photoUrl: photoUrl,
       );
 
       developer.log('Backend authentication successful: $responseData');

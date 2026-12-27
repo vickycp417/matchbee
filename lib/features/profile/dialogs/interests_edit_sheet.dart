@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'package:matchgpt/core/core.dart';
 import 'package:flutter/material.dart';
 
@@ -64,15 +63,12 @@ class _InterestsEditSheetState extends State<InterestsEditSheet> {
       return;
     }
     try {
-      final response = await ApiService().get(
+      final data = await ApiService().getDecrypted(
         '/api/interests/search?prefix=$prefix',
       );
-      if (response.statusCode == 200) {
-        final data = jsonDecode(response.body);
-        setState(() {
-          _searchSuggestions = List<String>.from(data['suggestions']);
-        });
-      }
+      setState(() {
+        _searchSuggestions = List<String>.from(data['suggestions']);
+      });
     } catch (e) {
       // Handle error silently
     }

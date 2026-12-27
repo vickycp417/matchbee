@@ -136,15 +136,18 @@ class _BackdoorPrivacyScreenState extends State<BackdoorPrivacyScreen> {
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            Colors.orange.withOpacity(0.1),
-            Colors.red.withOpacity(0.1),
+            // ignore: deprecated_member_use
+Colors.orange.withOpacity(0.1),
+            // ignore: deprecated_member_use
+Colors.red.withOpacity(0.1),
           ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: Colors.orange.withOpacity(0.3),
+          color: // ignore: deprecated_member_use
+Colors.orange.withOpacity(0.3),
         ),
       ),
       child: Column(
@@ -260,7 +263,8 @@ class _BackdoorPrivacyScreenState extends State<BackdoorPrivacyScreen> {
         color: themeManager.currentThemeData.colorScheme.surface,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: Colors.grey.withOpacity(0.2),
+          color: // ignore: deprecated_member_use
+Colors.grey.withOpacity(0.2),
         ),
       ),
       child: Column(
@@ -287,12 +291,14 @@ class _BackdoorPrivacyScreenState extends State<BackdoorPrivacyScreen> {
                   decoration: BoxDecoration(
                     color: isSelected
                         ? themeManager.primaryColor
-                        : Colors.grey.withOpacity(0.1),
+                        : // ignore: deprecated_member_use
+Colors.grey.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(
                       color: isSelected
                           ? themeManager.primaryColor
-                          : Colors.grey.withOpacity(0.3),
+                          : // ignore: deprecated_member_use
+Colors.grey.withOpacity(0.3),
                     ),
                   ),
                   child: Text(
@@ -367,7 +373,8 @@ class _BackdoorPrivacyScreenState extends State<BackdoorPrivacyScreen> {
                   side: BorderSide(
                     color: isSelected
                         ? themeManager.primaryColor
-                        : Colors.grey.withOpacity(0.2),
+                        : // ignore: deprecated_member_use
+Colors.grey.withOpacity(0.2),
                   ),
                 ),
               ),
@@ -398,15 +405,18 @@ class _BackdoorPrivacyScreenState extends State<BackdoorPrivacyScreen> {
           decoration: BoxDecoration(
             gradient: LinearGradient(
               colors: [
-                Colors.red.withOpacity(0.1),
-                Colors.red.withOpacity(0.05),
+                // ignore: deprecated_member_use
+Colors.red.withOpacity(0.1),
+                // ignore: deprecated_member_use
+Colors.red.withOpacity(0.05),
               ],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: Colors.red.withOpacity(0.3),
+              color: // ignore: deprecated_member_use
+Colors.red.withOpacity(0.3),
             ),
           ),
           child: Column(
@@ -475,8 +485,10 @@ class _BackdoorPrivacyScreenState extends State<BackdoorPrivacyScreen> {
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
           color: isHighPrivacy && value
-              ? Colors.green.withOpacity(0.3)
-              : Colors.grey.withOpacity(0.2),
+              ? // ignore: deprecated_member_use
+Colors.green.withOpacity(0.3)
+              : // ignore: deprecated_member_use
+Colors.grey.withOpacity(0.2),
         ),
       ),
       child: Row(

@@ -14,12 +14,18 @@ class OtpVerificationResponse {
   });
 
   factory OtpVerificationResponse.fromJson(Map<String, dynamic> json) {
+    // Handle type casting for the response data
+    final responseMap = json is Map<String, dynamic> ? json : Map<String, dynamic>.from(json);
+    final userData = responseMap['user'] ?? {};
+    final userDataMap = userData is Map<String, dynamic> ? userData : Map<String, dynamic>.from(userData);
+    
     return OtpVerificationResponse(
-      success: json['success'] ?? false,
-      message: json['message'] ?? '',
-      token: json['token'] ?? '',
-      profileStatus: json['profileStatus'] ?? 'pending',
-      user: UserData.fromJson(json['user'] ?? {}),
+      success: responseMap['success'] ?? false,
+      message: responseMap['message'] ?? '',
+      token: responseMap['token'] ?? '',
+      // Extract profileStatus from user object (backend sends it there)
+      profileStatus: userDataMap['profileStatus'] ?? responseMap['profileStatus'] ?? 'pending',
+      user: UserData.fromJson(userDataMap),
     );
   }
 }
@@ -42,13 +48,16 @@ class UserData {
   });
 
   factory UserData.fromJson(Map<String, dynamic> json) {
+    // Handle type casting for nested data
+    final userMap = json is Map<String, dynamic> ? json : Map<String, dynamic>.from(json);
+    
     return UserData(
-      id: json['id'] ?? json['_id'] ?? '',
-      email: json['email'] ?? '',
-      name: json['name'] ?? '',
-      profileStatus: json['profileStatus'] ?? 'pending',
-      profilePictures: List<String>.from(json['profilePictures'] ?? []),
-      bio: json['bio'] ?? '',
+      id: userMap['id'] ?? userMap['_id'] ?? '',
+      email: userMap['email'] ?? '',
+      name: userMap['name'] ?? '',
+      profileStatus: userMap['profileStatus'] ?? 'pending',
+      profilePictures: List<String>.from(userMap['profilePictures'] ?? []),
+      bio: userMap['bio'] ?? '',
     );
   }
 

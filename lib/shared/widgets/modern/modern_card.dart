@@ -59,7 +59,8 @@ class ModernCard extends StatelessWidget {
                 spreadRadius: 0,
               ),
               BoxShadow(
-                color: Colors.black.withOpacity(0.04),
+                color: // ignore: deprecated_member_use
+Colors.black.withOpacity(0.04),
                 blurRadius: 6,
                 offset: const Offset(0, 2),
                 spreadRadius: 0,

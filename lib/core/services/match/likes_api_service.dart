@@ -40,17 +40,12 @@ class LikesApiService {
     try {
       final headers = await _getAuthHeaders();
       final currentMode = mode ?? await _getCurrentMode();
-      final response = await _apiService.get(
+      final data = await _apiService.getDecrypted(
         '/api/matches/likes?mode=$currentMode&page=$page&limit=$limit',
         headers: headers,
       );
 
-      if (response.statusCode >= 200 && response.statusCode < 300) {
-        final data = jsonDecode(response.body);
-        return LikesResponse.fromJson(data);
-      } else {
-        throw Exception('HTTP ${response.statusCode}: ${response.body}');
-      }
+      return LikesResponse.fromJson(data);
     } catch (e) {
       throw Exception('Failed to get user likes: ${e.toString()}');
     }

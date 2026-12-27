@@ -1,0 +1,324 @@
+# MatchGPT - Data Flow & Service Architecture
+
+## SERVICE LAYER ARCHITECTURE
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                    PRESENTATION LAYER                           │
+│              (Screens & UI Components)                          │
+└─────────────────────────────────────────────────────────────────┘
+                              ↓
+┌─────────────────────────────────────────────────────────────────┐
+│                  BUSINESS LOGIC SERVICES                        │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐          │
+│  │ Auth Service │  │ Match Service│  │ Chat Service │          │
+│  │              │  │              │  │              │          │
+│  │ • Google Auth│  │ • Matching   │  │ • Messages   │          │
+│  │ • Token Mgmt │  │ • Likes      │  │ • AI Suggest │          │
+│  │ • OTP Verify │  │ • Swipes     │  │ • Encryption │          │
+│  └──────────────┘  └──────────────┘  └──────────────┘          │
+│                                                                 │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐          │
+│  │Discovery Svc │  │Gamification  │  │ Profile Svc  │          │
+│  │              │  │              │  │              │          │
+│  │ • Algorithms │  │ • Challenges │  │ • User Data  │          │
+│  │ • Categories │  │ • Streaks    │  │ • Photos     │          │
+│  │ • Matching % │  │ • Quizzes    │  │ • Interests  │          │
+│  └──────────────┘  └──────────────┘  └──────────────┘          │
+│                                                                 │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐          │
+│  │Notification  │  │ Encryption   │  │ Location Svc │          │
+│  │              │  │              │  │              │          │
+│  │ • Firebase   │  │ • E2E Encrypt│  │ • GPS Track  │          │
+│  │ • History    │  │ • Key Mgmt   │  │ • Activity   │          │
+│  │ • Settings   │  │ • Decryption │  │ • Sharing    │          │
+│  └──────────────┘  └──────────────┘  └──────────────┘          │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘
+                              ↓
+┌─────────────────────────────────────────────────────────────────┐
+│                    DATA ACCESS LAYER                            │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│  ┌──────────────────────────────────────────────────────────┐  │
+│  │              API Service (HTTP Client)                   │  │
+│  │  • Base URL Configuration                               │  │
+│  │  • Request/Response Handling                            │  │
+│  │  • Error Handling & Retry Logic                         │  │
+│  │  • Token Injection & Auth Headers                       │  │
+│  └──────────────────────────────────────────────────────────┘  │
+│                                                                 │
+│  ┌──────────────────────────────────────────────────────────┐  │
+│  │         Local Storage (SharedPreferences)                │  │
+│  │  • User Token & ID                                      │  │
+│  │  • User Preferences                                     │  │
+│  │  • Cache Data                                           │  │
+│  └──────────────────────────────────────────────────────────┘  │
+│                                                                 │
+│  ┌──────────────────────────────────────────────────────────┐  │
+│  │           Token Manager                                  │  │
+│  │  • Store/Retrieve Auth Tokens                           │  │
+│  │  • Token Refresh Logic                                  │  │
+│  │  • User ID Management                                   │  │
+│  └──────────────────────────────────────────────────────────┘  │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘
+                              ↓
+┌─────────────────────────────────────────────────────────────────┐
+│                  EXTERNAL SERVICES                              │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐          │
+│  │ Backend API  │  │ Firebase     │  │ Google Auth  │          │
+│  │              │  │              │  │              │          │
+│  │ • REST API   │  │ • Push Notif │  │ • OAuth 2.0  │          │
+│  │ • WebSocket  │  │ • Analytics  │  │ • Sign-in    │          │
+│  │ • Endpoints  │  │ • Messaging  │  │ • Profile    │          │
+│  └──────────────┘  └──────────────┘  └──────────────┘          │
+│                                                                 │
+│  ┌──────────────┐  ┌──────────────┐                            │
+│  │ Location API │  │ Image Storage│                            │
+│  │              │  │              │                            │
+│  │ • GPS Data   │  │ • CDN Upload │                            │
+│  │ • Geocoding  │  │ • Compression│                            │
+│  │ • Tracking   │  │ • Caching    │                            │
+│  └──────────────┘  └──────────────┘                            │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+## MESSAGE FLOW - SENDING A CHAT MESSAGE
+
+```
+User Types Message
+        ↓
+┌──────────────────────────────────────────┐
+│ ChatScreen._sendMessage()                │
+│ - Validate message not empty             │
+│ - Check if ninja mode & not accepted     │
+└──────────────────────────────────────────┘
+        ↓
+    ┌───┴───┐
+    │       │
+    ↓       ↓
+[Ninja] [Regular]
+[First] [Message]
+    │       │
+    ↓       ↓
+┌──────────────────────────────────────────┐
+│ ChatApiService.sendMessage()             │
+│ - Prepare message payload                │
+│ - Add encryption if needed               │
+│ - Add timestamp & metadata               │
+└──────────────────────────────────────────┘
+        ↓
+┌──────────────────────────────────────────┐
+│ ApiService (HTTP POST)                   │
+│ - Add auth headers                       │
+│ - Compress payload                       │
+│ - Send to /api/chats/{chatId}/messages   │
+└──────────────────────────────────────────┘
+        ↓
+┌──────────────────────────────────────────┐
+│ Backend Processing                       │
+│ - Validate message                       │
+│ - Store in database                      │
+│ - Trigger notifications                  │
+│ - Update chat metadata                   │
+└──────────────────────────────────────────┘
+        ↓
+┌──────────────────────────────────────────┐
+│ Response: { success: true, messageId }   │
+└──────────────────────────────────────────┘
+        ↓
+┌──────────────────────────────────────────┐
+│ ChatScreen._loadMessages()               │
+│ - Fetch updated chat history             │
+│ - Parse messages                         │
+│ - Decrypt if needed                      │
+│ - Sort by timestamp                      │
+└──────────────────────────────────────────┘
+        ↓
+┌──────────────────────────────────────────┐
+│ setState() - Update UI                   │
+│ - Add message to list                    │
+│ - Scroll to bottom                       │
+│ - Clear input field                      │
+│ - Show success feedback                  │
+└──────────────────────────────────────────┘
+```
+
+## MATCH DISCOVERY FLOW
+
+```
+User Opens Discovery Screen
+        ↓
+┌──────────────────────────────────────────┐
+│ DiscoveryScreen._loadDiscoveryData()     │
+│ - Set loading state                      │
+│ - Clear previous data                    │
+└──────────────────────────────────────────┘
+        ↓
+┌──────────────────────────────────────────┐
+│ DiscoveryApiService.getDiscoveryMatches()│
+│ - Fetch from /api/discovery/matches      │
+│ - Include user filters & preferences     │
+│ - Get categorized results                │
+└──────────────────────────────────────────┘
+        ↓
+┌──────────────────────────────────────────┐
+│ Backend Algorithm                        │
+│ - Apply matching algorithm               │
+│ - Calculate compatibility %              │
+│ - Categorize by match type               │
+│ - Filter by user preferences             │
+│ - Return top matches                     │
+└──────────────────────────────────────────┘
+        ↓
+┌──────────────────────────────────────────┐
+│ Response: DiscoveryResponse               │
+│ {                                        │
+│   summary: { totalMatches, categories }, │
+│   categories: [                          │
+│     {                                    │
+│       title: "100% Perfect Match",       │
+│       matches: [DiscoveryMatch, ...]     │
+│     }                                    │
+│   ]                                      │
+│ }                                        │
+└──────────────────────────────────────────┘
+        ↓
+┌──────────────────────────────────────────┐
+│ Parse Response                           │
+│ - Create DiscoveryResponse object        │
+│ - Parse each category                    │
+│ - Parse each match                       │
+└──────────────────────────────────────────┘
+        ↓
+┌──────────────────────────────────────────┐
+│ setState() - Update UI                   │
+│ - Display summary header                 │
+│ - Render categories                      │
+│ - Show profile cards                     │
+│ - Enable interactions                    │
+└──────────────────────────────────────────┘
+        ↓
+User Taps Profile Card
+        ↓
+┌──────────────────────────────────────────┐
+│ _onProfileTap(match)                     │
+│ - Convert DiscoveryMatch to UserModel    │
+│ - Navigate to ProfileViewScreen          │
+└──────────────────────────────────────────┘
+```
+
+## LIKE/MATCH NOTIFICATION FLOW
+
+```
+Backend: User A Likes User B
+        ↓
+┌──────────────────────────────────────────┐
+│ Backend Checks for Match                 │
+│ - Did User B like User A before?         │
+│ - If yes: Create match                   │
+│ - If no: Store like notification         │
+└──────────────────────────────────────────┘
+        ↓
+    ┌───┴───┐
+    │       │
+    ↓       ↓
+[Match] [Like Only]
+    │       │
+    ↓       ↓
+┌──────────────────────────────────────────┐
+│ Firebase Cloud Messaging                 │
+│ - Send push notification                 │
+│ - Include match/like data                │
+│ - Target User B's device                 │
+└──────────────────────────────────────────┘
+        ↓
+┌──────────────────────────────────────────┐
+│ App Receives Notification                │
+│ - FirebaseNotificationService            │
+│ - Parse notification data                │
+│ - Update LikesNotificationService        │
+└──────────────────────────────────────────┘
+        ↓
+┌──────────────────────────────────────────┐
+│ Update UI                                │
+│ - Show notification badge                │
+│ - Update likes count                     │
+│ - Refresh matches screen                 │
+│ - Show toast/alert                       │
+└──────────────────────────────────────────┘
+        ↓
+User Opens Matches Screen
+        ↓
+┌──────────────────────────────────────────┐
+│ MatchesScreen._loadLikes()               │
+│ - Fetch /api/likes/user-likes            │
+│ - Get list of who liked user             │
+│ - Parse LikeModel objects                │
+└──────────────────────────────────────────┘
+        ↓
+┌──────────────────────────────────────────┐
+│ Display "Who Likes You" Section          │
+│ - Show profile cards                     │
+│ - Display like count badge               │
+│ - Enable like/pass actions               │
+└──────────────────────────────────────────┘
+```
+
+## ENCRYPTION FLOW (E2E)
+
+```
+User Sends Message in Ninja Mode
+        ↓
+┌──────────────────────────────────────────┐
+│ E2EEncryptionService.encryptMessage()    │
+│ - Get recipient's public key             │
+│ - Generate session key                   │
+│ - Encrypt message content                │
+│ - Encrypt session key with public key    │
+└──────────────────────────────────────────┘
+        ↓
+┌──────────────────────────────────────────┐
+│ Encrypted Payload                        │
+│ {                                        │
+│   encryptedContent: "...",               │
+│   encryptedKey: "...",                   │
+│   iv: "...",                             │
+│   algorithm: "AES-256-GCM"               │
+│ }                                        │
+└──────────────────────────────────────────┘
+        ↓
+┌──────────────────────────────────────────┐
+│ Send via ChatApiService                  │
+│ - POST to /api/chats/{id}/messages       │
+│ - Include encrypted payload              │
+└──────────────────────────────────────────┘
+        ↓
+┌──────────────────────────────────────────┐
+│ Backend Stores Encrypted Message         │
+│ - Cannot decrypt (no private key)        │
+│ - Only recipient can decrypt             │
+└──────────────────────────────────────────┘
+        ↓
+Recipient Receives Message
+        ↓
+┌──────────────────────────────────────────┐
+│ E2EEncryptionService.decryptMessage()    │
+│ - Get own private key                    │
+│ - Decrypt session key                    │
+│ - Decrypt message content                │
+│ - Verify integrity                       │
+└──────────────────────────────────────────┘
+        ↓
+┌──────────────────────────────────────────┐
+│ Display Decrypted Message                │
+│ - Show in chat UI                        │
+│ - Mark as read                           │
+└──────────────────────────────────────────┘
+```

@@ -41,6 +41,11 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
   bool _allowSecretMessage = true;
   bool _revealAfterMatch = true;
   String? _voiceMessage;
+  
+  // Advanced ninja features
+  String _mysteryLevel = 'medium';
+  bool _ghostMode = false;
+  bool _aiCategorization = true;
 
   // Options
   List<String> _ageRanges = [];
@@ -72,6 +77,11 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
       _allowSecretMessage = data['allowSecretMessage'] ?? true;
       _revealAfterMatch = data['revealAfterMatch'] ?? true;
       _voiceMessage = data['voiceMessage'];
+      
+      // Advanced features
+      _mysteryLevel = data['mysteryLevel'] ?? 'medium';
+      _ghostMode = data['ghostMode'] ?? false;
+      _aiCategorization = data['aiCategorization'] ?? true;
     });
   }
 
@@ -322,6 +332,26 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
           
           const SizedBox(height: 32),
           
+          // Advanced Ninja Features
+          _buildFormSection(
+            title: 'Advanced Features',
+            subtitle: 'Enhanced anonymity and discovery options',
+            child: Column(
+              children: [
+                _buildMysteryLevelSelector(),
+                const SizedBox(height: 16),
+                _buildToggleOption(
+                  title: 'Ghost Mode',
+                  subtitle: 'Hide your activity completely from other users',
+                  value: _ghostMode,
+                  onChanged: (value) => setState(() => _ghostMode = value),
+                ),
+              ],
+            ),
+          ),
+          
+          const SizedBox(height: 32),
+          
           // Privacy Settings
           _buildFormSection(
             title: 'Privacy Settings',
@@ -340,6 +370,13 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
                   subtitle: 'Automatically reveal identity when you both match',
                   value: _revealAfterMatch,
                   onChanged: (value) => setState(() => _revealAfterMatch = value),
+                ),
+                const SizedBox(height: 16),
+                _buildToggleOption(
+                  title: 'AI Categorization',
+                  subtitle: 'Let AI suggest compatibility hints based on your profile',
+                  value: _aiCategorization,
+                  onChanged: (value) => setState(() => _aiCategorization = value),
                 ),
               ],
             ),
@@ -443,6 +480,9 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
                 const SizedBox(height: 16),
                 _buildPreviewRow('Secret Messages', _allowSecretMessage ? 'Enabled' : 'Disabled'),
                 _buildPreviewRow('Reveal After Match', _revealAfterMatch ? 'Yes' : 'No'),
+                _buildPreviewRow('Mystery Level', _mysteryLevel.toUpperCase()),
+                _buildPreviewRow('Ghost Mode', _ghostMode ? 'Enabled' : 'Disabled'),
+                _buildPreviewRow('AI Categorization', _aiCategorization ? 'Enabled' : 'Disabled'),
               ],
             ),
           ),
@@ -706,6 +746,118 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
             ),
           ],
         ),
+      ],
+    );
+  }
+
+  Widget _buildMysteryLevelSelector() {
+    final levels = [
+      {'value': 'low', 'title': 'Low Mystery', 'subtitle': 'Show more profile hints'},
+      {'value': 'medium', 'title': 'Medium Mystery', 'subtitle': 'Balanced anonymity'},
+      {'value': 'high', 'title': 'High Mystery', 'subtitle': 'Maximum anonymity'},
+    ];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(
+          'Mystery Level',
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        const SizedBox(height: 8),
+        const Text(
+          'Control how much information others can see about you',
+          style: TextStyle(
+            color: Color(0xFF9CABBA),
+            fontSize: 14,
+          ),
+        ),
+        const SizedBox(height: 12),
+        ...levels.map((level) {
+          final isSelected = _mysteryLevel == level['value'];
+          return Container(
+            margin: const EdgeInsets.only(bottom: 8),
+            child: GestureDetector(
+              onTap: () => setState(() => _mysteryLevel = level['value']!),
+              child: Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  gradient: isSelected
+                      ? LinearGradient(
+                          colors: [
+                            const Color(0xFF6a4c93).withOpacity(0.3),
+                            const Color(0xFF6a4c93).withOpacity(0.1),
+                          ],
+                        )
+                      : null,
+                  color: isSelected ? null : const Color(0xFF1a1a2e).withOpacity(0.3),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: isSelected 
+                        ? const Color(0xFF6a4c93) 
+                        : const Color(0xFF6a4c93).withOpacity(0.3),
+                    width: 1,
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: isSelected 
+                            ? const Color(0xFF6a4c93).withOpacity(0.3)
+                            : const Color(0xFF9CABBA).withOpacity(0.2),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Icon(
+                        level['value'] == 'low' ? Icons.visibility :
+                        level['value'] == 'medium' ? Icons.visibility_outlined :
+                        Icons.visibility_off,
+                        color: isSelected ? const Color(0xFF6a4c93) : const Color(0xFF9CABBA),
+                        size: 20,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            level['title']!,
+                            style: TextStyle(
+                              color: isSelected ? const Color(0xFF6a4c93) : Colors.white,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            level['subtitle']!,
+                            style: const TextStyle(
+                              color: Color(0xFF9CABBA),
+                              fontSize: 14,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    if (isSelected) ...[
+                      const Icon(
+                        Icons.check_circle,
+                        color: Color(0xFF6a4c93),
+                        size: 20,
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+          );
+        }).toList(),
       ],
     );
   }

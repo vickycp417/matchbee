@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:matchgpt/core/core.dart';
 import 'package:matchgpt/shared/models/unified_match_models.dart';
 import 'package:flutter/foundation.dart';
+import 'gamification/gamification_integration_service.dart';
 
 /// Unified matching service that works across all dating modes
 class UnifiedMatchingService {
@@ -12,6 +13,7 @@ class UnifiedMatchingService {
   final ApiService _apiService = ApiService();
   final ModeService _modeService = ModeService();
   final TokenManager _tokenManager = TokenManager();
+  final GamificationIntegrationService _gamificationIntegration = GamificationIntegrationService();
 
   // Cache for current active mode
   String? _currentMode;
@@ -107,7 +109,16 @@ class UnifiedMatchingService {
 
       if (response.statusCode >= 200 && response.statusCode < 300) {
         final data = json.decode(response.body);
-        return UnifiedSwipeResponse.fromJson(data);
+        final swipeResponse = UnifiedSwipeResponse.fromJson(data);
+        
+        // Award gamification points for successful swipe
+        await _gamificationIntegration.onSwipeAction(
+          swipeType, 
+          isMatch: swipeResponse.isMatch,
+          targetUserId: targetUserId,
+        );
+        
+        return swipeResponse;
       } else if (response.statusCode == 429) {
         // Handle fatigue response
         final data = json.decode(response.body);
@@ -126,6 +137,18 @@ class UnifiedMatchingService {
       }
     } catch (e) {
       debugPrint('[UnifiedMatchingService] swipeProfile error: $e');
+      
+      // Still award points for the swipe attempt (offline support)
+      try {
+        await _gamificationIntegration.onSwipeAction(
+          swipeType, 
+          isMatch: false,
+          targetUserId: targetUserId,
+        );
+      } catch (gamificationError) {
+        debugPrint('[UnifiedMatchingService] Gamification error: $gamificationError');
+      }
+      
       // Return default response to prevent UI blocking
       return UnifiedSwipeResponse(
         success: false,
@@ -167,14 +190,27 @@ class UnifiedMatchingService {
       final currentMode = mode ?? await _getCurrentMode();
       
       final endpoint = '/api/matches/chats?mode=$currentMode';
-      final response = await _apiService.get(endpoint, headers: headers);
+      // Use getDecrypted to handle encrypted responses
+      final data = await _apiService.getDecrypted(endpoint, headers: headers);
       
-      if (response.statusCode >= 200 && response.statusCode < 300) {
-        final data = json.decode(response.body);
-        return data['data'] ?? [];
-      } else {
-        throw Exception('HTTP ${response.statusCode}: ${response.body}');
+      // Handle different response formats
+      if (data['chats'] is List) {
+        return data['chats'] as List<dynamic>;
+      } else if (data['data'] is List) {
+        return data['data'] as List<dynamic>;
+      } else if (data['data'] is String) {
+        // If data is a string, try to parse it
+        try {
+          final parsed = json.decode(data['data']);
+          if (parsed is List) {
+            return parsed;
+          }
+        } catch (e) {
+          debugPrint('[UnifiedMatchingService] Failed to parse data string: $e');
+        }
       }
+      
+      return [];
     } catch (e) {
       debugPrint('[UnifiedMatchingService] getChats error: $e');
       return [];
@@ -192,25 +228,19 @@ class UnifiedMatchingService {
       final currentMode = mode ?? await _getCurrentMode();
       
       final endpoint = '/api/matches/likes?mode=$currentMode&page=$page&limit=$limit';
-      final response = await _apiService.get(endpoint, headers: headers);
+      final data = await _apiService.getDecrypted(endpoint, headers: headers);
       
-      if (response.statusCode >= 200 && response.statusCode < 300) {
-        final data = json.decode(response.body);
-        
-        // Convert likes to unified model
-        final likes = (data['likes'] as List?)
-            ?.map((like) => UnifiedUserLike.fromJson(like))
-            .toList() ?? [];
+      // Convert likes to unified model
+      final likes = (data['likes'] as List?)
+          ?.map((like) => UnifiedUserLike.fromJson(like))
+          .toList() ?? [];
 
-        return {
-          'likes': likes,
-          'pagination': data['pagination'],
-          'summary': data['summary'],
-          'message': data['message'],
-        };
-      } else {
-        throw Exception('HTTP ${response.statusCode}: ${response.body}');
-      }
+      return {
+        'likes': likes,
+        'pagination': data['pagination'],
+        'summary': data['summary'],
+        'message': data['message'],
+      };
     } catch (e) {
       debugPrint('[UnifiedMatchingService] getUserLikes error: $e');
       return {
@@ -239,24 +269,18 @@ class UnifiedMatchingService {
     try {
       final headers = await _getAuthHeaders();
       final endpoint = '/api/matches/history?page=$page&limit=$limit';
-      final response = await _apiService.get(endpoint, headers: headers);
+      final data = await _apiService.getDecrypted(endpoint, headers: headers);
       
-      if (response.statusCode >= 200 && response.statusCode < 300) {
-        final data = json.decode(response.body);
-        
-        // Convert swipes to unified model
-        final swipes = (data['swipes'] as List?)
-            ?.map((swipe) => UnifiedSwipeHistory.fromJson(swipe))
-            .toList() ?? [];
+      // Convert swipes to unified model
+      final swipes = (data['swipes'] as List?)
+          ?.map((swipe) => UnifiedSwipeHistory.fromJson(swipe))
+          .toList() ?? [];
 
-        return {
-          'swipes': swipes,
-          'pagination': data['pagination'],
-          'message': data['message'],
-        };
-      } else {
-        throw Exception('HTTP ${response.statusCode}: ${response.body}');
-      }
+      return {
+        'swipes': swipes,
+        'pagination': data['pagination'],
+        'message': data['message'],
+      };
     } catch (e) {
       debugPrint('[UnifiedMatchingService] getSwipeHistory error: $e');
       return {
@@ -299,14 +323,9 @@ class UnifiedMatchingService {
   Future<UnifiedMatchStats?> getMatchStats() async {
     try {
       final headers = await _getAuthHeaders();
-      final response = await _apiService.get('/api/matches/stats', headers: headers);
+      final data = await _apiService.getDecrypted('/api/matches/stats', headers: headers);
       
-      if (response.statusCode >= 200 && response.statusCode < 300) {
-        final data = json.decode(response.body);
-        return UnifiedMatchStats.fromJson(data);
-      } else {
-        throw Exception('HTTP ${response.statusCode}: ${response.body}');
-      }
+      return UnifiedMatchStats.fromJson(data);
     } catch (e) {
       debugPrint('[UnifiedMatchingService] getMatchStats error: $e');
       return null;
@@ -363,11 +382,13 @@ class UnifiedMatchingService {
   Future<Map<String, dynamic>> getDiscoveryProfiles() async {
     try {
       final headers = await _getAuthHeaders();
-      final response = await _apiService.get('/api/matches/discovery', headers: headers);
       
-      if (response.statusCode >= 200 && response.statusCode < 300) {
-        final data = json.decode(response.body);
-        
+      // Use getDecrypted to handle encrypted responses
+      final data = await _apiService.getDecrypted('/api/matches/discovery', headers: headers);
+      
+      debugPrint('[UnifiedMatchingService] Discovery Response: $data');
+      
+      if (data['success'] != false) {
         // Convert each category to unified profiles
         final categories = data['categories'] as Map<String, dynamic>? ?? {};
         final convertedCategories = <String, List<UnifiedUserProfile>>{};
@@ -386,7 +407,7 @@ class UnifiedMatchingService {
           'message': data['message'] ?? 'Discovery profiles loaded',
         };
       } else {
-        throw Exception('HTTP ${response.statusCode}: ${response.body}');
+        return data;
       }
     } catch (e) {
       debugPrint('[UnifiedMatchingService] getDiscoveryProfiles error: $e');

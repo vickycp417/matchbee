@@ -57,19 +57,16 @@ class MatchingApiService {
       debugPrint('[MatchingApiService] Making API call to: $endpoint');
       debugPrint('[MatchingApiService] Headers: $headers');
       
-      final response = await _apiService.get(endpoint, headers: headers);
+      // Use getDecrypted to handle encrypted responses
+      final decryptedResponse = await _apiService.getDecrypted(endpoint, headers: headers);
 
-      debugPrint('[MatchingApiService] Response Status: ${response.statusCode}');
-      debugPrint('[MatchingApiService] Response Headers: ${response.headers}');
-      debugPrint('[MatchingApiService] Response Body: ${response.body}');
+      debugPrint('[MatchingApiService] Decrypted Response: $decryptedResponse');
       
-      if (response.statusCode >= 200 && response.statusCode < 300) {
-        return jsonDecode(response.body);
-      } else if (response.statusCode == 429) {
-        // Handle fatigue response
-        return jsonDecode(response.body);
+      if (decryptedResponse['success'] != false) {
+        return decryptedResponse;
       } else {
-        throw Exception('HTTP ${response.statusCode}: ${response.body}');
+        // Handle error response
+        return decryptedResponse;
       }
     } catch (e) {
       debugPrint('[MatchingApiService] getRecommendations error: $e');
@@ -95,7 +92,8 @@ class MatchingApiService {
       final headers = await _getAuthHeaders();
       final currentMode = mode ?? await _getCurrentMode();
       
-      final response = await _apiService.post(
+      // Use postDecrypted to handle encrypted responses
+      final response = await _apiService.postDecrypted(
         '/api/matches/swipe/$targetUserId',
         {
           'swipeType': swipeType,
@@ -104,22 +102,18 @@ class MatchingApiService {
         headers: headers,
       );
 
-      if (response.statusCode >= 200 && response.statusCode < 300) {
-        return jsonDecode(response.body);
-      } else if (response.statusCode == 429) {
-        // Handle fatigue response
-        return jsonDecode(response.body);
-      } else if (response.statusCode == 400) {
-        // Handle already swiped error
-        final data = jsonDecode(response.body);
+      debugPrint('[MatchingApiService] Swipe Response: $response');
+
+      if (response['success'] != false) {
+        return response;
+      } else {
+        // Handle error response
         return {
           'success': false,
           'swipeType': swipeType,
           'isMatch': false,
-          'message': data['message'] ?? 'Already swiped on this profile',
+          'message': response['message'] ?? 'Swipe failed',
         };
-      } else {
-        throw Exception('HTTP ${response.statusCode}: ${response.body}');
       }
     } catch (e) {
       debugPrint('[MatchingApiService] Swipe error: $e');
@@ -139,12 +133,16 @@ class MatchingApiService {
       final currentMode = mode ?? await _getCurrentMode();
       
       final endpoint = '/api/matches?mode=$currentMode';
-      final response = await _apiService.get(endpoint, headers: headers);
       
-      if (response.statusCode >= 200 && response.statusCode < 300) {
-        return jsonDecode(response.body);
+      // Use getDecrypted to handle encrypted responses
+      final response = await _apiService.getDecrypted(endpoint, headers: headers);
+      
+      debugPrint('[MatchingApiService] Get Matches Response: $response');
+      
+      if (response['success'] != false) {
+        return response;
       } else {
-        throw Exception('HTTP ${response.statusCode}: ${response.body}');
+        return response;
       }
     } catch (e) {
       debugPrint('[MatchingApiService] getMatches error: $e');
@@ -166,16 +164,12 @@ class MatchingApiService {
       final headers = await _getAuthHeaders();
       final currentMode = mode ?? await _getCurrentMode();
       
-      final response = await _apiService.get(
+      final data = await _apiService.getDecrypted(
         '/api/matches/likes?mode=$currentMode&page=$page&limit=$limit',
         headers: headers,
       );
       
-      if (response.statusCode >= 200 && response.statusCode < 300) {
-        return jsonDecode(response.body);
-      } else {
-        throw Exception('HTTP ${response.statusCode}: ${response.body}');
-      }
+      return data;
     } catch (e) {
       return {
         'likes': [],
@@ -195,16 +189,12 @@ class MatchingApiService {
   }) async {
     try {
       final headers = await _getAuthHeaders();
-      final response = await _apiService.get(
+      final data = await _apiService.getDecrypted(
         '/api/matches/history?page=$page&limit=$limit',
         headers: headers,
       );
       
-      if (response.statusCode >= 200 && response.statusCode < 300) {
-        return jsonDecode(response.body);
-      } else {
-        throw Exception('HTTP ${response.statusCode}: ${response.body}');
-      }
+      return data;
     } catch (e) {
       debugPrint('[MatchingApiService] getSwipeHistory error: $e');
       return {
@@ -224,16 +214,12 @@ class MatchingApiService {
   Future<Map<String, dynamic>> getMatchStats() async {
     try {
       final headers = await _getAuthHeaders();
-      final response = await _apiService.get(
+      final data = await _apiService.getDecrypted(
         '/api/matches/stats',
         headers: headers,
       );
       
-      if (response.statusCode >= 200 && response.statusCode < 300) {
-        return jsonDecode(response.body);
-      } else {
-        throw Exception('HTTP ${response.statusCode}: ${response.body}');
-      }
+      return data;
     } catch (e) {
       debugPrint('[MatchingApiService] getMatchStats error: $e');
       return {'error': e.toString()};
@@ -315,12 +301,16 @@ class MatchingApiService {
   Future<Map<String, dynamic>> getDiscoveryProfiles() async {
     try {
       final headers = await _getAuthHeaders();
-      final response = await _apiService.get('/api/matches/discovery', headers: headers);
       
-      if (response.statusCode >= 200 && response.statusCode < 300) {
-        return jsonDecode(response.body);
+      // Use getDecrypted to handle encrypted responses
+      final response = await _apiService.getDecrypted('/api/matches/discovery', headers: headers);
+      
+      debugPrint('[MatchingApiService] Discovery Response: $response');
+      
+      if (response['success'] != false) {
+        return response;
       } else {
-        throw Exception('HTTP ${response.statusCode}: ${response.body}');
+        return response;
       }
     } catch (e) {
       debugPrint('[MatchingApiService] getDiscoveryProfiles error: $e');

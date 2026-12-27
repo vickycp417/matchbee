@@ -131,7 +131,8 @@ class UnifiedBottomNavigation extends StatelessWidget {
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.red.withOpacity(0.5),
+                            color: // ignore: deprecated_member_use
+Colors.red.withOpacity(0.5),
                             blurRadius: 4,
                             offset: const Offset(0, 1),
                           ),

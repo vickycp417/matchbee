@@ -89,7 +89,8 @@ class FilterActiveSummary extends StatelessWidget {
       showGradient: true,
       gradientColors: [
         themeManager.primaryColor.withOpacity(0.1),
-        Colors.green.withOpacity(0.05),
+        // ignore: deprecated_member_use
+Colors.green.withOpacity(0.05),
       ],
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -99,7 +100,8 @@ class FilterActiveSummary extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: Colors.green.withOpacity(0.2),
+                  color: // ignore: deprecated_member_use
+Colors.green.withOpacity(0.2),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Icon(Icons.filter_alt, color: Colors.green, size: 20),
@@ -132,10 +134,12 @@ class FilterActiveSummary extends StatelessWidget {
                 return Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
-                    color: Colors.green.withOpacity(0.1),
+                    color: // ignore: deprecated_member_use
+Colors.green.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(
-                      color: Colors.green.withOpacity(0.3),
+                      color: // ignore: deprecated_member_use
+Colors.green.withOpacity(0.3),
                     ),
                   ),
                   child: Text(

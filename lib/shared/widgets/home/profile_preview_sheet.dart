@@ -73,7 +73,8 @@ class _ProfilePreviewSheetState extends State<ProfilePreviewSheet>
               ),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.2),
+                  color: // ignore: deprecated_member_use
+Colors.black.withOpacity(0.2),
                   blurRadius: 20,
                   offset: const Offset(0, -5),
                 ),
@@ -895,8 +896,10 @@ class _ProfilePreviewSheetState extends State<ProfilePreviewSheet>
             end: Alignment.bottomCenter,
             colors: [
               Colors.transparent,
-              Colors.black.withOpacity(0.3),
-              Colors.black.withOpacity(0.8),
+              // ignore: deprecated_member_use
+Colors.black.withOpacity(0.3),
+              // ignore: deprecated_member_use
+Colors.black.withOpacity(0.8),
             ],
           ),
         ),
@@ -978,8 +981,10 @@ class _ProfilePreviewSheetState extends State<ProfilePreviewSheet>
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
         color: widget.user.isOnline 
-            ? Colors.green.withOpacity(0.9)
-            : Colors.grey.withOpacity(0.9),
+            ? // ignore: deprecated_member_use
+Colors.green.withOpacity(0.9)
+            : // ignore: deprecated_member_use
+Colors.grey.withOpacity(0.9),
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
@@ -1022,10 +1027,12 @@ class _ProfilePreviewSheetState extends State<ProfilePreviewSheet>
       child: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: Colors.black.withOpacity(0.6),
+          color: // ignore: deprecated_member_use
+Colors.black.withOpacity(0.6),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: Colors.white.withOpacity(0.2),
+            color: // ignore: deprecated_member_use
+Colors.white.withOpacity(0.2),
             width: 1,
           ),
         ),
@@ -1269,7 +1276,8 @@ class _ProfilePreviewSheetState extends State<ProfilePreviewSheet>
                         borderRadius: BorderRadius.circular(16),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.1),
+                            color: // ignore: deprecated_member_use
+Colors.black.withOpacity(0.1),
                             blurRadius: 8,
                             offset: const Offset(0, 4),
                           ),
@@ -1319,7 +1327,8 @@ class _ProfilePreviewSheetState extends State<ProfilePreviewSheet>
                                     end: Alignment.bottomCenter,
                                     colors: [
                                       Colors.transparent,
-                                      Colors.black.withOpacity(0.1),
+                                      // ignore: deprecated_member_use
+Colors.black.withOpacity(0.1),
                                     ],
                                   ),
                                 ),
@@ -1332,7 +1341,8 @@ class _ProfilePreviewSheetState extends State<ProfilePreviewSheet>
                               child: Container(
                                 padding: const EdgeInsets.all(6),
                                 decoration: BoxDecoration(
-                                  color: Colors.black.withOpacity(0.6),
+                                  color: // ignore: deprecated_member_use
+Colors.black.withOpacity(0.6),
                                   borderRadius: BorderRadius.circular(20),
                                 ),
                                 child: const Icon(
@@ -1433,7 +1443,8 @@ class _ProfilePreviewSheetState extends State<ProfilePreviewSheet>
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       showGradient: true,
       gradientColors: [
-        Colors.purple.withOpacity(0.1),
+        // ignore: deprecated_member_use
+Colors.purple.withOpacity(0.1),
         Colors.blue.withOpacity(0.05),
       ],
       child: Column(
@@ -1471,7 +1482,8 @@ class _ProfilePreviewSheetState extends State<ProfilePreviewSheet>
                   borderRadius: BorderRadius.circular(20),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.purple.withOpacity(0.3),
+                      color: // ignore: deprecated_member_use
+Colors.purple.withOpacity(0.3),
                       blurRadius: 6,
                       offset: const Offset(0, 2),
                     ),
@@ -1501,7 +1513,8 @@ class _ProfilePreviewSheetState extends State<ProfilePreviewSheet>
       showGradient: true,
       gradientColors: [
         Colors.blue.withOpacity(0.1),
-        Colors.cyan.withOpacity(0.05),
+        // ignore: deprecated_member_use
+Colors.cyan.withOpacity(0.05),
       ],
       child: Row(
         children: [
@@ -1556,7 +1569,8 @@ class _ProfilePreviewSheetState extends State<ProfilePreviewSheet>
         color: themeManager.currentThemeData.scaffoldBackgroundColor,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.1),
+            color: // ignore: deprecated_member_use
+Colors.black.withOpacity(0.1),
             blurRadius: 20,
             offset: const Offset(0, -10),
           ),

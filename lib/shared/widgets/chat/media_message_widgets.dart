@@ -27,7 +27,8 @@ class ImageMessageWidget extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.1),
+              color: // ignore: deprecated_member_use
+Colors.black.withOpacity(0.1),
               blurRadius: 4,
               offset: const Offset(0, 2),
             ),
@@ -104,7 +105,8 @@ class ImageMessageWidget extends StatelessWidget {
                         end: Alignment.bottomCenter,
                         colors: [
                           Colors.transparent,
-                          Colors.black.withOpacity(0.7),
+                          // ignore: deprecated_member_use
+Colors.black.withOpacity(0.7),
                         ],
                       ),
                     ),
@@ -494,7 +496,8 @@ class FullScreenImageViewer extends StatelessWidget {
                     end: Alignment.bottomCenter,
                     colors: [
                       Colors.transparent,
-                      Colors.black.withOpacity(0.8),
+                      // ignore: deprecated_member_use
+Colors.black.withOpacity(0.8),
                     ],
                   ),
                 ),

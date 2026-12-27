@@ -269,7 +269,8 @@ class _DatingPostCardState extends State<DatingPostCard>
           ),
           Container(
             decoration: BoxDecoration(
-              color: Colors.black.withOpacity(0.3),
+              color: // ignore: deprecated_member_use
+Colors.black.withOpacity(0.3),
               shape: BoxShape.circle,
             ),
             padding: const EdgeInsets.all(12),
@@ -342,7 +343,8 @@ class _DatingPostCardState extends State<DatingPostCard>
                   shape: BoxShape.circle,
                   color: _currentMediaIndex == index
                       ? const Color(0xFF00ffff)
-                      : Colors.white.withOpacity(0.5),
+                      : // ignore: deprecated_member_use
+Colors.white.withOpacity(0.5),
                 ),
               ),
             ),
@@ -356,7 +358,8 @@ class _DatingPostCardState extends State<DatingPostCard>
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             decoration: BoxDecoration(
-              color: Colors.black.withOpacity(0.6),
+              color: // ignore: deprecated_member_use
+Colors.black.withOpacity(0.6),
               borderRadius: BorderRadius.circular(12),
             ),
             child: Text(

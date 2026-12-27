@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:matchgpt/shared/models/models.dart';
 import 'package:matchgpt/core/services/profile/user_api_service.dart';
+import 'package:matchgpt/core/utils/distance_utils.dart';
+import 'package:matchgpt/core/services/location_service.dart';
 import 'package:matchgpt/shared/widgets/loading_widget.dart';
 
 class ProfilePreviewScreen extends StatefulWidget {
@@ -254,14 +256,16 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
           decoration: BoxDecoration(
             gradient: RadialGradient(
               colors: [
-                Colors.red.withOpacity(0.8),
+                // ignore: deprecated_member_use
+Colors.red.withOpacity(0.8),
                 Colors.pink.withOpacity(0.6),
               ],
             ),
             shape: BoxShape.circle,
             boxShadow: [
               BoxShadow(
-                color: Colors.red.withOpacity(0.5),
+                color: // ignore: deprecated_member_use
+Colors.red.withOpacity(0.5),
                 blurRadius: 20,
                 spreadRadius: 5,
               ),
@@ -319,8 +323,10 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
                             colors: [
                               Colors.transparent,
                               Colors.transparent,
-                              Colors.black.withOpacity(0.3),
-                              Colors.black.withOpacity(0.7),
+                              // ignore: deprecated_member_use
+Colors.black.withOpacity(0.3),
+                              // ignore: deprecated_member_use
+Colors.black.withOpacity(0.7),
                             ],
                             stops: const [0.0, 0.5, 0.8, 1.0],
                           ),
@@ -348,10 +354,12 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
                           borderRadius: BorderRadius.circular(2),
                           color: _currentPhotoIndex == entry.key
                               ? Colors.cyan
-                              : Colors.white.withOpacity(0.4),
+                              : // ignore: deprecated_member_use
+Colors.white.withOpacity(0.4),
                           boxShadow: _currentPhotoIndex == entry.key ? [
                             BoxShadow(
-                              color: Colors.cyan.withOpacity(0.5),
+                              color: // ignore: deprecated_member_use
+Colors.cyan.withOpacity(0.5),
                               blurRadius: 8,
                               spreadRadius: 1,
                             ),
@@ -376,7 +384,8 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
                     end: Alignment.bottomCenter,
                     colors: [
                       Colors.transparent,
-                      Colors.black.withOpacity(0.8),
+                      // ignore: deprecated_member_use
+Colors.black.withOpacity(0.8),
                     ],
                   ),
                 ),
@@ -394,7 +403,8 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
                         shadows: [
                           Shadow(
                             blurRadius: 10,
-                            color: Colors.cyan.withOpacity(0.5),
+                            color: // ignore: deprecated_member_use
+Colors.cyan.withOpacity(0.5),
                           ),
                           const Shadow(
                             blurRadius: 20,
@@ -410,23 +420,30 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
                       children: [
                         Icon(
                           Icons.location_on,
-                          color: Colors.cyan.withOpacity(0.8),
+                          color: // ignore: deprecated_member_use
+Colors.cyan.withOpacity(0.8),
                           size: 16,
                         ),
                         const SizedBox(width: 4),
                         Expanded(
-                          child: Text(
-                            _buildLocationText(),
-                            style: TextStyle(
-                              color: Colors.cyan.withOpacity(0.7),
-                              fontSize: 16,
-                              shadows: [
-                                Shadow(
-                                  blurRadius: 10,
-                                  color: Colors.black54,
+                          child: FutureBuilder<String>(
+                            future: _buildLocationText(),
+                            builder: (context, snapshot) {
+                              return Text(
+                                snapshot.data ?? 'Loading location...',
+                                style: TextStyle(
+                                  color: // ignore: deprecated_member_use
+Colors.cyan.withOpacity(0.7),
+                                  fontSize: 16,
+                                  shadows: [
+                                    Shadow(
+                                      blurRadius: 10,
+                                      color: Colors.black54,
+                                    ),
+                                  ],
                                 ),
-                              ],
-                            ),
+                              );
+                            },
                           ),
                         ),
                         if (currentUser.isOnline == true) ...[
@@ -439,7 +456,8 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
                               shape: BoxShape.circle,
                               boxShadow: [
                                 BoxShadow(
-                                  color: Colors.green.withOpacity(0.5),
+                                  color: // ignore: deprecated_member_use
+Colors.green.withOpacity(0.5),
                                   blurRadius: 8,
                                   spreadRadius: 2,
                                 ),
@@ -488,7 +506,8 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.cyan.withOpacity(0.1),
+            color: // ignore: deprecated_member_use
+Colors.cyan.withOpacity(0.1),
             blurRadius: 20,
             offset: const Offset(0, -5),
           ),
@@ -500,7 +519,8 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              Colors.white.withOpacity(0.05),
+              // ignore: deprecated_member_use
+Colors.white.withOpacity(0.05),
               Colors.transparent,
             ],
           ),
@@ -522,14 +542,17 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                       colors: [
-                        Colors.cyan.withOpacity(0.6),
-                        Colors.purple.withOpacity(0.4),
+                        // ignore: deprecated_member_use
+Colors.cyan.withOpacity(0.6),
+                        // ignore: deprecated_member_use
+Colors.purple.withOpacity(0.4),
                       ],
                     ),
                     borderRadius: BorderRadius.circular(2),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.cyan.withOpacity(0.3),
+                        color: // ignore: deprecated_member_use
+Colors.cyan.withOpacity(0.3),
                         blurRadius: 8,
                         spreadRadius: 1,
                       ),
@@ -644,8 +667,10 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
             borderRadius: BorderRadius.circular(25),
             gradient: LinearGradient(
               colors: [
-                Colors.cyan.withOpacity(0.3),
-                Colors.purple.withOpacity(0.2),
+                // ignore: deprecated_member_use
+Colors.cyan.withOpacity(0.3),
+                // ignore: deprecated_member_use
+Colors.purple.withOpacity(0.2),
                 Colors.pink.withOpacity(0.3),
               ],
               begin: Alignment.topLeft,
@@ -653,7 +678,8 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
             ),
             boxShadow: [
               BoxShadow(
-                color: Colors.cyan.withOpacity(0.3),
+                color: // ignore: deprecated_member_use
+Colors.cyan.withOpacity(0.3),
                 blurRadius: 20,
                 offset: const Offset(0, 8),
               ),
@@ -668,7 +694,8 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
             margin: const EdgeInsets.all(2),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(23),
-              color: Colors.black.withOpacity(0.1),
+              color: // ignore: deprecated_member_use
+Colors.black.withOpacity(0.1),
             ),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(23),
@@ -689,8 +716,10 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
                         end: Alignment.bottomCenter,
                         colors: [
                           Colors.transparent,
-                          Colors.cyan.withOpacity(0.1),
-                          Colors.purple.withOpacity(0.2),
+                          // ignore: deprecated_member_use
+Colors.cyan.withOpacity(0.1),
+                          // ignore: deprecated_member_use
+Colors.purple.withOpacity(0.2),
                         ],
                         stops: const [0.0, 0.7, 1.0],
                       ),
@@ -709,13 +738,16 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
                           colors: [
-                            Colors.cyan.withOpacity(0.8),
-                            Colors.purple.withOpacity(0.6),
+                            // ignore: deprecated_member_use
+Colors.cyan.withOpacity(0.8),
+                            // ignore: deprecated_member_use
+Colors.purple.withOpacity(0.6),
                           ],
                         ),
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(
-                          color: Colors.white.withOpacity(0.3),
+                          color: // ignore: deprecated_member_use
+Colors.white.withOpacity(0.3),
                         ),
                       ),
                       child: Row(
@@ -758,23 +790,28 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            Colors.white.withOpacity(0.1),
-            Colors.white.withOpacity(0.05),
+            // ignore: deprecated_member_use
+Colors.white.withOpacity(0.1),
+            // ignore: deprecated_member_use
+Colors.white.withOpacity(0.05),
           ],
         ),
         borderRadius: BorderRadius.circular(25),
         border: Border.all(
-          color: Colors.white.withOpacity(0.2),
+          color: // ignore: deprecated_member_use
+Colors.white.withOpacity(0.2),
           width: 1.5,
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.1),
+            color: // ignore: deprecated_member_use
+Colors.black.withOpacity(0.1),
             blurRadius: 20,
             offset: const Offset(0, 8),
           ),
           BoxShadow(
-            color: Colors.cyan.withOpacity(0.1),
+            color: // ignore: deprecated_member_use
+Colors.cyan.withOpacity(0.1),
             blurRadius: 15,
             offset: const Offset(-5, -5),
           ),
@@ -791,7 +828,8 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
                   gradient: LinearGradient(
                     colors: [
                       Colors.pink.withOpacity(0.6),
-                      Colors.purple.withOpacity(0.4),
+                      // ignore: deprecated_member_use
+Colors.purple.withOpacity(0.4),
                     ],
                   ),
                   borderRadius: BorderRadius.circular(12),
@@ -844,18 +882,22 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            Colors.white.withOpacity(0.1),
-            Colors.white.withOpacity(0.05),
+            // ignore: deprecated_member_use
+Colors.white.withOpacity(0.1),
+            // ignore: deprecated_member_use
+Colors.white.withOpacity(0.05),
           ],
         ),
         borderRadius: BorderRadius.circular(25),
         border: Border.all(
-          color: Colors.white.withOpacity(0.2),
+          color: // ignore: deprecated_member_use
+Colors.white.withOpacity(0.2),
           width: 1.5,
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.1),
+            color: // ignore: deprecated_member_use
+Colors.black.withOpacity(0.1),
             blurRadius: 20,
             offset: const Offset(0, 8),
           ),
@@ -900,7 +942,8 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
               children: [
                 Icon(
                   Icons.business_center,
-                  color: Colors.cyan.withOpacity(0.7),
+                  color: // ignore: deprecated_member_use
+Colors.cyan.withOpacity(0.7),
                   size: 18,
                 ),
                 const SizedBox(width: 8),
@@ -922,7 +965,8 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
               children: [
                 Icon(
                   Icons.school,
-                  color: Colors.cyan.withOpacity(0.7),
+                  color: // ignore: deprecated_member_use
+Colors.cyan.withOpacity(0.7),
                   size: 18,
                 ),
                 const SizedBox(width: 8),
@@ -953,18 +997,22 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            Colors.white.withOpacity(0.1),
-            Colors.white.withOpacity(0.05),
+            // ignore: deprecated_member_use
+Colors.white.withOpacity(0.1),
+            // ignore: deprecated_member_use
+Colors.white.withOpacity(0.05),
           ],
         ),
         borderRadius: BorderRadius.circular(25),
         border: Border.all(
-          color: Colors.white.withOpacity(0.2),
+          color: // ignore: deprecated_member_use
+Colors.white.withOpacity(0.2),
           width: 1.5,
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.1),
+            color: // ignore: deprecated_member_use
+Colors.black.withOpacity(0.1),
             blurRadius: 20,
             offset: const Offset(0, 8),
           ),
@@ -980,7 +1028,8 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      Colors.orange.withOpacity(0.6),
+                      // ignore: deprecated_member_use
+Colors.orange.withOpacity(0.6),
                       Colors.deepOrange.withOpacity(0.4),
                     ],
                   ),
@@ -1016,13 +1065,16 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      Colors.cyan.withOpacity(0.3),
-                      Colors.purple.withOpacity(0.2),
+                      // ignore: deprecated_member_use
+Colors.cyan.withOpacity(0.3),
+                      // ignore: deprecated_member_use
+Colors.purple.withOpacity(0.2),
                     ],
                   ),
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
-                    color: Colors.cyan.withOpacity(0.4),
+                    color: // ignore: deprecated_member_use
+Colors.cyan.withOpacity(0.4),
                   ),
                 ),
                 child: Text(
@@ -1051,18 +1103,22 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            Colors.white.withOpacity(0.1),
-            Colors.white.withOpacity(0.05),
+            // ignore: deprecated_member_use
+Colors.white.withOpacity(0.1),
+            // ignore: deprecated_member_use
+Colors.white.withOpacity(0.05),
           ],
         ),
         borderRadius: BorderRadius.circular(25),
         border: Border.all(
-          color: Colors.white.withOpacity(0.2),
+          color: // ignore: deprecated_member_use
+Colors.white.withOpacity(0.2),
           width: 1.5,
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.1),
+            color: // ignore: deprecated_member_use
+Colors.black.withOpacity(0.1),
             blurRadius: 20,
             offset: const Offset(0, 8),
           ),
@@ -1079,7 +1135,8 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
                   gradient: LinearGradient(
                     colors: [
                       Colors.pink.withOpacity(0.6),
-                      Colors.red.withOpacity(0.4),
+                      // ignore: deprecated_member_use
+Colors.red.withOpacity(0.4),
                     ],
                   ),
                   borderRadius: BorderRadius.circular(12),
@@ -1115,7 +1172,8 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
                   gradient: LinearGradient(
                     colors: [
                       Colors.pink.withOpacity(0.3),
-                      Colors.red.withOpacity(0.2),
+                      // ignore: deprecated_member_use
+Colors.red.withOpacity(0.2),
                     ],
                   ),
                   borderRadius: BorderRadius.circular(20),
@@ -1149,18 +1207,22 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            Colors.white.withOpacity(0.1),
-            Colors.white.withOpacity(0.05),
+            // ignore: deprecated_member_use
+Colors.white.withOpacity(0.1),
+            // ignore: deprecated_member_use
+Colors.white.withOpacity(0.05),
           ],
         ),
         borderRadius: BorderRadius.circular(25),
         border: Border.all(
-          color: Colors.white.withOpacity(0.2),
+          color: // ignore: deprecated_member_use
+Colors.white.withOpacity(0.2),
           width: 1.5,
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.1),
+            color: // ignore: deprecated_member_use
+Colors.black.withOpacity(0.1),
             blurRadius: 20,
             offset: const Offset(0, 8),
           ),
@@ -1176,7 +1238,8 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      Colors.green.withOpacity(0.6),
+                      // ignore: deprecated_member_use
+Colors.green.withOpacity(0.6),
                       Colors.teal.withOpacity(0.4),
                     ],
                   ),
@@ -1216,18 +1279,22 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            Colors.white.withOpacity(0.1),
-            Colors.white.withOpacity(0.05),
+            // ignore: deprecated_member_use
+Colors.white.withOpacity(0.1),
+            // ignore: deprecated_member_use
+Colors.white.withOpacity(0.05),
           ],
         ),
         borderRadius: BorderRadius.circular(25),
         border: Border.all(
-          color: Colors.white.withOpacity(0.2),
+          color: // ignore: deprecated_member_use
+Colors.white.withOpacity(0.2),
           width: 1.5,
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.1),
+            color: // ignore: deprecated_member_use
+Colors.black.withOpacity(0.1),
             blurRadius: 20,
             offset: const Offset(0, 8),
           ),
@@ -1285,7 +1352,8 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
         children: [
           Icon(
             icon,
-            color: Colors.cyan.withOpacity(0.7),
+            color: // ignore: deprecated_member_use
+Colors.cyan.withOpacity(0.7),
             size: 18,
           ),
           const SizedBox(width: 12),
@@ -1328,16 +1396,46 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
            currentUser.drinking != null;
   }
 
-  String _buildLocationText() {
-    // Distance calculation would need to be implemented based on coordinates
+  Future<String> _buildLocationText() async {
+    // If user has location, calculate distance from current user
     if (currentUser.location != null) {
+      try {
+        final lat = currentUser.location!.latitude;
+        final lng = currentUser.location!.longitude;
+        
+        // Get current user's location
+        final storedLocation = await LocationService().getStoredLocation();
+        if (storedLocation != null) {
+          final currentLat = storedLocation['latitude'] as double;
+          final currentLng = storedLocation['longitude'] as double;
+          
+          // Calculate distance
+          final distanceKm = DistanceUtils.calculateDistance(
+            lat1: currentLat,
+            lon1: currentLng,
+            lat2: lat,
+            lon2: lng,
+          );
+          
+          final formattedDistance = DistanceUtils.formatDistance(distanceKm);
+          final category = DistanceUtils.getDistanceCategory(distanceKm);
+          
+          return '$formattedDistance away • $category';
+        }
+      } catch (e) {
+        debugPrint('Error calculating distance: $e');
+      }
+      
+      // Fallback to showing coordinates if distance calculation fails
       final lat = currentUser.location!.latitude;
       final lng = currentUser.location!.longitude;
       return 'Lat: ${lat.toStringAsFixed(2)}, Lng: ${lng.toStringAsFixed(2)}';
     }
+    
     if (currentUser.hometown?.isNotEmpty == true) {
       return currentUser.hometown!;
     }
+    
     return 'Location unknown';
   }
 
@@ -1354,7 +1452,8 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Colors.black.withOpacity(0.7),
+              // ignore: deprecated_member_use
+Colors.black.withOpacity(0.7),
               Colors.transparent,
             ],
           ),
@@ -1371,10 +1470,12 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
                   child: Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: Colors.black.withOpacity(0.3),
+                      color: // ignore: deprecated_member_use
+Colors.black.withOpacity(0.3),
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
-                        color: Colors.white.withOpacity(0.2),
+                        color: // ignore: deprecated_member_use
+Colors.white.withOpacity(0.2),
                       ),
                     ),
                     child: const Icon(
@@ -1391,10 +1492,12 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
                   child: Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: Colors.black.withOpacity(0.3),
+                      color: // ignore: deprecated_member_use
+Colors.black.withOpacity(0.3),
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
-                        color: Colors.white.withOpacity(0.2),
+                        color: // ignore: deprecated_member_use
+Colors.white.withOpacity(0.2),
                       ),
                     ),
                     child: const Icon(
@@ -1440,7 +1543,8 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.3),
+                  color: // ignore: deprecated_member_use
+Colors.white.withOpacity(0.3),
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -1468,10 +1572,12 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
         padding: const EdgeInsets.all(16),
         margin: const EdgeInsets.only(bottom: 8),
         decoration: BoxDecoration(
-          color: Colors.white.withOpacity(0.1),
+          color: // ignore: deprecated_member_use
+Colors.white.withOpacity(0.1),
           borderRadius: BorderRadius.circular(15),
           border: Border.all(
-            color: Colors.white.withOpacity(0.2),
+            color: // ignore: deprecated_member_use
+Colors.white.withOpacity(0.2),
           ),
         ),
         child: Row(
@@ -1520,7 +1626,8 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
                     child: Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: Colors.black.withOpacity(0.5),
+                        color: // ignore: deprecated_member_use
+Colors.black.withOpacity(0.5),
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(

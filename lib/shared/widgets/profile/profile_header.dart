@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:matchgpt/core/core.dart';
 import 'package:flutter/material.dart';
 
@@ -180,8 +182,10 @@ class ProfileHeader extends StatelessWidget {
                                 gradient: LinearGradient(
                                   colors: profile['isOnline'] == true
                                       ? [
-                                          Colors.green.withOpacity(0.8),
-                                          Colors.green.withOpacity(0.6),
+                                          
+Colors.green.withOpacity(0.8),
+                                          
+Colors.green.withOpacity(0.6),
                                         ]
                                       : [
                                           const Color(0xFF9CABBA).withOpacity(0.7),
@@ -191,7 +195,8 @@ class ProfileHeader extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(16),
                                 border: Border.all(
                                   color: profile['isOnline'] == true
-                                      ? Colors.green.withOpacity(0.5)
+                                      ? // ignore: deprecated_member_use
+Colors.green.withOpacity(0.5)
                                       : const Color(0xFF9CABBA).withOpacity(0.3),
                                   width: 1,
                                 ),

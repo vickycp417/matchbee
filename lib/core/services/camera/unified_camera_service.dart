@@ -64,7 +64,8 @@ class UnifiedCameraService {
       },
       previewFit: CameraPreviewFit.cover,
       theme: AwesomeTheme(
-        bottomActionsBackgroundColor: Colors.black.withOpacity(0.5),
+        bottomActionsBackgroundColor: // ignore: deprecated_member_use
+Colors.black.withOpacity(0.5),
         buttonTheme: AwesomeButtonTheme(
           backgroundColor: Colors.white,
           foregroundColor: Colors.black,

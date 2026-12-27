@@ -123,6 +123,23 @@ class _DatingPostsScreenState extends State<DatingPostsScreen>
       print('[DatingPostsScreen] 📋 Response keys: ${response.keys.toList()}');
       print('[DatingPostsScreen] 📊 Full response structure: ${response.toString()}');
       
+      // Check for errors
+      if (response['error'] != null || response['success'] == false) {
+        print('[DatingPostsScreen] ❌ API Error: ${response['message'] ?? response['error']}');
+        _showErrorSnackBar('Failed to load feed: ${response['message'] ?? response['error']}');
+        return;
+      }
+      
+      // Check if posts exist
+      if (response['posts'] == null) {
+        print('[DatingPostsScreen] ⚠️ No posts array in response!');
+        setState(() {
+          _feedPosts = [];
+          _hasMoreFeedPosts = false;
+        });
+        return;
+      }
+      
       if (response['posts'] != null) {
         print('[DatingPostsScreen] 📝 Posts array length: ${(response['posts'] as List).length}');
         final postsList = response['posts'] as List;
@@ -141,8 +158,6 @@ class _DatingPostsScreenState extends State<DatingPostsScreen>
           print('    createdAt: ${post['createdAt']}');
           print('[DatingPostsScreen] }');
         }
-      } else {
-        print('[DatingPostsScreen] ⚠️ No posts array in response!');
       }
       
       if (response['pagination'] != null) {
@@ -215,6 +230,23 @@ class _DatingPostsScreenState extends State<DatingPostsScreen>
 
       print('[DatingPostsScreen] 📊 Raw user posts response: ${response.toString()}');
 
+      // Check for errors
+      if (response['error'] != null || response['success'] == false) {
+        print('[DatingPostsScreen] ❌ API Error: ${response['message'] ?? response['error']}');
+        _showErrorSnackBar('Failed to load user posts: ${response['message'] ?? response['error']}');
+        return;
+      }
+      
+      // Check if posts exist
+      if (response['posts'] == null) {
+        print('[DatingPostsScreen] ⚠️ No posts array in response!');
+        setState(() {
+          _userPosts = [];
+          _hasMoreUserPosts = false;
+        });
+        return;
+      }
+
       final List<DatingPost> newPosts = (response['posts'] as List)
           .map((post) {
             print('[DatingPostsScreen] 🔍 Processing user post: ${post['_id']}');
@@ -269,6 +301,23 @@ class _DatingPostsScreenState extends State<DatingPostsScreen>
         limit: 10,
       );
 
+      // Check for errors
+      if (response['error'] != null || response['success'] == false) {
+        print('[DatingPostsScreen] ❌ API Error: ${response['message'] ?? response['error']}');
+        _showErrorSnackBar('Failed to load pending posts: ${response['message'] ?? response['error']}');
+        return;
+      }
+      
+      // Check if pending posts exist
+      if (response['pendingPosts'] == null) {
+        print('[DatingPostsScreen] ⚠️ No pendingPosts array in response!');
+        setState(() {
+          _pendingPosts = [];
+          _hasMorePendingPosts = false;
+        });
+        return;
+      }
+
       final List<PendingApprovalPost> newPosts = (response['pendingPosts'] as List)
           .map((post) => PendingApprovalPost.fromJson(post))
           .toList();
@@ -305,9 +354,20 @@ class _DatingPostsScreenState extends State<DatingPostsScreen>
 
     try {
       final response = await _apiService.getUserRewards();
-      setState(() {
-        _userRewards = UserRewards.fromJson(response['rewards']);
-      });
+      
+      // Check if response is an error
+      if (response['error'] != null || response['success'] == false) {
+        print('⚠️ Rewards API error: ${response['message'] ?? response['error']}');
+        // Don't show error for rewards as it's not critical
+        return;
+      }
+      
+      // Check if rewards data exists
+      if (response['rewards'] != null) {
+        setState(() {
+          _userRewards = UserRewards.fromJson(response['rewards']);
+        });
+      }
     } catch (e) {
       print('Error loading user rewards: $e');
       // Don't show error for rewards as it's not critical

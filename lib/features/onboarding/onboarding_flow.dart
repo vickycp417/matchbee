@@ -10,7 +10,6 @@ import 'package:geolocator/geolocator.dart';
 import 'package:searchfield/searchfield.dart';
 import 'package:dart_jsonwebtoken/dart_jsonwebtoken.dart';
 
-
 class OnboardingData {
   String token;
   String? userId;
@@ -193,6 +192,8 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
       };
 
       final apiService = ApiService();
+      print('🚀 SUBMITTING PROFILE - Making multipart request...');
+
       var response = await apiService.multipartPost(
         '/api/users/register',
         fields,
@@ -201,9 +202,18 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
         headers: {'Authorization': 'Bearer ${_data.token}'},
       );
 
+      print('📥 PROFILE SUBMISSION RESPONSE: Status ${response.statusCode}');
+
       if (response.statusCode == 200) {
+        print('✅ SUCCESS RESPONSE - Reading response body...');
         var responseBody = await response.stream.bytesToString();
+        print('📄 Response body length: ${responseBody.length} characters');
+        print(
+          '📄 Response body preview: ${responseBody.length > 200 ? responseBody.substring(0, 200) + '...' : responseBody}',
+        );
+
         final data = jsonDecode(responseBody);
+        print('✅ PARSED JSON RESPONSE: ${data.keys}');
 
         // Extract user data and userId
         final userData = data['user'] ?? data;
@@ -232,12 +242,16 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
           (route) => false,
         );
       } else {
+        print('❌ ERROR RESPONSE: Status ${response.statusCode}');
         var errorBody = await response.stream.bytesToString();
+        print('❌ Error body: $errorBody');
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('Error: ${response.statusCode}\n$errorBody')),
         );
       }
-    } catch (e) {
+    } catch (e, stackTrace) {
+      print('❌ PROFILE SUBMISSION EXCEPTION: $e');
+      print('❌ Stack trace: $stackTrace');
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text('Error: ${e.toString()}')));
@@ -589,7 +603,8 @@ class _PersonalityStepState extends State<_PersonalityStep> {
   }
 
   bool get _canContinue =>
-      _selected.values.where((v) => v.isNotEmpty).length >= 2 || _selectedLookingFor.isNotEmpty;
+      _selected.values.where((v) => v.isNotEmpty).length >= 2 ||
+      _selectedLookingFor.isNotEmpty;
 
   void _continue() {
     widget.data.exercise = _selected['exercise'];
@@ -658,7 +673,8 @@ class _PersonalityStepState extends State<_PersonalityStep> {
                             runSpacing: 8,
                             children:
                                 options.map((option) {
-                                  final isSelected = _selectedLookingFor.contains(option);
+                                  final isSelected = _selectedLookingFor
+                                      .contains(option);
                                   return GestureDetector(
                                     onTap:
                                         () => setState(() {
@@ -697,13 +713,15 @@ class _PersonalityStepState extends State<_PersonalityStep> {
                                               color: themeManager.primaryColor,
                                               size: 16,
                                             ),
-                                          if (isSelected) const SizedBox(width: 4),
+                                          if (isSelected)
+                                            const SizedBox(width: 4),
                                           Text(
                                             option,
                                             style: TextStyle(
                                               color:
                                                   isSelected
-                                                      ? themeManager.primaryColor
+                                                      ? themeManager
+                                                          .primaryColor
                                                       : themeManager.textColor,
                                               fontWeight:
                                                   isSelected
@@ -871,36 +889,41 @@ class _InterestsStepState extends State<_InterestsStep> {
       return;
     }
     try {
-      final response = await ApiService().get(
+      final data = await ApiService().getDecrypted(
         '/api/interests/search?prefix=$prefix',
       );
-      if (response.statusCode == 200) {
-        final data = jsonDecode(response.body);
+      print('🔍 INTERESTS SEARCH UI RECEIVED DATA: $data');
+      print('🔍 INTERESTS SEARCH DATA KEYS: ${data.keys}');
+      print('🔍 INTERESTS SUGGESTIONS FIELD: ${data['suggestions']}');
+
+      if (data['suggestions'] != null) {
         setState(() {
           _searchSuggestions = List<String>.from(data['suggestions']);
         });
+        print(
+          '🔍 INTERESTS UI UPDATED WITH ${_searchSuggestions.length} SUGGESTIONS',
+        );
+      } else {
+        print('❌ NO suggestions FIELD IN INTERESTS RESPONSE');
       }
     } catch (e) {
-      // Handle error silently
+      print('❌ INTERESTS SEARCH UI ERROR: $e');
     }
   }
 
   Future<void> _fetchRelatedSuggestions(String selected) async {
     try {
-      final response = await ApiService().get(
+      final data = await ApiService().getDecrypted(
         '/api/interests/suggest?selected=$selected',
       );
-      if (response.statusCode == 200) {
-        final data = jsonDecode(response.body);
-        setState(() {
-          // Add new related suggestions to the popular interests if not already present
-          for (final s in data['suggestions']) {
-            if (!_popularInterests.contains(s)) {
-              _popularInterests.add(s);
-            }
+      setState(() {
+        // Add new related suggestions to the popular interests if not already present
+        for (final s in data['suggestions']) {
+          if (!_popularInterests.contains(s)) {
+            _popularInterests.add(s);
           }
-        });
-      }
+        }
+      });
     } catch (e) {
       // Handle error silently
     }
@@ -1154,9 +1177,9 @@ class _PhotosStepState extends State<_PhotosStep> {
 
   Future<void> _pickPhoto() async {
     if (_photos.length >= 6) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Maximum 6 photos allowed')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Maximum 6 photos allowed')));
       return;
     }
     final picker = ImagePicker();
@@ -1169,9 +1192,9 @@ class _PhotosStepState extends State<_PhotosStep> {
 
   Future<void> _takePhoto() async {
     if (_photos.length >= 6) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Maximum 6 photos allowed')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Maximum 6 photos allowed')));
       return;
     }
     final picker = ImagePicker();
@@ -1185,9 +1208,9 @@ class _PhotosStepState extends State<_PhotosStep> {
   Future<void> _pickMultiplePhotos() async {
     final remainingSlots = 6 - _photos.length;
     if (remainingSlots <= 0) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Maximum 6 photos allowed')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Maximum 6 photos allowed')));
       return;
     }
 
@@ -1202,7 +1225,7 @@ class _PhotosStepState extends State<_PhotosStep> {
       if (images.isNotEmpty) {
         // Limit to remaining slots
         final limitedImages = images.take(remainingSlots).toList();
-        
+
         if (images.length > remainingSlots) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
@@ -1210,7 +1233,7 @@ class _PhotosStepState extends State<_PhotosStep> {
             ),
           );
         }
-        
+
         setState(() {
           _photos.addAll(limitedImages.map((image) => image.path));
           widget.data.profilePictures = _photos;
@@ -1294,7 +1317,9 @@ class _PhotosStepState extends State<_PhotosStep> {
                             borderRadius: BorderRadius.circular(16),
                             boxShadow: [
                               BoxShadow(
-                                color: themeManager.primaryColor.withOpacity(0.2),
+                                color: themeManager.primaryColor.withOpacity(
+                                  0.2,
+                                ),
                                 blurRadius: 8,
                                 offset: const Offset(0, 4),
                               ),
@@ -1316,11 +1341,13 @@ class _PhotosStepState extends State<_PhotosStep> {
                           child: Container(
                             padding: const EdgeInsets.all(6),
                             decoration: BoxDecoration(
-                              color: Colors.red.withOpacity(0.9),
+                              color: // ignore: deprecated_member_use
+                                  Colors.red.withOpacity(0.9),
                               shape: BoxShape.circle,
                               boxShadow: [
                                 BoxShadow(
-                                  color: Colors.black.withOpacity(0.3),
+                                  color: // ignore: deprecated_member_use
+                                      Colors.black.withOpacity(0.3),
                                   blurRadius: 4,
                                   offset: const Offset(0, 2),
                                 ),
@@ -1344,85 +1371,104 @@ class _PhotosStepState extends State<_PhotosStep> {
                         context: context,
                         backgroundColor: themeManager.cardColor,
                         shape: const RoundedRectangleBorder(
-                          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+                          borderRadius: BorderRadius.vertical(
+                            top: Radius.circular(20),
+                          ),
                         ),
-                        builder: (context) => Container(
-                          padding: const EdgeInsets.all(20),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(
-                                'Add Photo(s)',
-                                style: TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.bold,
-                                  color: themeManager.textColor,
-                                ),
-                              ),
-                              const SizedBox(height: 20),
-                              Row(
+                        builder:
+                            (context) => Container(
+                              padding: const EdgeInsets.all(20),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  Expanded(
-                                    child: ElevatedButton.icon(
-                                      onPressed: () {
-                                        Navigator.pop(context);
-                                        _pickPhoto();
-                                      },
-                                      icon: const Icon(Icons.photo_library),
-                                      label: const Text('Gallery'),
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor: themeManager.primaryColor,
-                                        padding: const EdgeInsets.symmetric(vertical: 12),
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(12),
-                                        ),
-                                      ),
+                                  Text(
+                                    'Add Photo(s)',
+                                    style: TextStyle(
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.bold,
+                                      color: themeManager.textColor,
                                     ),
                                   ),
-                                  const SizedBox(width: 12),
-                                  Expanded(
+                                  const SizedBox(height: 20),
+                                  Row(
+                                    children: [
+                                      Expanded(
+                                        child: ElevatedButton.icon(
+                                          onPressed: () {
+                                            Navigator.pop(context);
+                                            _pickPhoto();
+                                          },
+                                          icon: const Icon(Icons.photo_library),
+                                          label: const Text('Gallery'),
+                                          style: ElevatedButton.styleFrom(
+                                            backgroundColor:
+                                                themeManager.primaryColor,
+                                            padding: const EdgeInsets.symmetric(
+                                              vertical: 12,
+                                            ),
+                                            shape: RoundedRectangleBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(12),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                      const SizedBox(width: 12),
+                                      Expanded(
+                                        child: ElevatedButton.icon(
+                                          onPressed: () {
+                                            Navigator.pop(context);
+                                            _takePhoto();
+                                          },
+                                          icon: const Icon(Icons.camera_alt),
+                                          label: const Text('Camera'),
+                                          style: ElevatedButton.styleFrom(
+                                            backgroundColor:
+                                                themeManager.primaryColor,
+                                            padding: const EdgeInsets.symmetric(
+                                              vertical: 12,
+                                            ),
+                                            shape: RoundedRectangleBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(12),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 12),
+                                  SizedBox(
+                                    width: double.infinity,
                                     child: ElevatedButton.icon(
                                       onPressed: () {
                                         Navigator.pop(context);
-                                        _takePhoto();
+                                        _pickMultiplePhotos();
                                       },
-                                      icon: const Icon(Icons.camera_alt),
-                                      label: const Text('Camera'),
+                                      icon: const Icon(
+                                        Icons.photo_library_outlined,
+                                      ),
+                                      label: Text(
+                                        'Multiple Photos (${6 - _photos.length} slots left)',
+                                      ),
                                       style: ElevatedButton.styleFrom(
-                                        backgroundColor: themeManager.primaryColor,
-                                        padding: const EdgeInsets.symmetric(vertical: 12),
+                                        backgroundColor: themeManager
+                                            .primaryColor
+                                            .withOpacity(0.8),
+                                        padding: const EdgeInsets.symmetric(
+                                          vertical: 12,
+                                        ),
                                         shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(12),
+                                          borderRadius: BorderRadius.circular(
+                                            12,
+                                          ),
                                         ),
                                       ),
                                     ),
                                   ),
                                 ],
                               ),
-                              const SizedBox(height: 12),
-                              SizedBox(
-                                width: double.infinity,
-                                child: ElevatedButton.icon(
-                                  onPressed: () {
-                                    Navigator.pop(context);
-                                    _pickMultiplePhotos();
-                                  },
-                                  icon: const Icon(Icons.photo_library_outlined),
-                                  label: Text(
-                                    'Multiple Photos (${6 - _photos.length} slots left)',
-                                  ),
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: themeManager.primaryColor.withOpacity(0.8),
-                                    padding: const EdgeInsets.symmetric(vertical: 12),
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(12),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
+                            ),
                       );
                     },
                     child: Container(
@@ -1637,17 +1683,39 @@ class _BioFieldWithAIState extends State<_BioFieldWithAI> {
       _correctedBios = [];
     });
     try {
-      final response = await ApiService().post('/api/interests/correct-bio', {
-        'bio': bio,
-      });
-      if (response.statusCode == 200) {
-        final data = jsonDecode(response.body);
+      final data = await ApiService().postDecrypted(
+        '/api/interests/correct-bio',
+        {'bio': bio},
+      );
+      print('🎯 UI RECEIVED DATA: $data');
+      print('🎯 DATA KEYS: ${data.keys}');
+      print('🎯 CORRECTED BIO FIELD: ${data['correctedBio']}');
+
+      if (data['correctedBio'] != null) {
+        final correctedList = data['correctedBio'];
         setState(() {
-          _correctedBios = List<String>.from(data['correctedBio']);
+          // Handle both string array and object array formats
+          if (correctedList is List) {
+            _correctedBios =
+                correctedList.map((item) {
+                  if (item is String) {
+                    return item;
+                  } else if (item is Map && item['bio'] != null) {
+                    return item['bio'] as String;
+                  } else {
+                    return item.toString();
+                  }
+                }).toList();
+          } else {
+            _correctedBios = [];
+          }
         });
+        print('🎯 UI UPDATED WITH ${_correctedBios.length} SUGGESTIONS');
+      } else {
+        print('❌ NO correctedBio FIELD IN RESPONSE');
       }
     } catch (e) {
-      // Handle error silently
+      print('❌ UI ERROR: $e');
     }
     setState(() => _isCorrecting = false);
   }
@@ -1659,17 +1727,27 @@ class _BioFieldWithAIState extends State<_BioFieldWithAI> {
       _generatedBios = [];
     });
     try {
-      final response = await ApiService().post('/api/interests/generate-bio', {
-        'interests': _selectedInterests,
-      });
-      if (response.statusCode == 200) {
-        final data = jsonDecode(response.body);
+      final data = await ApiService().postDecrypted(
+        '/api/interests/generate-bio',
+        {'interests': _selectedInterests},
+      );
+      print('🎯 GENERATE BIO UI RECEIVED DATA: $data');
+      print('🎯 GENERATE BIO DATA KEYS: ${data.keys}');
+      print('🎯 BIOS FIELD: ${data['bios']}');
+
+      if (data['bios'] != null) {
+        final biosList = data['bios'] as List;
         setState(() {
-          _generatedBios = List<String>.from(data['bios']);
+          // Extract the 'bio' field from each object
+          _generatedBios =
+              biosList.map((item) => item['bio'] as String).toList();
         });
+        print('🎯 GENERATE BIO UI UPDATED WITH ${_generatedBios.length} BIOS');
+      } else {
+        print('❌ NO bios FIELD IN GENERATE BIO RESPONSE');
       }
     } catch (e) {
-      // Handle error silently
+      print('❌ GENERATE BIO UI ERROR: $e');
     }
     setState(() => _isGenerating = false);
   }
@@ -1680,15 +1758,12 @@ class _BioFieldWithAIState extends State<_BioFieldWithAI> {
       return;
     }
     try {
-      final response = await ApiService().get(
+      final data = await ApiService().getDecrypted(
         '/api/interests/search?prefix=$prefix',
       );
-      if (response.statusCode == 200) {
-        final data = jsonDecode(response.body);
-        setState(() {
-          _searchSuggestions = List<String>.from(data['suggestions']);
-        });
-      }
+      setState(() {
+        _searchSuggestions = List<String>.from(data['suggestions']);
+      });
     } catch (e) {
       // Handle error silently
     }
@@ -2009,11 +2084,14 @@ class _PersonalDetailsStepState extends State<_PersonalDetailsStep> {
       return;
     }
     try {
-      final response = await ApiService().get(
+      final data = await ApiService().getDecrypted(
         '/api/places/autocomplete?input=$query',
       );
-      if (response.statusCode == 200) {
-        final data = jsonDecode(response.body);
+      print('🏙️ CITY SEARCH UI RECEIVED DATA: $data');
+      print('🏙️ CITY SEARCH DATA KEYS: ${data.keys}');
+      print('🏙️ PREDICTIONS FIELD: ${data['predictions']}');
+
+      if (data['predictions'] != null) {
         final predictions = data['predictions'] as List;
         setState(() {
           _citySuggestions =
@@ -2021,9 +2099,12 @@ class _PersonalDetailsStepState extends State<_PersonalDetailsStep> {
                   .map((city) => SearchFieldListItem<String>(city as String))
                   .toList();
         });
+        print('🏙️ CITY UI UPDATED WITH ${_citySuggestions.length} CITIES');
+      } else {
+        print('❌ NO predictions FIELD IN CITY RESPONSE');
       }
     } catch (e) {
-      // Handle error silently
+      print('❌ CITY SEARCH UI ERROR: $e');
     }
   }
 

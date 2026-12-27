@@ -393,17 +393,20 @@ class _HomeDrawerState extends State<HomeDrawer> {
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             border: Border.all(
-                              color: Colors.white.withOpacity(0.5),
+                              color: // ignore: deprecated_member_use
+Colors.white.withOpacity(0.5),
                               width: 3,
                             ),
                             boxShadow: [
                               BoxShadow(
-                                color: Colors.black.withOpacity(0.3),
+                                color: // ignore: deprecated_member_use
+Colors.black.withOpacity(0.3),
                                 blurRadius: 12,
                                 offset: const Offset(0, 4),
                               ),
                               BoxShadow(
-                                color: Colors.white.withOpacity(0.2),
+                                color: // ignore: deprecated_member_use
+Colors.white.withOpacity(0.2),
                                 blurRadius: 8,
                                 spreadRadius: 1,
                               ),
@@ -435,15 +438,18 @@ class _HomeDrawerState extends State<HomeDrawer> {
                         child: Container(
                           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                           decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.2),
+                            color: // ignore: deprecated_member_use
+Colors.white.withOpacity(0.2),
                             borderRadius: BorderRadius.circular(20),
                             border: Border.all(
-                              color: Colors.white.withOpacity(0.4),
+                              color: // ignore: deprecated_member_use
+Colors.white.withOpacity(0.4),
                               width: 1,
                             ),
                             boxShadow: [
                               BoxShadow(
-                                color: Colors.black.withOpacity(0.1),
+                                color: // ignore: deprecated_member_use
+Colors.black.withOpacity(0.1),
                                 blurRadius: 8,
                                 offset: const Offset(0, 2),
                               ),
@@ -497,7 +503,8 @@ class _HomeDrawerState extends State<HomeDrawer> {
                     child: Text(
                       userEmail.isNotEmpty ? userEmail : 'Complete your profile',
                       style: TextStyle(
-                        color: Colors.white.withOpacity(0.9),
+                        color: // ignore: deprecated_member_use
+Colors.white.withOpacity(0.9),
                         fontSize: 14,
                         fontWeight: FontWeight.w500,
                         shadows: const [
@@ -516,10 +523,12 @@ class _HomeDrawerState extends State<HomeDrawer> {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.2),
+                      color: // ignore: deprecated_member_use
+Colors.white.withOpacity(0.2),
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(
-                        color: Colors.white.withOpacity(0.3),
+                        color: // ignore: deprecated_member_use
+Colors.white.withOpacity(0.3),
                         width: 1,
                       ),
                     ),
@@ -601,7 +610,8 @@ class _HomeDrawerState extends State<HomeDrawer> {
         border: Border.all(
           color: isSpecial || isDangerous
               ? itemColor.withOpacity(0.3)
-              : Colors.white.withOpacity(0.1),
+              : // ignore: deprecated_member_use
+Colors.white.withOpacity(0.1),
           width: 1,
         ),
       ),

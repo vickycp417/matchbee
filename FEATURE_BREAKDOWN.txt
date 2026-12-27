@@ -1,0 +1,446 @@
+# MatchGPT - Feature Breakdown & Component Map
+
+## FEATURE MODULES
+
+### 1. AUTHENTICATION (lib/features/auth)
+Purpose: User login, registration, and verification
+├── Screens
+│   ├── Login Screen
+│   ├── Register Screen
+│   └── OTP Verification Screen
+├── Services
+│   ├── GoogleAuthService
+│   │   ├── initializeGoogle()
+│   │   ├── signInWithGoogle()
+│   │   └── getGoogleProfile()
+│   └── AuthApiService
+│       ├── login()
+│       ├── register()
+│       ├── verifyOTP()
+│       └── refreshToken()
+└── Models
+    └── AuthResponse
+
+### 2. HOME (lib/features/home)
+Purpose: Main dashboard and navigation hub
+├── Screens
+│   └── Home Screen
+│       ├── Quick stats
+│       ├── Recent activity
+│       └── Navigation to other features
+└── Services
+    └── Navigation Service
+
+### 3. DISCOVERY (lib/features/discovery)
+Purpose: Browse and discover potential matches
+├── Screens
+│   └── Discovery Screen
+│       ├── Summary header
+│       ├── Category sections
+│       └── Profile cards (horizontal scroll)
+├── Services
+│   └── DiscoveryApiService
+│       ├── getDiscoveryMatches()
+│       ├── getMatchPercentage()
+│       └── getCategories()
+└── Models
+    ├── DiscoveryResponse
+    ├── DiscoveryCategory
+    └── DiscoveryMatch
+
+### 4. MATCHING (lib/features/matching)
+Purpose: View matches and manage likes
+├── Screens
+│   ├── Matches Screen
+│   │   ├── Quick stats section
+│   │   ├── New matches carousel
+│   │   ├── Who likes you section
+│   │   └── Your matches list
+│   └── Match Stats Screen
+├── Services
+│   ├── MatchingApiService
+│   │   ├── getMatches()
+│   │   ├── getMatchStats()
+│   │   ├── swipeProfile()
+│   │   └── getMatchDetails()
+│   ├── LikesApiService
+│   │   ├── getUserLikes()
+│   │   ├── sendLike()
+│   │   └── passProfile()
+│   └── LikesNotificationService
+│       ├── startListening()
+│       ├── stopListening()
+│       ├── refreshLikesCount()
+│       └── markLikesAsViewed()
+└── Models
+    ├── MatchModel
+    ├── LikeModel
+    └── MatchStatsModel
+
+### 5. CHAT (lib/features/chat)
+Purpose: Real-time messaging with matches
+├── Screens
+│   └── Chat Screen
+│       ├── Message list
+│       ├── Message input
+│       ├── AI suggestions
+│       ├── Media support
+│       └── Encryption indicator
+├── Services
+│   ├── ChatApiService
+│   │   ├── getChatHistory()
+│   │   ├── sendMessage()
+│   │   ├── getOrCreateChat()
+│   │   ├── getChatRoom()
+│   │   ├── getAISuggestions()
+│   │   ├── getSupportedAIEmojis()
+│   │   ├── markMessagesAsSeen()
+│   │   ├── sendFirstMessage() [Ninja]
+│   │   ├── requestProfileReveal() [Ninja]
+│   │   └── canSeeFullProfile() [Ninja]
+│   └── E2EEncryptionService
+│       ├── encryptMessage()
+│       ├── decryptMessage()
+│       └── generateKeyPair()
+└── Models
+    ├── ChatModel
+    ├── MessageModel
+    └── AIEmojiModel
+
+### 6. PROFILE (lib/features/profile)
+Purpose: User profile management and viewing
+├── Screens
+│   ├── Profile Screen (Own/View)
+│   ├── Profile View Screen
+│   ├── Profile Preview Sheet
+│   └── Edit Profile Dialogs
+├── Services
+│   └── UserApiService
+│       ├── getUserProfile()
+│       ├── updateProfile()
+│       ├── uploadPhoto()
+│       ├── deletePhoto()
+│       └── updateProfilePictures()
+└── Models
+    ├── UserModel
+    ├── ProfileData
+    └── ModeProfile
+
+### 7. GAMIFICATION (lib/features/gamification)
+Purpose: Challenges, streaks, and rewards
+├── Screens
+│   ├── Gamification Hub
+│   ├── Daily Swipes
+│   ├── Streaks Screen
+│   ├── Quizzes Screen
+│   └── Challenges Screen
+├── Services
+│   ├── GamificationService
+│   │   ├── getGamificationData()
+│   │   └── updateProgress()
+│   ├── ChallengeService
+│   │   ├── getChallenges()
+│   │   ├── completeChallenge()
+│   │   └── getRewards()
+│   ├── StreakService
+│   │   ├── getStreakData()
+│   │   └── updateStreak()
+│   ├── QuizService
+│   │   ├── getQuizzes()
+│   │   ├── submitAnswer()
+│   │   └── getResults()
+│   └── EmergencySwipesService
+│       ├── getEmergencySwipes()
+│       └── useEmergencySwipe()
+└── Models
+    ├── ChallengeModel
+    ├── StreakModel
+    ├── QuizModel
+    └── GamificationModel
+
+### 8. NINJA MODE (lib/features/ninja)
+Purpose: Anonymous dating with privacy
+├── Screens
+│   ├── Ninja Discovery
+│   ├── Ninja Chat
+│   └── Profile Reveal Dialog
+├── Services
+│   └── NinjaService
+│       ├── getNinjaMatches()
+│       ├── sendAnonymousMessage()
+│       ├── requestProfileReveal()
+│       ├── acceptProfileReveal()
+│       └── rejectProfileReveal()
+└── Models
+    ├── NinjaMatch
+    └── AnonymousUser
+
+### 9. ROAM (lib/features/roam)
+Purpose: Location sharing and activity tracking
+├── Screens
+│   ├── Roam Activity Screen
+│   └── Location Sharing Settings
+├── Services
+│   ├── LocationService
+│   │   ├── checkLocationStatus()
+│   │   ├── requestLocationPermission()
+│   │   ├── updateLocationSilently()
+│   │   └── getCurrentLocation()
+│   ├── LocationSharingService
+│   │   ├── startSharing()
+│   │   ├── stopSharing()
+│   │   └── getSharedLocations()
+│   ├── SecureLocationService
+│   │   ├── encryptLocation()
+│   │   └── decryptLocation()
+│   └── RoamActivityService
+│       ├── getActivityFeed()
+│       ├── logActivity()
+│       └── getActivityStats()
+└── Models
+    ├── LocationData
+    ├── ActivityModel
+    └── RoamUser
+
+### 10. NOTIFICATIONS (lib/features/notifications)
+Purpose: Push notifications and notification management
+├── Screens
+│   └── Notifications Screen
+├── Services
+│   ├── FirebaseNotificationService
+│   │   ├── initialize()
+│   │   ├── getFCMToken()
+│   │   ├── onMessageReceived()
+│   │   └── onNotificationTapped()
+│   ├── NotificationService
+│   │   ├── showNotification()
+│   │   └── scheduleNotification()
+│   ├── NotificationHistoryService
+│   │   ├── getNotificationHistory()
+│   │   ├── markAsRead()
+│   │   └── deleteNotification()
+│   └── NotificationSettingsService
+│       ├── getSettings()
+│       ├── updateSettings()
+│       └── muteNotifications()
+└── Models
+    ├── NotificationModel
+    └── NotificationSettings
+
+### 11. ONBOARDING (lib/features/onboarding)
+Purpose: First-time user setup flow
+├── Screens
+│   ├── Onboarding Flow
+│   ├── Personal Info Screen
+│   ├── Photos Screen
+│   ├── Interests Screen
+│   └── Lifestyle Screen
+└── Services
+    └── OnboardingService
+        ├── savePersonalInfo()
+        ├── uploadPhotos()
+        ├── saveInterests()
+        └── saveLifestyle()
+
+### 12. MODES (lib/features/modes)
+Purpose: Different dating modes (Swipe Sizzle, Backdoor Love, etc)
+├── Screens
+│   ├── Mode Selection
+│   ├── Mode-Specific Discovery
+│   └── Mode Profile Setup
+├── Services
+│   └── ModeService
+│       ├── getAvailableModes()
+│       ├── switchMode()
+│       ├── getModeProfile()
+│       └── updateModeProfile()
+└── Models
+    ├── ModeModel
+    └── ModeProfile
+
+### 13. FILTER (lib/features/filter)
+Purpose: Advanced filtering for discovery
+├── Screens
+│   └── Filter Screen
+├── Services
+│   └── FilterApiService
+│       ├── getFilterOptions()
+│       ├── applyFilters()
+│       └── saveFilterPresets()
+└── Models
+    └── FilterModel
+
+### 14. DATING POSTS (lib/features/dating_posts)
+Purpose: Create and browse dating posts
+├── Screens
+│   ├── Dating Posts Feed
+│   └── Create Post Screen
+├── Services
+│   └── DatingPostApiService
+│       ├── getPosts()
+│       ├── createPost()
+│       ├── likePost()
+│       └── commentOnPost()
+└── Models
+    ├── DatingPostModel
+    └── PostCommentModel
+
+### 15. BACKDOOR LOVE (lib/features/backdoor)
+Purpose: Secret dating mode with privacy
+├── Screens
+│   ├── Backdoor Setup
+│   ├── Backdoor Discovery
+│   ├── Backdoor Matches
+│   ├── Backdoor Privacy
+│   └── Backdoor Chat List
+├── Services
+│   └── BackdoorService
+│       ├── setupBackdoor()
+│       ├── getBackdoorMatches()
+│       ├── sendBackdoorMessage()
+│       └── getBackdoorSettings()
+└── Models
+    └── BackdoorProfile
+
+## CORE SERVICES ARCHITECTURE
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                    API SERVICE (Base)                       │
+│  - HTTP client configuration                               │
+│  - Request/response interceptors                           │
+│  - Error handling                                          │
+│  - Token injection                                         │
+└─────────────────────────────────────────────────────────────┘
+                              ↓
+        ┌─────────────────────┼─────────────────────┐
+        │                     │                     │
+        ↓                     ↓                     ↓
+┌──────────────┐      ┌──────────────┐      ┌──────────────┐
+│ Auth Service │      │ Match Service│      │ Chat Service │
+│              │      │              │      │              │
+│ • Google Auth│      │ • Matching   │      │ • Messages   │
+│ • Token Mgmt │      │ • Likes      │      │ • Encryption │
+│ • OTP        │      │ • Swipes     │      │ • AI Suggest │
+└──────────────┘      └──────────────┘      └──────────────┘
+        │                     │                     │
+        └─────────────────────┼─────────────────────┘
+                              ↓
+        ┌─────────────────────┼─────────────────────┐
+        │                     │                     │
+        ↓                     ↓                     ↓
+┌──────────────┐      ┌──────────────┐      ┌──────────────┐
+│Discovery Svc │      │Gamification  │      │ Profile Svc  │
+│              │      │              │      │              │
+│ • Algorithms │      │ • Challenges │      │ • User Data  │
+│ • Categories │      │ • Streaks    │      │ • Photos     │
+│ • Matching % │      │ • Quizzes    │      │ • Interests  │
+└──────────────┘      └──────────────┘      └──────────────┘
+        │                     │                     │
+        └─────────────────────┼─────────────────────┘
+                              ↓
+        ┌─────────────────────┼─────────────────────┐
+        │                     │                     │
+        ↓                     ↓                     ↓
+┌──────────────┐      ┌──────────────┐      ┌──────────────┐
+│Notification  │      │ Encryption   │      │ Location Svc │
+│              │      │              │      │              │
+│ • Firebase   │      │ • E2E Encrypt│      │ • GPS Track  │
+│ • History    │      │ • Key Mgmt   │      │ • Activity   │
+│ • Settings   │      │ • Decryption │      │ • Sharing    │
+└──────────────┘      └──────────────┘      └──────────────┘
+```
+
+## DATA MODELS HIERARCHY
+
+```
+UserModel
+├── id
+├── email
+├── name
+├── dateOfBirth
+├── bio
+├── interests[]
+├── gender
+├── profilePictures[]
+├── location
+├── profileScore
+├── lastActive
+├── isOnline
+├── height
+├── weight
+├── hometown
+├── job
+├── education
+├── exercise
+├── drinking
+├── smoking
+├── lookingFor[]
+├── kids
+├── zodiac
+├── religion
+├── faceMatching
+└── profileStatus
+
+MatchModel
+├── id
+├── matchId
+├── user (UserModel)
+├── matchedAt
+├── lastMessageAt
+├── messageCount
+└── status
+
+ChatModel
+├── id
+├── matchId
+├── participants[]
+├── lastMessage
+├── lastMessageAt
+├── unreadCount
+├── isSecretChat
+├── mode
+├── chatAccepted
+└── anonymousParticipant
+
+MessageModel
+├── id
+├── chatId
+├── sender (UserModel)
+├── content
+├── timestamp
+├── isRead
+├── isEncrypted
+├── mediaUrl
+├── mediaType
+└── reactions[]
+
+LikeModel
+├── id
+├── user (UserModel)
+├── likedAt
+├── isViewed
+└── matchPercentage
+
+DiscoveryMatch
+├── id
+├── name
+├── age
+├── bio
+├── job
+├── education
+├── hometown
+├── interests[]
+├── profilePictures[]
+├── matchPercentage
+├── matchReason
+├── exercise
+├── drinking
+├── smoking
+├── lookingFor
+├── zodiac
+├── faceMatching
+├── profileScore
+├── isOnline
+└── lastActive
+```

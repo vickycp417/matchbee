@@ -324,7 +324,9 @@ class _AppWithErrorBoundaryState extends State<_AppWithErrorBoundary> {
           details.toString().contains('HTTP request failed') ||
           details.toString().contains('statusCode: 404')) {
         // These are image loading errors - log but don't crash the app
-        LoggerUtil.error('Image loading error (non-critical): ${details.exception}');
+        LoggerUtil.error(
+          'Image loading error (non-critical): ${details.exception}',
+        );
         debugPrint('Image loading failed: ${details.exception}');
         return;
       }
@@ -371,8 +373,13 @@ class _AppWithErrorBoundaryState extends State<_AppWithErrorBoundary> {
                 Flexible(
                   child: SingleChildScrollView(
                     child: Text(
-                      _truncateErrorMessage(_errorMessage ?? 'Unknown error occurred'),
-                      style: const TextStyle(color: Colors.white70, fontSize: 12),
+                      _truncateErrorMessage(
+                        _errorMessage ?? 'Unknown error occurred',
+                      ),
+                      style: const TextStyle(
+                        color: Colors.white70,
+                        fontSize: 12,
+                      ),
                       textAlign: TextAlign.center,
                     ),
                   ),

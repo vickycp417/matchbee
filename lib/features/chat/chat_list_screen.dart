@@ -131,13 +131,29 @@ class _ChatListScreenState extends State<ChatListScreen> {
         if (response['chats'] != null) {
           print('📋 Found ${(response['chats'] as List).length} chats in response["chats"]');
           chats = (response['chats'] as List)
-              .map((chat) => ChatModel.fromJson(chat))
+              .map((chat) {
+                try {
+                  return ChatModel.fromJson(chat);
+                } catch (e) {
+                  print('❌ Error parsing chat: $e');
+                  print('Chat data: $chat');
+                  rethrow;
+                }
+              })
               .toList();
         } else if (response['data'] != null) {
           // Fallback format
           print('📋 Found ${(response['data'] as List).length} chats in response["data"]');
           chats = (response['data'] as List)
-              .map((chat) => ChatModel.fromJson(chat))
+              .map((chat) {
+                try {
+                  return ChatModel.fromJson(chat);
+                } catch (e) {
+                  print('❌ Error parsing chat: $e');
+                  print('Chat data: $chat');
+                  rethrow;
+                }
+              })
               .toList();
         } else {
           print('⚠️ No chats found in response - keys: ${response.keys.toList()}');
@@ -157,6 +173,13 @@ class _ChatListScreenState extends State<ChatListScreen> {
         if (b.lastMessage == null) return -1;
         return b.lastMessage!.timestamp.compareTo(a.lastMessage!.timestamp);
       });
+      
+      print('✅ CHATS LOADED SUCCESSFULLY');
+      print('Total chats: ${chats.length}');
+      for (var i = 0; i < chats.length; i++) {
+        final chat = chats[i];
+        print('Chat $i: ${chat.participant?.name ?? "Unknown"} - ${chat.lastMessage?.content ?? "No message"}');
+      }
       
       if (!mounted || _disposed) return;
       
@@ -279,7 +302,8 @@ class _ChatListScreenState extends State<ChatListScreen> {
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
                     color: isError 
-                        ? Colors.red.withOpacity(0.2)
+                        ? // ignore: deprecated_member_use
+Colors.red.withOpacity(0.2)
                         : const Color(0xFF00ffff).withOpacity(0.2),
                     borderRadius: BorderRadius.circular(8),
                   ),
@@ -308,7 +332,8 @@ class _ChatListScreenState extends State<ChatListScreen> {
             borderRadius: BorderRadius.circular(12),
             side: BorderSide(
               color: isError 
-                  ? Colors.red.withOpacity(0.3)
+                  ? // ignore: deprecated_member_use
+Colors.red.withOpacity(0.3)
                   : const Color(0xFF00ffff).withOpacity(0.3),
               width: 1,
             ),
@@ -699,14 +724,16 @@ class _ChatListScreenState extends State<ChatListScreen> {
                     gradient: LinearGradient(
                       colors: [
                         Colors.green,
-                        Colors.green.withOpacity(0.8),
+                        // ignore: deprecated_member_use
+Colors.green.withOpacity(0.8),
                       ],
                     ),
                     shape: BoxShape.circle,
                     border: Border.all(color: const Color(0xFF111418), width: 2),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.green.withOpacity(0.5),
+                        color: // ignore: deprecated_member_use
+Colors.green.withOpacity(0.5),
                         blurRadius: 4,
                         spreadRadius: 1,
                       ),
@@ -1037,12 +1064,14 @@ class _ChatListScreenState extends State<ChatListScreen> {
           ),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: Colors.red.withOpacity(0.3),
+            color: // ignore: deprecated_member_use
+Colors.red.withOpacity(0.3),
             width: 1,
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.red.withOpacity(0.1),
+              color: // ignore: deprecated_member_use
+Colors.red.withOpacity(0.1),
               blurRadius: 20,
               spreadRadius: 0,
               offset: const Offset(0, 4),
@@ -1055,10 +1084,12 @@ class _ChatListScreenState extends State<ChatListScreen> {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: Colors.red.withOpacity(0.1),
+                color: // ignore: deprecated_member_use
+Colors.red.withOpacity(0.1),
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(
-                  color: Colors.red.withOpacity(0.3),
+                  color: // ignore: deprecated_member_use
+Colors.red.withOpacity(0.3),
                   width: 1,
                 ),
               ),
@@ -1329,10 +1360,12 @@ class _ChatListScreenState extends State<ChatListScreen> {
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: Colors.red.withOpacity(0.2),
+                color: // ignore: deprecated_member_use
+Colors.red.withOpacity(0.2),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: Colors.red.withOpacity(0.3),
+                  color: // ignore: deprecated_member_use
+Colors.red.withOpacity(0.3),
                   width: 1,
                 ),
               ),
@@ -1370,7 +1403,8 @@ class _ChatListScreenState extends State<ChatListScreen> {
               gradient: LinearGradient(
                 colors: [
                   Colors.red,
-                  Colors.red.withOpacity(0.8),
+                  // ignore: deprecated_member_use
+Colors.red.withOpacity(0.8),
                 ],
               ),
               borderRadius: BorderRadius.circular(12),
@@ -1442,10 +1476,12 @@ class _ChatListScreenState extends State<ChatListScreen> {
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: Colors.orange.withOpacity(0.2),
+                color: // ignore: deprecated_member_use
+Colors.orange.withOpacity(0.2),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: Colors.orange.withOpacity(0.3),
+                  color: // ignore: deprecated_member_use
+Colors.orange.withOpacity(0.3),
                   width: 1,
                 ),
               ),
@@ -1483,7 +1519,8 @@ class _ChatListScreenState extends State<ChatListScreen> {
               gradient: LinearGradient(
                 colors: [
                   Colors.orange,
-                  Colors.orange.withOpacity(0.8),
+                  // ignore: deprecated_member_use
+Colors.orange.withOpacity(0.8),
                 ],
               ),
               borderRadius: BorderRadius.circular(12),

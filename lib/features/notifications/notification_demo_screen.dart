@@ -109,9 +109,11 @@ class _NotificationDemoScreenState extends State<NotificationDemoScreen> {
                       Container(
                         padding: EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                          color: Colors.orange.withOpacity(0.1),
+                          color: // ignore: deprecated_member_use
+Colors.orange.withOpacity(0.1),
                           borderRadius: BorderRadius.circular(8),
-                          border: Border.all(color: Colors.orange.withOpacity(0.3)),
+                          border: Border.all(color: // ignore: deprecated_member_use
+Colors.orange.withOpacity(0.3)),
                         ),
                         child: Row(
                           children: [

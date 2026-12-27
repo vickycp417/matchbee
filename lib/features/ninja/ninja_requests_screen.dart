@@ -44,14 +44,19 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
 
     try {
       print('🔄 Loading ninja requests...');
-      
+
       // Load chat requests
-      final receivedChatResponse = await _chatService.getChatRequests(type: 'received');
+      final receivedChatResponse = await _chatService.getChatRequests(
+        type: 'received',
+      );
       final sentChatResponse = await _chatService.getChatRequests(type: 'sent');
 
       // Load profile reveal requests
-      final receivedRevealResponse = await _chatService.getProfileRevealRequests(type: 'received');
-      final sentRevealResponse = await _chatService.getProfileRevealRequests(type: 'sent');
+      final receivedRevealResponse = await _chatService
+          .getProfileRevealRequests(type: 'received');
+      final sentRevealResponse = await _chatService.getProfileRevealRequests(
+        type: 'sent',
+      );
 
       print('📥 Received chat response: $receivedChatResponse');
       print('📤 Sent chat response: $sentChatResponse');
@@ -67,28 +72,37 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
           _sentRevealRequests = [];
 
           // Handle chat requests - check for nested data structure
-          if (receivedChatResponse['error'] != true && receivedChatResponse['success'] != false) {
-            final chatData = receivedChatResponse['data'] ?? receivedChatResponse;
+          if (receivedChatResponse['error'] != true &&
+              receivedChatResponse['success'] != false) {
+            final chatData =
+                receivedChatResponse['data'] ?? receivedChatResponse;
             if (chatData['requests'] != null) {
               try {
-                _receivedChatRequests = (chatData['requests'] as List)
-                    .map((req) => NinjaChatRequest.fromJson(req))
-                    .toList();
-                print('✅ Loaded ${_receivedChatRequests.length} received chat requests');
+                _receivedChatRequests =
+                    (chatData['requests'] as List)
+                        .map((req) => NinjaChatRequest.fromJson(req))
+                        .toList();
+                print(
+                  '✅ Loaded ${_receivedChatRequests.length} received chat requests',
+                );
               } catch (e) {
                 print('❌ Error parsing received chat requests: $e');
               }
             }
           }
 
-          if (sentChatResponse['error'] != true && sentChatResponse['success'] != false) {
+          if (sentChatResponse['error'] != true &&
+              sentChatResponse['success'] != false) {
             final chatData = sentChatResponse['data'] ?? sentChatResponse;
             if (chatData['requests'] != null) {
               try {
-                _sentChatRequests = (chatData['requests'] as List)
-                    .map((req) => NinjaChatRequest.fromJson(req))
-                    .toList();
-                print('✅ Loaded ${_sentChatRequests.length} sent chat requests');
+                _sentChatRequests =
+                    (chatData['requests'] as List)
+                        .map((req) => NinjaChatRequest.fromJson(req))
+                        .toList();
+                print(
+                  '✅ Loaded ${_sentChatRequests.length} sent chat requests',
+                );
               } catch (e) {
                 print('❌ Error parsing sent chat requests: $e');
               }
@@ -96,28 +110,37 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
           }
 
           // Handle profile reveal requests - check for nested data structure
-          if (receivedRevealResponse['error'] != true && receivedRevealResponse['success'] != false) {
-            final revealData = receivedRevealResponse['data'] ?? receivedRevealResponse;
+          if (receivedRevealResponse['error'] != true &&
+              receivedRevealResponse['success'] != false) {
+            final revealData =
+                receivedRevealResponse['data'] ?? receivedRevealResponse;
             if (revealData['requests'] != null) {
               try {
-                _receivedRevealRequests = (revealData['requests'] as List)
-                    .map((req) => UserProfileReveal.fromJson(req))
-                    .toList();
-                print('✅ Loaded ${_receivedRevealRequests.length} received reveal requests');
+                _receivedRevealRequests =
+                    (revealData['requests'] as List)
+                        .map((req) => UserProfileReveal.fromJson(req))
+                        .toList();
+                print(
+                  '✅ Loaded ${_receivedRevealRequests.length} received reveal requests',
+                );
               } catch (e) {
                 print('❌ Error parsing received reveal requests: $e');
               }
             }
           }
 
-          if (sentRevealResponse['error'] != true && sentRevealResponse['success'] != false) {
+          if (sentRevealResponse['error'] != true &&
+              sentRevealResponse['success'] != false) {
             final revealData = sentRevealResponse['data'] ?? sentRevealResponse;
             if (revealData['requests'] != null) {
               try {
-                _sentRevealRequests = (revealData['requests'] as List)
-                    .map((req) => UserProfileReveal.fromJson(req))
-                    .toList();
-                print('✅ Loaded ${_sentRevealRequests.length} sent reveal requests');
+                _sentRevealRequests =
+                    (revealData['requests'] as List)
+                        .map((req) => UserProfileReveal.fromJson(req))
+                        .toList();
+                print(
+                  '✅ Loaded ${_sentRevealRequests.length} sent reveal requests',
+                );
               } catch (e) {
                 print('❌ Error parsing sent reveal requests: $e');
               }
@@ -138,24 +161,33 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
     }
   }
 
-  Future<void> _respondToChatRequest(NinjaChatRequest request, String response) async {
+  Future<void> _respondToChatRequest(
+    NinjaChatRequest request,
+    String response,
+  ) async {
     try {
       print('🔄 Responding to chat request ${request.id} with $response');
-      final result = await _chatService.respondToChatRequest(request.id, response);
+      final result = await _chatService.respondToChatRequest(
+        request.id,
+        response,
+      );
       print('📥 Chat response result: $result');
-      
+
       // Check for success in nested data structure
-      final success = result['success'] == true || 
-                     (result['data'] != null && result['data']['success'] == true);
-      
+      final success =
+          result['success'] == true ||
+          (result['data'] != null && result['data']['success'] == true);
+
       if (result['error'] != true && success) {
         _showSnackBar('Chat request ${response}ed successfully');
         await _loadRequests(); // Refresh the list
       } else {
-        final errorMessage = result['message'] ?? 
-                           result['data']?['message'] ?? 
-                           'Unknown error';
-        _showSnackBar('Failed to respond to chat request: $errorMessage', isError: true);
+        final errorMessage =
+            result['message'] ?? result['data']?['message'] ?? 'Unknown error';
+        _showSnackBar(
+          'Failed to respond to chat request: $errorMessage',
+          isError: true,
+        );
       }
     } catch (e) {
       print('💥 Exception responding to chat request: $e');
@@ -163,24 +195,33 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
     }
   }
 
-  Future<void> _respondToProfileReveal(UserProfileReveal request, String response) async {
+  Future<void> _respondToProfileReveal(
+    UserProfileReveal request,
+    String response,
+  ) async {
     try {
       print('🔄 Responding to profile reveal ${request.id} with $response');
-      final result = await _chatService.respondToProfileReveal(request.id, response);
+      final result = await _chatService.respondToProfileReveal(
+        request.id,
+        response,
+      );
       print('📥 Reveal response result: $result');
-      
+
       // Check for success in nested data structure
-      final success = result['success'] == true || 
-                     (result['data'] != null && result['data']['success'] == true);
-      
+      final success =
+          result['success'] == true ||
+          (result['data'] != null && result['data']['success'] == true);
+
       if (result['error'] != true && success) {
         _showSnackBar('Profile reveal ${response}ed successfully');
         await _loadRequests(); // Refresh the list
       } else {
-        final errorMessage = result['message'] ?? 
-                           result['data']?['message'] ?? 
-                           'Unknown error';
-        _showSnackBar('Failed to respond to profile reveal: $errorMessage', isError: true);
+        final errorMessage =
+            result['message'] ?? result['data']?['message'] ?? 'Unknown error';
+        _showSnackBar(
+          'Failed to respond to profile reveal: $errorMessage',
+          isError: true,
+        );
       }
     } catch (e) {
       print('💥 Exception responding to profile reveal: $e');
@@ -221,7 +262,11 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
             if (Navigator.canPop(context)) {
               Navigator.pop(context);
             } else {
-              Navigator.pushReplacementNamed(context, '/main-app', arguments: 3);
+              Navigator.pushReplacementNamed(
+                context,
+                '/main-app',
+                arguments: 3,
+              );
             }
           },
         ),
@@ -230,27 +275,22 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
           indicatorColor: const Color(0xFF00ffff),
           labelColor: const Color(0xFF00ffff),
           unselectedLabelColor: const Color(0xFF9CABBA),
-          tabs: const [
-            Tab(text: 'Received'),
-            Tab(text: 'Sent'),
-          ],
+          tabs: const [Tab(text: 'Received'), Tab(text: 'Sent')],
         ),
       ),
-      body: _isLoading
-          ? const Center(
-              child: CircularProgressIndicator(
-                valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF00ffff)),
-              ),
-            )
-          : _error != null
+      body:
+          _isLoading
+              ? const Center(
+                child: CircularProgressIndicator(
+                  valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF00ffff)),
+                ),
+              )
+              : _error != null
               ? _buildErrorState()
               : TabBarView(
-                  controller: _tabController,
-                  children: [
-                    _buildReceivedTab(),
-                    _buildSentTab(),
-                  ],
-                ),
+                controller: _tabController,
+                children: [_buildReceivedTab(), _buildSentTab()],
+              ),
     );
   }
 
@@ -261,11 +301,7 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(
-              Icons.error_outline,
-              color: Colors.red,
-              size: 64,
-            ),
+            const Icon(Icons.error_outline, color: Colors.red, size: 64),
             const SizedBox(height: 16),
             const Text(
               'Failed to load requests',
@@ -296,7 +332,11 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
                 if (Navigator.canPop(context)) {
                   Navigator.pop(context);
                 } else {
-                  Navigator.pushReplacementNamed(context, '/main-app', arguments: 3);
+                  Navigator.pushReplacementNamed(
+                    context,
+                    '/main-app',
+                    arguments: 3,
+                  );
                 }
               },
               child: const Text(
@@ -311,33 +351,24 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
   }
 
   Widget _buildReceivedTab() {
-    final totalReceived = _receivedChatRequests.length + _receivedRevealRequests.length;
-    
+    final totalReceived =
+        _receivedChatRequests.length + _receivedRevealRequests.length;
+
     if (totalReceived == 0) {
       return const Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              Icons.inbox,
-              color: Color(0xFF9CABBA),
-              size: 64,
-            ),
+            Icon(Icons.inbox, color: Color(0xFF9CABBA), size: 64),
             SizedBox(height: 16),
             Text(
               'No received requests',
-              style: TextStyle(
-                color: Color(0xFF9CABBA),
-                fontSize: 18,
-              ),
+              style: TextStyle(color: Color(0xFF9CABBA), fontSize: 18),
             ),
             SizedBox(height: 8),
             Text(
               'When someone sends you a chat request or\nwants to reveal profiles, they\'ll appear here',
-              style: TextStyle(
-                color: Color(0xFF9CABBA),
-                fontSize: 14,
-              ),
+              style: TextStyle(color: Color(0xFF9CABBA), fontSize: 14),
               textAlign: TextAlign.center,
             ),
           ],
@@ -361,7 +392,9 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
               ),
             ),
             const SizedBox(height: 12),
-            ..._receivedChatRequests.map((request) => _buildChatRequestTile(request, isReceived: true)),
+            ..._receivedChatRequests.map(
+              (request) => _buildChatRequestTile(request, isReceived: true),
+            ),
             const SizedBox(height: 24),
           ],
           if (_receivedRevealRequests.isNotEmpty) ...[
@@ -374,7 +407,9 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
               ),
             ),
             const SizedBox(height: 12),
-            ..._receivedRevealRequests.map((request) => _buildRevealRequestTile(request, isReceived: true)),
+            ..._receivedRevealRequests.map(
+              (request) => _buildRevealRequestTile(request, isReceived: true),
+            ),
           ],
         ],
       ),
@@ -383,32 +418,22 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
 
   Widget _buildSentTab() {
     final totalSent = _sentChatRequests.length + _sentRevealRequests.length;
-    
+
     if (totalSent == 0) {
       return const Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              Icons.send,
-              color: Color(0xFF9CABBA),
-              size: 64,
-            ),
+            Icon(Icons.send, color: Color(0xFF9CABBA), size: 64),
             SizedBox(height: 16),
             Text(
               'No sent requests',
-              style: TextStyle(
-                color: Color(0xFF9CABBA),
-                fontSize: 18,
-              ),
+              style: TextStyle(color: Color(0xFF9CABBA), fontSize: 18),
             ),
             SizedBox(height: 8),
             Text(
               'Your sent chat requests and profile\nreveal requests will appear here',
-              style: TextStyle(
-                color: Color(0xFF9CABBA),
-                fontSize: 14,
-              ),
+              style: TextStyle(color: Color(0xFF9CABBA), fontSize: 14),
               textAlign: TextAlign.center,
             ),
           ],
@@ -432,7 +457,9 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
               ),
             ),
             const SizedBox(height: 12),
-            ..._sentChatRequests.map((request) => _buildChatRequestTile(request, isReceived: false)),
+            ..._sentChatRequests.map(
+              (request) => _buildChatRequestTile(request, isReceived: false),
+            ),
             const SizedBox(height: 24),
           ],
           if (_sentRevealRequests.isNotEmpty) ...[
@@ -445,20 +472,29 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
               ),
             ),
             const SizedBox(height: 12),
-            ..._sentRevealRequests.map((request) => _buildRevealRequestTile(request, isReceived: false)),
+            ..._sentRevealRequests.map(
+              (request) => _buildRevealRequestTile(request, isReceived: false),
+            ),
           ],
         ],
       ),
     );
   }
 
-  Widget _buildChatRequestTile(NinjaChatRequest request, {required bool isReceived}) {
+  Widget _buildChatRequestTile(
+    NinjaChatRequest request, {
+    required bool isReceived,
+  }) {
     // For received requests, show the sender (fromUser), for sent requests show the recipient (toUser)
-    final user = isReceived ? (request.fromUser ?? request.toUser) : (request.toUser ?? request.fromUser);
-    final statusColor = request.isPending 
-        ? Colors.orange 
-        : request.isAccepted 
-            ? Colors.green 
+    final user =
+        isReceived
+            ? (request.fromUser ?? request.toUser)
+            : (request.toUser ?? request.fromUser);
+    final statusColor =
+        request.isPending
+            ? Colors.orange
+            : request.isAccepted
+            ? Colors.green
             : Colors.red;
 
     return Container(
@@ -474,10 +510,7 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
           ],
         ),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: statusColor.withValues(alpha: 0.3),
-          width: 1,
-        ),
+        border: Border.all(color: statusColor.withValues(alpha: 0.3), width: 1),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -487,16 +520,17 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
               CircleAvatar(
                 radius: 20,
                 backgroundColor: const Color(0xFF1a1a2e),
-                child: user?.profilePictures.isNotEmpty == true
-                    ? ClipOval(
-                        child: SafeNetworkImage(
-                          imageUrl: user!.profilePictures.first,
-                          width: 40,
-                          height: 40,
-                          fit: BoxFit.cover,
-                        ),
-                      )
-                    : const Icon(Icons.person, color: Color(0xFF00ffff)),
+                child:
+                    user?.profilePictures.isNotEmpty == true
+                        ? ClipOval(
+                          child: SafeNetworkImage(
+                            imageUrl: user!.profilePictures.first,
+                            width: 40,
+                            height: 40,
+                            fit: BoxFit.cover,
+                          ),
+                        )
+                        : const Icon(Icons.person, color: Color(0xFF00ffff)),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -504,7 +538,7 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      user?.name ?? user?.anonymousName ?? 'Anonymous User',
+                      user?.modeProfile?['anonymousName'] ?? 'Anonymous User',
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 16,
@@ -547,10 +581,7 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
             ),
             child: Text(
               request.firstMessage,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 14,
-              ),
+              style: const TextStyle(color: Colors.white, fontSize: 14),
             ),
           ),
           if (isReceived && request.isPending) ...[
@@ -572,7 +603,9 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
                   child: ElevatedButton(
                     onPressed: () => _respondToChatRequest(request, 'accept'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF00ffff).withValues(alpha: 0.2),
+                      backgroundColor: const Color(
+                        0xFF00ffff,
+                      ).withValues(alpha: 0.2),
                       foregroundColor: const Color(0xFF00ffff),
                     ),
                     child: const Text('Accept'),
@@ -606,15 +639,24 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
     );
   }
 
-  Widget _buildRevealRequestTile(UserProfileReveal request, {required bool isReceived}) {
+  Widget _buildRevealRequestTile(
+    UserProfileReveal request, {
+    required bool isReceived,
+  }) {
     // For received requests, show the requester, for sent requests show the other user
-    final user = isReceived 
-        ? (request.requestedByUser ?? request.userAInfo ?? request.userBInfo)
-        : (request.userAInfo ?? request.userBInfo ?? request.requestedByUser);
-    final statusColor = request.isPending 
-        ? Colors.orange 
-        : request.isRevealed 
-            ? Colors.green 
+    final user =
+        isReceived
+            ? (request.requestedByUser ??
+                request.userAInfo ??
+                request.userBInfo)
+            : (request.userAInfo ??
+                request.userBInfo ??
+                request.requestedByUser);
+    final statusColor =
+        request.isPending
+            ? Colors.orange
+            : request.isRevealed
+            ? Colors.green
             : Colors.red;
 
     return Container(
@@ -630,10 +672,7 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
           ],
         ),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: statusColor.withValues(alpha: 0.3),
-          width: 1,
-        ),
+        border: Border.all(color: statusColor.withValues(alpha: 0.3), width: 1),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -643,16 +682,17 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
               CircleAvatar(
                 radius: 20,
                 backgroundColor: const Color(0xFF1a1a2e),
-                child: user?.profilePictures.isNotEmpty == true
-                    ? ClipOval(
-                        child: SafeNetworkImage(
-                          imageUrl: user!.profilePictures.first,
-                          width: 40,
-                          height: 40,
-                          fit: BoxFit.cover,
-                        ),
-                      )
-                    : const Icon(Icons.person, color: Color(0xFF00ffff)),
+                child:
+                    user?.profilePictures.isNotEmpty == true
+                        ? ClipOval(
+                          child: SafeNetworkImage(
+                            imageUrl: user!.profilePictures.first,
+                            width: 40,
+                            height: 40,
+                            fit: BoxFit.cover,
+                          ),
+                        )
+                        : const Icon(Icons.person, color: Color(0xFF00ffff)),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -660,7 +700,7 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      user?.name ?? user?.anonymousName ?? 'Anonymous User',
+                      user?.modeProfile?['anonymousName'] ?? 'Anonymous User',
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 16,
@@ -668,7 +708,9 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
                       ),
                     ),
                     Text(
-                      isReceived ? 'Wants to reveal profiles' : 'Profile reveal sent',
+                      isReceived
+                          ? 'Wants to reveal profiles'
+                          : 'Profile reveal sent',
                       style: const TextStyle(
                         color: Color(0xFF9CABBA),
                         fontSize: 12,
@@ -703,15 +745,16 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
             ),
             child: Row(
               children: [
-                const Icon(Icons.visibility, color: Color(0xFF00ffff), size: 16),
+                const Icon(
+                  Icons.visibility,
+                  color: Color(0xFF00ffff),
+                  size: 16,
+                ),
                 const SizedBox(width: 8),
                 const Expanded(
                   child: Text(
                     'Wants to see each other\'s full profiles and real identities',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 14,
-                    ),
+                    style: TextStyle(color: Colors.white, fontSize: 14),
                   ),
                 ),
               ],
@@ -736,7 +779,9 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
                   child: ElevatedButton(
                     onPressed: () => _respondToProfileReveal(request, 'accept'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF00ffff).withValues(alpha: 0.2),
+                      backgroundColor: const Color(
+                        0xFF00ffff,
+                      ).withValues(alpha: 0.2),
                       foregroundColor: const Color(0xFF00ffff),
                     ),
                     child: const Text('Accept'),

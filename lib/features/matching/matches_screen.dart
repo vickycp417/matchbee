@@ -18,7 +18,7 @@ import '../../shared/widgets/navigation/unified_bottom_navigation.dart';
 
 class MatchesScreen extends StatefulWidget {
   final bool showBottomNav;
-  
+
   const MatchesScreen({super.key, this.showBottomNav = true});
 
   @override
@@ -44,7 +44,7 @@ class _MatchesScreenState extends State<MatchesScreen> {
     _loadMatches();
     _loadStats();
     _loadLikes();
-    
+
     // Start likes notification service
     WidgetsBinding.instance.addPostFrameCallback((_) {
       LikesNotificationService().startListening();
@@ -60,7 +60,7 @@ class _MatchesScreenState extends State<MatchesScreen> {
 
   Future<void> _loadMatches() async {
     if (!mounted || _disposed) return;
-    
+
     setState(() {
       _isLoading = true;
       _errorMessage = null;
@@ -73,16 +73,16 @@ class _MatchesScreenState extends State<MatchesScreen> {
               ?.map((match) => MatchModel.fromJson(match))
               .toList() ??
           [];
-      
+
       if (!mounted || _disposed) return;
-      
+
       setState(() {
         _matches = matches;
         _isLoading = false;
       });
     } catch (e) {
       if (!mounted || _disposed) return;
-      
+
       setState(() {
         _errorMessage = 'Failed to load matches: ${e.toString()}';
         _isLoading = false;
@@ -92,20 +92,20 @@ class _MatchesScreenState extends State<MatchesScreen> {
 
   Future<void> _loadStats() async {
     if (!mounted || _disposed) return;
-    
+
     try {
       final response = await _matchingService.getMatchStats();
-      
+
       if (!mounted || _disposed) return;
-      
+
       // Debug logging
       debugPrint('Match stats API response: $response');
-      
+
       // Check if response has error
       if (response.containsKey('error')) {
         throw Exception(response['error']);
       }
-      
+
       // Handle different API response structures
       Map<String, dynamic> statsData;
       if (response.containsKey('data')) {
@@ -120,18 +120,20 @@ class _MatchesScreenState extends State<MatchesScreen> {
       } else {
         statsData = response;
       }
-      
+
       debugPrint('Parsed stats data: $statsData');
-      
+
       setState(() {
         _stats = MatchStatsModel.fromJson(statsData);
         _isLoadingStats = false;
       });
-      
-      debugPrint('Created stats model: totalMatches=${_stats!.totalMatches}, matchRate=${_stats!.matchRate}');
+
+      debugPrint(
+        'Created stats model: totalMatches=${_stats!.totalMatches}, matchRate=${_stats!.matchRate}',
+      );
     } catch (e) {
       if (!mounted || _disposed) return;
-      
+
       setState(() {
         _isLoadingStats = false;
       });
@@ -141,22 +143,25 @@ class _MatchesScreenState extends State<MatchesScreen> {
 
   Future<void> _loadLikes() async {
     if (!mounted || _disposed) return;
-    
+
     try {
-      final likesResponse = await _likesService.getUserLikes(page: 1, limit: 10);
-      
+      final likesResponse = await _likesService.getUserLikes(
+        page: 1,
+        limit: 10,
+      );
+
       if (!mounted || _disposed) return;
-      
+
       setState(() {
         _likes = likesResponse.likes;
         _isLoadingLikes = false;
       });
-      
+
       // Update notification service
       LikesNotificationService().refreshLikesCount();
     } catch (e) {
       if (!mounted || _disposed) return;
-      
+
       setState(() {
         _isLoadingLikes = false;
       });
@@ -167,9 +172,7 @@ class _MatchesScreenState extends State<MatchesScreen> {
   void _navigateToStats() {
     Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (context) => const MatchStatsScreen(),
-      ),
+      MaterialPageRoute(builder: (context) => const MatchStatsScreen()),
     );
   }
 
@@ -193,7 +196,7 @@ class _MatchesScreenState extends State<MatchesScreen> {
           _likes[index] = like.copyWith(isViewed: true);
         }
       });
-      
+
       // Refresh notification count
       LikesNotificationService().refreshLikesCount();
     } catch (e) {
@@ -211,7 +214,7 @@ class _MatchesScreenState extends State<MatchesScreen> {
       });
 
       _showSnackBar('Passed');
-      
+
       // Refresh notification count
       LikesNotificationService().refreshLikesCount();
     } catch (e) {
@@ -223,70 +226,71 @@ class _MatchesScreenState extends State<MatchesScreen> {
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder: (context) => Dialog(
-        backgroundColor: Colors.transparent,
-        child: Container(
-          padding: const EdgeInsets.all(32),
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: [
-                Colors.pink.withValues(alpha: 0.9),
-                Colors.purple.withValues(alpha: 0.9),
-              ],
-            ),
-            borderRadius: BorderRadius.circular(20),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Text('🎉', style: TextStyle(fontSize: 60)),
-              const SizedBox(height: 16),
-              const Text(
-                "It's a Match!",
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 28,
-                  fontWeight: FontWeight.bold,
+      builder:
+          (context) => Dialog(
+            backgroundColor: Colors.transparent,
+            child: Container(
+              padding: const EdgeInsets.all(32),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    Colors.pink.withValues(alpha: 0.9),
+                    Colors.purple.withValues(alpha: 0.9),
+                  ],
                 ),
+                borderRadius: BorderRadius.circular(20),
               ),
-              const SizedBox(height: 16),
-              Text(
-                'You and ${matchedUser.name} liked each other!',
-                style: const TextStyle(color: Colors.white, fontSize: 16),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 24),
-              Row(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  Expanded(
-                    child: TextButton(
-                      onPressed: () => Navigator.pop(context),
-                      child: const Text(
-                        'Keep Looking',
-                        style: TextStyle(color: Colors.white),
-                      ),
+                  const Text('🎉', style: TextStyle(fontSize: 60)),
+                  const SizedBox(height: 16),
+                  const Text(
+                    "It's a Match!",
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
                     ),
                   ),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: ElevatedButton(
-                      onPressed: () {
-                        Navigator.pop(context);
-                        _navigateToChat(matchedUser);
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.white,
-                        foregroundColor: Colors.pink,
+                  const SizedBox(height: 16),
+                  Text(
+                    'You and ${matchedUser.name} liked each other!',
+                    style: const TextStyle(color: Colors.white, fontSize: 16),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 24),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: TextButton(
+                          onPressed: () => Navigator.pop(context),
+                          child: const Text(
+                            'Keep Looking',
+                            style: TextStyle(color: Colors.white),
+                          ),
+                        ),
                       ),
-                      child: const Text('Send Message'),
-                    ),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: ElevatedButton(
+                          onPressed: () {
+                            Navigator.pop(context);
+                            _navigateToChat(matchedUser);
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.white,
+                            foregroundColor: Colors.pink,
+                          ),
+                          child: const Text('Send Message'),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
-            ],
+            ),
           ),
-        ),
-      ),
     );
   }
 
@@ -295,20 +299,21 @@ class _MatchesScreenState extends State<MatchesScreen> {
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (context) => ProfilePreviewSheet(
-        user: like.user,
-        onLike: () {
-          Navigator.pop(context);
-          _handleLikeBack(like);
-        },
-        onPass: () {
-          Navigator.pop(context);
-          _handlePassLike(like);
-        },
-        onViewFull: () {
-          Navigator.pop(context);
-        },
-      ),
+      builder:
+          (context) => ProfilePreviewSheet(
+            user: like.user,
+            onLike: () {
+              Navigator.pop(context);
+              _handleLikeBack(like);
+            },
+            onPass: () {
+              Navigator.pop(context);
+              _handlePassLike(like);
+            },
+            onViewFull: () {
+              Navigator.pop(context);
+            },
+          ),
     );
   }
 
@@ -318,20 +323,18 @@ class _MatchesScreenState extends State<MatchesScreen> {
       showDialog(
         context: context,
         barrierDismissible: false,
-        builder: (context) => const Center(
-          child: CircularProgressIndicator(),
-        ),
+        builder: (context) => const Center(child: CircularProgressIndicator()),
       );
 
       // Get or create chat for this match
       final response = await _chatService.getOrCreateChat(matchedUser.id);
-      
+
       // Hide loading indicator
       if (mounted) Navigator.pop(context);
 
       if (response['chat'] != null) {
         final chat = ChatModel.fromJson(response['chat']);
-        
+
         // Navigate to chat screen
         if (mounted) {
           Navigator.push(
@@ -389,9 +392,9 @@ class _MatchesScreenState extends State<MatchesScreen> {
 
   void _showSnackBar(String message) {
     if (mounted && !_disposed && context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(message)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(message)));
     }
   }
 
@@ -416,7 +419,10 @@ class _MatchesScreenState extends State<MatchesScreen> {
         centerTitle: true,
         actions: [
           IconButton(
-            icon: const Icon(Icons.analytics_outlined, color: Color(0xFF00ffff)),
+            icon: const Icon(
+              Icons.analytics_outlined,
+              color: Color(0xFF00ffff),
+            ),
             onPressed: _navigateToStats,
             tooltip: 'View Statistics',
           ),
@@ -432,7 +438,10 @@ class _MatchesScreenState extends State<MatchesScreen> {
         ],
       ),
       body: _buildBody(themeManager),
-      bottomNavigationBar: widget.showBottomNav ? const UnifiedBottomNavigation(currentIndex: 2) : null,
+      bottomNavigationBar:
+          widget.showBottomNav
+              ? const UnifiedBottomNavigation(currentIndex: 2)
+              : null,
     );
   }
 
@@ -452,11 +461,7 @@ class _MatchesScreenState extends State<MatchesScreen> {
     return RefreshIndicator(
       onRefresh: () async {
         if (mounted && !_disposed) {
-          await Future.wait([
-            _loadMatches(),
-            _loadStats(),
-            _loadLikes(),
-          ]);
+          await Future.wait([_loadMatches(), _loadStats(), _loadLikes()]);
         }
       },
       child: SingleChildScrollView(
@@ -465,13 +470,13 @@ class _MatchesScreenState extends State<MatchesScreen> {
           children: [
             // Quick Stats Overview
             _buildQuickStatsSection(),
-            
+
             // New Matches Section
             _buildNewMatchesSection(),
-            
+
             // Who Likes You Section
             _buildWhoLikesYouSection(),
-            
+
             // Your Matches Section
             _buildYourMatchesSection(),
           ],
@@ -606,7 +611,10 @@ class _MatchesScreenState extends State<MatchesScreen> {
                 GestureDetector(
                   onTap: _navigateToStats,
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 6,
+                    ),
                     decoration: BoxDecoration(
                       color: const Color(0xFF00ffff).withOpacity(0.1),
                       borderRadius: BorderRadius.circular(12),
@@ -673,10 +681,7 @@ class _MatchesScreenState extends State<MatchesScreen> {
             ] else
               const Text(
                 'Stats unavailable',
-                style: TextStyle(
-                  color: Colors.white54,
-                  fontSize: 14,
-                ),
+                style: TextStyle(color: Colors.white54, fontSize: 14),
               ),
           ],
         ),
@@ -684,24 +689,22 @@ class _MatchesScreenState extends State<MatchesScreen> {
     );
   }
 
-  Widget _buildQuickStatItem(String label, String value, IconData icon, Color iconColor) {
+  Widget _buildQuickStatItem(
+    String label,
+    String value,
+    IconData icon,
+    Color iconColor,
+  ) {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: const Color(0xFF0f0f23),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: iconColor.withOpacity(0.3),
-          width: 1,
-        ),
+        border: Border.all(color: iconColor.withOpacity(0.3), width: 1),
       ),
       child: Column(
         children: [
-          Icon(
-            icon,
-            color: iconColor,
-            size: 20,
-          ),
+          Icon(icon, color: iconColor, size: 20),
           const SizedBox(height: 8),
           Text(
             value,
@@ -728,10 +731,15 @@ class _MatchesScreenState extends State<MatchesScreen> {
 
   Widget _buildNewMatchesSection() {
     // Show only recent matches (last 3 days)
-    final recentMatches = _matches.where((match) {
-      final daysDiff = DateTime.now().difference(match.matchedAt).inDays;
-      return daysDiff <= 3;
-    }).take(3).toList();
+    final recentMatches =
+        _matches
+            .where((match) {
+              final daysDiff =
+                  DateTime.now().difference(match.matchedAt).inDays;
+              return daysDiff <= 3;
+            })
+            .take(3)
+            .toList();
 
     if (recentMatches.isEmpty) return const SizedBox.shrink();
 
@@ -778,17 +786,25 @@ class _MatchesScreenState extends State<MatchesScreen> {
                 height: 130,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(65),
-                  image: match.user.profilePictures.isNotEmpty
-                      ? DecorationImage(
-                          image: NetworkImage(match.user.profilePictures.first),
-                          fit: BoxFit.cover,
-                        )
-                      : null,
+                  image:
+                      match.user.profilePictures.isNotEmpty
+                          ? DecorationImage(
+                            image: NetworkImage(
+                              match.user.profilePictures.first,
+                            ),
+                            fit: BoxFit.cover,
+                          )
+                          : null,
                   color: Colors.grey[800],
                 ),
-                child: match.user.profilePictures.isEmpty
-                    ? const Icon(Icons.person, size: 50, color: Colors.white54)
-                    : null,
+                child:
+                    match.user.profilePictures.isEmpty
+                        ? const Icon(
+                          Icons.person,
+                          size: 50,
+                          color: Colors.white54,
+                        )
+                        : null,
               ),
               Positioned(
                 bottom: 4,
@@ -799,7 +815,10 @@ class _MatchesScreenState extends State<MatchesScreen> {
                   decoration: BoxDecoration(
                     color: Colors.red,
                     borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: const Color(0xFF111418), width: 2),
+                    border: Border.all(
+                      color: const Color(0xFF111418),
+                      width: 2,
+                    ),
                   ),
                   child: const Icon(
                     Icons.favorite,
@@ -849,7 +868,10 @@ class _MatchesScreenState extends State<MatchesScreen> {
                   const SizedBox(width: 8),
                   if (_likes.where((l) => !l.isViewed).isNotEmpty)
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 4,
+                      ),
                       decoration: BoxDecoration(
                         color: Colors.red,
                         borderRadius: BorderRadius.circular(12),
@@ -872,7 +894,10 @@ class _MatchesScreenState extends State<MatchesScreen> {
                     LikesNotificationService().markLikesAsViewed();
                   },
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 6,
+                    ),
                     decoration: BoxDecoration(
                       color: const Color(0xFF00ffff).withOpacity(0.1),
                       borderRadius: BorderRadius.circular(12),
@@ -906,9 +931,7 @@ class _MatchesScreenState extends State<MatchesScreen> {
                 ),
               ),
               child: const Center(
-                child: CircularProgressIndicator(
-                  color: Color(0xFF00ffff),
-                ),
+                child: CircularProgressIndicator(color: Color(0xFF00ffff)),
               ),
             )
           else if (_likes.isEmpty)
@@ -939,10 +962,7 @@ class _MatchesScreenState extends State<MatchesScreen> {
                         const SizedBox(height: 8),
                         const Text(
                           'Keep your profile active and engaging! Your admirers will show up here.',
-                          style: TextStyle(
-                            color: Colors.white70,
-                            fontSize: 14,
-                          ),
+                          style: TextStyle(color: Colors.white70, fontSize: 14),
                         ),
                       ],
                     ),
@@ -983,9 +1003,10 @@ class _MatchesScreenState extends State<MatchesScreen> {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color: like.isViewed 
-                  ? const Color(0xFF00ffff).withOpacity(0.3)
-                  : const Color(0xFF00ffff),
+              color:
+                  like.isViewed
+                      ? const Color(0xFF00ffff).withOpacity(0.3)
+                      : const Color(0xFF00ffff),
               width: like.isViewed ? 1 : 2,
             ),
             boxShadow: [
@@ -1030,7 +1051,7 @@ class _MatchesScreenState extends State<MatchesScreen> {
                       ),
                     ),
                   ),
-                
+
                 // Gradient Overlay
                 Positioned.fill(
                   child: Container(
@@ -1040,6 +1061,7 @@ class _MatchesScreenState extends State<MatchesScreen> {
                         end: Alignment.bottomCenter,
                         colors: [
                           Colors.transparent,
+                          // ignore: deprecated_member_use
                           Colors.black.withOpacity(0.7),
                         ],
                         stops: const [0.5, 1.0],
@@ -1047,7 +1069,7 @@ class _MatchesScreenState extends State<MatchesScreen> {
                     ),
                   ),
                 ),
-                
+
                 // Content
                 Positioned(
                   bottom: 8,
@@ -1075,9 +1097,12 @@ class _MatchesScreenState extends State<MatchesScreen> {
                             child: GestureDetector(
                               onTap: () => _handlePassLike(like),
                               child: Container(
-                                padding: const EdgeInsets.symmetric(vertical: 4),
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 4,
+                                ),
                                 decoration: BoxDecoration(
-                                  color: Colors.red.withOpacity(0.2),
+                                  color: // ignore: deprecated_member_use
+                                      Colors.red.withOpacity(0.2),
                                   borderRadius: BorderRadius.circular(8),
                                   border: Border.all(
                                     color: Colors.red,
@@ -1097,9 +1122,13 @@ class _MatchesScreenState extends State<MatchesScreen> {
                             child: GestureDetector(
                               onTap: () => _handleLikeBack(like),
                               child: Container(
-                                padding: const EdgeInsets.symmetric(vertical: 4),
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 4,
+                                ),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFF00ffff).withOpacity(0.2),
+                                  color: const Color(
+                                    0xFF00ffff,
+                                  ).withOpacity(0.2),
                                   borderRadius: BorderRadius.circular(8),
                                   border: Border.all(
                                     color: const Color(0xFF00ffff),
@@ -1119,7 +1148,7 @@ class _MatchesScreenState extends State<MatchesScreen> {
                     ],
                   ),
                 ),
-                
+
                 // New indicator
                 if (!like.isViewed)
                   Positioned(
@@ -1131,13 +1160,11 @@ class _MatchesScreenState extends State<MatchesScreen> {
                       decoration: BoxDecoration(
                         color: Colors.red,
                         shape: BoxShape.circle,
-                        border: Border.all(
-                          color: Colors.white,
-                          width: 1,
-                        ),
+                        border: Border.all(color: Colors.white, width: 1),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.red.withOpacity(0.5),
+                            color: // ignore: deprecated_member_use
+                                Colors.red.withOpacity(0.5),
                             blurRadius: 4,
                             offset: const Offset(0, 1),
                           ),
@@ -1239,7 +1266,7 @@ class _MatchesScreenState extends State<MatchesScreen> {
                     ),
                   ),
                 ),
-              
+
               // Gradient Overlay
               Positioned.fill(
                 child: Container(
@@ -1250,6 +1277,7 @@ class _MatchesScreenState extends State<MatchesScreen> {
                       end: Alignment.bottomCenter,
                       colors: [
                         Colors.transparent,
+                        // ignore: deprecated_member_use
                         Colors.black.withOpacity(0.8),
                       ],
                       stops: const [0.5, 1.0],
@@ -1257,7 +1285,7 @@ class _MatchesScreenState extends State<MatchesScreen> {
                   ),
                 ),
               ),
-              
+
               // Content
               Positioned(
                 bottom: 0,
@@ -1306,7 +1334,7 @@ class _MatchesScreenState extends State<MatchesScreen> {
                   ),
                 ),
               ),
-              
+
               // Online Status Indicator (if available)
               if (match.user.isOnline)
                 Positioned(
@@ -1318,13 +1346,11 @@ class _MatchesScreenState extends State<MatchesScreen> {
                     decoration: BoxDecoration(
                       color: Colors.green,
                       shape: BoxShape.circle,
-                      border: Border.all(
-                        color: Colors.white,
-                        width: 2,
-                      ),
+                      border: Border.all(color: Colors.white, width: 2),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.green.withOpacity(0.5),
+                          color: // ignore: deprecated_member_use
+                              Colors.green.withOpacity(0.5),
                           blurRadius: 4,
                           offset: const Offset(0, 2),
                         ),
@@ -1337,4 +1363,5 @@ class _MatchesScreenState extends State<MatchesScreen> {
         ),
       ),
     );
-  }}
+  }
+}

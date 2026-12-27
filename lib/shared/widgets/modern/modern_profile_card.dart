@@ -166,7 +166,7 @@ class _ModernProfileCardState extends State<ModernProfileCard>
 
     // Swipe animation for gesture feedback
     _swipeController = AnimationController(
-      duration: const Duration(milliseconds: 300),
+      duration: const Duration(milliseconds: 500),
       vsync: this,
     );
     _swipeAnimation = Tween<Offset>(
@@ -184,6 +184,22 @@ class _ModernProfileCardState extends State<ModernProfileCard>
     // Start animations
     _entryController.forward();
     _glowController.repeat(reverse: true);
+  }
+
+  @override
+  void didUpdateWidget(ModernProfileCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    
+    // Reset image index when user changes
+    if (oldWidget.user.id != widget.user.id) {
+      if (kDebugMode) {
+        print('🔄 User changed: ${oldWidget.user.name} → ${widget.user.name}');
+        print('   Resetting image index from $_currentImageIndex to 0');
+      }
+      setState(() {
+        _currentImageIndex = 0;
+      });
+    }
   }
 
   @override
@@ -252,6 +268,31 @@ class _ModernProfileCardState extends State<ModernProfileCard>
   void _executeSwipeAction(String action) {
     HapticFeedback.heavyImpact();
     
+    // Set the swipe animation direction based on action
+    Offset endOffset;
+    switch (action) {
+      case 'like':
+        endOffset = const Offset(1.5, -0.5); // Right and up
+        break;
+      case 'pass':
+        endOffset = const Offset(-1.5, -0.5); // Left and up
+        break;
+      case 'super_like':
+        endOffset = const Offset(0, -1.5); // Down
+        break;
+      default:
+        endOffset = Offset.zero;
+    }
+    
+    // Update the animation to the correct end offset
+    _swipeAnimation = Tween<Offset>(
+      begin: Offset.zero,
+      end: endOffset,
+    ).animate(CurvedAnimation(
+      parent: _swipeController,
+      curve: Curves.easeOutCubic,
+    ));
+    
     // Animate card exit
     _swipeController.forward().then((_) {
       switch (action) {
@@ -283,7 +324,7 @@ class _ModernProfileCardState extends State<ModernProfileCard>
     final theme = Theme.of(context);
     
     return AnimatedBuilder(
-      animation: Listenable.merge([_entryAnimation, _scaleAnimation, _glowAnimation]),
+      animation: Listenable.merge([_entryAnimation, _scaleAnimation, _glowAnimation, _swipeController]),
       builder: (context, child) {
         return SlideTransition(
           position: _slideAnimation,
@@ -291,119 +332,133 @@ class _ModernProfileCardState extends State<ModernProfileCard>
             opacity: _entryAnimation,
             child: Transform.scale(
               scale: _scaleAnimation.value,
-              child: GestureDetector(
-                onTapDown: (_) => _animationController.forward(),
-                onTapUp: (_) => _animationController.reverse(),
-                onTapCancel: () => _animationController.reverse(),
-                onTap: () {
-                  HapticFeedback.mediumImpact();
-                  if (kDebugMode) {
-                    print('=== PROFILE CARD TAPPED ===');
-                  }
-                  if (kDebugMode) {
-                    print('User: ${widget.user.name}');
-                  }
-                  if (kDebugMode) {
-                    print('onTap callback exists: ${widget.onTap != null}');
-                  }
-                  widget.onTap?.call();
-                  if (kDebugMode) {
-                    print('=== END PROFILE CARD TAP ===');
-                  }
-                },
-                onPanStart: _onPanStart,
-                onPanUpdate: _onPanUpdate,
-                onPanEnd: _onPanEnd,
-                child: Container(
-                  height: widget.height,
-                  margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(30),
-                    // Trendy gradient border with neon glow
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [
-                        Colors.cyan.withOpacity(0.6 * _glowAnimation.value),
-                        Colors.purple.withOpacity(0.4 * _glowAnimation.value),
-                        Colors.pink.withOpacity(0.5 * _glowAnimation.value),
-                        Colors.blue.withOpacity(0.3 * _glowAnimation.value),
-                      ],
-                    ),
-                    boxShadow: [
-                      // Primary neon glow
-                      BoxShadow(
-                        color: Colors.cyan.withOpacity(0.3 * _glowAnimation.value),
-                        blurRadius: 25,
-                        offset: const Offset(0, 8),
-                        spreadRadius: 2,
-                      ),
-                      // Secondary purple glow
-                      BoxShadow(
-                        color: Colors.purple.withOpacity(0.2 * _glowAnimation.value),
-                        blurRadius: 35,
-                        offset: const Offset(-5, 10),
-                        spreadRadius: 1,
-                      ),
-                      // Pink accent glow
-                      BoxShadow(
-                        color: Colors.pink.withOpacity(0.25 * _glowAnimation.value),
-                        blurRadius: 40,
-                        offset: const Offset(5, 15),
-                        spreadRadius: 0,
-                      ),
-                      // Deep shadow for depth
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.2),
-                        blurRadius: 20,
-                        offset: const Offset(0, 10),
-                        spreadRadius: 0,
-                      ),
-                    ],
-                  ),
-                  child: Container(
-                    margin: const EdgeInsets.all(3), // Space for gradient border
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(27),
-                      // Glassmorphism background
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [
-                          const Color(0xFF1A0B2E).withOpacity(0.9),
-                          const Color(0xFF16213E).withOpacity(0.8),
-                          const Color(0xFF0F3460).withOpacity(0.9),
-                          const Color(0xFF0A0A0A).withOpacity(0.95),
+              child: Transform.translate(
+                offset: Offset(
+                  _swipeOffset.dx + (_swipeAnimation.value.dx * 500),
+                  _swipeOffset.dy + (_swipeAnimation.value.dy * 500),
+                ),
+                child: Opacity(
+                  opacity: _isSwipeActive ? 0.9 : _swipeOpacity.value,
+                  child: GestureDetector(
+                    onTapDown: (_) => _animationController.forward(),
+                    onTapUp: (_) => _animationController.reverse(),
+                    onTapCancel: () => _animationController.reverse(),
+                    onTap: () {
+                      HapticFeedback.mediumImpact();
+                      if (kDebugMode) {
+                        print('=== PROFILE CARD TAPPED ===');
+                      }
+                      if (kDebugMode) {
+                        print('User: ${widget.user.name}');
+                      }
+                      if (kDebugMode) {
+                        print('onTap callback exists: ${widget.onTap != null}');
+                      }
+                      widget.onTap?.call();
+                      if (kDebugMode) {
+                        print('=== END PROFILE CARD TAP ===');
+                      }
+                    },
+                    onPanStart: _onPanStart,
+                    onPanUpdate: _onPanUpdate,
+                    onPanEnd: _onPanEnd,
+                    child: Container(
+                      height: widget.height,
+                      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(30),
+                        // Trendy gradient border with neon glow
+                        gradient: LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [
+                            // ignore: deprecated_member_use
+Colors.cyan.withOpacity(0.6 * _glowAnimation.value),
+                            // ignore: deprecated_member_use
+Colors.purple.withOpacity(0.4 * _glowAnimation.value),
+                            Colors.pink.withOpacity(0.5 * _glowAnimation.value),
+                            Colors.blue.withOpacity(0.3 * _glowAnimation.value),
+                          ],
+                        ),
+                        boxShadow: [
+                          // Primary neon glow
+                          BoxShadow(
+                            color: // ignore: deprecated_member_use
+Colors.cyan.withOpacity(0.3 * _glowAnimation.value),
+                            blurRadius: 25,
+                            offset: const Offset(0, 8),
+                            spreadRadius: 2,
+                          ),
+                          // Secondary purple glow
+                          BoxShadow(
+                            color: // ignore: deprecated_member_use
+Colors.purple.withOpacity(0.2 * _glowAnimation.value),
+                            blurRadius: 35,
+                            offset: const Offset(-5, 10),
+                            spreadRadius: 1,
+                          ),
+                          // Pink accent glow
+                          BoxShadow(
+                            color: Colors.pink.withOpacity(0.25 * _glowAnimation.value),
+                            blurRadius: 40,
+                            offset: const Offset(5, 15),
+                            spreadRadius: 0,
+                          ),
+                          // Deep shadow for depth
+                          BoxShadow(
+                            color: // ignore: deprecated_member_use
+Colors.black.withOpacity(0.2),
+                            blurRadius: 20,
+                            offset: const Offset(0, 10),
+                            spreadRadius: 0,
+                          ),
                         ],
                       ),
-                    ),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(27),
-                      child: Stack(
-                        children: [
-                          // Background Image with enhanced styling
-                          _buildImageSection(),
-                          
-                          // Enhanced Gradient Overlay with trendy colors
-                          _buildGradientOverlay(),
-                          
-                          // Modern Neon Image Indicators
-                          if (widget.user.profilePictures.length > 1)
-                            _buildNeonImageIndicators(),
-                          
-                          // Enhanced Profile Info with glassmorphism
-                          _buildEnhancedProfileInfo(theme),
-                          
-                          // Swipe Direction Indicator
-                          if (_isSwipeActive)
-                            _buildSwipeIndicator(),
-                          
-                          // Updated Swipe Hint with gesture instructions
-                          _buildSwipeInstructions(theme),
-                          
-                          // Floating elements for extra style
-                          _buildFloatingElements(),
-                        ],
+                      child: Container(
+                        margin: const EdgeInsets.all(3), // Space for gradient border
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(27),
+                          // Glassmorphism background
+                          gradient: LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: [
+                              const Color(0xFF1A0B2E).withOpacity(0.9),
+                              const Color(0xFF16213E).withOpacity(0.8),
+                              const Color(0xFF0F3460).withOpacity(0.9),
+                              const Color(0xFF0A0A0A).withOpacity(0.95),
+                            ],
+                          ),
+                        ),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(27),
+                          child: Stack(
+                            children: [
+                              // Background Image with enhanced styling
+                              _buildImageSection(),
+                              
+                              // Enhanced Gradient Overlay with trendy colors
+                              _buildGradientOverlay(),
+                              
+                              // Modern Neon Image Indicators
+                              if (widget.user.profilePictures.length > 1)
+                                _buildNeonImageIndicators(),
+                              
+                              // Enhanced Profile Info with glassmorphism
+                              _buildEnhancedProfileInfo(theme),
+                              
+                              // Swipe Direction Indicator
+                              if (_isSwipeActive)
+                                _buildSwipeIndicator(),
+                              
+                              // Updated Swipe Hint with gesture instructions
+                              _buildSwipeInstructions(theme),
+                              
+                              // Floating elements for extra style
+                              _buildFloatingElements(),
+                            ],
+                          ),
+                        ),
                       ),
                     ),
                   ),
@@ -454,8 +509,10 @@ class _ModernProfileCardState extends State<ModernProfileCard>
                             end: Alignment.bottomCenter,
                             colors: [
                               Colors.transparent,
-                              Colors.cyan.withOpacity(0.05),
-                              Colors.purple.withOpacity(0.1),
+                              // ignore: deprecated_member_use
+Colors.cyan.withOpacity(0.05),
+                              // ignore: deprecated_member_use
+Colors.purple.withOpacity(0.1),
                               Colors.transparent,
                             ],
                             stops: const [0.0, 0.3, 0.7, 1.0],
@@ -482,7 +539,8 @@ class _ModernProfileCardState extends State<ModernProfileCard>
                               ),
                               borderRadius: BorderRadius.circular(12),
                               border: Border.all(
-                                color: Colors.white.withOpacity(0.3),
+                                color: // ignore: deprecated_member_use
+Colors.white.withOpacity(0.3),
                               ),
                               boxShadow: [
                                 BoxShadow(
@@ -533,8 +591,10 @@ class _ModernProfileCardState extends State<ModernProfileCard>
                     shape: BoxShape.circle,
                     gradient: LinearGradient(
                       colors: [
-                        Colors.cyan.withOpacity(0.3),
-                        Colors.purple.withOpacity(0.2),
+                        // ignore: deprecated_member_use
+Colors.cyan.withOpacity(0.3),
+                        // ignore: deprecated_member_use
+Colors.purple.withOpacity(0.2),
                       ],
                     ),
                   ),
@@ -560,10 +620,14 @@ class _ModernProfileCardState extends State<ModernProfileCard>
               Colors.transparent,
               Colors.transparent,
               // Trendy gradient colors
-              Colors.cyan.withOpacity(0.1),
-              Colors.purple.withOpacity(0.15),
-              Colors.black.withOpacity(0.4),
-              Colors.black.withOpacity(0.8),
+              // ignore: deprecated_member_use
+Colors.cyan.withOpacity(0.1),
+              // ignore: deprecated_member_use
+Colors.purple.withOpacity(0.15),
+              // ignore: deprecated_member_use
+Colors.black.withOpacity(0.4),
+              // ignore: deprecated_member_use
+Colors.black.withOpacity(0.8),
             ],
             stops: const [0.0, 0.3, 0.5, 0.6, 0.8, 1.0],
           ),
@@ -596,21 +660,26 @@ class _ModernProfileCardState extends State<ModernProfileCard>
                     gradient: isActive
                         ? LinearGradient(
                             colors: [
-                              Colors.cyan.withOpacity(0.9),
-                              Colors.purple.withOpacity(0.7),
+                              // ignore: deprecated_member_use
+Colors.cyan.withOpacity(0.9),
+                              // ignore: deprecated_member_use
+Colors.purple.withOpacity(0.7),
                               Colors.pink.withOpacity(0.8),
                             ],
                           )
                         : null,
-                    color: isActive ? null : Colors.white.withOpacity(0.4),
+                    color: isActive ? null : // ignore: deprecated_member_use
+Colors.white.withOpacity(0.4),
                     boxShadow: isActive ? [
                       BoxShadow(
-                        color: Colors.cyan.withOpacity(0.6 * _indicatorAnimation.value),
+                        color: // ignore: deprecated_member_use
+Colors.cyan.withOpacity(0.6 * _indicatorAnimation.value),
                         blurRadius: 8,
                         spreadRadius: 1,
                       ),
                       BoxShadow(
-                        color: Colors.purple.withOpacity(0.4 * _indicatorAnimation.value),
+                        color: // ignore: deprecated_member_use
+Colors.purple.withOpacity(0.4 * _indicatorAnimation.value),
                         blurRadius: 12,
                         spreadRadius: 0,
                       ),
@@ -640,22 +709,27 @@ class _ModernProfileCardState extends State<ModernProfileCard>
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              Colors.white.withOpacity(0.15),
-              Colors.white.withOpacity(0.05),
+              // ignore: deprecated_member_use
+Colors.white.withOpacity(0.15),
+              // ignore: deprecated_member_use
+Colors.white.withOpacity(0.05),
             ],
           ),
           border: Border.all(
-            color: Colors.white.withOpacity(0.2),
+            color: // ignore: deprecated_member_use
+Colors.white.withOpacity(0.2),
             width: 1.5,
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.1),
+              color: // ignore: deprecated_member_use
+Colors.black.withOpacity(0.1),
               blurRadius: 20,
               offset: const Offset(0, 8),
             ),
             BoxShadow(
-              color: Colors.cyan.withOpacity(0.1),
+              color: // ignore: deprecated_member_use
+Colors.cyan.withOpacity(0.1),
               blurRadius: 15,
               offset: const Offset(-5, -5),
             ),
@@ -678,7 +752,8 @@ class _ModernProfileCardState extends State<ModernProfileCard>
                       shadows: [
                         Shadow(
                           blurRadius: 10,
-                          color: Colors.cyan.withOpacity(0.5),
+                          color: // ignore: deprecated_member_use
+Colors.cyan.withOpacity(0.5),
                         ),
                         const Shadow(
                           blurRadius: 20,
@@ -701,7 +776,8 @@ class _ModernProfileCardState extends State<ModernProfileCard>
                       borderRadius: BorderRadius.circular(15),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.green.withOpacity(0.5),
+                          color: // ignore: deprecated_member_use
+Colors.green.withOpacity(0.5),
                           blurRadius: 8,
                           spreadRadius: 2,
                         ),
@@ -726,8 +802,10 @@ class _ModernProfileCardState extends State<ModernProfileCard>
               ShaderMask(
                 shaderCallback: (bounds) => LinearGradient(
                   colors: [
-                    Colors.cyan.withOpacity(0.8),
-                    Colors.purple.withOpacity(0.6),
+                    // ignore: deprecated_member_use
+Colors.cyan.withOpacity(0.8),
+                    // ignore: deprecated_member_use
+Colors.purple.withOpacity(0.6),
                   ],
                 ).createShader(bounds),
                 child: Text(
@@ -749,14 +827,16 @@ class _ModernProfileCardState extends State<ModernProfileCard>
               Text(
                 _displayBio!,
                 style: TextStyle(
-                  color: Colors.white.withOpacity(0.9),
+                  color: // ignore: deprecated_member_use
+Colors.white.withOpacity(0.9),
                   fontSize: 15,
                   fontWeight: FontWeight.w400,
                   height: 1.4,
                   shadows: [
                     Shadow(
                       blurRadius: 5,
-                      color: Colors.black.withOpacity(0.3),
+                      color: // ignore: deprecated_member_use
+Colors.black.withOpacity(0.3),
                     ),
                   ],
                 ),
@@ -777,18 +857,22 @@ class _ModernProfileCardState extends State<ModernProfileCard>
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         colors: [
-                          Colors.cyan.withOpacity(0.3),
-                          Colors.purple.withOpacity(0.2),
+                          // ignore: deprecated_member_use
+Colors.cyan.withOpacity(0.3),
+                          // ignore: deprecated_member_use
+Colors.purple.withOpacity(0.2),
                         ],
                       ),
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
-                        color: Colors.cyan.withOpacity(0.4),
+                        color: // ignore: deprecated_member_use
+Colors.cyan.withOpacity(0.4),
                         width: 1.5,
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.cyan.withOpacity(0.2),
+                          color: // ignore: deprecated_member_use
+Colors.cyan.withOpacity(0.2),
                           blurRadius: 8,
                           offset: const Offset(0, 2),
                         ),
@@ -849,7 +933,8 @@ class _ModernProfileCardState extends State<ModernProfileCard>
           ),
           borderRadius: BorderRadius.circular(30),
           border: Border.all(
-            color: Colors.white.withOpacity(0.3),
+            color: // ignore: deprecated_member_use
+Colors.white.withOpacity(0.3),
             width: 2,
           ),
           boxShadow: [
@@ -897,18 +982,22 @@ class _ModernProfileCardState extends State<ModernProfileCard>
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
-                  Colors.black.withOpacity(0.8),
-                  Colors.purple.withOpacity(0.4),
+                  // ignore: deprecated_member_use
+Colors.black.withOpacity(0.8),
+                  // ignore: deprecated_member_use
+Colors.purple.withOpacity(0.4),
                 ],
               ),
               borderRadius: BorderRadius.circular(25),
               border: Border.all(
-                color: Colors.cyan.withOpacity(0.4 * _glowAnimation.value),
+                color: // ignore: deprecated_member_use
+Colors.cyan.withOpacity(0.4 * _glowAnimation.value),
                 width: 1.5,
               ),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.cyan.withOpacity(0.3 * _glowAnimation.value),
+                  color: // ignore: deprecated_member_use
+Colors.cyan.withOpacity(0.3 * _glowAnimation.value),
                   blurRadius: 15,
                   spreadRadius: 1,
                 ),
@@ -929,8 +1018,10 @@ class _ModernProfileCardState extends State<ModernProfileCard>
                     ShaderMask(
                       shaderCallback: (bounds) => LinearGradient(
                         colors: [
-                          Colors.cyan.withOpacity(0.9),
-                          Colors.purple.withOpacity(0.7),
+                          // ignore: deprecated_member_use
+Colors.cyan.withOpacity(0.9),
+                          // ignore: deprecated_member_use
+Colors.purple.withOpacity(0.7),
                         ],
                       ).createShader(bounds),
                       child: const Text(
@@ -948,7 +1039,8 @@ class _ModernProfileCardState extends State<ModernProfileCard>
                 Text(
                   '← Pass • Like → • ↓ Super',
                   style: TextStyle(
-                    color: Colors.white.withOpacity(0.7),
+                    color: // ignore: deprecated_member_use
+Colors.white.withOpacity(0.7),
                     fontSize: 10,
                     fontWeight: FontWeight.w500,
                   ),
@@ -981,7 +1073,8 @@ class _ModernProfileCardState extends State<ModernProfileCard>
                       shape: BoxShape.circle,
                       gradient: RadialGradient(
                         colors: [
-                          Colors.cyan.withOpacity(0.6 * _glowAnimation.value),
+                          // ignore: deprecated_member_use
+Colors.cyan.withOpacity(0.6 * _glowAnimation.value),
                           Colors.transparent,
                         ],
                       ),
@@ -1000,7 +1093,8 @@ class _ModernProfileCardState extends State<ModernProfileCard>
                       shape: BoxShape.circle,
                       gradient: RadialGradient(
                         colors: [
-                          Colors.purple.withOpacity(0.5 * _glowAnimation.value),
+                          // ignore: deprecated_member_use
+Colors.purple.withOpacity(0.5 * _glowAnimation.value),
                           Colors.transparent,
                         ],
                       ),

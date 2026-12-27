@@ -765,6 +765,7 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
           controller: _captionController,
           style: const TextStyle(color: Colors.white),
           maxLines: 4,
+          onChanged: (_) => setState(() {}),
           decoration: InputDecoration(
             hintText: 'Share your amazing date experience...',
             hintStyle: const TextStyle(color: Color(0xFF9CABBA)),

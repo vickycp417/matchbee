@@ -702,18 +702,22 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
         decoration: BoxDecoration(
           gradient: LinearGradient(
             colors: [
-              Colors.orange.withOpacity(0.8),
-              Colors.orange.withOpacity(0.6),
+              // ignore: deprecated_member_use
+Colors.orange.withOpacity(0.8),
+              // ignore: deprecated_member_use
+Colors.orange.withOpacity(0.6),
             ],
           ),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: Colors.orange.withOpacity(0.6),
+            color: // ignore: deprecated_member_use
+Colors.orange.withOpacity(0.6),
             width: 1,
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.orange.withOpacity(0.3),
+              color: // ignore: deprecated_member_use
+Colors.orange.withOpacity(0.3),
               blurRadius: 12,
               spreadRadius: 1,
               offset: const Offset(0, 4),

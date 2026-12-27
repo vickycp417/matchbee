@@ -24,18 +24,22 @@ class TokenManager {
       final token = prefs.getString(_tokenKey) ?? prefs.getString(_authTokenKey);
       
       if (token == null) {
+        print('❌ NO JWT TOKEN FOUND in storage');
         developer.log('No token found', name: 'TokenManager');
         return null;
       }
       
       // Check if token is expired
       if (TokenUtils.isTokenExpired(token)) {
+        print('⏰ JWT TOKEN EXPIRED, needs refresh: ${token.length > 50 ? token.substring(0, 50) + '...' : token}');
         developer.log('Token is expired, needs refresh', name: 'TokenManager');
         return null; // Let ApiService handle the refresh
       }
       
+      print('✅ VALID JWT TOKEN RETRIEVED: ${token.length > 50 ? token.substring(0, 50) + '...' : token}');
       return token;
     } catch (e) {
+      print('❌ ERROR GETTING JWT TOKEN: $e');
       developer.log('Error getting valid token: $e', name: 'TokenManager');
       return null;
     }
@@ -50,6 +54,13 @@ class TokenManager {
   }) async {
     try {
       final prefs = await SharedPreferences.getInstance();
+      
+      // Print JWT token when storing
+      print('💾 STORING JWT TOKEN: $token');
+      print('📧 For email: $email');
+      print('👤 User ID: $userId');
+      print('🔍 Token length: ${token.length}');
+      print('🔍 Token starts with: ${token.length > 20 ? token.substring(0, 20) : token}');
       
       // Store tokens
       await prefs.setString(_tokenKey, token);
@@ -77,8 +88,10 @@ class TokenManager {
         await prefs.setBool(_onboardingKey, true);
       }
       
+      print('✅ JWT TOKEN STORED SUCCESSFULLY');
       developer.log('Auth data stored successfully', name: 'TokenManager');
     } catch (e) {
+      print('❌ ERROR STORING JWT TOKEN: $e');
       developer.log('Error storing auth data: $e', name: 'TokenManager');
     }
   }

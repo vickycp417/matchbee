@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:matchgpt/core/core.dart';
+import '../../../shared/models/ninja/ninja_discovery_models.dart';
 
 class NinjaService {
   static final NinjaService _instance = NinjaService._internal();
@@ -361,5 +362,378 @@ class NinjaService {
       'Patna',
       'Vadodara',
     ];
+  }
+
+  // ==================== GHOST MODE FUNCTIONALITY ====================
+
+  /// Enable ghost mode with specified settings
+  Future<bool> enableGhostMode({
+    GhostModeLevel level = GhostModeLevel.basic,
+    List<GhostModeFeature> features = const [],
+    Duration? duration,
+  }) async {
+    try {
+      final token = await TokenManager().getValidToken();
+      if (token == null) return false;
+
+      final requestBody = {
+        'enabled': true,
+        'level': level.name,
+        'features': features.map((f) => f.name).toList(),
+        if (duration != null) 'enabledUntil': DateTime.now().add(duration).toIso8601String(),
+      };
+
+      if (kDebugMode) {
+        print('Enable ghost mode request: $requestBody');
+      }
+
+      final response = await ApiService().post(
+        '/api/ninja/ghost-mode',
+        requestBody,
+        headers: {
+          'Authorization': 'Bearer $token',
+          'Content-Type': 'application/json',
+        },
+      );
+
+      if (kDebugMode) {
+        print('Enable ghost mode response [${response.statusCode}]: ${response.body}');
+      }
+
+      return response.statusCode == 200 || response.statusCode == 201;
+    } catch (e) {
+      if (kDebugMode) {
+        print('Error enabling ghost mode: $e');
+      }
+      return false;
+    }
+  }
+
+  /// Disable ghost mode
+  Future<bool> disableGhostMode() async {
+    try {
+      final token = await TokenManager().getValidToken();
+      if (token == null) return false;
+
+      final requestBody = {'enabled': false};
+
+      if (kDebugMode) {
+        print('Disable ghost mode request: $requestBody');
+      }
+
+      final response = await ApiService().post(
+        '/api/ninja/ghost-mode',
+        requestBody,
+        headers: {
+          'Authorization': 'Bearer $token',
+          'Content-Type': 'application/json',
+        },
+      );
+
+      if (kDebugMode) {
+        print('Disable ghost mode response [${response.statusCode}]: ${response.body}');
+      }
+
+      return response.statusCode == 200 || response.statusCode == 201;
+    } catch (e) {
+      if (kDebugMode) {
+        print('Error disabling ghost mode: $e');
+      }
+      return false;
+    }
+  }
+
+  /// Get current ghost mode settings
+  Future<GhostModeSettings?> getGhostModeSettings() async {
+    try {
+      final token = await TokenManager().getValidToken();
+      if (token == null) return null;
+
+      final response = await ApiService().get(
+        '/api/ninja/ghost-mode',
+        headers: {
+          'Authorization': 'Bearer $token',
+          'Content-Type': 'application/json',
+        },
+      );
+
+      if (kDebugMode) {
+        print('Get ghost mode settings response [${response.statusCode}]: ${response.body}');
+      }
+
+      if (response.statusCode == 200) {
+        final data = json.decode(response.body);
+        return GhostModeSettings.fromJson(data['data']);
+      }
+      return null;
+    } catch (e) {
+      if (kDebugMode) {
+        print('Error fetching ghost mode settings: $e');
+      }
+      return null;
+    }
+  }
+
+  /// Update ghost mode settings
+  Future<bool> updateGhostModeSettings({
+    GhostModeLevel? level,
+    List<GhostModeFeature>? features,
+    bool? hideActivity,
+    bool? hideLastSeen,
+    bool? hideLocation,
+    Duration? duration,
+  }) async {
+    try {
+      final token = await TokenManager().getValidToken();
+      if (token == null) return false;
+
+      final requestBody = <String, dynamic>{};
+      
+      if (level != null) requestBody['level'] = level.name;
+      if (features != null) requestBody['features'] = features.map((f) => f.name).toList();
+      if (hideActivity != null) requestBody['hideActivity'] = hideActivity;
+      if (hideLastSeen != null) requestBody['hideLastSeen'] = hideLastSeen;
+      if (hideLocation != null) requestBody['hideLocation'] = hideLocation;
+      if (duration != null) {
+        requestBody['enabledUntil'] = DateTime.now().add(duration).toIso8601String();
+      }
+
+      if (kDebugMode) {
+        print('Update ghost mode settings request: $requestBody');
+      }
+
+      final response = await ApiService().patch(
+        '/api/ninja/ghost-mode',
+        requestBody,
+        headers: {
+          'Authorization': 'Bearer $token',
+          'Content-Type': 'application/json',
+        },
+      );
+
+      if (kDebugMode) {
+        print('Update ghost mode settings response [${response.statusCode}]: ${response.body}');
+      }
+
+      return response.statusCode == 200;
+    } catch (e) {
+      if (kDebugMode) {
+        print('Error updating ghost mode settings: $e');
+      }
+      return false;
+    }
+  }
+
+  /// Check if ghost mode is currently active
+  Future<bool> isGhostModeActive() async {
+    try {
+      final settings = await getGhostModeSettings();
+      if (settings == null) return false;
+      
+      // Check if ghost mode is enabled and not expired
+      if (!settings.enabled) return false;
+      
+      if (settings.enabledUntil != null) {
+        return DateTime.now().isBefore(settings.enabledUntil!);
+      }
+      
+      return true;
+    } catch (e) {
+      if (kDebugMode) {
+        print('Error checking ghost mode status: $e');
+      }
+      return false;
+    }
+  }
+
+  /// Get ghost mode status for UI display
+  Future<Map<String, dynamic>> getGhostModeStatus() async {
+    try {
+      final settings = await getGhostModeSettings();
+      final isActive = await isGhostModeActive();
+      
+      return {
+        'isActive': isActive,
+        'settings': settings?.toJson(),
+        'timeRemaining': settings?.enabledUntil != null 
+            ? settings!.enabledUntil!.difference(DateTime.now()).inMinutes
+            : null,
+      };
+    } catch (e) {
+      if (kDebugMode) {
+        print('Error getting ghost mode status: $e');
+      }
+      return {
+        'isActive': false,
+        'settings': null,
+        'timeRemaining': null,
+      };
+    }
+  }
+
+  // ==================== MYSTERY LEVEL FUNCTIONALITY ====================
+
+  /// Set mystery level for ninja profile
+  Future<bool> setMysteryLevel(MysteryLevel level) async {
+    try {
+      final token = await TokenManager().getValidToken();
+      if (token == null) return false;
+
+      final requestBody = {'mysteryLevel': level.name};
+
+      if (kDebugMode) {
+        print('Set mystery level request: $requestBody');
+      }
+
+      final response = await ApiService().patch(
+        '/api/ninja/mystery-level',
+        requestBody,
+        headers: {
+          'Authorization': 'Bearer $token',
+          'Content-Type': 'application/json',
+        },
+      );
+
+      if (kDebugMode) {
+        print('Set mystery level response [${response.statusCode}]: ${response.body}');
+      }
+
+      return response.statusCode == 200;
+    } catch (e) {
+      if (kDebugMode) {
+        print('Error setting mystery level: $e');
+      }
+      return false;
+    }
+  }
+
+  /// Get current mystery level
+  Future<MysteryLevel?> getMysteryLevel() async {
+    try {
+      final profile = await getNinjaProfile();
+      if (profile == null) return null;
+      
+      final mysteryLevelString = profile['mysteryLevel'] as String?;
+      if (mysteryLevelString == null) return MysteryLevel.medium;
+      
+      return MysteryLevel.values.firstWhere(
+        (level) => level.name == mysteryLevelString,
+        orElse: () => MysteryLevel.medium,
+      );
+    } catch (e) {
+      if (kDebugMode) {
+        print('Error getting mystery level: $e');
+      }
+      return MysteryLevel.medium;
+    }
+  }
+
+  /// Get available mystery levels with descriptions
+  List<Map<String, dynamic>> getMysteryLevelOptions() {
+    return [
+      {
+        'level': MysteryLevel.low,
+        'name': 'Low Mystery',
+        'description': 'Show more profile details, easier to identify',
+        'features': ['Basic anonymity', 'Some profile hints visible'],
+      },
+      {
+        'level': MysteryLevel.medium,
+        'name': 'Medium Mystery',
+        'description': 'Balanced anonymity with some hints',
+        'features': ['Moderate anonymity', 'Limited profile hints', 'Blurred photos'],
+      },
+      {
+        'level': MysteryLevel.high,
+        'name': 'High Mystery',
+        'description': 'Strong anonymity with minimal hints',
+        'features': ['High anonymity', 'Minimal hints', 'Silhouette photos only'],
+      },
+      {
+        'level': MysteryLevel.maximum,
+        'name': 'Maximum Mystery',
+        'description': 'Complete anonymity until reveal',
+        'features': ['Complete anonymity', 'No visual hints', 'Text-only interaction'],
+      },
+    ];
+  }
+
+  // ==================== PRIVACY CONTROLS ====================
+
+  /// Update ninja privacy settings
+  Future<bool> updatePrivacySettings({
+    bool? allowSecretMessage,
+    bool? revealAfterMatch,
+    bool? hideActivity,
+    bool? hideLastSeen,
+    bool? hideLocation,
+  }) async {
+    try {
+      final token = await TokenManager().getValidToken();
+      if (token == null) return false;
+
+      final requestBody = <String, dynamic>{};
+      
+      if (allowSecretMessage != null) requestBody['allowSecretMessage'] = allowSecretMessage;
+      if (revealAfterMatch != null) requestBody['revealAfterMatch'] = revealAfterMatch;
+      if (hideActivity != null) requestBody['hideActivity'] = hideActivity;
+      if (hideLastSeen != null) requestBody['hideLastSeen'] = hideLastSeen;
+      if (hideLocation != null) requestBody['hideLocation'] = hideLocation;
+
+      if (kDebugMode) {
+        print('Update privacy settings request: $requestBody');
+      }
+
+      final response = await ApiService().patch(
+        '/api/ninja/privacy',
+        requestBody,
+        headers: {
+          'Authorization': 'Bearer $token',
+          'Content-Type': 'application/json',
+        },
+      );
+
+      if (kDebugMode) {
+        print('Update privacy settings response [${response.statusCode}]: ${response.body}');
+      }
+
+      return response.statusCode == 200;
+    } catch (e) {
+      if (kDebugMode) {
+        print('Error updating privacy settings: $e');
+      }
+      return false;
+    }
+  }
+
+  /// Get ninja privacy settings
+  Future<Map<String, dynamic>?> getPrivacySettings() async {
+    try {
+      final token = await TokenManager().getValidToken();
+      if (token == null) return null;
+
+      final response = await ApiService().get(
+        '/api/ninja/privacy',
+        headers: {
+          'Authorization': 'Bearer $token',
+          'Content-Type': 'application/json',
+        },
+      );
+
+      if (kDebugMode) {
+        print('Get privacy settings response [${response.statusCode}]: ${response.body}');
+      }
+
+      if (response.statusCode == 200) {
+        final data = json.decode(response.body);
+        return data['data'];
+      }
+      return null;
+    } catch (e) {
+      if (kDebugMode) {
+        print('Error fetching privacy settings: $e');
+      }
+      return null;
+    }
   }
 }

@@ -1,0 +1,69 @@
+# MatchGPT Dating App - Architecture Overview
+
+## HIGH-LEVEL ARCHITECTURE
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                        FLUTTER UI LAYER                         │
+│  (Screens, Widgets, Navigation, Theme Management)               │
+└─────────────────────────────────────────────────────────────────┘
+                              ↓
+┌─────────────────────────────────────────────────────────────────┐
+│                    BUSINESS LOGIC LAYER                          │
+│  (Services, State Management, API Integration)                  │
+└─────────────────────────────────────────────────────────────────┘
+                              ↓
+┌─────────────────────────────────────────────────────────────────┐
+│                      DATA LAYER                                  │
+│  (API Services, Encryption, Local Storage, Models)              │
+└─────────────────────────────────────────────────────────────────┘
+                              ↓
+┌─────────────────────────────────────────────────────────────────┐
+│                    EXTERNAL SERVICES                             │
+│  (Firebase, Google Auth, Backend API, Location Services)        │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+## CORE COMPONENTS
+
+### 1. PRESENTATION LAYER (lib/features)
+- auth/ → Login, Register, OTP Verification
+- home/ → Main home screen
+- discovery/ → Browse & discover matches
+- matching/ → View matches & likes
+- chat/ → Real-time messaging
+- profile/ → User profile management
+- gamification/ → Challenges, streaks, quizzes
+- modes/ → Different dating modes (Ninja, Backdoor, etc)
+- notifications/ → Push notifications
+- onboarding/ → First-time user setup
+
+### 2. BUSINESS LOGIC LAYER (lib/core/services)
+- auth/ → Google Auth, API Authentication
+- match/ → Matching logic, likes, swipes
+- chat/ → Chat messaging, AI suggestions
+- discovery/ → Discovery algorithm
+- gamification/ → Challenges, streaks, quizzes
+- encryption/ → E2E encryption for messages
+- roam/ → Location sharing & activity
+- notification/ → Firebase notifications
+- ai/ → AI integration & suggestions
+- profile/ → User profile operations
+
+### 3. DATA LAYER (lib/core)
+- api_service.dart → Base HTTP client
+- token_manager.dart → Auth token management
+- preferences_service.dart → Local storage
+- location_service.dart → GPS & location
+- background_service.dart → Background tasks
+
+### 4. SHARED RESOURCES (lib/shared)
+- models/ → Data models (User, Match, Chat, etc)
+- widgets/ → Reusable UI components
+- utils/ → Helper functions
+
+### 5. CONFIGURATION (lib/core)
+- config/ → API endpoints, Firebase config
+- theme/ → Theme management
+- constants/ → App constants
+- utils/ → Utilities (logger, performance, etc)
