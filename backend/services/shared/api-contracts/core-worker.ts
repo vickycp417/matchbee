@@ -267,7 +267,7 @@ export type GetJobStatusResponse = ApiResponse<JobStatusResponse>;
  */
 export function buildWorkerServiceUrl(basePath: string, endpoint: keyof typeof CoreWorkerContracts): string {
   const contract = CoreWorkerContracts[endpoint];
-  return `${basePath}${contract.path}`;
+  return `${basePath.replace(/\/+$/, '')}${contract.path}`;
 }
 
 /**
@@ -281,6 +281,5 @@ export function getWorkerServiceMethod(endpoint: keyof typeof CoreWorkerContract
  * Helper function to check if endpoint is asynchronous
  */
 export function isWorkerServiceEndpointAsync(endpoint: keyof typeof CoreWorkerContracts): boolean {
-  const contract = CoreWorkerContracts[endpoint] as any;
-  return contract.async === true;
+  return 'async' in CoreWorkerContracts[endpoint] && CoreWorkerContracts[endpoint].async === true;
 }

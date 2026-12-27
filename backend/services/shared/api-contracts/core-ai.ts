@@ -194,7 +194,7 @@ export type GetDiscoveryCategoriesResponse = ApiResponse<DiscoveryCategoryRespon
  */
 export function buildAIServiceUrl(basePath: string, endpoint: keyof typeof CoreAIContracts): string {
   const contract = CoreAIContracts[endpoint];
-  return `${basePath}${contract.path}`;
+  return `${basePath.replace(/\/+$/, '')}${contract.path}`;
 }
 
 /**

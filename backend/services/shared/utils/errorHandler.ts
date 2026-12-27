@@ -134,7 +134,7 @@ export function getErrorResponse(error: any): ErrorResponse {
     return {
       success: false,
       error: ErrorCode.INTERNAL_ERROR,
-      message: error.message,
+      message: 'An unexpected error occurred',
       retryable: false,
     };
   }

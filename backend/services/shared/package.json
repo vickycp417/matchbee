@@ -2,14 +2,16 @@
   "name": "@dating-app/shared",
   "version": "1.0.0",
   "description": "Shared utilities and API contracts for microservices",
-  "main": "index.ts",
-  "types": "index.ts",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
   "scripts": {
     "build": "tsc",
-    "clean": "rm -rf dist"
+    "test": "npm run build && node --test test/*.test.js",
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\""
   },
   "dependencies": {
-    "jsonwebtoken": "^9.1.2"
+    "jsonwebtoken": "^9.0.3"
   },
   "devDependencies": {
     "@types/jsonwebtoken": "^9.0.7",

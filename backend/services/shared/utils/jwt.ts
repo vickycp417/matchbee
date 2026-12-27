@@ -46,6 +46,10 @@ export class JWTHandler {
    * Generate a user token
    */
   generateUserToken(userId: string, permissions: string[] = []): string {
+    if (!userId.trim()) throw new Error('User ID is required');
+    if (!Array.isArray(permissions) || permissions.some((permission) => typeof permission !== 'string')) {
+      throw new Error('Permissions must be an array of strings');
+    }
     const payload: UserTokenPayload = {
       sub: userId,
       type: 'user',
@@ -62,6 +66,10 @@ export class JWTHandler {
    * Generate a service-to-service token
    */
   generateServiceToken(serviceName: string, scope: string[] = [], userId?: string): string {
+    if (!serviceName.trim()) throw new Error('Service name is required');
+    if (!Array.isArray(scope) || scope.some((permission) => typeof permission !== 'string')) {
+      throw new Error('Scope must be an array of strings');
+    }
     const payload: ServiceTokenPayload = {
       sub: serviceName,
       type: 'service',
@@ -87,6 +95,7 @@ export class JWTHandler {
       if (decoded.type !== 'user') {
         throw new Error('Invalid token type');
       }
+      if (typeof decoded.sub !== 'string' || !decoded.sub) throw new Error('Invalid user token subject');
 
       return decoded;
     } catch (error) {
@@ -106,6 +115,7 @@ export class JWTHandler {
       if (decoded.type !== 'service') {
         throw new Error('Invalid token type');
       }
+      if (typeof decoded.sub !== 'string' || !decoded.sub) throw new Error('Invalid service token subject');
 
       return decoded;
     } catch (error) {
@@ -145,12 +155,7 @@ export class JWTHandler {
       return null;
     }
 
-    const parts = authHeader.split(' ');
-    if (parts.length !== 2 || parts[0].toLowerCase() !== 'bearer') {
-      return null;
-    }
-
-    return parts[1];
+    return authHeader.match(/^Bearer\s+(\S+)$/i)?.[1] ?? null;
   }
 }
 
