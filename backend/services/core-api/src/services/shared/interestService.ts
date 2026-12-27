@@ -5,12 +5,9 @@ const GROQ_API_KEY = process.env.GROQ_API_KEY;
 const GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions";
 
 // Log API key status (without exposing the key)
-console.log('🔑 GROQ API Configuration:', {
-  hasApiKey: !!GROQ_API_KEY,
-  keyLength: GROQ_API_KEY?.length || 0,
-  keyPrefix: GROQ_API_KEY?.substring(0, 10) + '...',
-  apiUrl: GROQ_API_URL
-});
+if (!GROQ_API_KEY) {
+  console.warn('[AI] GROQ_API_KEY is not configured; AI-powered interest suggestions are unavailable.');
+}
 
 export async function getInterestSuggestions(selected: string) {
   const systemPrompt = `You are an AI assistant for a dating app. When given an interest, suggest 10 closely related interests as a JSON array of strings. Respond with only the JSON array, no extra text.`;

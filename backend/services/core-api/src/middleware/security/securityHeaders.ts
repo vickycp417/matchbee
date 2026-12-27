@@ -24,7 +24,15 @@ export function configureSecurityHeaders(app: Express) {
         styleSrc: ["'self'", "'unsafe-inline'"],
         scriptSrc: ["'self'"],
         imgSrc: ["'self'", 'data:', 'https:'],
-        connectSrc: ["'self'", 'https://10.241.117.53:5000', 'https://localhost:5000'],
+        connectSrc: [
+          "'self'",
+          'http://localhost:5000',
+          'http://10.0.2.2:5000',
+          ...(process.env.API_CONNECT_ORIGINS || '')
+            .split(',')
+            .map((origin) => origin.trim())
+            .filter(Boolean),
+        ],
         fontSrc: ["'self'"],
         objectSrc: ["'none'"],
         mediaSrc: ["'self'"],

@@ -101,7 +101,7 @@ export async function sendMessageService(
 
         console.log(`[sendMessageService] Sending ${messageType} message in ${chat.mode} mode chat ${chatId}`);
 
-        if (!chat.participants.some(p => p.toString() === senderId)) {
+        if (!chat.participants.some((p: any) => p.toString() === senderId)) {
             throw new Error('User not authorized to send messages in this chat');
         }
 
@@ -118,8 +118,8 @@ export async function sendMessageService(
 
             const conversationContext: ConversationContext = {
                 conversationId: chatId,
-                participants: chat.participants.map(p => p.toString()),
-                messageHistory: chat.messages.slice(-10).map(msg => {
+                participants: chat.participants.map((p: any) => p.toString()),
+                messageHistory: chat.messages.slice(-10).map((msg: any) => {
                     const message: Message = {
                         _id: msg._id?.toString(),
                         conversationId: chatId,
@@ -135,7 +135,7 @@ export async function sendMessageService(
                     userId: senderId,
                     startTime: chat.createdAt || new Date(),
                     totalMessages: chat.messages.length,
-                    userMessages: chat.messages.filter(m => m.senderId.toString() === senderId).length,
+                    userMessages: chat.messages.filter((m: any) => m.senderId.toString() === senderId).length,
                     escalationEvents: []
                 },
                 riskLevel: 'LOW',
@@ -215,8 +215,8 @@ export async function sendMessageService(
 
         } catch (filterError) {
             console.error('[sendMessageService] Content filtering failed:', filterError);
-            console.warn('[sendMessageService] Content filter failed - allowing message with warning');
-            shouldProceedWithMessage = true;
+            shouldProceedWithMessage = false;
+            throw new Error('Message safety checks are unavailable. Please retry shortly.');
         }
 
         if (shouldProceedWithMessage) {
@@ -242,17 +242,11 @@ export async function sendMessageService(
             await chat.save();
         }
 
-        const recipientId = chat.participants.find(p => p.toString() !== senderId)?.toString();
+        const recipientId = chat.participants.find((p: any) => p.toString() !== senderId)?.toString();
         if (recipientId) {
             const sender = await User.findById(senderId).select('name');
             const messagePreview = content.length > 50 ? content.substring(0, 50) + '...' : content;
-            await NotificationTriggerService.onNewMessage(
-                chat,
-                senderId,
-                recipientId,
-                messagePreview,
-                sender?.name || 'Someone'
-            );
+            await NotificationTriggerService.onNewMessage(chatId, senderId, recipientId, messagePreview);
         }
 
         const populatedChat = await Chat.findById(chatId)
@@ -426,7 +420,7 @@ export async function generateAISuggestionsService(
 
         const recentMessages = chat.messages
             .slice(-10)
-            .map(msg => ({
+            .map((msg: any) => ({
                 sender: msg.senderId.toString() === userId ? 'user' as const : 'match' as const,
                 message: msg.content,
                 timestamp: msg.timestamp
@@ -459,12 +453,12 @@ export async function markMessagesAsSeenService(chatId: string, userId: string) 
             throw new Error('Chat not found');
         }
 
-        if (!chat.participants.some(p => p.toString() === userId)) {
+        if (!chat.participants.some((p: any) => p.toString() === userId)) {
             throw new Error('User not authorized');
         }
 
         let updated = false;
-        chat.messages.forEach(message => {
+        chat.messages.forEach((message: any) => {
             if (message.senderId.toString() !== userId && message.status !== 'seen') {
                 message.status = 'seen';
                 updated = true;
@@ -512,7 +506,7 @@ export async function getUserChatsService(
         return await Promise.all(chats.map(async (chat) => {
             const otherParticipant = chat.participants.find((p: any) => p._id.toString() !== userId);
             const unreadCount = chat.messages.filter(
-                msg => msg.senderId.toString() !== userId && msg.status !== 'seen'
+                (msg: any) => msg.senderId.toString() !== userId && msg.status !== 'seen'
             ).length;
 
             const lastMessage = chat.lastMessage ? {
@@ -594,7 +588,7 @@ export async function deleteChatService(chatId: string, userId: string) {
             throw new Error('Chat not found');
         }
 
-        if (!chat.participants.some(p => p.toString() === userId)) {
+        if (!chat.participants.some((p: any) => p.toString() === userId)) {
             throw new Error('User not authorized');
         }
 
@@ -769,7 +763,7 @@ export async function sendImageMessageService(
             throw new Error('Chat not found');
         }
 
-        if (!chat.participants.some(p => p.toString() === senderId)) {
+        if (!chat.participants.some((p: any) => p.toString() === senderId)) {
             throw new Error('User not authorized to send messages in this chat');
         }
 
@@ -813,16 +807,14 @@ export async function sendImageMessageService(
 
         await chat.save();
 
-        const recipientId = chat.participants.find(p => p.toString() !== senderId)?.toString();
+        const recipientId = chat.participants.find((p: any) => p.toString() !== senderId)?.toString();
         if (recipientId) {
             try {
-                const sender = await User.findById(senderId).select('name');
                 await NotificationTriggerService.onNewMessage(
-                    chat,
+                    chatId,
                     senderId,
                     recipientId,
-                    '📷 Photo',
-                    sender?.name || 'Someone'
+                    '📷 Photo'
                 );
             } catch (notificationError: any) {
                 console.error(`[sendImageMessageService] Notification failed:`, notificationError?.message);
@@ -859,7 +851,7 @@ export async function sendVoiceMessageService(
             throw new Error('Chat not found');
         }
 
-        if (!chat.participants.some(p => p.toString() === senderId)) {
+        if (!chat.participants.some((p: any) => p.toString() === senderId)) {
             throw new Error('User not authorized to send messages in this chat');
         }
 
@@ -903,16 +895,14 @@ export async function sendVoiceMessageService(
 
         await chat.save();
 
-        const recipientId = chat.participants.find(p => p.toString() !== senderId)?.toString();
+        const recipientId = chat.participants.find((p: any) => p.toString() !== senderId)?.toString();
         if (recipientId) {
             try {
-                const sender = await User.findById(senderId).select('name');
                 await NotificationTriggerService.onNewMessage(
-                    chat,
+                    chatId,
                     senderId,
                     recipientId,
-                    '🎵 Voice message',
-                    sender?.name || 'Someone'
+                    '🎵 Voice message'
                 );
             } catch (notificationError: any) {
                 console.error(`[sendVoiceMessageService] Notification failed:`, notificationError?.message);

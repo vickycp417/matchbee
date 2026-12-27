@@ -294,7 +294,7 @@ export const getDiscoveryProfiles = async (req: Request, res: Response) => {
     }
 
     // Get user's location from their profile
-    const user = await User.findById(userId).select('location coordinates').lean();
+    const user: any = await User.findById(userId).select('location coordinates').lean();
     
     if (!user) {
       return res.status(404).json({ message: 'User not found' });
@@ -314,7 +314,7 @@ export const getDiscoveryProfiles = async (req: Request, res: Response) => {
     console.log(`[Discovery] User ${userId} location: lat=${latitude}, lng=${longitude}`);
 
     // Get filters for the user
-    const filters = await Filter.findOne({ userId }).lean();
+    const filters: any = await Filter.findOne({ userId }).lean();
 
     // Get recommendations to populate with actual user profiles
     const recommendationsData = await aiServiceClient.getRecommendations({

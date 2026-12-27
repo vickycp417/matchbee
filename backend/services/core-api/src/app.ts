@@ -33,7 +33,10 @@ initializeAuditLogger();
 configureSecurityHeaders(app);
 
 // CORS configuration - Restricted to allowed origins for local development
-const allowedOrigins = (process.env.ALLOWED_ORIGINS || 'http://localhost:3000,http://localhost:5000,http://10.241.117.53:8080').split(',');
+const allowedOrigins = (process.env.ALLOWED_ORIGINS || 'http://localhost:3000,http://localhost:8080')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
 app.use(cors({
   origin: (origin, callback) => {
     // Allow requests with no origin (like mobile apps or curl)
@@ -116,7 +119,7 @@ const initializeApp = async (): Promise<void> => {
     const placeRoutes = require('./routes/place').default;
     const interestRoutes = require('./routes/interest').default;
     const matchRoutes = require('./routes/match').default;
-    // const chatRoutes = require('./routes/chat').default; // TODO: Fix chatService compilation errors
+    // Chat stays disabled until full abuse moderation and privacy behavior are reviewed.
     const datingPostsRoutes = require('./routes/datingPosts').default;
     const rewardsRoutes = require('./routes/rewards').default;
     
@@ -133,7 +136,7 @@ const initializeApp = async (): Promise<void> => {
     app.use('/api/matches', matchRoutes);
     app.use('/api/dating-posts', datingPostsRoutes);
     app.use('/api/rewards', rewardsRoutes);
-    // app.use('/api/chats', chatRoutes); // TODO: Re-enable when chatService is fixed
+    // app.use('/api/chats', chatRoutes);
 
     // Import and initialize API Gateway (routes to other microservices)
     const apiGateway = require('./gateway/apiGateway').default;

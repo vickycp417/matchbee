@@ -10,7 +10,9 @@
  * - Graceful fallback to default matching
  */
 
-const Logger = require('../../../utils/logger').default;
+export {};
+
+const Logger = require('../../utils/logger').default;
 const logger = new Logger('MatchSuggestionService');
 
 class MatchSuggestionService {
@@ -102,7 +104,7 @@ class MatchSuggestionService {
    */
   async getSwipeHistory(userId: string, mode: string) {
     try {
-      const Match = require('../../../models/Match').default;
+      const Match = require('../../models/Match').default;
       
       const likes = await Match.find({
         userId,
@@ -135,8 +137,8 @@ class MatchSuggestionService {
    */
   async getCandidateProfiles(userId: string, userProfile: any, mode: string) {
     try {
-      const User = require('../../../models/User').default;
-      const Match = require('../../../models/Match').default;
+      const User = require('../../models/User').default;
+      const Match = require('../../models/Match').default;
 
       // Find users not yet swiped on in this mode
       const alreadySwiped = await Match.find({
@@ -840,7 +842,7 @@ class MatchSuggestionService {
    */
   async getUserProfile(userId: string) {
     try {
-      const User = require('../../../models/User').default;
+      const User = require('../../models/User').default;
       return await User.findById(userId);
     } catch (error) {
       logger.error('❌ Failed to get user profile', error);
@@ -853,7 +855,7 @@ class MatchSuggestionService {
    */
   async getUserFilters(userId: string, mode: string) {
     try {
-      const Filter = require('../../../models/Filter').default;
+      const Filter = require('../../models/Filter').default;
       return await Filter.findOne({ userId, mode });
     } catch (error) {
       logger.warn('⚠️  Could not retrieve user filters', error);
@@ -875,8 +877,8 @@ class MatchSuggestionService {
    */
   async getDefaultMatches(userId: string, mode: string, page: number, limit: number) {
     try {
-      const User = require('../../../models/User').default;
-      const Match = require('../../../models/Match').default;
+      const User = require('../../models/User').default;
+      const Match = require('../../models/Match').default;
 
       const userProfile = await this.getUserProfile(userId);
 

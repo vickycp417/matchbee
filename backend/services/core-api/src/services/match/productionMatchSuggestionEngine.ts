@@ -13,7 +13,9 @@
  * @version 2.0.0
  */
 
-const LoggerUtil = require('../../../utils/logger').default;
+export {};
+
+const LoggerUtil = require('../../utils/logger').default;
 const productionLogger = new LoggerUtil('ProductionMatchEngine');
 // Alias used across file (backwards-compatible)
 const logger = productionLogger;
@@ -300,7 +302,7 @@ class ProductionMatchSuggestionEngine {
    */
   private async getUserProfile(userId: string): Promise<UserProfile | null> {
     try {
-      const User = require('../../../models/User').default;
+      const User = require('../../models/User').default;
       const profile = await User.findById(userId).select(
         'name age gender bio interests location height weight profileStatus preferences blockedUsers'
       );
@@ -316,7 +318,7 @@ class ProductionMatchSuggestionEngine {
    */
   private async getUserFilters(userId: string, mode: string): Promise<any> {
     try {
-      const Filter = require('../../../models/Filter').default;
+      const Filter = require('../../models/Filter').default;
       const filters = await Filter.findOne({ userId, mode });
       return filters?.toObject();
     } catch (error) {
@@ -388,7 +390,7 @@ class ProductionMatchSuggestionEngine {
    */
   private async getCandidateProfiles(userId: string, userProfile: UserProfile, mode: string, filters?: HardFilters): Promise<MatchCandidate[]> {
     try {
-      const User = require('../../../models/User').default;
+      const User = require('../../models/User').default;
 
       const query: any = {
         _id: { $ne: userId },
@@ -594,7 +596,7 @@ class ProductionMatchSuggestionEngine {
     total: number;
   }> {
     try {
-      const Match = require('../../../models/Match').default;
+      const Match = require('../../models/Match').default;
 
       const likes = await Match.find({
         userId,
@@ -1290,8 +1292,8 @@ class ProductionMatchSuggestionEngine {
   private async getFallbackResult(userId: string, mode: string, page: number, limit: number): Promise<any> {
     logger.warn('⚠️  Using fallback matching logic');
     try {
-      const User = require('../../../models/User').default;
-      const Match = require('../../../models/Match').default;
+      const User = require('../../models/User').default;
+      const Match = require('../../models/Match').default;
 
       const userProfile = await this.getUserProfile(userId);
       if (!userProfile) return this.getEmptyResult(page, limit);

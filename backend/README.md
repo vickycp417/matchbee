@@ -1,55 +1,24 @@
-# Dating App
+﻿# MatchBee backend
 
-![Deploy to EC2](https://github.com/yourusername/dating-app/workflows/Deploy%20to%20EC2/badge.svg)
+The supported runtime is the service stack under `services/`, launched by Docker Compose.
 
-A full-stack dating app with AI-based matching features.
+## Services
 
-## Deployment
+- Core API: port 5000
+- AI service: port 5001
+- Worker service: port 5002
+- MongoDB: host port 27017, bound to localhost
+- Redis: host port 6379, bound to localhost
 
-This application is automatically deployed to EC2 using GitHub Actions. See [EC2_DEPLOYMENT_GUIDE.md](EC2_DEPLOYMENT_GUIDE.md) for details.
+## Local setup
 
-## Development
+Copy `.env.example` to `.env`, replace the placeholder secrets, then start the stack:
 
-### Prerequisites
-
-- Node.js 18+
-- MongoDB
-- npm or yarn
-
-### Setup
-
-1. Clone the repository
-   ```bash
-   git clone https://github.com/yourusername/dating-app.git
-   cd dating-app
-   ```
-
-2. Install dependencies
-   ```bash
-   npm install
-   ```
-
-3. Create a `.env` file based on `.env.example`
-   ```bash
-   cp .env.example .env
-   ```
-
-4. Start the development server
-   ```bash
-   npm run dev
-   ```
-
-### Testing
-
-Run tests with:
-```bash
-npm test
+```sh
+cp .env.example .env
+npm start
 ```
 
-## API Documentation
+The root npm scripts wrap Docker Compose. `npm run build` builds the service images. Stop the stack with `npm run compose:down`.
 
-API endpoints are documented in the `mdfiles` directory.
-
-## License
-
-MIT
+The root `src/` tree is legacy monolith code. New backend work belongs under `services/`.

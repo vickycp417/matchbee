@@ -18,13 +18,13 @@ async function getModeEnabledUsers(mode: 'swipeSizzle' | 'ninja' | 'backdoor' | 
       // For swipeSizzle (default mode), include all users
       console.log(`${prefix} SwipeSizzle mode: Getting all users`);
       const allUsers = await User.find({}).select('_id').lean();
-      enabledUserIds = allUsers.map(u => u._id);
+      enabledUserIds = allUsers.map(u => u._id as mongoose.Types.ObjectId);
     } else {
       // For other modes, check UserModes collection
       const userModes = await UserModes.find({ [`modes.${mode}`]: true })
         .select('userId')
         .lean();
-      enabledUserIds = userModes.map(um => um.userId);
+      enabledUserIds = userModes.map(um => um.userId as mongoose.Types.ObjectId);
     }
 
     console.log(`${prefix} Found ${enabledUserIds.length} users with ${mode} mode enabled`);

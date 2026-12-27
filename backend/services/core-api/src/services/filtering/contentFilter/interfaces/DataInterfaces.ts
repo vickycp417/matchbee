@@ -1,32 +1,47 @@
-/**
- * Data Interfaces for Content Filtering
- */
-
-export interface ConversationContext {
-  chatId: string;
-  userId: string;
-  recipientId: string;
-  mode?: string;
-  previousMessages?: Message[];
-}
-
-export interface MessageAnalysisRequest {
-  message: string;
-  context?: ConversationContext;
-  metadata?: Record<string, any>;
-}
+export type FilterAction = 'ALLOW' | 'WARN' | 'BLOCK' | 'FLAG';
 
 export interface Message {
   _id?: string;
-  senderId: string;
-  content: string;
+  conversationId?: string;
+  userId?: string;
+  senderId?: string;
+  message?: string;
+  content?: string;
   timestamp: Date;
-  messageType?: string;
+  messageType?: 'text' | 'emoji' | 'image' | 'gif' | 'voice' | string;
+  metadata?: Record<string, unknown>;
+}
+
+export interface ConversationContext {
+  conversationId?: string;
+  chatId?: string;
+  userId?: string;
+  recipientId?: string;
+  participants?: string[];
+  messageHistory?: Message[];
+  previousMessages?: Message[];
+  timeline?: Record<string, unknown>;
+  riskLevel?: 'LOW' | 'MEDIUM' | 'HIGH';
+  lastActivity?: Date;
+  mode?: string;
+  modeSpecificData?: Record<string, unknown>;
+}
+
+export interface MessageAnalysisRequest {
+  conversationId?: string;
+  userId?: string;
+  message: string;
+  timestamp?: Date;
+  messageType?: Message['messageType'];
+  context?: ConversationContext;
 }
 
 export interface FilterResult {
+  action: FilterAction;
+  shouldBlock: boolean;
   safe: boolean;
   score: number;
   reason?: string;
-  suggestions?: string[];
+  detectedPatterns: string[];
+  shadowResponse?: { showAsDelivered: boolean };
 }

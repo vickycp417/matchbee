@@ -275,7 +275,7 @@ export const toggleLike = async (req: Request, res: Response) => {
     console.log(`[DatingPostAPI] Post ID: ${postId}, User ID: ${userId}`);
 
     console.log(`[DatingPostAPI] Fetching post from database...`);
-    const post = await DatingPost.findById(postId);
+    const post: any = await DatingPost.findById(postId);
 
     if (!post) {
       console.warn(`[DatingPostAPI] ❌ Post not found: ${postId}`);
@@ -290,7 +290,7 @@ export const toggleLike = async (req: Request, res: Response) => {
 
     if (liked) {
       console.log(`[DatingPostAPI] Removing like...`);
-      post.likedBy = post.likedBy.filter(id => !id.equals(userId));
+      post.likedBy = post.likedBy.filter((id: any) => !id.equals(userId));
       post.engagement.likes = Math.max(0, post.engagement.likes - 1);
     } else {
       console.log(`[DatingPostAPI] Adding like...`);
@@ -394,7 +394,7 @@ export const getPostDetails = async (req: Request, res: Response) => {
     console.log(`[DatingPostAPI] Post ID: ${postId}`);
 
     console.log(`[DatingPostAPI] Fetching post...`);
-    const post = await DatingPost.findById(postId)
+    const post: any = await DatingPost.findById(postId)
       .populate('userId', 'name profilePicture age verificationStatus')
       .lean();
 

@@ -379,7 +379,7 @@ export async function getRecommendedProfilesService(params: RecommendationParams
     // Fetch full user data for recommended users
     const usersWithModeProfiles = await Promise.all(
       recommendedUsers.map(async (item) => {
-        const candidate = candidates.find(c => c._id.toString() === item.userId);
+        const candidate = candidates.find(c => (c._id as mongoose.Types.ObjectId).toString() === item.userId);
 
         if (!candidate) {
           return null;
@@ -398,7 +398,7 @@ export async function getRecommendedProfilesService(params: RecommendationParams
       const allRecommendedUsers = scoredCandidates
         .sort((a, b) => b.score - a.score)
         .map(item => {
-          const candidate = candidates.find(c => c._id.toString() === item.userId);
+          const candidate = candidates.find(c => (c._id as mongoose.Types.ObjectId).toString() === item.userId);
           if (!candidate) return null;
           return {
             ...candidate,
@@ -695,7 +695,7 @@ export async function getUserMatchesService(userId: string, mode: string, page: 
 
     return {
       matches: matches.map(m => {
-        const matchedUser = matchedUsers.find(u => u._id.toString() === (m.userId.toString() === userId ? m.targetUserId.toString() : m.userId.toString()));
+        const matchedUser = matchedUsers.find(u => (u._id as mongoose.Types.ObjectId).toString() === (m.userId.toString() === userId ? m.targetUserId.toString() : m.userId.toString()));
         return {
           ...m,
           matchedUser
@@ -769,7 +769,7 @@ export async function getUserLikesService(userId: string, page: number, limit: n
 
     return {
       likes: likes.map(l => {
-        const likerUser = likerUsers.find(u => u._id.toString() === l.userId.toString());
+        const likerUser = likerUsers.find(u => (u._id as mongoose.Types.ObjectId).toString() === l.userId.toString());
         return {
           ...l,
           likerUser

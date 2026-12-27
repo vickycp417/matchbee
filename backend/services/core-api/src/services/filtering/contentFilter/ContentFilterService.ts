@@ -1,43 +1,54 @@
+import { FilterResult, Message, MessageAnalysisRequest } from './interfaces/DataInterfaces';
+import { PatternDetector } from './PatternDetector';
+
 /**
- * Content Filter Service Stub
- * Filters and analyzes message content for safety and appropriateness
- * This is a stub implementation
+ * Applies deterministic contact-sharing checks before a message is persisted.
+ * This is a privacy guard, not a complete abuse or content moderation system.
  */
-
-import { ConversationContext, MessageAnalysisRequest } from './interfaces/DataInterfaces';
-
 export class ContentFilterService {
-  static async analyzeMessageWithFallback(
-    message: string,
-    context?: ConversationContext
-  ): Promise<{ safe: boolean; score: number; reason?: string }> {
-    // Stub implementation - all messages are considered safe
-    console.log(`[ContentFilter] Analyzing message: ${message.substring(0, 50)}...`);
+  private readonly patternDetector = new PatternDetector();
+
+  async analyzeMessageWithFallback(request: MessageAnalysisRequest): Promise<FilterResult> {
+    if (!request || typeof request.message !== 'string' || !request.message.trim()) {
+      throw new Error('Message content is required for filtering');
+    }
+
+    const contactDetails = this.patternDetector.checkContact(request.message);
+    const contactIntent = this.patternDetector.checkIntent(request.message);
+    const detectedPatterns = [
+      ...contactDetails.map((item) => item.pattern),
+      ...contactIntent.patterns,
+    ];
+    const shouldBlock = contactDetails.length > 0 || contactIntent.detected;
+
     return {
-      safe: true,
-      score: 1.0,
+      action: shouldBlock ? 'BLOCK' : 'ALLOW',
+      shouldBlock,
+      safe: !shouldBlock,
+      score: shouldBlock ? Math.max(0.8, contactIntent.confidence) : 0,
+      reason: shouldBlock ? 'Contact details and off-platform contact requests are restricted.' : undefined,
+      detectedPatterns,
     };
   }
 
-  static async processFilterResult(
-    analysisResult: any,
-    message: string
-  ): Promise<{ filtered: boolean; message: string }> {
-    // Stub implementation - no filtering applied
-    return {
-      filtered: false,
-      message,
-    };
+  async processFilterResult(result: FilterResult, _request: MessageAnalysisRequest): Promise<void> {
+    if (result.shouldBlock) {
+      console.info('[ContentFilter] Blocked a message matching a contact privacy rule');
+    }
   }
 
-  static async analyzeConversation(
-    messages: any[],
-    context?: ConversationContext
-  ): Promise<any> {
-    // Stub implementation
+  async analyzeConversation(messages: Message[]): Promise<FilterResult> {
+    const results = await Promise.all(messages.map((item) => this.analyzeMessageWithFallback({
+      message: item.message || item.content || '',
+      messageType: item.messageType,
+    })));
+    const blocked = results.filter((item) => item.shouldBlock);
     return {
-      safe: true,
-      score: 1.0,
+      action: blocked.length ? 'BLOCK' : 'ALLOW',
+      shouldBlock: blocked.length > 0,
+      safe: blocked.length === 0,
+      score: blocked.length ? Math.max(...blocked.map((item) => item.score)) : 0,
+      detectedPatterns: blocked.flatMap((item) => item.detectedPatterns),
     };
   }
 }

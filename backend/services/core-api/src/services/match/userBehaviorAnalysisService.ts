@@ -96,7 +96,7 @@ class UserBehaviorAnalysisService {
       );
 
       // Extract distance preferences
-      const userProfile = await User.findById(userObjectId).select('location').lean();
+      const userProfile: any = await User.findById(userObjectId).select('location').lean();
       let userLat = 40.7128,
         userLng = -74.006;
 
