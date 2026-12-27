@@ -1,16 +1,28 @@
-# fishing
+﻿# MatchBee
 
-A new Flutter project.
+MatchBee contains the Flutter client and its backend in one repository.
 
-## Getting Started
+## Projects
 
-This project is a starting point for a Flutter application.
+- `frontend/` — Flutter mobile and web client.
+- `backend/` — TypeScript backend and service definitions.
 
-A few resources to get you started if this is your first Flutter project:
+## Run locally
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+For the Flutter client, install Flutter dependencies and start the app from `frontend/`:
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```sh
+cd frontend
+flutter pub get
+flutter run
+```
+
+For the backend, copy `backend/.env.example` to `backend/.env`, fill in the required local settings, then start its Docker Compose stack:
+
+```sh
+cd backend
+cp .env.example .env
+npm start
+```
+
+Keep credentials in local `.env` files; do not commit them.

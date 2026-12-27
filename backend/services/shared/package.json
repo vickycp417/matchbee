@@ -1,0 +1,27 @@
+{
+  "name": "@dating-app/shared",
+  "version": "1.0.0",
+  "description": "Shared utilities and API contracts for microservices",
+  "main": "index.ts",
+  "types": "index.ts",
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "jsonwebtoken": "^9.1.2"
+  },
+  "devDependencies": {
+    "@types/jsonwebtoken": "^9.0.7",
+    "@types/node": "^20.10.6",
+    "typescript": "^5.3.3"
+  },
+  "keywords": [
+    "microservices",
+    "shared",
+    "utilities",
+    "api-contracts"
+  ],
+  "author": "",
+  "license": "ISC"
+}

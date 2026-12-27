@@ -1,219 +1,37 @@
-# Miscellaneous
-*.class
-*.log
-*.pyc
-*.swp
-.DS_Store
-.atom/
-.build/
-.buildlog/
-.history
-.svn/
-.swiftpm/
-migrate_working_dir/
-
-# IntelliJ related
-*.iml
-*.ipr
-*.iws
-.idea/
-
-# The .vscode folder contains launch configuration and tasks you configure in
-# VS Code which you may wish to be included in version control, so this line
-# is commented out by default.
-#.vscode/
-
-# Flutter/Dart/Pub related
-**/doc/api/
-**/ios/Flutter/.last_build_id
-.dart_tool/
-.flutter-plugins
-.flutter-plugins-dependencies
-.pub-cache/
-.pub/
-/build/
-
-# Symbolication related
-app.*.symbols
-
-# Obfuscation related
-app.*.map.json
-
-# Android Studio will place build artifacts here
-/android/app/debug
-/android/app/profile
-/android/app/release
-
-# Firebase/Google Services
-google-services.json
-GoogleService-Info.plist
-firebase_options.dart
-
-# Environment and API keys
+﻿# Local credentials and environment files
 .env
-.env.local
-.env.production
-*.keystore
-!debug-new.keystore
+.env.*
+!.env.example
 
-# Backend node_modules (if any)
-backend/node_modules/
-backend/.env
-backend/package-lock.json
+# Local agent and signing material
+**/.kiro/
+**/*.keystore
 
-# Platform specific
-/ios/Pods/
-/ios/.symlinks/
-/ios/Flutter/Flutter.framework
-/ios/Flutter/Flutter.podspec
-/ios/Runner.xcworkspace/
+# Dependencies and generated output
+**/node_modules/
+**/dist/
+**/build/
+**/coverage/
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/*.tsbuildinfo
 
-# Web
-/web/icons/Icon-*
+# Local Flutter and platform output
+frontend/android/local.properties
+frontend/ios/Pods/
+frontend/ios/.symlinks/
 
-# Coverage
-coverage/
-*.lcov
+# Runtime and local data
+backend/logs/
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/local-testing/
+backend/models/
+backend/facemodels/
 
-# Temporary files
-*.tmp
-*.temp
-# Additional unwanted files and folders
-
-# OS generated files
-Thumbs.db
-ehthumbs.db
-Desktop.ini
-$RECYCLE.BIN/
-.Spotlight-V100
-.Trashes
-._*
-
-# Editor and IDE files
-*.sublime-project
-*.sublime-workspace
-.vscode/settings.json
-.vscode/launch.json
-.vscode/extensions.json
-*~
-\#*\#
-/.emacs.desktop
-/.emacs.desktop.lock
-*.elc
-auto-save-list
-tramp
-.\#*
-
-# Logs and databases
+# Editor and OS files
+**/.idea/
+**/.DS_Store
+**/Thumbs.db
 *.log
-*.sql
-*.sqlite
-*.sqlite3
-*.db
-
-# Runtime data
-pids
-*.pid
-*.seed
-*.pid.lock
-
-# Dependency directories
-node_modules/
-jspm_packages/
-bower_components/
-
-# Optional npm cache directory
-.npm
-
-# Optional REPL history
-.node_repl_history
-
-# Output of 'npm pack'
-*.tgz
-
-# Yarn Integrity file
-.yarn-integrity
-
-# dotenv environment variables file
-.env.test
-.env.staging
-.env.development
-
-# Backup files
-*.bak
-*.backup
-*.old
-*.orig
-
-# Archive files
-*.zip
-*.tar.gz
-*.rar
-*.7z
-
-# Flutter specific
-.flutter-plugins-dependencies
-.packages
-.pub/
-pubspec.lock
-
-# Android specific
-*.ap_
-*.aab
-local.properties
-proguard/
-*.jks
-
-# iOS specific
-*.pbxuser
-*.mode1v3
-*.mode2v3
-*.perspectivev3
-*.xcuserstate
-project.xcworkspace/
-xcuserdata/
-*.moved-aside
-DerivedData
-*.hmap
-*.ipa
-*.xcarchive
-
-#mdfile
-
-md/*
-
-# Fastlane
-fastlane/report.xml
-fastlane/Preview.html
-fastlane/screenshots
-fastlane/test_output
-
-# Firebase
-.firebase/
-firebase-debug.log
-firebase-debug.*.log
-
-# Testing
-test/coverage/
-integration_test/screenshots/
-
-# Documentation
-doc/api/
-docs/_build/
-
-# Cache directories
-.cache/
-.parcel-cache/
-.next/
-.nuxt/
-dist/
-out/
-
-# Misc
-*.swp
-*.swo
-*~
-.project
-.settings/
-.classpath
-*.md

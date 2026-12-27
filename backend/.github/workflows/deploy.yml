@@ -1,0 +1,195 @@
+name: Deploy to EC2
+
+on:
+  push:
+    branches: [ phase_one ]  # Updated to match current branch
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+      
+    - name: Setup Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18'
+        cache: 'npm'
+        
+    - name: Install dependencies
+      run: npm ci
+      
+    - name: Build TypeScript
+      run: npx tsc --build
+      
+    - name: Deploy to EC2
+      env:
+        PRIVATE_KEY: ${{ secrets.EC2_SSH_KEY }}
+        HOST: ${{ secrets.EC2_HOST }}
+        USER: ${{ secrets.EC2_USER }}
+      run: |
+        # Check if required environment variables are set
+        if [ -z "$PRIVATE_KEY" ] || [ -z "$HOST" ] || [ -z "$USER" ]; then
+          echo "❌ Error: Missing required GitHub Secrets!"
+          echo "Please configure the following secrets in your GitHub repository:"
+          echo "- EC2_SSH_KEY: SSH private key for EC2 access"
+          echo "- EC2_HOST: EC2 instance IP address or hostname"
+          echo "- EC2_USER: SSH username (usually 'ubuntu' or 'ec2-user')"
+          echo ""
+          echo "To add secrets: Go to Settings > Secrets and variables > Actions"
+          exit 1
+        fi
+        
+        echo "✅ All required secrets are configured"
+        echo "🚀 Starting deployment to $HOST..."
+        
+        echo "$PRIVATE_KEY" > private_key.pem
+        chmod 600 private_key.pem
+        
+        # Create deployment package
+        mkdir -p deploy
+        cp -r dist package.json package-lock.json .env.example deploy/
+        
+        # Create deploy script
+        cat > deploy/deploy.sh << 'EOL'
+        #!/bin/bash
+        set -e
+        
+        echo "🛑 Stopping existing application..."
+        # Stop the application if running (with better error handling)
+        pm2 stop dating-app 2>/dev/null || echo "No existing dating-app process found"
+        pm2 delete dating-app 2>/dev/null || echo "No existing dating-app process to delete"
+        
+        echo "📦 Installing dependencies..."
+        # Install dependencies
+        npm ci --only=production
+        
+        echo "⚙️ Setting up environment..."
+        # Copy .env file if it doesn't exist
+        if [ ! -f .env ]; then
+          cp .env.example .env
+          echo "Created .env file from example. Please update with your actual values."
+        fi
+        
+        echo "🚀 Starting application..."
+        # Start the application with PM2 using the compiled JavaScript
+        if [ -f "dist/app.js" ]; then
+          echo "Starting from compiled JavaScript: dist/app.js"
+          pm2 start dist/app.js --name dating-app
+        else
+          echo "❌ Compiled JavaScript not found at dist/app.js"
+          echo "Available files in dist/:"
+          ls -la dist/ || echo "dist/ directory not found"
+          exit 1
+        fi
+        
+        echo "💾 Saving PM2 configuration..."
+        # Save PM2 configuration
+        pm2 save
+        
+        echo "📊 Showing application status..."
+        # Show PM2 status
+        pm2 status
+        
+        echo "✅ Deployment completed successfully!"
+        echo "🌐 Your dating app should now be running!"
+        echo "📱 Access it at: http://$(curl -s http://169.254.169.254/latest/meta-data/public-ipv4):3000"
+        EOL
+        
+        chmod +x deploy/deploy.sh
+        
+        # Create setup script for first-time deployment
+        cat > deploy/setup.sh << 'EOL'
+        #!/bin/bash
+        set -e
+        
+        # Update system
+        sudo apt-get update
+        sudo apt-get upgrade -y
+        
+        # Install Node.js if not installed
+        if ! command -v node &> /dev/null; then
+          curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+          sudo apt-get install -y nodejs
+        fi
+        
+        # Install PM2 if not installed
+        if ! command -v pm2 &> /dev/null; then
+          sudo npm install -g pm2
+        fi
+        
+        # Setup PM2 to start on boot (with proper error handling)
+        echo "Setting up PM2 startup script..."
+        if pm2 startup systemd -u $USER --hp $HOME | grep -o 'sudo.*' > /tmp/pm2_startup_cmd.sh; then
+          echo "Executing PM2 startup command..."
+          sudo bash /tmp/pm2_startup_cmd.sh || echo "PM2 startup setup completed (may have warnings)"
+          rm -f /tmp/pm2_startup_cmd.sh
+        else
+          echo "PM2 startup command not generated, will configure manually if needed"
+        fi
+        
+        echo "Setup completed successfully!"
+        EOL
+        
+        chmod +x deploy/setup.sh
+        
+        # Compress the deployment package
+        tar -czf deploy.tar.gz -C deploy .
+        echo "📦 Deployment package created"
+        
+        # Test SSH connection first
+        echo "🔍 Testing SSH connection to $HOST..."
+        if ! ssh -i private_key.pem -o StrictHostKeyChecking=no -o ConnectTimeout=10 $USER@$HOST "echo 'SSH connection successful'"; then
+          echo "❌ SSH connection failed. Please check:"
+          echo "- EC2_HOST is correct and accessible"
+          echo "- EC2_USER is correct (usually 'ubuntu' for Ubuntu instances)"
+          echo "- EC2_SSH_KEY is the correct private key"
+          echo "- EC2 security group allows SSH (port 22) from GitHub Actions IP"
+          exit 1
+        fi
+        
+        # Copy files to EC2
+        echo "📤 Uploading deployment package to EC2..."
+        if ! scp -i private_key.pem -o StrictHostKeyChecking=no deploy.tar.gz $USER@$HOST:~/; then
+          echo "❌ File upload failed"
+          exit 1
+        fi
+        echo "✅ Files uploaded successfully"
+        
+        # Execute deployment
+        echo "🚀 Executing deployment on EC2..."
+        if ! ssh -i private_key.pem -o StrictHostKeyChecking=no $USER@$HOST << 'ENDSSH'
+        set -e
+        echo "📂 Extracting deployment package..."
+        mkdir -p dating-app
+        tar -xzf deploy.tar.gz -C dating-app
+        cd dating-app
+        
+        # Run setup script if this is the first deployment
+        if [ ! -f ~/.pm2/dump.pm2 ]; then
+          echo "🔧 Running first-time setup..."
+          ./setup.sh
+        else
+          echo "📋 PM2 already configured, skipping setup"
+        fi
+        
+        # Run deployment script
+        echo "🚀 Starting application deployment..."
+        ./deploy.sh
+        
+        echo "✅ Deployment completed successfully!"
+        echo "🌐 Application should be running on your EC2 instance"
+        ENDSSH
+        then
+          echo "❌ Deployment execution failed"
+          exit 1
+        fi
+        
+        echo "🎉 Deployment completed successfully!"
+        
+        # Clean up
+        rm -f private_key.pem
+        rm -rf deploy
+        rm -f deploy.tar.gz
