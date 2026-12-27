@@ -376,15 +376,15 @@ describe('End-to-End User Flows', () => {
   describe('8. API Response Format Consistency (Requirement 11.1)', () => {
     it('should return consistent response format for all endpoints', async () => {
       const endpoints = [
-        { method: 'get', path: `/api/users/${userId}` },
-        { method: 'get', path: '/api/filters' },
-        { method: 'get', path: '/api/modes' },
-        { method: 'get', path: '/api/matches' },
-        { method: 'get', path: '/api/chats' }
+        `/api/users/${userId}`,
+        '/api/filters',
+        '/api/modes',
+        '/api/matches',
+        '/api/chats'
       ];
 
       for (const endpoint of endpoints) {
-        const response = await request(app)[endpoint.method as any](endpoint.path)
+        const response = await request(app).get(endpoint)
           .set('Authorization', `Bearer ${authToken}`);
 
         // All responses should have consistent structure

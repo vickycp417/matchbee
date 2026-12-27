@@ -209,6 +209,7 @@ export class CircuitBreaker {
    * Get current circuit breaker status
    */
   getStatus(): CircuitBreakerStatus {
+    this.checkHalfOpenTransition();
     return {
       state: this.state,
       failureCount: this.failureCount,

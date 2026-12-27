@@ -8,8 +8,9 @@ import path from 'path';
 const envPath = path.join(__dirname, '../../../.env');
 console.log('[dotenv] Loading .env from:', envPath);
 const envResult = dotenv.config({ path: envPath });
-if (envResult.error) {
-  console.warn('[dotenv] Error loading .env:', envResult.error.message);
+const envError = envResult.error as NodeJS.ErrnoException | undefined;
+if (envError && envError.code !== 'ENOENT') {
+  console.warn('[dotenv] Error loading .env:', envError.message);
 } else {
   console.log('[dotenv] Successfully loaded .env file');
 }

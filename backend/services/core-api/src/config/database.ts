@@ -29,11 +29,7 @@ export const connectDB = async (): Promise<void> => {
     });
   } catch (error) {
     console.error('[Core API] MongoDB connection error:', error);
-    console.error('[Core API] Retrying connection in 5 seconds...');
-
-    setTimeout(() => {
-      connectDB();
-    }, 5000);
+    throw error;
   }
 };
 

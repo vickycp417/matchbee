@@ -31,7 +31,6 @@ interface LandmarkFeatures {
   eyeOpenness?: string; // Small, Average, Large
   foreheadHeight?: string; // Low, Average, High
 }
-
 // Enhanced user profile with Flutter filter schema
 interface UserProfile {
   _id: string;
@@ -145,7 +144,7 @@ interface RankedProfile extends MatchCandidate {
   };
 }
 
-class ProductionMatchSuggestionEngine {
+export class ProductionMatchSuggestionEngine {
   // Configuration
   private DIVERSITY_INJECTION_RATE = 0.15; // 15% diverse profiles
   private MIN_SCORE_THRESHOLD = 20; // Minimum score to be included
@@ -1341,5 +1340,3 @@ class ProductionMatchSuggestionEngine {
     }
   }
 }
-
-module.exports = { ProductionMatchSuggestionEngine };

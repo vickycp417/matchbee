@@ -40,7 +40,7 @@ class JWTHandler {
     const payload: any = {
       sub: serviceName,
       type: 'service',
-      scope: scope.join(','), // Convert array to comma-separated string
+      scope,
     };
 
     if (userId) {

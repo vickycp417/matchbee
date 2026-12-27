@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import User from "../models/User";
 import jwt from "jsonwebtoken";
-import admin, { initializeFirebase } from "../config/firebase";
+import { getAuth, initializeFirebase } from "../config/firebase";
 import { generateOTP, sendOtpEmail, sendOtpSMS, verifyOTP } from "../services/auth/otp";
 import { gamificationInitService } from "../services/gamification/core/gamificationInitService";
 import { SecureAuthFlow } from "../utils/secureAuthFlow";
@@ -254,21 +254,24 @@ export const googleAuth = async (req: EncryptedRequest, res: Response) => {
     initializeFirebase();
 
     // Verify the Firebase ID token
-    let uid;
+    let uid: string;
     let decodedToken;
     try {
-      decodedToken = await admin.auth().verifyIdToken(idToken);
+      decodedToken = await getAuth().verifyIdToken(idToken);
+      if (!decodedToken.email_verified || decodedToken.email?.toLowerCase() !== email.toLowerCase()) {
+        return res.status(401).json(SecureAuthFlow.createSecureResponse(false, null, {
+          code: 'AUTH_007',
+          message: 'Firebase token does not verify the supplied email address'
+        }));
+      }
       uid = decodedToken.uid;
       console.log("Verified Firebase ID token successfully");
     } catch (error: any) {
-      console.log("Firebase token verification failed:", error.message);
-      // For now, we'll create a fallback UID based on email
-      // In production, you should implement proper Google ID token verification
-      uid = `google_${Buffer.from(email)
-        .toString("base64")
-        .replace(/[^a-zA-Z0-9]/g, "")
-        .substring(0, 28)}`;
-      console.log("Using fallback UID for Google-only authentication");
+      console.warn("Firebase token verification failed");
+      return res.status(401).json(SecureAuthFlow.createSecureResponse(false, null, {
+        code: 'AUTH_008',
+        message: 'Invalid or expired Firebase ID token'
+      }));
     }
 
     // Check if user exists in your database

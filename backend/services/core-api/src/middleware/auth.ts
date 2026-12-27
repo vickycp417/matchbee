@@ -4,6 +4,8 @@ import config from '../config/environment';
 
 interface JwtPayload {
   id?: string;
+  sub?: string;
+  userId?: string;
   email?: string;
   type?: 'user' | 'service';
   [key: string]: any;
@@ -27,7 +29,8 @@ export const authMiddleware = async (
   next: NextFunction
 ): Promise<void> => {
   try {
-    const token = req.header('Authorization')?.replace('Bearer ', '');
+    const authorization = req.header('Authorization');
+    const token = authorization?.match(/^Bearer\s+(\S+)$/i)?.[1];
 
     if (!token) {
       res.status(401).json({
@@ -38,9 +41,10 @@ export const authMiddleware = async (
       return;
     }
 
-    const decoded = jwt.verify(token, config.jwtSecret) as JwtPayload;
+    const decoded = jwt.verify(token, config.jwtSecret, { algorithms: ['HS256'] }) as JwtPayload;
 
-    if (!decoded.id && !decoded.email) {
+    const userId = decoded.id || decoded.userId || decoded.sub;
+    if (decoded.type === 'service' || (!userId && !decoded.email)) {
       res.status(401).json({
         success: false,
         message: 'Invalid token payload',
@@ -49,7 +53,7 @@ export const authMiddleware = async (
       return;
     }
 
-    req.user = decoded;
+    req.user = { ...decoded, id: userId };
     next();
   } catch (error: any) {
     console.error('[Core API] JWT verification error:', error.message);
@@ -91,7 +95,8 @@ export const serviceAuthMiddleware = async (
   next: NextFunction
 ): Promise<void> => {
   try {
-    const token = req.header('Authorization')?.replace('Bearer ', '');
+    const authorization = req.header('Authorization');
+    const token = authorization?.match(/^Bearer\s+(\S+)$/i)?.[1];
 
     if (!token) {
       res.status(401).json({
@@ -102,7 +107,7 @@ export const serviceAuthMiddleware = async (
       return;
     }
 
-    const decoded = jwt.verify(token, config.serviceJwtSecret) as JwtPayload;
+    const decoded = jwt.verify(token, config.serviceJwtSecret, { algorithms: ['HS256'] }) as JwtPayload;
 
     if (decoded.type !== 'service') {
       res.status(403).json({
@@ -113,7 +118,7 @@ export const serviceAuthMiddleware = async (
       return;
     }
 
-    req.user = decoded;
+    req.user = { ...decoded, id: decoded.userId || decoded.sub };
     next();
   } catch (error: any) {
     console.error('[Core API] Service token verification error:', error.message);

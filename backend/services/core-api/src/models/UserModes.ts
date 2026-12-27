@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 
 const userModesSchema = new mongoose.Schema(
   {
-    userId: { type: mongoose.Schema.Types.ObjectId, required: true, index: true },
+    userId: { type: mongoose.Schema.Types.ObjectId, required: true },
     activeMode: { type: String, default: 'swipeSizzle' },
     modes: { type: mongoose.Schema.Types.Mixed, default: {} },
   },

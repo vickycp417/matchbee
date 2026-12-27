@@ -368,8 +368,10 @@ describe('Error Handling and Resilience', () => {
         return 'success';
       });
 
-      // Should succeed and transition to CLOSED
+      // One successful probe keeps the breaker half-open until its success threshold is met.
       expect(result).toBe('success');
+      expect(breaker.getStatus().state).toBe(CircuitBreakerState.HALF_OPEN);
+      await breaker.execute(async () => 'success');
       expect(breaker.getStatus().state).toBe(CircuitBreakerState.CLOSED);
     });
 
@@ -441,7 +443,7 @@ describe('Error Handling and Resilience', () => {
     it('should manage multiple circuit breakers independently', async () => {
       const manager = getCircuitBreakerManager();
 
-      const breaker1 = manager.getBreaker('service1');
+      const breaker1 = manager.getBreaker('service1', { failureThreshold: 1 });
       const breaker2 = manager.getBreaker('service2');
 
       // Open breaker1

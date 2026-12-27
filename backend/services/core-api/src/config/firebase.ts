@@ -1,11 +1,12 @@
-import * as admin from 'firebase-admin';
+import { cert, getApps, initializeApp } from 'firebase-admin';
+import { getAuth } from 'firebase-admin/auth';
 
 // Initialize Firebase Admin SDK (singleton pattern)
 let firebaseInitialized = false;
 
 export const initializeFirebase = () => {
-  if (firebaseInitialized || admin.apps.length > 0) {
-    return admin;
+  if (firebaseInitialized || getApps().length > 0) {
+    return;
   }
 
   try {
@@ -13,7 +14,7 @@ export const initializeFirebase = () => {
     if (process.env.NODE_ENV === 'test') {
       console.log('Running in test environment - skipping Firebase initialization');
       firebaseInitialized = true;
-      return admin;
+      return;
     }
 
     const firebaseConfig = {
@@ -32,8 +33,8 @@ export const initializeFirebase = () => {
       throw new Error('Firebase Admin SDK configuration is incomplete');
     }
 
-    admin.initializeApp({
-      credential: admin.credential.cert(firebaseConfig),
+    initializeApp({
+      credential: cert(firebaseConfig),
       projectId: firebaseConfig.projectId,
     });
 
@@ -44,8 +45,6 @@ export const initializeFirebase = () => {
     throw error;
   }
 
-  return admin;
 };
 
-// Export initialized admin instance
-export default admin;
+export { getAuth };

@@ -75,7 +75,17 @@ export interface GamificationUpdateResponse {
  * Worker Service Client
  */
 export class WorkerServiceClient {
-  private client: any;
+  private clientInstance: any;
+  private get client(): any {
+    if (!this.clientInstance) {
+      this.clientInstance = axios.create({
+        baseURL: this.baseUrl,
+        timeout: 10000,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+    return this.clientInstance;
+  }
   private logger: Logger;
   private jwtHandler: JWTHandler;
   private baseUrl: string;
@@ -89,15 +99,6 @@ export class WorkerServiceClient {
     this.retryHandler = new RetryHandler({
       maxRetries: 3,
       backoffMs: [1000, 2000, 4000],
-    });
-
-    // Create axios instance with default config
-    this.client = axios.create({
-      baseURL: this.baseUrl,
-      timeout: 10000, // 10 second timeout
-      headers: {
-        'Content-Type': 'application/json',
-      },
     });
 
     this.logger.info(`Worker Service Client initialized with base URL: ${this.baseUrl}`);

@@ -10,9 +10,9 @@
  * 6. Output format
  */
 
-import { ProductionMatchSuggestionEngine } from '../../productionMatchSuggestionEngine';
+import { ProductionMatchSuggestionEngine } from '../productionMatchSuggestionEngine';
 
-const Logger = require('../../../../utils/logger').default;
+const Logger = require('../../../utils/logger').default;
 const logger = new Logger('MatchEngineTests');
 
 describe('ProductionMatchSuggestionEngine', () => {
