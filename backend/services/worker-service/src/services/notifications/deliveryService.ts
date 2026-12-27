@@ -1,7 +1,7 @@
 import nodemailer from 'nodemailer';
-import admin from '../../config/firebase';
 import { NotificationHistory } from '../../models/Notification';
 import { NotificationService } from './notificationService';
+import type { Transporter } from 'nodemailer';
 
 export interface DeliveryChannel {
   type: 'push' | 'email' | 'inapp';
@@ -18,7 +18,7 @@ export interface DeliveryResult {
 }
 
 export class DeliveryService {
-  private static emailTransporter: nodemailer.Transporter | null = null;
+  private static emailTransporter: Transporter | null = null;
 
   /**
    * Initialize email transporter

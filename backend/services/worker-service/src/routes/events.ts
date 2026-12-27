@@ -1,4 +1,4 @@
-import { Router, Request, Response } from 'express';
+import { NextFunction, Router, Request, Response } from 'express';
 import { body, validationResult } from 'express-validator';
 import { serviceAuthMiddleware } from '../middleware/auth';
 import { handleSwipeEvent, handleMatchEvent } from '../controllers/eventController';
@@ -66,7 +66,7 @@ const validateMatchEvent = [
 /**
  * Validation error handler middleware
  */
-const handleValidationErrors = (req: Request, res: Response, next: Function) => {
+const handleValidationErrors = (req: Request, res: Response, next: NextFunction) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
     res.status(400).json({

@@ -229,7 +229,7 @@ describe('Worker Service Authentication', () => {
     });
 
     it('WHEN a valid service token is provided, THEN it should be accepted', async () => {
-      const token = generateServiceToken(['events', 'notifications'], 'user123');
+      const token = jwtHandler.generateServiceToken('core-api', ['events', 'notifications'], 'user123');
 
       const response = await request(app)
         .post('/api/events/swipe')

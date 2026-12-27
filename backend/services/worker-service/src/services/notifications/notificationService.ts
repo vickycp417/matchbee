@@ -1,4 +1,6 @@
-import admin, { initializeFirebase } from '../../config/firebase';
+import { getApps } from 'firebase-admin/app';
+import { getMessaging } from 'firebase-admin/messaging';
+import { initializeFirebase } from '../../config/firebase';
 import { NotificationToken, NotificationSettings, NotificationHistory } from '../../models/Notification';
 
 // Initialize Firebase Admin SDK
@@ -118,7 +120,7 @@ export class NotificationService {
 
       // Prepare FCM MulticastMessage
       const fcmTokens = tokens.map(token => token.fcmToken);
-      const message: admin.messaging.MulticastMessage = {
+      const message = {
         notification: {
           title: payload.title,
           body: payload.body,
@@ -152,15 +154,16 @@ export class NotificationService {
 
       let response;
       try {
-        if (!admin.apps.length) {
+        const apps = getApps();
+        if (apps.length === 0) {
           throw new Error('Firebase Admin SDK not initialized');
         }
 
         // Test Firebase connection
         console.log('🔥 Firebase Admin SDK status:', {
-          appsLength: admin.apps.length,
-          projectId: admin.apps[0]?.options?.projectId,
-          hasMessaging: !!admin.messaging
+          appsLength: apps.length,
+          projectId: apps[0]?.options.projectId,
+          hasMessaging: true,
         });
 
         // Send individual messages for v1 API reliability
@@ -172,7 +175,7 @@ export class NotificationService {
             android: message.android,
             apns: message.apns
           };
-          return admin.messaging().send(individualMessage);
+          return getMessaging().send(individualMessage);
         });
 
         const results = await Promise.allSettled(sendPromises);

@@ -597,10 +597,12 @@ describe('Worker Service Data Consistency', () => {
 
       // Verify timestamps
       const saved = await Gamification.findOne({ userId });
+      expect(saved).not.toBeNull();
+      if (!saved) throw new Error('Gamification record was not saved');
       expect(saved?.createdAt).toBeDefined();
       expect(saved?.updatedAt).toBeDefined();
-      expect(new Date(saved?.updatedAt!).getTime())
-        .toBeGreaterThanOrEqual(new Date(saved?.createdAt!).getTime());
+      expect(new Date(saved.updatedAt).getTime())
+        .toBeGreaterThanOrEqual(new Date(saved.createdAt).getTime());
     });
 
     it('should maintain timestamps for notification history', async () => {

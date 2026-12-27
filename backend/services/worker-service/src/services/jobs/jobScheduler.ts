@@ -13,11 +13,12 @@
  */
 
 import cron from 'node-cron';
+import { ScheduledTask } from 'node-cron';
 import { executeNinjaExpireJob } from './ninjaExpireJob';
 import { executeDailyResetJob } from './dailyResetJob';
 
 let schedulerRunning = false;
-const cronJobs: Map<string, cron.ScheduledTask> = new Map();
+const cronJobs: Map<string, ScheduledTask> = new Map();
 
 /**
  * Start the job scheduler
@@ -58,26 +59,6 @@ export const startJobScheduler = async (): Promise<void> => {
     });
     cronJobs.set('daily_reset', dailyResetTask);
     console.log('[Worker Service] Scheduled daily reset job (0 0 * * *)');
-
-    // Schedule notification queue processor
-    // Runs every minute to process queued notifications
-    const notificationQueueTask = cron.schedule('* * * * *', async () => {
-      try {
-        // TODO: Implement notification queue processing
-        // This would:
-        // 1. Query pending notifications from Notification collection
-        // 2. Check if optimal delivery time has been reached
-        // 3. Send notifications via Firebase, Email, In-app
-        // 4. Update notification status
-        
-        // For now, just log that it would run
-        // console.log('[Worker Service] Processing notification queue');
-      } catch (error) {
-        console.error('[Worker Service] Error processing notification queue:', error);
-      }
-    });
-    cronJobs.set('notification_queue', notificationQueueTask);
-    console.log('[Worker Service] Scheduled notification queue processor (* * * * *)');
 
     console.log('[Worker Service] Job scheduler started successfully');
     console.log('[Worker Service] Active jobs:', Array.from(cronJobs.keys()).join(', '));

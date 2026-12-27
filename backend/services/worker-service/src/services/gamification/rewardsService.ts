@@ -283,7 +283,7 @@ export const getUserStats = async (
 };
 
 /**
- * Reset daily stats for all users
+ * Retained for compatibility. Streaks are cumulative and must not be reset daily.
  */
 export const resetDailyStatsForAllUsers = async (): Promise<{
   updated: number;
@@ -291,20 +291,6 @@ export const resetDailyStatsForAllUsers = async (): Promise<{
 }> => {
   try {
     const stats = { updated: 0, errors: 0 };
-
-    const allUsers = await Gamification.find({});
-
-    for (const user of allUsers) {
-      try {
-        // Reset streak if no activity today
-        user.stats.streakDays = 0;
-        await user.save();
-        stats.updated++;
-      } catch (error) {
-        console.error(`Error resetting stats for user ${user.userId}:`, error);
-        stats.errors++;
-      }
-    }
 
     return stats;
   } catch (error) {
