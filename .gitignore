@@ -13,6 +13,7 @@
 **/build/
 **/coverage/
 **/.dart_tool/
+**/.kotlin/
 **/.flutter-plugins
 **/.flutter-plugins-dependencies
 **/*.tsbuildinfo
