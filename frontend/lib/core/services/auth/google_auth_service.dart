@@ -6,8 +6,9 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'package:matchgpt/core/services/auth/auth_api_service.dart';
 
 class GoogleAuthService {
-  static const String _webClientId =
-      String.fromEnvironment('GOOGLE_WEB_CLIENT_ID');
+  static const String _webClientId = String.fromEnvironment(
+    'GOOGLE_WEB_CLIENT_ID',
+  );
 
   static final GoogleAuthService _instance = GoogleAuthService._internal();
   factory GoogleAuthService() => _instance;
@@ -17,7 +18,7 @@ class GoogleAuthService {
     scopes: ['email', 'profile'],
     clientId: _webClientId.isEmpty ? null : _webClientId,
   );
-  final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
+  late final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
   final AuthApiService _authApiService = AuthApiService();
 
   /// Sign in with Google and authenticate with backend

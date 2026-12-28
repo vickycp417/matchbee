@@ -147,17 +147,20 @@ Future<void> _configureRenderer() async {
 
 Future<void> _initializeFirebase() async {
   try {
-    // Skip Firebase initialization on Windows during development
-    if (defaultTargetPlatform == TargetPlatform.windows) {
+    // Flutter web can report the host OS as its target platform. Only skip
+    // Firebase for the native Windows app, not Chrome running on Windows.
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.windows) {
       LoggerUtil.info('Skipping Firebase initialization on Windows platform');
       return;
     }
 
     // Check if Firebase configuration is properly set up
     final options = DefaultFirebaseOptions.currentPlatform;
-    if (options.projectId == 'your-project-id') {
+    if (options.projectId.startsWith('your-') ||
+        options.appId.contains('your-') ||
+        options.apiKey.startsWith('your-')) {
       LoggerUtil.info(
-        'Firebase not configured - using placeholder config. Run "flutterfire configure" to set up.',
+        'Firebase is not configured for this platform. Run "flutterfire configure" to set it up.',
       );
       return;
     }
