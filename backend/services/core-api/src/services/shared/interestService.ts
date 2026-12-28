@@ -15,7 +15,7 @@ export async function getInterestSuggestions(selected: string) {
   const response = await axios.post(
     GROQ_API_URL,
     {
-      model: "llama-3.1-8b-instant",
+      model: "openai/gpt-oss-20b",
       messages: [
         { role: "system", content: systemPrompt },
         { role: "user", content: prompt }
@@ -51,7 +51,7 @@ export async function searchInterest(prefix: string) {
     const response = await axios.post(
       GROQ_API_URL,
       {
-        model: "llama-3.1-8b-instant",
+        model: "openai/gpt-oss-20b",
         messages: [
           { role: "system", content: systemPrompt },
           { role: "user", content: prompt }
@@ -92,7 +92,7 @@ export async function generateBios(interests: string[]) {
   const response = await axios.post(
     GROQ_API_URL,
     {
-      model: "llama-3.1-8b-instant",
+      model: "openai/gpt-oss-20b",
       messages: [
         { role: "system", content: systemPrompt },
         { role: "user", content: prompt }
@@ -133,7 +133,7 @@ export async function correctBios(bio: string) {
     const response = await axios.post(
       GROQ_API_URL,
       {
-        model: "llama-3.1-8b-instant",
+        model: "openai/gpt-oss-20b",
         messages: [
           { role: "system", content: systemPrompt },
           { role: "user", content: prompt }

@@ -42,7 +42,7 @@ export async function generateWingmanSuggestions(request: WingmanRequest): Promi
   const response = await axios.post(
     process.env.GROQ_API_URL || 'https://api.groq.com/openai/v1/chat/completions',
     {
-      model: process.env.GROQ_WINGMAN_MODEL || 'llama-3.1-8b-instant',
+      model: process.env.GROQ_WINGMAN_MODEL || 'openai/gpt-oss-20b',
       temperature: 0.7,
       max_tokens: 350,
       messages: [

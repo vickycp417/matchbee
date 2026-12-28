@@ -100,7 +100,22 @@ export const sendOtpEmail = async (email: string, otp: string): Promise<void> =>
       signal: AbortSignal.timeout(10_000),
     });
     if (!response.ok) {
-      console.error(`[OTP] Email provider rejected request (HTTP ${response.status})`);
+      const responseBody = await response.text();
+      let providerName = 'provider_error';
+      let providerMessage = '';
+      try {
+        const providerError = JSON.parse(responseBody) as { name?: string; message?: string };
+        providerName = providerError.name || providerName;
+        providerMessage = providerError.message || '';
+      } catch {
+        // Do not log an unstructured provider response; it may contain recipient data.
+      }
+      const safeMessage = providerMessage
+        .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[email]')
+        .replace(/\bre_[A-Za-z0-9_-]+\b/g, '[api-key]')
+        .replace(/\b\d{6}\b/g, '[code]')
+        .slice(0, 240);
+      console.error(`[OTP] Email provider rejected request (HTTP ${response.status}, ${providerName})${safeMessage ? `: ${safeMessage}` : ''}`);
       throw new Error('Email provider rejected request');
     }
   } catch (error) {
