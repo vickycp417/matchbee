@@ -75,8 +75,8 @@ void main() {
       configService.setEncryptionEnabled(true);
       configService.setForceEncryption(false);
       
-      expect(configService.shouldEncryptEndpoint('/api/user/profile'), isTrue);
-      expect(configService.shouldEncryptEndpoint('/api/auth/refresh'), isFalse);
+      expect(configService.shouldEncryptEndpoint('/api/users/location'), isTrue);
+      expect(configService.shouldEncryptEndpoint('/api/auth/refresh'), isTrue);
 
       // Test with encryption disabled
       configService.setEncryptionEnabled(false);
