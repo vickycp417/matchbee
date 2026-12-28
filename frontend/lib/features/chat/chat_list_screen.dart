@@ -672,7 +672,11 @@ Colors.red.withOpacity(0.3)
           ),
         ],
       ),
-      child: ListTile(
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(16),
+        clipBehavior: Clip.antiAlias,
+        child: ListTile(
         contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
         leading: Stack(
           children: [
@@ -846,7 +850,8 @@ Colors.green.withOpacity(0.5),
           ),
         ),
         onTap: () => _openChat(chat),
-        onLongPress: () => _showModernChatOptions(chat),
+          onLongPress: () => _showModernChatOptions(chat),
+        ),
       ),
     );
   }
@@ -1314,7 +1319,11 @@ Colors.red.withOpacity(0.3),
           width: 1,
         ),
       ),
-      child: ListTile(
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(12),
+        clipBehavior: Clip.antiAlias,
+        child: ListTile(
         leading: Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
@@ -1338,7 +1347,8 @@ Colors.red.withOpacity(0.3),
             fontSize: 14,
           ),
         ),
-        onTap: onTap,
+          onTap: onTap,
+        ),
       ),
     );
   }
