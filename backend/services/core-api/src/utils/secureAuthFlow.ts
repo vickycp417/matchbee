@@ -142,6 +142,14 @@ export class SecureAuthFlow {
     // Log the error for monitoring
     this.logAuthAttempt(req, authType as any, false, undefined, error.message);
 
+    if (/Failed to send OTP email|Email delivery is not configured|SMS delivery is not configured/i.test(error.message)) {
+      res.status(503).json(this.createSecureResponse(false, null, {
+        code: 'OTP_003',
+        message: 'Unable to send the verification code. Please try again later.'
+      }));
+      return;
+    }
+
     // Determine error code and user-safe message
     let errorCode = 'AUTH_001';
     let userMessage = 'Authentication failed';

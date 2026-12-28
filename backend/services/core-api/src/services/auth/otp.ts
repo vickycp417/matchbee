@@ -11,29 +11,20 @@ export const generateOTP = (emailOrPhone: string): string => {
         otp,
         expiresAt: Date.now() + OTP_EXPIRY_MS,
     };
-    console.log('Generated OTP for', emailOrPhone, ':', otp);
-    console.log('OTP will expire at:', new Date(Date.now() + OTP_EXPIRY_MS));
     return otp;
 };
 
 // Use Ethereal for free email testing, or your real SMTP in prod
 export const sendOtpEmail = async (email: string, otp: string) => {
     try {
-        console.log('[OTP] Attempting to send email OTP to:', email);
+        console.log('[OTP] Attempting to send email OTP');
         console.log('[OTP] EMAIL_SERVICE:', process.env.EMAIL_SERVICE || 'gmail');
         console.log('[OTP] EMAIL_USER:', process.env.EMAIL_USER ? '***configured***' : 'NOT SET');
         console.log('[OTP] EMAIL_PASS:', process.env.EMAIL_PASS ? '***configured***' : 'NOT SET');
         
         // For development without email credentials, just log the OTP
         if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
-            console.log('='.repeat(60));
-            console.log('[OTP] ⚠️  EMAIL CREDENTIALS NOT CONFIGURED');
-            console.log('[OTP] 📧 Email:', email);
-            console.log('[OTP] 🔐 OTP Code:', otp);
-            console.log('[OTP] ⏰ Valid for: 5 minutes');
-            console.log('[OTP] ℹ️  Configure EMAIL_USER and EMAIL_PASS in .env to send real emails');
-            console.log('='.repeat(60));
-            return; // Skip actual email sending
+            throw new Error('Email delivery is not configured');
         }
         
         let transporter;
@@ -60,7 +51,6 @@ export const sendOtpEmail = async (email: string, otp: string) => {
         }
     } catch (error: any) {
         console.error('[OTP] Failed to send email:', error.message);
-        console.error('[OTP] Error details:', error);
         throw new Error(`Failed to send OTP email: ${error.message}`);
     }
 };
@@ -68,9 +58,7 @@ export const sendOtpEmail = async (email: string, otp: string) => {
 // Free SMS: Use Twilio trial or just log for dev
 export const sendOtpSMS = async (phone: string, otp: string) => {
     if (process.env.NODE_ENV === 'development') {
-        // For dev, just log the OTP
-        console.log(`OTP for ${phone}: ${otp}`);
-        return;
+        throw new Error('SMS delivery is not configured');
     }
 
     // Example: Twilio (requires account and setup)
@@ -92,34 +80,15 @@ export const sendOtpSMS = async (phone: string, otp: string) => {
 };
 
 export const verifyOTP = (emailOrPhone: string, otp: string): boolean => {
-    console.log('Verifying OTP for:', emailOrPhone);
-    console.log('Provided OTP:', otp, 'Type:', typeof otp);
-    console.log('OTP Store:', otpStore);
-    
     const record = otpStore[emailOrPhone];
     if (!record) {
-        console.log('No OTP record found for:', emailOrPhone);
-        console.log('Available keys in store:', Object.keys(otpStore));
         return false;
     }
     
-    console.log('Stored OTP:', record.otp, 'Type:', typeof record.otp);
-    console.log('Current time:', Date.now());
-    console.log('Expires at:', record.expiresAt);
-    console.log('Is expired?', Date.now() >= record.expiresAt);
-    console.log('OTP match?', record.otp === otp);
-    
     if (record.otp === otp && Date.now() < record.expiresAt) {
-        console.log('OTP verification successful');
         delete otpStore[emailOrPhone];
         return true;
     }
     
-    console.log('OTP verification failed');
     return false;
-};
-
-// Debug function to check OTP store
-export const getOTPStore = () => {
-    return otpStore;
 };

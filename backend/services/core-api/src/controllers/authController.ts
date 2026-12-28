@@ -70,7 +70,6 @@ export const verifyUserOTP = async (req: EncryptedRequest, res: Response) => {
       return res.status(400).json(response);
     }
     
-    console.log("Verifying OTP for identifier:", identifier, "with OTP:", otp);
     const isValid = verifyOTP(identifier, otp);
 
     if (!isValid) {
@@ -201,7 +200,6 @@ export const getIn = async (req: EncryptedRequest, res: Response) => {
 
     // Extract secure credentials from encrypted request
     const credentials = SecureAuthFlow.extractSecureCredentials(req);
-    console.log("[GetIn] Extracted credentials:", SecureAuthFlow.sanitizeCredentials(credentials));
     const { email, phone } = credentials;
     
     if (!email && !phone) {
@@ -215,11 +213,9 @@ export const getIn = async (req: EncryptedRequest, res: Response) => {
     let otp;
     if (email) {
       otp = generateOTP(email); // generateOTP is not async
-      console.log("Generated OTP for email:", email, "OTP:", otp);
       await sendOtpEmail(email, otp);
     } else if (phone) {
       otp = generateOTP(phone); // generateOTP is not async
-      console.log("Generated OTP for phone:", phone, "OTP:", otp);
       await sendOtpSMS(phone, otp);
     }
     // Log successful OTP send
