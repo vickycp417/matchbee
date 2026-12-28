@@ -21,20 +21,12 @@ class ProfileCardStack extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (currentMatch >= matches.length) {
-      return _buildNoMoreMatchesCard();
+      return _buildNoMoreMatchesCard(context);
     }
 
-    print('🎴 ProfileCardStack - Current: $currentMatch, Total: ${matches.length}');
-    if (currentMatch < matches.length) {
-      print('  Current user: ${matches[currentMatch].name}');
-    }
-    if (currentMatch + 1 < matches.length) {
-      print('  Next user: ${matches[currentMatch + 1].name}');
-    }
-    if (currentMatch + 2 < matches.length) {
-      print('  Third user: ${matches[currentMatch + 2].name}');
-    }
-
+    print(
+      '🎴 ProfileCardStack - Current: $currentMatch, Total: ${matches.length}',
+    );
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
       child: Stack(
@@ -57,7 +49,7 @@ class ProfileCardStack extends StatelessWidget {
                 ),
               ),
             ),
-          
+
           // Third card (even more background)
           if (currentMatch + 2 < matches.length)
             Positioned.fill(
@@ -76,7 +68,7 @@ class ProfileCardStack extends StatelessWidget {
                 ),
               ),
             ),
-          
+
           // Current card (swipeable)
           Positioned.fill(
             child: ModernProfileCard(
@@ -94,11 +86,12 @@ class ProfileCardStack extends StatelessWidget {
     );
   }
 
-  Widget _buildNoMoreMatchesCard() {
+  Widget _buildNoMoreMatchesCard(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
       decoration: BoxDecoration(
-        color: const Color(0xFF1B2127),
+        color: colors.surface,
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
@@ -108,24 +101,24 @@ class ProfileCardStack extends StatelessWidget {
           ),
         ],
       ),
-      child: const Center(
+      child: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.favorite_border, size: 80, color: Color(0xFF94A3B8)),
+            Icon(Icons.favorite_border, size: 80, color: colors.primary),
             SizedBox(height: 16),
             Text(
               'No more matches!',
               style: TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
-                color: Colors.white,
+                color: colors.onSurface,
               ),
             ),
             SizedBox(height: 8),
             Text(
               'Check back later for new profiles',
-              style: TextStyle(fontSize: 16, color: Color(0xFF94A3B8)),
+              style: TextStyle(fontSize: 16, color: colors.onSurfaceVariant),
             ),
           ],
         ),

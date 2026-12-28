@@ -10,7 +10,7 @@ class MatchGPTApp extends StatelessWidget {
 
   // Global static instance that persists across hot reloads
   static LikesNotificationService? _globalLikesService;
-  
+
   static LikesNotificationService get likesService {
     if (_globalLikesService == null || _globalLikesService!.isDisposed) {
       _globalLikesService = LikesNotificationService();
@@ -28,7 +28,7 @@ class MatchGPTApp extends StatelessWidget {
       child: Consumer<ThemeManager>(
         builder: (context, themeManager, _) {
           return MaterialApp(
-            title: 'MatchGPT Dating App',
+            title: 'MatchBee',
             theme: themeManager.currentThemeData,
             onGenerateRoute: RouteGenerator.generateRoute,
             initialRoute: AppRoutes.splash,

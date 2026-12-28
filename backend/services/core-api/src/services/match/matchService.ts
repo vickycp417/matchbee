@@ -358,7 +358,7 @@ export async function getRecommendedProfilesService(params: RecommendationParams
         scoredCandidates = aiResponse.recommendations.map(rec => ({
           userId: rec.userId,
           score: rec.score,
-          reasons: [`AI Score: ${rec.score}`]
+          reasons: rec.reasons ?? []
         }));
       } else {
         // Fallback to local scoring if AI Service returns empty

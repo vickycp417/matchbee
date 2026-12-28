@@ -7,7 +7,7 @@ import '../../shared/widgets/navigation/unified_bottom_navigation.dart';
 
 class DiscoveryScreen extends StatefulWidget {
   final bool showBottomNav;
-  
+
   const DiscoveryScreen({super.key, this.showBottomNav = true});
 
   @override
@@ -35,7 +35,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
 
   Future<void> _loadDiscoveryData() async {
     if (!mounted || _disposed) return;
-    
+
     try {
       setState(() {
         _isLoading = true;
@@ -46,24 +46,11 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
 
       if (!mounted || _disposed) return;
 
-      print('=== DISCOVERY SCREEN DATA LOADED ===');
-      print('Total Categories: ${data.categories.length}');
-      for (var i = 0; i < data.categories.length; i++) {
-        final cat = data.categories[i];
-        print('Category $i: ${cat.title} - ${cat.matches.length} matches');
-      }
-      print('=== END DISCOVERY SCREEN DATA ===');
-
       setState(() {
         _discoveryData = data;
         _isLoading = false;
       });
     } catch (e) {
-      print('=== DISCOVERY API ERROR ===');
-      print('Error: $e');
-      print('Stack trace: ${StackTrace.current}');
-      print('=== END ERROR ===');
-
       if (!mounted || _disposed) return;
 
       setState(() {
@@ -75,28 +62,6 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
 
   void _onProfileTap(DiscoveryMatch match) {
     // Print match data for debugging
-    print('=== PROFILE TAP DEBUG ===');
-    print('Match ID: ${match.id}');
-    print('Match Name: ${match.name}');
-    print('Match Age: ${match.age}');
-    print('Match Bio: ${match.bio}');
-    print('Match Job: ${match.job}');
-    print('Match Education: ${match.education}');
-    print('Match Hometown: ${match.hometown}');
-    print('Match Interests: ${match.interests}');
-    print('Match Profile Pictures: ${match.profilePictures}');
-    print('Match Percentage: ${match.matchPercentage}');
-    print('Match Reason: ${match.matchReason}');
-    print('Match Exercise: ${match.exercise}');
-    print('Match Drinking: ${match.drinking}');
-    print('Match Smoking: ${match.smoking}');
-    print('Match Looking For: ${match.lookingFor}');
-    print('Match Zodiac: ${match.zodiac}');
-    print('Match Face Matching: ${match.faceMatching}');
-    print('Match Profile Score: ${match.profileScore}');
-    print('Match Is Online: ${match.isOnline}');
-    print('Match Last Active: ${match.lastActive}');
-    print('=== END PROFILE TAP DEBUG ===');
 
     // Convert DiscoveryMatch to UserModel for profile preview
     // Calculate approximate dateOfBirth from age
@@ -136,48 +101,38 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
       religion: null, // Not available in discovery match
       faceMatching: match.faceMatching ?? false,
       profileStatus: 'active', // Assume active
+      aiMatchScore: match.matchPercentage,
+      matchReasons:
+          match.matchReason.trim().isEmpty ? const [] : [match.matchReason],
     );
-
-    print('=== CONVERTED USER MODEL ===');
-    print('User ID: ${user.id}');
-    print('User Name: ${user.name}');
-    print('User Age: ${user.age}');
-    print('User Bio: ${user.bio}');
-    print('User Job: ${user.job}');
-    print('User Profile Pictures: ${user.profilePictures}');
-    print('=== END USER MODEL ===');
 
     // Show ProfilePreviewSheet instead of navigating directly
     _showProfilePreview(user);
   }
 
   void _showProfilePreview(UserModel user) {
-    print('=== BYPASSING PREVIEW - GOING DIRECTLY TO PROFILE VIEW ===');
-    print('User: ${user.name}');
-    
     // Temporarily bypass ProfilePreviewSheet and go directly to ProfileViewScreen
     Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (_) => ProfileViewScreen(user: user),
-      ),
+      MaterialPageRoute(builder: (_) => ProfileViewScreen(user: user)),
     );
-    
-    print('=== END DIRECT PROFILE VIEW NAVIGATION ===');
   }
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
     return Scaffold(
-      backgroundColor: const Color(0xFF111418),
+      backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF111418),
+        backgroundColor: colors.surface,
         elevation: 0,
-        leading: const SizedBox.shrink(),
-        title: const Text(
+        leading: const SizedBox(width: 16),
+        title: Text(
           'Discovery',
-          style: TextStyle(
-            color: Colors.white,
+          style: theme.textTheme.titleLarge?.copyWith(
+            color: colors.onSurface,
             fontSize: 24,
             fontWeight: FontWeight.w700,
           ),
@@ -185,27 +140,28 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
         centerTitle: true,
         actions: [
           IconButton(
-            icon: const Icon(Icons.refresh, color: Color(0xFF00ffff)),
+            icon: Icon(Icons.refresh, color: colors.primary),
             onPressed: _loadDiscoveryData,
             tooltip: 'Refresh',
           ),
         ],
       ),
       body: _buildBody(),
-      bottomNavigationBar: widget.showBottomNav ? const UnifiedBottomNavigation(currentIndex: 1) : null,
+      bottomNavigationBar:
+          widget.showBottomNav
+              ? const UnifiedBottomNavigation(currentIndex: 1)
+              : null,
     );
   }
 
   Widget _buildBody() {
+    final theme = Theme.of(context);
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [
-            Color(0xFF111418),
-            Color(0xFF1a1a2e),
-          ],
+          colors: [theme.scaffoldBackgroundColor, theme.colorScheme.surface],
         ),
       ),
       child: _buildContent(),
@@ -214,9 +170,11 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
 
   Widget _buildContent() {
     if (_isLoading) {
-      return const Center(
+      return Center(
         child: CircularProgressIndicator(
-          valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF00ffff)),
+          valueColor: AlwaysStoppedAnimation<Color>(
+            Theme.of(context).colorScheme.primary,
+          ),
         ),
       );
     }
@@ -229,22 +187,24 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: const Color(0xFFff6b6b).withValues(alpha: 0.1),
+                color: Theme.of(
+                  context,
+                ).colorScheme.error.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.error_outline,
                 size: 64,
-                color: Color(0xFFff6b6b),
+                color: Theme.of(context).colorScheme.error,
               ),
             ),
             const SizedBox(height: 24),
-            const Text(
+            Text(
               'Failed to load discovery matches',
-              style: TextStyle(
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
                 fontSize: 24,
                 fontWeight: FontWeight.w700,
-                color: Colors.white,
+                color: Theme.of(context).colorScheme.onSurface,
               ),
             ),
             const SizedBox(height: 12),
@@ -252,15 +212,18 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
               _error!,
               style: TextStyle(
                 fontSize: 16,
-                color: Colors.grey[300],
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 32),
             Container(
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [Color(0xFF00ffff), Color(0xFF0099cc)],
+                gradient: LinearGradient(
+                  colors: [
+                    Theme.of(context).colorScheme.primary,
+                    Theme.of(context).colorScheme.secondary,
+                  ],
                 ),
                 borderRadius: BorderRadius.circular(25),
               ),
@@ -269,15 +232,18 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.transparent,
                   shadowColor: Colors.transparent,
-                  padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 12),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 32,
+                    vertical: 12,
+                  ),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(25),
                   ),
                 ),
-                child: const Text(
+                child: Text(
                   'Retry',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: Theme.of(context).colorScheme.onPrimary,
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                   ),
@@ -290,11 +256,11 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
     }
 
     if (_discoveryData == null) {
-      return const Center(
+      return Center(
         child: Text(
           'No discovery data available',
           style: TextStyle(
-            color: Colors.white,
+            color: Theme.of(context).colorScheme.onSurface,
             fontSize: 18,
           ),
         ),
@@ -307,8 +273,8 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
           await _loadDiscoveryData();
         }
       },
-      backgroundColor: const Color(0xFF1a1a2e),
-      color: const Color(0xFF00ffff),
+      backgroundColor: Theme.of(context).colorScheme.surface,
+      color: Theme.of(context).colorScheme.primary,
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
         child: Column(
@@ -331,21 +297,19 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
 
   Widget _buildSummaryHeader() {
     final summary = _discoveryData!.summary;
+    final colors = Theme.of(context).colorScheme;
 
     return Container(
       margin: const EdgeInsets.all(16),
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: const Color(0xFF1a1a2e),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: const Color(0xFF00ffff).withOpacity(0.3),
-          width: 1,
-        ),
+        color: colors.surface,
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: colors.outlineVariant.withValues(alpha: 0.7)),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF00ffff).withOpacity(0.1),
-            blurRadius: 12,
+            color: colors.primary.withValues(alpha: 0.08),
+            blurRadius: 18,
             offset: const Offset(0, 4),
           ),
         ],
@@ -353,10 +317,10 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
+          Text(
             'Discovery Summary',
-            style: TextStyle(
-              color: Color(0xFF00ffff),
+            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+              color: colors.onSurface,
               fontSize: 24,
               fontWeight: FontWeight.w700,
             ),
@@ -378,7 +342,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                   'Categories',
                   '${summary.totalCategories}',
                   Icons.category,
-                  const Color(0xFF00ffff),
+                  colors.primary,
                 ),
               ),
             ],
@@ -388,10 +352,10 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: const Color(0xFF0f0f23),
+                color: colors.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(
-                  color: Colors.yellow.withOpacity(0.3),
+                  color: colors.secondary.withValues(alpha: 0.35),
                   width: 1,
                 ),
               ),
@@ -400,14 +364,10 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                   Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: Colors.yellow.withOpacity(0.2),
+                      color: colors.secondary.withValues(alpha: 0.18),
                       borderRadius: BorderRadius.circular(8),
                     ),
-                    child: const Icon(
-                      Icons.star,
-                      color: Colors.yellow,
-                      size: 20,
-                    ),
+                    child: Icon(Icons.star, color: colors.secondary, size: 20),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -417,15 +377,15 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                         Text(
                           'Best Category',
                           style: TextStyle(
-                            color: Colors.grey[300],
+                            color: colors.onSurfaceVariant,
                             fontSize: 12,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
                         Text(
                           summary.bestCategory!.name,
-                          style: const TextStyle(
-                            color: Colors.white,
+                          style: TextStyle(
+                            color: colors.onSurface,
                             fontSize: 16,
                             fontWeight: FontWeight.w600,
                           ),
@@ -439,17 +399,14 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                       vertical: 6,
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.yellow.withOpacity(0.2),
+                      color: colors.secondary.withValues(alpha: 0.18),
                       borderRadius: BorderRadius.circular(20),
-                      border: Border.all(
-                        color: Colors.yellow,
-                        width: 1,
-                      ),
+                      border: Border.all(color: colors.secondary, width: 1),
                     ),
                     child: Text(
                       '${summary.bestCategory!.count}',
-                      style: const TextStyle(
-                        color: Colors.yellow,
+                      style: TextStyle(
+                        color: colors.secondary,
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
                       ),
@@ -464,16 +421,18 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
     );
   }
 
-  Widget _buildSummaryItem(String label, String value, IconData icon, Color color) {
+  Widget _buildSummaryItem(
+    String label,
+    String value,
+    IconData icon,
+    Color color,
+  ) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFF0f0f23),
+        color: Theme.of(context).colorScheme.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: color.withOpacity(0.3),
-          width: 1,
-        ),
+        border: Border.all(color: color.withOpacity(0.3), width: 1),
       ),
       child: Column(
         children: [
@@ -481,18 +440,18 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
           const SizedBox(height: 12),
           Text(
             value,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w700,
-              color: Colors.white,
+              color: Theme.of(context).colorScheme.onSurface,
             ),
           ),
           const SizedBox(height: 4),
           Text(
             label,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 12,
-              color: Colors.white70,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
               fontWeight: FontWeight.w500,
             ),
             textAlign: TextAlign.center,
@@ -503,6 +462,8 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
   }
 
   Widget _buildCategorySection(DiscoveryCategory category) {
+    final colors = Theme.of(context).colorScheme;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -513,15 +474,18 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
             children: [
               Text(
                 category.title,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.w700,
-                  color: Colors.white,
+                  color: colors.onSurface,
                 ),
               ),
               const SizedBox(width: 12),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
                 decoration: BoxDecoration(
                   color: _getCategoryColor(category.title).withOpacity(0.2),
                   borderRadius: BorderRadius.circular(20),
@@ -547,10 +511,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Text(
             category.description,
-            style: TextStyle(
-              fontSize: 14,
-              color: Colors.grey[300],
-            ),
+            style: TextStyle(fontSize: 14, color: colors.onSurfaceVariant),
           ),
         ),
 
@@ -577,18 +538,14 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
               child: Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF1a1a2e),
+                  color: colors.surface,
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(
-                    color: // ignore: deprecated_member_use
-Colors.grey.withOpacity(0.3),
-                    width: 1,
-                  ),
+                  border: Border.all(color: colors.outlineVariant, width: 1),
                 ),
                 child: Text(
                   'No matches found in this category',
                   style: TextStyle(
-                    color: Colors.grey[400],
+                    color: colors.onSurfaceVariant,
                     fontStyle: FontStyle.italic,
                     fontSize: 16,
                   ),
@@ -603,6 +560,8 @@ Colors.grey.withOpacity(0.3),
   }
 
   Widget _buildProfileCard(DiscoveryMatch match) {
+    final colors = Theme.of(context).colorScheme;
+
     // Ensure age is displayed properly
     int displayAge = match.age;
     if (displayAge == 0) {
@@ -617,14 +576,14 @@ Colors.grey.withOpacity(0.3),
         margin: const EdgeInsets.only(right: 16),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(20),
-          color: const Color(0xFF1a1a2e),
+          color: colors.surface,
           border: Border.all(
-            color: const Color(0xFF00ffff).withOpacity(0.3),
+            color: colors.outlineVariant.withValues(alpha: 0.7),
             width: 1,
           ),
           boxShadow: [
             BoxShadow(
-              color: const Color(0xFF00ffff).withOpacity(0.1),
+              color: colors.primary.withValues(alpha: 0.08),
               blurRadius: 12,
               offset: const Offset(0, 4),
             ),
@@ -641,7 +600,7 @@ Colors.grey.withOpacity(0.3),
                     topLeft: Radius.circular(20),
                     topRight: Radius.circular(20),
                   ),
-                  color: const Color(0xFF2a2a3e),
+                  color: colors.surfaceContainerHighest,
                 ),
                 child: Stack(
                   children: [
@@ -650,31 +609,32 @@ Colors.grey.withOpacity(0.3),
                         topLeft: Radius.circular(20),
                         topRight: Radius.circular(20),
                       ),
-                      child: match.profilePictures.isNotEmpty
-                          ? Image.network(
-                              match.profilePictures.first,
-                              width: double.infinity,
-                              height: double.infinity,
-                              fit: BoxFit.cover,
-                              errorBuilder: (context, error, stackTrace) {
-                                return Container(
-                                  color: const Color(0xFF2a2a3e),
-                                  child: const Icon(
-                                    Icons.person,
-                                    size: 48,
-                                    color: Color(0xFF00ffff),
-                                  ),
-                                );
-                              },
-                            )
-                          : Container(
-                              color: const Color(0xFF2a2a3e),
-                              child: const Icon(
-                                Icons.person,
-                                size: 48,
-                                color: Color(0xFF00ffff),
+                      child:
+                          match.profilePictures.isNotEmpty
+                              ? Image.network(
+                                match.profilePictures.first,
+                                width: double.infinity,
+                                height: double.infinity,
+                                fit: BoxFit.cover,
+                                errorBuilder: (context, error, stackTrace) {
+                                  return Container(
+                                    color: colors.surfaceContainerHighest,
+                                    child: Icon(
+                                      Icons.person,
+                                      size: 48,
+                                      color: colors.primary,
+                                    ),
+                                  );
+                                },
+                              )
+                              : Container(
+                                color: colors.surfaceContainerHighest,
+                                child: Icon(
+                                  Icons.person,
+                                  size: 48,
+                                  color: colors.primary,
+                                ),
                               ),
-                            ),
                     ),
 
                     // Gradient overlay for better text readability
@@ -691,7 +651,7 @@ Colors.grey.withOpacity(0.3),
                             colors: [
                               Colors.transparent,
                               // ignore: deprecated_member_use
-Colors.black.withOpacity(0.7),
+                              Colors.black.withOpacity(0.7),
                             ],
                           ),
                         ),
@@ -712,7 +672,9 @@ Colors.black.withOpacity(0.7),
                           borderRadius: BorderRadius.circular(12),
                           boxShadow: [
                             BoxShadow(
-                              color: _getMatchColor(match.matchPercentage).withOpacity(0.5),
+                              color: _getMatchColor(
+                                match.matchPercentage,
+                              ).withOpacity(0.5),
                               blurRadius: 8,
                               offset: const Offset(0, 2),
                             ),
@@ -760,8 +722,8 @@ Colors.black.withOpacity(0.7),
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(16),
-              decoration: const BoxDecoration(
-                color: Color(0xFF1a1a2e),
+              decoration: BoxDecoration(
+                color: colors.surface,
                 borderRadius: BorderRadius.only(
                   bottomLeft: Radius.circular(20),
                   bottomRight: Radius.circular(20),
@@ -777,10 +739,10 @@ Colors.black.withOpacity(0.7),
                       Expanded(
                         child: Text(
                           match.name,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w700,
-                            color: Colors.white,
+                            color: colors.onSurface,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -793,19 +755,16 @@ Colors.black.withOpacity(0.7),
                           vertical: 4,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF00ffff).withOpacity(0.2),
+                          color: colors.secondary.withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(12),
-                          border: Border.all(
-                            color: const Color(0xFF00ffff),
-                            width: 1,
-                          ),
+                          border: Border.all(color: colors.secondary, width: 1),
                         ),
                         child: Text(
                           '$displayAge',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
-                            color: Color(0xFF00ffff),
+                            color: colors.onSurface,
                           ),
                         ),
                       ),
@@ -820,7 +779,7 @@ Colors.black.withOpacity(0.7),
                       match.job!,
                       style: TextStyle(
                         fontSize: 12,
-                        color: Colors.grey[300],
+                        color: colors.onSurfaceVariant,
                         fontWeight: FontWeight.w500,
                       ),
                       maxLines: 1,
@@ -833,20 +792,18 @@ Colors.black.withOpacity(0.7),
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: // ignore: deprecated_member_use
-Colors.purple.withOpacity(0.2),
+                        color: colors.primary.withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(
-                          color: // ignore: deprecated_member_use
-Colors.purple.withOpacity(0.5),
+                          color: colors.primary.withValues(alpha: 0.45),
                           width: 1,
                         ),
                       ),
                       child: Text(
                         match.matchReason,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 11,
-                          color: Colors.purple,
+                          color: colors.primary,
                           fontWeight: FontWeight.w600,
                         ),
                         maxLines: 1,
@@ -872,26 +829,28 @@ Colors.purple.withOpacity(0.5),
   }
 
   Color _getCategoryColor(String title) {
+    final colors = Theme.of(context).colorScheme;
     switch (title.toLowerCase()) {
       case '100% perfect match':
-        return const Color(0xFFff6b6b);
+        return colors.tertiary;
       case 'shared interests':
-        return const Color(0xFF00ffff);
+        return colors.primary;
       case 'same goals':
-        return const Color(0xFF00ff88);
+        return colors.secondary;
       case 'lifestyle match':
-        return const Color(0xFFffaa00);
+        return colors.tertiary;
       case 'zodiac compatibility':
-        return const Color(0xFFaa88ff);
+        return colors.primary;
       default:
-        return const Color(0xFF888888);
+        return colors.onSurfaceVariant;
     }
   }
 
   Color _getMatchColor(int percentage) {
-    if (percentage >= 90) return const Color(0xFF00ff88);
-    if (percentage >= 75) return const Color(0xFF00ffff);
-    if (percentage >= 60) return const Color(0xFFffaa00);
-    return const Color(0xFF888888);
+    final colors = Theme.of(context).colorScheme;
+    if (percentage >= 90) return colors.tertiary;
+    if (percentage >= 75) return colors.primary;
+    if (percentage >= 60) return colors.secondary;
+    return colors.onSurfaceVariant;
   }
 }

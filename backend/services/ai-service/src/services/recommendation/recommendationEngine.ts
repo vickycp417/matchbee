@@ -58,6 +58,10 @@ export class RecommendationEngine {
 
       // Get user preference profile for personalization
       const userPreferences = await this.analyzeUserPreferences(currentUser._id.toString());
+      const collaborativeScores = await this.calculateCollaborativeFilteringScores(
+        currentUser._id.toString(),
+        candidates.map((candidate) => candidate._id.toString()),
+      );
 
       return Promise.all(
         candidates.map(async (candidate) => {
@@ -82,10 +86,7 @@ export class RecommendationEngine {
           }
 
           // 2. Collaborative Filtering (25% weight)
-          const collaborativeScore = await this.calculateCollaborativeFilteringScore(
-            currentUser._id.toString(),
-            candidate._id.toString()
-          );
+          const collaborativeScore = collaborativeScores.get(candidate._id.toString()) ?? 50;
           personalizedScore += collaborativeScore * 0.25;
 
           if (collaborativeScore > 60) {
@@ -99,6 +100,11 @@ export class RecommendationEngine {
             userPreferences
           );
           personalizedScore += contentScore * 0.25;
+
+          const sharedInterests = this.getSharedInterests(currentUser, candidate);
+          if (sharedInterests.length > 0) {
+            reasons.push(`You both enjoy ${sharedInterests.slice(0, 2).join(' and ')}`);
+          }
 
           if (contentScore > 70) {
             reasons.push('Strong profile compatibility');
@@ -415,23 +421,31 @@ export class RecommendationEngine {
   /**
    * Calculate collaborative filtering score based on similar users
    */
-  private async calculateCollaborativeFilteringScore(userId: string, candidateId: string): Promise<number> {
+  private async calculateCollaborativeFilteringScores(
+    userId: string,
+    candidateIds: string[],
+  ): Promise<Map<string, number>> {
+    const scores = new Map<string, number>(
+      candidateIds.map((candidateId) => [candidateId, 50]),
+    );
+    if (candidateIds.length === 0) return scores;
+
     try {
-      // Find users with similar swipe patterns
+      const currentUserObjectId = new mongoose.Types.ObjectId(userId);
+      const candidateObjectIds = candidateIds.map((id) => new mongoose.Types.ObjectId(id));
       const currentUserLikes = await Match.find({
-        userId: new mongoose.Types.ObjectId(userId),
+        userId: currentUserObjectId,
         swipeType: 'like'
       }).distinct('targetUserId');
 
-      if (currentUserLikes.length < 5) return 50; // Insufficient data
+      if (currentUserLikes.length < 5) return scores;
 
-      // Find other users who liked similar profiles
       const similarUsers = await Match.aggregate([
         {
           $match: {
             targetUserId: { $in: currentUserLikes },
             swipeType: 'like',
-            userId: { $ne: new mongoose.Types.ObjectId(userId) }
+            userId: { $ne: currentUserObjectId }
           }
         },
         {
@@ -453,20 +467,53 @@ export class RecommendationEngine {
         }
       ]);
 
-      if (similarUsers.length === 0) return 50;
+      if (similarUsers.length === 0) return scores;
 
-      // Check how many similar users liked the candidate
-      const candidateLikes = await Match.countDocuments({
-        userId: { $in: similarUsers.map((u) => u._id) },
-        targetUserId: new mongoose.Types.ObjectId(candidateId),
-        swipeType: 'like'
-      });
+      const candidateLikes = await Match.aggregate([
+        {
+          $match: {
+            userId: { $in: similarUsers.map((user) => user._id) },
+            targetUserId: { $in: candidateObjectIds },
+            swipeType: 'like',
+          },
+        },
+        {
+          $group: {
+            _id: '$targetUserId',
+            likes: { $sum: 1 },
+          },
+        },
+      ]);
 
-      return (candidateLikes / similarUsers.length) * 100;
+      for (const row of candidateLikes) {
+        scores.set(row._id.toString(), (row.likes / similarUsers.length) * 100);
+      }
+
+      return scores;
     } catch (error) {
-      logger.error('[AI Service] Error calculating collaborative filtering score:', error);
-      return 50;
+      logger.error('[AI Service] Error calculating collaborative filtering scores:', error);
+      return scores;
     }
+  }
+
+  private getSharedInterests(currentUser: any, candidate: any): string[] {
+    const candidateInterests = new Set(
+      (candidate.interests || []).map((interest: unknown) =>
+        String(interest).trim().toLocaleLowerCase(),
+      ),
+    );
+    const seen = new Set<string>();
+
+    return (currentUser.interests || [])
+      .filter((interest: unknown) => {
+        const normalized = String(interest).trim().toLocaleLowerCase();
+        if (!normalized || !candidateInterests.has(normalized) || seen.has(normalized)) {
+          return false;
+        }
+        seen.add(normalized);
+        return true;
+      })
+      .map((interest: unknown) => String(interest).trim());
   }
 
   /**

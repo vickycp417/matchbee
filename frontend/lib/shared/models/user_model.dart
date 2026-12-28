@@ -27,6 +27,8 @@ class UserModel {
   final String profileStatus;
   final Map<String, dynamic>? modeProfile;
   final double? distance;
+  final int? aiMatchScore;
+  final List<String> matchReasons;
 
   UserModel({
     required this.id,
@@ -57,9 +59,20 @@ class UserModel {
     this.profileStatus = 'pending',
     this.modeProfile,
     this.distance,
+    this.aiMatchScore,
+    this.matchReasons = const [],
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
+    final rawAiScore = json['aiScore'] ?? json['score'];
+    final aiScore =
+        rawAiScore is num
+            ? (rawAiScore <= 1 ? rawAiScore * 100 : rawAiScore)
+                .clamp(0, 100)
+                .round()
+            : null;
+    final rawMatchReasons = json['matchReasons'] ?? json['reasons'];
+
     return UserModel(
       id: json['id'] ?? json['_id'] ?? '',
       email: json['email'] ?? '',
@@ -69,9 +82,15 @@ class UserModel {
       interests: List<String>.from(json['interests'] ?? []),
       gender: json['gender'],
       profilePictures: List<String>.from(json['profilePictures'] ?? []),
-      location: json['location'] != null ? LocationModel.fromJson(json['location']) : null,
+      location:
+          json['location'] != null
+              ? LocationModel.fromJson(json['location'])
+              : null,
       profileScore: json['profileScore'] ?? 0,
-      lastActive: json['lastActive'] != null ? DateTime.parse(json['lastActive']) : null,
+      lastActive:
+          json['lastActive'] != null
+              ? DateTime.parse(json['lastActive'])
+              : null,
       isOnline: json['isOnline'] ?? false,
       height: json['height'],
       weight: json['weight'],
@@ -89,6 +108,11 @@ class UserModel {
       profileStatus: json['profileStatus'] ?? 'pending',
       modeProfile: json['modeProfile'],
       distance: json['distance']?.toDouble(),
+      aiMatchScore: aiScore,
+      matchReasons:
+          rawMatchReasons is List
+              ? rawMatchReasons.whereType<String>().toList(growable: false)
+              : const [],
     );
   }
 
@@ -122,6 +146,8 @@ class UserModel {
       'profileStatus': profileStatus,
       'modeProfile': modeProfile,
       'distance': distance,
+      'aiScore': aiMatchScore,
+      'matchReasons': matchReasons,
     };
   }
 
@@ -154,6 +180,8 @@ class UserModel {
     String? profileStatus,
     Map<String, dynamic>? modeProfile,
     double? distance,
+    int? aiMatchScore,
+    List<String>? matchReasons,
   }) {
     return UserModel(
       id: id ?? this.id,
@@ -184,6 +212,8 @@ class UserModel {
       profileStatus: profileStatus ?? this.profileStatus,
       modeProfile: modeProfile ?? this.modeProfile,
       distance: distance ?? this.distance,
+      aiMatchScore: aiMatchScore ?? this.aiMatchScore,
+      matchReasons: matchReasons ?? this.matchReasons,
     );
   }
 
@@ -192,7 +222,7 @@ class UserModel {
     final birthDate = DateTime.parse(dateOfBirth!);
     final today = DateTime.now();
     int age = today.year - birthDate.year;
-    if (today.month < birthDate.month || 
+    if (today.month < birthDate.month ||
         (today.month == birthDate.month && today.day < birthDate.day)) {
       age--;
     }
@@ -204,10 +234,7 @@ class LocationModel {
   final String type;
   final List<double> coordinates; // [longitude, latitude]
 
-  LocationModel({
-    required this.type,
-    required this.coordinates,
-  });
+  LocationModel({required this.type, required this.coordinates});
 
   factory LocationModel.fromJson(Map<String, dynamic> json) {
     return LocationModel(
@@ -217,10 +244,7 @@ class LocationModel {
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'type': type,
-      'coordinates': coordinates,
-    };
+    return {'type': type, 'coordinates': coordinates};
   }
 
   double get longitude => coordinates.isNotEmpty ? coordinates[0] : 0.0;

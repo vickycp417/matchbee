@@ -40,6 +40,7 @@ export interface RecommendationResponse {
       features?: any;
     };
     modeAdjustment: number;
+    reasons?: string[];
   }>;
   cached: boolean;
   ttl: number;

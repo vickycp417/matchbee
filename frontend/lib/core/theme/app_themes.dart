@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 enum AppThemeType {
-  modernTinder, // Tinder-inspired orange/red gradients
+  modernTinder, // Legacy key retained for saved preferences; now MatchBee
   elegantBumble, // Bumble-inspired yellow/black sophisticated
   classicHinge, // Hinge-inspired deep blues and whites
   luxuryRose, // Premium rose gold and deep purples
@@ -24,7 +24,7 @@ class AppTheme {
 class AppThemes {
   static final Map<AppThemeType, AppTheme> themes = {
     AppThemeType.modernTinder: AppTheme(
-      name: 'Modern Tinder',
+      name: 'MatchBee',
       lightTheme: _modernTinderLightTheme,
       darkTheme: _modernTinderDarkTheme,
     ),
@@ -55,28 +55,28 @@ class AppThemes {
     ),
   };
 
-  // Modern Tinder - Sophisticated orange/red gradients with modern typography
+  // MatchBee - warm ivory, plum, and honey accents
   static final _modernTinderLightTheme = ThemeData(
     brightness: Brightness.light,
-    primaryColor: const Color(0xFFFF4458),
+    primaryColor: const Color(0xFF6A3FC7),
     colorScheme: const ColorScheme.light(
-      primary: Color(0xFFFF4458), // Tinder red
-      secondary: Color(0xFFFF7849), // Warm orange
-      tertiary: Color(0xFFFFB347), // Light orange
-      surface: Color(0xFFFFFBF8), // Warm white
-      surfaceContainerHighest: Color(0xFFFFF5F2), // Light peach
-      error: Color(0xFFE53E3E),
+      primary: Color(0xFF6A3FC7),
+      secondary: Color(0xFFF4B942),
+      tertiary: Color(0xFFEF7182),
+      surface: Color(0xFFFFF9F4),
+      surfaceContainerHighest: Color(0xFFF3ECFA),
+      error: Color(0xFFD9505E),
       onPrimary: Colors.white,
       onSecondary: Colors.white,
-      onSurface: Color(0xFF1A1A1A),
-      onSurfaceVariant: Color(0xFF666666),
+      onSurface: Color(0xFF261D30),
+      onSurfaceVariant: Color(0xFF6F6277),
       onError: Colors.white,
-      outline: Color(0xFFE2E8F0),
-      shadow: Color(0x1AFF4458),
+      outline: Color(0xFFE5DCEC),
+      shadow: Color(0x1A6A3FC7),
     ),
-    scaffoldBackgroundColor: const Color(0xFFFFFBF8),
+    scaffoldBackgroundColor: const Color(0xFFFFF9F4),
     cardColor: Colors.white,
-    dividerColor: const Color(0xFFF1F5F9),
+    dividerColor: const Color(0xFFEFE8F3),
     textTheme: const TextTheme(
       displayLarge: TextStyle(
         color: Color(0xFF1A1A1A),
@@ -112,11 +112,11 @@ class AppThemes {
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-        backgroundColor: const Color(0xFFFF4458),
+        backgroundColor: const Color(0xFF6A3FC7),
         foregroundColor: Colors.white,
         elevation: 0,
-        shadowColor: const Color(0x40FF4458),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
+        shadowColor: const Color(0x406A3FC7),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
         textStyle: const TextStyle(
           fontWeight: FontWeight.w600,
@@ -128,12 +128,12 @@ class AppThemes {
     cardTheme: CardThemeData(
       color: Colors.white,
       elevation: 8,
-      shadowColor: const Color(0x10FF4458),
+      shadowColor: const Color(0x126A3FC7),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       margin: const EdgeInsets.all(8),
     ),
     appBarTheme: const AppBarTheme(
-      backgroundColor: Color(0xFFFF4458),
+      backgroundColor: Color(0xFF6A3FC7),
       foregroundColor: Colors.white,
       elevation: 0,
       centerTitle: true,
@@ -148,25 +148,25 @@ class AppThemes {
 
   static final _modernTinderDarkTheme = ThemeData(
     brightness: Brightness.dark,
-    primaryColor: const Color(0xFFFF4458),
+    primaryColor: const Color(0xFF9D80E8),
     colorScheme: const ColorScheme.dark(
-      primary: Color(0xFFFF4458),
-      secondary: Color(0xFFFF7849),
-      tertiary: Color(0xFFFFB347),
-      surface: Color(0xFF1A1A1A),
-      surfaceContainerHighest: Color(0xFF2D2D2D),
-      error: Color(0xFFFF6B6B),
+      primary: Color(0xFFB49AF3),
+      secondary: Color(0xFFF4C45E),
+      tertiary: Color(0xFFF18492),
+      surface: Color(0xFF211A29),
+      surfaceContainerHighest: Color(0xFF30263A),
+      error: Color(0xFFFF7885),
       onPrimary: Colors.white,
-      onSecondary: Colors.white,
-      onSurface: Color(0xFFF8F8F8),
-      onSurfaceVariant: Color(0xFFB8B8B8),
+      onSecondary: Color(0xFF2A2031),
+      onSurface: Color(0xFFFBF7FF),
+      onSurfaceVariant: Color(0xFFC8BBD0),
       onError: Colors.white,
-      outline: Color(0xFF404040),
-      shadow: Color(0x40FF4458),
+      outline: Color(0xFF4C4055),
+      shadow: Color(0x40B49AF3),
     ),
-    scaffoldBackgroundColor: const Color(0xFF0F0F0F),
-    cardColor: const Color(0xFF1A1A1A),
-    dividerColor: const Color(0xFF2D2D2D),
+    scaffoldBackgroundColor: const Color(0xFF17121C),
+    cardColor: const Color(0xFF211A29),
+    dividerColor: const Color(0xFF342B3D),
     textTheme: const TextTheme(
       displayLarge: TextStyle(
         color: Color(0xFFF8F8F8),
@@ -202,11 +202,11 @@ class AppThemes {
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-        backgroundColor: const Color(0xFFFF4458),
+        backgroundColor: const Color(0xFF9D80E8),
         foregroundColor: Colors.white,
         elevation: 0,
-        shadowColor: const Color(0x60FF4458),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
+        shadowColor: const Color(0x609D80E8),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
         textStyle: const TextStyle(
           fontWeight: FontWeight.w600,
@@ -216,19 +216,19 @@ class AppThemes {
       ),
     ),
     cardTheme: CardThemeData(
-      color: const Color(0xFF1A1A1A),
+      color: const Color(0xFF211A29),
       elevation: 12,
       shadowColor: const Color(0x20000000),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       margin: const EdgeInsets.all(8),
     ),
     appBarTheme: const AppBarTheme(
-      backgroundColor: Color(0xFF1A1A1A),
-      foregroundColor: Color(0xFFF8F8F8),
+      backgroundColor: Color(0xFF211A29),
+      foregroundColor: Color(0xFFFBF7FF),
       elevation: 0,
       centerTitle: true,
       titleTextStyle: TextStyle(
-        color: Color(0xFFF8F8F8),
+        color: Color(0xFFFBF7FF),
         fontSize: 22,
         fontWeight: FontWeight.w700,
         letterSpacing: 0.5,
