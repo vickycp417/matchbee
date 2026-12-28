@@ -1,7 +1,5 @@
-// ignore_for_file: deprecated_member_use
-
-import 'package:matchgpt/core/core.dart';
 import 'package:flutter/material.dart';
+import 'package:matchgpt/core/core.dart';
 
 class ProfileHeader extends StatelessWidget {
   final Map<String, dynamic> profile;
@@ -19,131 +17,87 @@ class ProfileHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final profilePictures = profile['profilePictures'] as List?;
     final mainPhoto =
         profilePictures?.isNotEmpty == true ? profilePictures!.first : null;
 
     return SliverAppBar(
-      expandedHeight: 320,
+      expandedHeight: 296,
       floating: false,
       pinned: true,
-      backgroundColor: const Color(0xFF111418),
-      leading: isViewMode
-          ? IconButton(
-              icon: Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFC84F6A).withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: const Color(0xFFC84F6A).withOpacity(0.3),
-                    width: 1,
-                  ),
+      backgroundColor: theme.scaffoldBackgroundColor,
+      surfaceTintColor: Colors.transparent,
+      leading:
+          isViewMode
+              ? IconButton(
+                tooltip: 'Back to profiles',
+                icon: const Icon(Icons.arrow_back_rounded),
+                onPressed: () => Navigator.of(context).pop(),
+              )
+              : null,
+      actions:
+          isViewMode
+              ? null
+              : [
+                IconButton(
+                  tooltip: 'Profile settings',
+                  icon: const Icon(Icons.settings_outlined),
+                  onPressed: () {},
                 ),
-                child: const Icon(
-                  Icons.arrow_back_ios_new,
-                  color: Color(0xFFC84F6A),
-                  size: 18,
-                ),
-              ),
-              onPressed: () => Navigator.of(context).pop(),
-            )
-          : null,
-      flexibleSpace: FlexibleSpaceBar(
-        background: Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
-                Color(0xFF111418),
-                Color(0xFF1a1a2e),
+                const SizedBox(width: 8),
               ],
-              stops: [0.3, 1.0],
-            ),
-          ),
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              // Background overlay with glassmorphism effect
-              Container(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [
-                      const Color(0xFF1a1a2e).withOpacity(0.3),
-                      const Color(0xFF111418).withOpacity(0.3),
-                    ],
-                  ),
-                ),
-              ),
-              // Profile content
-              Positioned(
-                bottom: 30,
-                left: 24,
-                right: 24,
+      flexibleSpace: FlexibleSpaceBar(
+        background: ColoredBox(
+          color: theme.scaffoldBackgroundColor,
+          child: Align(
+            alignment: Alignment.bottomCenter,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(24, 72, 24, 24),
+              child: Material(
+                color: theme.colorScheme.surface,
+                borderRadius: BorderRadius.circular(24),
                 child: Container(
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [
-                        const Color(0xFF1a1a2e).withOpacity(0.4),
-                        const Color(0xFF111418).withOpacity(0.4),
-                      ],
-                    ),
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(
-                      color: const Color(0xFFC84F6A).withOpacity(0.3),
-                      width: 1,
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: const Color(0xFFC84F6A).withOpacity(0.1),
-                        blurRadius: 20,
-                        spreadRadius: 0,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
+                    borderRadius: BorderRadius.circular(24),
+                    border: Border.all(color: theme.colorScheme.outlineVariant),
                   ),
                   child: Row(
                     children: [
                       Hero(
                         tag: 'profile_image',
                         child: Container(
+                          padding: const EdgeInsets.all(2),
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             border: Border.all(
-                              color: const Color(0xFFC84F6A),
-                              width: 3
-                            ),
-                            boxShadow: [
-                              BoxShadow(
-                                color: const Color(0xFFC84F6A).withOpacity(0.3),
-                                blurRadius: 15,
-                                spreadRadius: 2,
-                                offset: const Offset(0, 5),
+                              color: theme.colorScheme.primary.withValues(
+                                alpha: .6,
                               ),
-                            ],
+                              width: 2,
+                            ),
                           ),
                           child: CircleAvatar(
-                            radius: 55,
-                            backgroundColor: const Color(0xFF1a1a2e),
+                            radius: 44,
+                            backgroundColor:
+                                theme.colorScheme.surfaceContainerHighest,
                             backgroundImage:
-                                mainPhoto != null ? NetworkImage(mainPhoto) : null,
-                            child: mainPhoto == null
-                                ? const Icon(
-                                    Icons.person,
-                                    size: 55,
-                                    color: Color(0xFFC84F6A),
-                                  )
-                                : null,
+                                mainPhoto != null
+                                    ? NetworkImage(mainPhoto)
+                                    : null,
+                            child:
+                                mainPhoto == null
+                                    ? Icon(
+                                      Icons.person_outline_rounded,
+                                      size: 42,
+                                      color: theme.colorScheme.primary,
+                                    )
+                                    : null,
                           ),
                         ),
                       ),
-                      const SizedBox(width: 20),
+                      const SizedBox(width: 16),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -151,81 +105,22 @@ class ProfileHeader extends StatelessWidget {
                           children: [
                             Text(
                               profile['name'] ?? 'Unknown',
-                              style: const TextStyle(
-                                fontSize: 28,
-                                fontWeight: FontWeight.bold,
-                                color: Color(0xFFC84F6A),
-                                shadows: [
-                                  Shadow(
-                                    color: Color(0xFFC84F6A),
-                                    blurRadius: 10,
-                                  ),
-                                ],
+                              style: theme.textTheme.headlineSmall?.copyWith(
+                                color: theme.colorScheme.onSurface,
                               ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                             ),
-                            const SizedBox(height: 6),
+                            const SizedBox(height: 4),
                             Text(
                               '${calculateAge(profile['dateOfBirth'])} years old',
-                              style: const TextStyle(
-                                fontSize: 16,
-                                color: Color(0xFF9CABBA),
-                                fontWeight: FontWeight.w500,
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                color: theme.colorScheme.onSurfaceVariant,
                               ),
                             ),
-                            const SizedBox(height: 12),
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 12,
-                                vertical: 6,
-                              ),
-                              decoration: BoxDecoration(
-                                gradient: LinearGradient(
-                                  colors: profile['isOnline'] == true
-                                      ? [
-                                          
-Colors.green.withOpacity(0.8),
-                                          
-Colors.green.withOpacity(0.6),
-                                        ]
-                                      : [
-                                          const Color(0xFF9CABBA).withOpacity(0.7),
-                                          const Color(0xFF9CABBA).withOpacity(0.5),
-                                        ],
-                                ),
-                                borderRadius: BorderRadius.circular(16),
-                                border: Border.all(
-                                  color: profile['isOnline'] == true
-                                      ? Colors.green.withOpacity(0.5)
-                                      : const Color(0xFF9CABBA).withOpacity(0.3),
-                                  width: 1,
-                                ),
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Container(
-                                    width: 8,
-                                    height: 8,
-                                    decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      color: profile['isOnline'] == true
-                                          ? Colors.white
-                                          : const Color(0xFF9CABBA),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 6),
-                                  Text(
-                                    profile['isOnline'] == true
-                                        ? 'Online'
-                                        : 'Offline',
-                                    style: const TextStyle(
-                                      fontSize: 12,
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                ],
-                              ),
+                            const SizedBox(height: 10),
+                            _OnlineStatus(
+                              isOnline: profile['isOnline'] == true,
                             ),
                           ],
                         ),
@@ -234,38 +129,47 @@ Colors.green.withOpacity(0.6),
                   ),
                 ),
               ),
-            ],
+            ),
           ),
         ),
       ),
-      actions: isViewMode
-          ? null
-          : [
-              Container(
-                margin: const EdgeInsets.only(right: 16),
-                child: IconButton(
-                  icon: Container(
-                    padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFC84F6A).withOpacity(0.1),
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
-                        color: const Color(0xFFC84F6A).withOpacity(0.3),
-                        width: 1,
-                      ),
-                    ),
-                    child: const Icon(
-                      Icons.settings,
-                      color: Color(0xFFC84F6A),
-                      size: 20,
-                    ),
-                  ),
-                  onPressed: () {
-                    // Settings or other actions
-                  },
-                ),
-              ),
-            ],
+    );
+  }
+}
+
+class _OnlineStatus extends StatelessWidget {
+  final bool isOnline;
+
+  const _OnlineStatus({required this.isOnline});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final color =
+        isOnline ? const Color(0xFF2FAD78) : theme.colorScheme.onSurfaceVariant;
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: .1),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: color.withValues(alpha: .28)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            isOnline ? Icons.circle : Icons.circle_outlined,
+            size: 8,
+            color: color,
+          ),
+          const SizedBox(width: 6),
+          Text(
+            isOnline ? 'Online' : 'Offline',
+            style: theme.textTheme.labelMedium?.copyWith(color: color),
+          ),
+        ],
+      ),
     );
   }
 }

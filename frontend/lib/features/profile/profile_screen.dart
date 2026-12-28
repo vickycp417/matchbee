@@ -374,7 +374,7 @@ Colors.red.withOpacity(0.3),
             // Profile Content
             SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.all(20),
                 child: Column(
                   children: [
                       // Bio Section
@@ -386,19 +386,19 @@ Colors.red.withOpacity(0.3),
                               begin: Alignment.topLeft,
                               end: Alignment.bottomRight,
                               colors: [
-                                const Color(0xFF1a1a2e).withOpacity(0.3),
-                                const Color(0xFF111418).withOpacity(0.3),
+                                Theme.of(context).colorScheme.surface,
+                                Theme.of(context).colorScheme.surface,
                               ],
                             ),
                             borderRadius: BorderRadius.circular(16),
                             border: Border.all(
-                              color: const Color(0xFFC84F6A).withOpacity(0.3),
+                              color: const Color(0xFFC84F6A).withOpacity(0.12),
                               width: 1,
                             ),
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xFFC84F6A).withOpacity(0.1),
-                                blurRadius: 15,
+                                color: const Color(0xFFC84F6A).withOpacity(0.035),
+                                blurRadius: 10,
                                 spreadRadius: 0,
                                 offset: const Offset(0, 4),
                               ),
@@ -414,7 +414,7 @@ Colors.red.withOpacity(0.3),
                                         _editBio(profile['bio'], themeManager),
                           ),
                         ),
-                        const SizedBox(height: 16),
+                        const SizedBox(height: 20),
                       ],
 
                       // Quick Stats
@@ -424,19 +424,19 @@ Colors.red.withOpacity(0.3),
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
                             colors: [
-                              const Color(0xFF1a1a2e).withOpacity(0.3),
-                              const Color(0xFF111418).withOpacity(0.3),
+                              Theme.of(context).colorScheme.surface,
+                              Theme.of(context).colorScheme.surface,
                             ],
                           ),
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
-                            color: const Color(0xFFC84F6A).withOpacity(0.3),
+                            color: const Color(0xFFC84F6A).withOpacity(0.12),
                             width: 1,
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: const Color(0xFFC84F6A).withOpacity(0.1),
-                              blurRadius: 15,
+                              color: const Color(0xFFC84F6A).withOpacity(0.035),
+                              blurRadius: 10,
                               spreadRadius: 0,
                               offset: const Offset(0, 4),
                             ),
@@ -449,7 +449,7 @@ Colors.red.withOpacity(0.3),
                               _isViewMode ? _doNothingWithParams : _editBasicInfo,
                         ),
                       ),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 20),
 
                       // About Me Grid
                       Container(
@@ -458,19 +458,19 @@ Colors.red.withOpacity(0.3),
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
                             colors: [
-                              const Color(0xFF1a1a2e).withOpacity(0.3),
-                              const Color(0xFF111418).withOpacity(0.3),
+                              Theme.of(context).colorScheme.surface,
+                              Theme.of(context).colorScheme.surface,
                             ],
                           ),
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
-                            color: const Color(0xFFC84F6A).withOpacity(0.3),
+                            color: const Color(0xFFC84F6A).withOpacity(0.12),
                             width: 1,
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: const Color(0xFFC84F6A).withOpacity(0.1),
-                              blurRadius: 15,
+                              color: const Color(0xFFC84F6A).withOpacity(0.035),
+                              blurRadius: 10,
                               spreadRadius: 0,
                               offset: const Offset(0, 4),
                             ),
@@ -484,7 +484,7 @@ Colors.red.withOpacity(0.3),
                           formatLookingFor: _formatLookingFor,
                         ),
                       ),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 20),
 
                       // Interests
                       if (profile['interests'] != null &&
@@ -495,19 +495,19 @@ Colors.red.withOpacity(0.3),
                               begin: Alignment.topLeft,
                               end: Alignment.bottomRight,
                               colors: [
-                                const Color(0xFF1a1a2e).withOpacity(0.3),
-                                const Color(0xFF111418).withOpacity(0.3),
+                                Theme.of(context).colorScheme.surface,
+                                Theme.of(context).colorScheme.surface,
                               ],
                             ),
                             borderRadius: BorderRadius.circular(16),
                             border: Border.all(
-                              color: const Color(0xFFC84F6A).withOpacity(0.3),
+                              color: const Color(0xFFC84F6A).withOpacity(0.12),
                               width: 1,
                             ),
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xFFC84F6A).withOpacity(0.1),
-                                blurRadius: 15,
+                                color: const Color(0xFFC84F6A).withOpacity(0.035),
+                                blurRadius: 10,
                                 spreadRadius: 0,
                                 offset: const Offset(0, 4),
                               ),
@@ -525,7 +525,7 @@ Colors.red.withOpacity(0.3),
                                     ),
                           ),
                         ),
-                        const SizedBox(height: 16),
+                        const SizedBox(height: 20),
                       ],
 
                       // Looking For
@@ -538,19 +538,19 @@ Colors.red.withOpacity(0.3),
                               begin: Alignment.topLeft,
                               end: Alignment.bottomRight,
                               colors: [
-                                const Color(0xFF1a1a2e).withOpacity(0.3),
-                                const Color(0xFF111418).withOpacity(0.3),
+                                Theme.of(context).colorScheme.surface,
+                                Theme.of(context).colorScheme.surface,
                               ],
                             ),
                             borderRadius: BorderRadius.circular(16),
                             border: Border.all(
-                              color: const Color(0xFFC84F6A).withOpacity(0.3),
+                              color: const Color(0xFFC84F6A).withOpacity(0.12),
                               width: 1,
                             ),
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xFFC84F6A).withOpacity(0.1),
-                                blurRadius: 15,
+                                color: const Color(0xFFC84F6A).withOpacity(0.035),
+                                blurRadius: 10,
                                 spreadRadius: 0,
                                 offset: const Offset(0, 4),
                               ),
@@ -571,7 +571,7 @@ Colors.red.withOpacity(0.3),
                                     ),
                           ),
                         ),
-                        const SizedBox(height: 16),
+                        const SizedBox(height: 20),
                       ],
 
                       // Lifestyle
@@ -581,19 +581,19 @@ Colors.red.withOpacity(0.3),
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
                             colors: [
-                              const Color(0xFF1a1a2e).withOpacity(0.3),
-                              const Color(0xFF111418).withOpacity(0.3),
+                              Theme.of(context).colorScheme.surface,
+                              Theme.of(context).colorScheme.surface,
                             ],
                           ),
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
-                            color: const Color(0xFFC84F6A).withOpacity(0.3),
+                            color: const Color(0xFFC84F6A).withOpacity(0.12),
                             width: 1,
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: const Color(0xFFC84F6A).withOpacity(0.1),
-                              blurRadius: 15,
+                              color: const Color(0xFFC84F6A).withOpacity(0.035),
+                              blurRadius: 10,
                               spreadRadius: 0,
                               offset: const Offset(0, 4),
                             ),
@@ -608,7 +608,7 @@ Colors.red.withOpacity(0.3),
                                   : () => _editLifestyle(themeManager),
                         ),
                       ),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 20),
 
                       // Mode-Specific Profile Section
                       if (responseData['modeProfile'] != null)
@@ -618,19 +618,19 @@ Colors.red.withOpacity(0.3),
                               begin: Alignment.topLeft,
                               end: Alignment.bottomRight,
                               colors: [
-                                const Color(0xFF1a1a2e).withOpacity(0.3),
-                                const Color(0xFF111418).withOpacity(0.3),
+                                Theme.of(context).colorScheme.surface,
+                                Theme.of(context).colorScheme.surface,
                               ],
                             ),
                             borderRadius: BorderRadius.circular(16),
                             border: Border.all(
-                              color: const Color(0xFFC84F6A).withOpacity(0.3),
+                              color: const Color(0xFFC84F6A).withOpacity(0.12),
                               width: 1,
                             ),
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xFFC84F6A).withOpacity(0.1),
-                                blurRadius: 15,
+                                color: const Color(0xFFC84F6A).withOpacity(0.035),
+                                blurRadius: 10,
                                 spreadRadius: 0,
                                 offset: const Offset(0, 4),
                               ),
@@ -647,7 +647,7 @@ Colors.red.withOpacity(0.3),
                             ),
                           ),
                         ),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 20),
 
                       // Profile Pictures
                       if (profile['profilePictures'] != null &&
@@ -658,19 +658,19 @@ Colors.red.withOpacity(0.3),
                               begin: Alignment.topLeft,
                               end: Alignment.bottomRight,
                               colors: [
-                                const Color(0xFF1a1a2e).withOpacity(0.3),
-                                const Color(0xFF111418).withOpacity(0.3),
+                                Theme.of(context).colorScheme.surface,
+                                Theme.of(context).colorScheme.surface,
                               ],
                             ),
                             borderRadius: BorderRadius.circular(16),
                             border: Border.all(
-                              color: const Color(0xFFC84F6A).withOpacity(0.3),
+                              color: const Color(0xFFC84F6A).withOpacity(0.12),
                               width: 1,
                             ),
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xFFC84F6A).withOpacity(0.1),
-                                blurRadius: 15,
+                                color: const Color(0xFFC84F6A).withOpacity(0.035),
+                                blurRadius: 10,
                                 spreadRadius: 0,
                                 offset: const Offset(0, 4),
                               ),
@@ -688,7 +688,7 @@ Colors.red.withOpacity(0.3),
                                     : () => _addPhoto(themeManager),
                           ),
                         ),
-                        const SizedBox(height: 16),
+                        const SizedBox(height: 20),
                       ],
 
                       // Add Photos Section (if no photos or less than 6)
@@ -702,19 +702,19 @@ Colors.red.withOpacity(0.3),
                               begin: Alignment.topLeft,
                               end: Alignment.bottomRight,
                               colors: [
-                                const Color(0xFF1a1a2e).withOpacity(0.3),
-                                const Color(0xFF111418).withOpacity(0.3),
+                                Theme.of(context).colorScheme.surface,
+                                Theme.of(context).colorScheme.surface,
                               ],
                             ),
                             borderRadius: BorderRadius.circular(16),
                             border: Border.all(
-                              color: const Color(0xFFC84F6A).withOpacity(0.3),
+                              color: const Color(0xFFC84F6A).withOpacity(0.12),
                               width: 1,
                             ),
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xFFC84F6A).withOpacity(0.1),
-                                blurRadius: 15,
+                                color: const Color(0xFFC84F6A).withOpacity(0.035),
+                                blurRadius: 10,
                                 spreadRadius: 0,
                                 offset: const Offset(0, 4),
                               ),
@@ -726,7 +726,7 @@ Colors.red.withOpacity(0.3),
                             onAddPhoto: () => _addPhoto(themeManager),
                           ),
                         ),
-                        const SizedBox(height: 16),
+                        const SizedBox(height: 20),
                       ],
 
                       const SizedBox(height: 100), // Space for bottom nav

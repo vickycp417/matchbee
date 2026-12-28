@@ -59,12 +59,13 @@ class AboutMeGrid extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: themeManager.cardColor,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
         boxShadow: [
           BoxShadow(
-            color: themeManager.primaryColor.withValues(alpha: 0.1),
-            blurRadius: 15,
-            offset: const Offset(0, 5),
+            color: Colors.black.withValues(alpha: .04),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
           ),
         ],
       ),
@@ -76,28 +77,26 @@ class AboutMeGrid extends StatelessWidget {
               Icon(
                 Icons.info_outline,
                 color: themeManager.primaryColor,
-                size: 24,
+                size: 22,
               ),
               const SizedBox(width: 8),
               Text(
                 'About Me',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: themeManager.primaryColor,
-                ),
+                style: Theme.of(
+                  context,
+                ).textTheme.titleLarge?.copyWith(color: themeManager.textColor),
               ),
             ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 20),
           GridView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
-              childAspectRatio: 2.2, // Better aspect ratio to prevent overflow
-              crossAxisSpacing: 8,
-              mainAxisSpacing: 8,
+              childAspectRatio: 1.55,
+              crossAxisSpacing: 12,
+              mainAxisSpacing: 12,
             ),
             itemCount: items.length,
             itemBuilder: (context, index) {
@@ -105,12 +104,13 @@ class AboutMeGrid extends StatelessWidget {
               return GestureDetector(
                 onTap: () => onEditField(item),
                 child: Container(
-                  padding: const EdgeInsets.all(8),
+                  padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: themeManager.primaryColor.withValues(alpha: 0.05),
-                    borderRadius: BorderRadius.circular(12),
+                    color:
+                        Theme.of(context).colorScheme.surfaceContainerHighest,
+                    borderRadius: BorderRadius.circular(16),
                     border: Border.all(
-                      color: themeManager.primaryColor.withValues(alpha: 0.1),
+                      color: Theme.of(context).colorScheme.outlineVariant,
                     ),
                   ),
                   child: Stack(
@@ -124,24 +124,36 @@ class AboutMeGrid extends StatelessWidget {
                               Icon(
                                 item['icon'] as IconData,
                                 color: themeManager.primaryColor,
-                                size: 16,
+                                size: 17,
                               ),
-                              const SizedBox(width: 4),
+                              const SizedBox(width: 7),
                               Expanded(
                                 child: Text(
                                   item['label'] as String,
                                   style: TextStyle(
-                                    fontSize: 9,
-                                    color: themeManager.textColor.withValues(alpha: 0.6),
+                                    fontSize: 11,
+                                    color:
+                                        Theme.of(
+                                          context,
+                                        ).colorScheme.onSurfaceVariant,
                                     fontWeight: FontWeight.w500,
                                   ),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                 ),
                               ),
+                              const SizedBox(width: 4),
+                              Icon(
+                                Icons.edit_outlined,
+                                size: 13,
+                                color:
+                                    Theme.of(
+                                      context,
+                                    ).colorScheme.onSurfaceVariant,
+                              ),
                             ],
                           ),
-                          const SizedBox(height: 2),
+                          const SizedBox(height: 8),
                           Expanded(
                             child: Align(
                               alignment: Alignment.centerLeft,
@@ -150,7 +162,7 @@ class AboutMeGrid extends StatelessWidget {
                                 child: Text(
                                   item['value'] as String,
                                   style: TextStyle(
-                                    fontSize: 10,
+                                    fontSize: 13,
                                     color: themeManager.textColor,
                                     fontWeight: FontWeight.w600,
                                   ),
@@ -161,23 +173,6 @@ class AboutMeGrid extends StatelessWidget {
                             ),
                           ),
                         ],
-                      ),
-                      // Edit icon positioned at top-right corner
-                      Positioned(
-                        top: -4,
-                        right: -4,
-                        child: Container(
-                          padding: const EdgeInsets.all(2),
-                          decoration: BoxDecoration(
-                            color: themeManager.primaryColor,
-                            shape: BoxShape.circle,
-                          ),
-                          child: const Icon(
-                            Icons.edit,
-                            color: Colors.white,
-                            size: 10,
-                          ),
-                        ),
                       ),
                     ],
                   ),

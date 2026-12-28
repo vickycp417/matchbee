@@ -19,6 +19,7 @@ class StatsRow extends StatelessWidget {
       children: [
         Expanded(
           child: _buildStatCard(
+            context,
             'Height',
             '${profile['height'] ?? 'N/A'} cm',
             Icons.height,
@@ -27,6 +28,7 @@ class StatsRow extends StatelessWidget {
         const SizedBox(width: 12),
         Expanded(
           child: _buildStatCard(
+            context,
             'Location',
             profile['hometown'] ?? 'N/A',
             Icons.location_on,
@@ -34,13 +36,23 @@ class StatsRow extends StatelessWidget {
         ),
         const SizedBox(width: 12),
         Expanded(
-          child: _buildStatCard('Job', profile['job'] ?? 'N/A', Icons.work),
+          child: _buildStatCard(
+            context,
+            'Job',
+            profile['job'] ?? 'N/A',
+            Icons.work,
+          ),
         ),
       ],
     );
   }
 
-  Widget _buildStatCard(String label, String value, IconData icon) {
+  Widget _buildStatCard(
+    BuildContext context,
+    String label,
+    String value,
+    IconData icon,
+  ) {
     return GestureDetector(
       onTap: () {
         final field = label.toLowerCase();
@@ -54,55 +66,46 @@ class StatsRow extends StatelessWidget {
         }
       },
       child: Container(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 16),
         decoration: BoxDecoration(
           color: themeManager.cardColor,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: themeManager.primaryColor.withValues(alpha: 0.2),
-            width: 1,
+            color: Theme.of(context).colorScheme.outlineVariant,
           ),
         ),
         child: Stack(
           children: [
             Column(
               children: [
-                Icon(icon, color: themeManager.primaryColor, size: 28),
-                const SizedBox(height: 8),
+                Container(
+                  width: 38,
+                  height: 38,
+                  decoration: BoxDecoration(
+                    color: themeManager.primaryColor.withValues(alpha: .09),
+                    borderRadius: BorderRadius.circular(13),
+                  ),
+                  alignment: Alignment.center,
+                  child: Icon(icon, color: themeManager.primaryColor, size: 20),
+                ),
+                const SizedBox(height: 10),
                 Text(
                   label,
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: themeManager.textColor.withValues(alpha: 0.7),
-                    fontWeight: FontWeight.w500,
+                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: 5),
                 Text(
                   value,
-                  style: TextStyle(
-                    fontSize: 14,
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
                     color: themeManager.textColor,
-                    fontWeight: FontWeight.bold,
                   ),
                   textAlign: TextAlign.center,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
               ],
-            ),
-            // Edit icon positioned at top-right corner
-            Positioned(
-              top: -4,
-              right: -4,
-              child: Container(
-                padding: const EdgeInsets.all(2),
-                decoration: BoxDecoration(
-                  color: themeManager.primaryColor,
-                  shape: BoxShape.circle,
-                ),
-                child: const Icon(Icons.edit, color: Colors.white, size: 14),
-              ),
             ),
           ],
         ),
