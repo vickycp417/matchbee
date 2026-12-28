@@ -346,35 +346,40 @@ Colors.grey.withOpacity(0.3),
             final isSelected = _privacyLevel == level;
             return Container(
               margin: const EdgeInsets.only(bottom: 8),
-              child: RadioListTile<String>(
-                value: level,
-                groupValue: _privacyLevel,
-                onChanged: (value) => setState(() => _privacyLevel = value!),
-                title: Text(
-                  _getPrivacyLevelTitle(level),
-                  style: TextStyle(
-                    fontWeight: FontWeight.w600,
-                    color: themeManager.currentThemeData.colorScheme.onSurface,
+              child: Material(
+                color: Colors.transparent,
+                borderRadius: BorderRadius.circular(8),
+                clipBehavior: Clip.antiAlias,
+                child: RadioListTile<String>(
+                  value: level,
+                  groupValue: _privacyLevel,
+                  onChanged: (value) => setState(() => _privacyLevel = value!),
+                  title: Text(
+                    _getPrivacyLevelTitle(level),
+                    style: TextStyle(
+                      fontWeight: FontWeight.w600,
+                      color: themeManager.currentThemeData.colorScheme.onSurface,
+                    ),
                   ),
-                ),
-                subtitle: Text(
-                  _getPrivacyLevelDescription(level),
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: themeManager.currentThemeData.colorScheme.onSurfaceVariant,
+                  subtitle: Text(
+                    _getPrivacyLevelDescription(level),
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: themeManager.currentThemeData.colorScheme.onSurfaceVariant,
+                    ),
                   ),
-                ),
-                activeColor: themeManager.primaryColor,
-                tileColor: isSelected
-                    ? themeManager.primaryColor.withOpacity(0.1)
-                    : themeManager.currentThemeData.colorScheme.surface,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
-                  side: BorderSide(
-                    color: isSelected
-                        ? themeManager.primaryColor
-                        : // ignore: deprecated_member_use
+                  activeColor: themeManager.primaryColor,
+                  tileColor: isSelected
+                      ? themeManager.primaryColor.withOpacity(0.1)
+                      : themeManager.currentThemeData.colorScheme.surface,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                    side: BorderSide(
+                      color: isSelected
+                          ? themeManager.primaryColor
+                          : // ignore: deprecated_member_use
 Colors.grey.withOpacity(0.2),
+                    ),
                   ),
                 ),
               ),

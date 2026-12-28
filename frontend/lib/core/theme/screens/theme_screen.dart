@@ -72,34 +72,39 @@ class ThemeScreen extends StatelessWidget {
                       width: isSelected ? 2 : 1,
                     ),
                   ),
-                  child: ListTile(
-                    contentPadding: const EdgeInsets.all(16),
-                    title: Text(
-                      themeInfo['name'],
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        color: themeManager.textColor,
+                  child: Material(
+                    color: Colors.transparent,
+                    borderRadius: BorderRadius.circular(12),
+                    clipBehavior: Clip.antiAlias,
+                    child: ListTile(
+                      contentPadding: const EdgeInsets.all(16),
+                      title: Text(
+                        themeInfo['name'],
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: themeManager.textColor,
+                        ),
                       ),
+                      subtitle: Row(
+                        children: [
+                          _buildColorCircle(themeInfo['lightPrimary']),
+                          const SizedBox(width: 8),
+                          _buildColorCircle(themeInfo['lightSecondary']),
+                          const SizedBox(width: 16),
+                          _buildColorCircle(themeInfo['darkPrimary']),
+                          const SizedBox(width: 8),
+                          _buildColorCircle(themeInfo['darkSecondary']),
+                        ],
+                      ),
+                      trailing:
+                          isSelected
+                              ? Icon(
+                                Icons.check_circle,
+                                color: themeManager.primaryColor,
+                              )
+                              : null,
+                      onTap: () => themeManager.setTheme(themeType),
                     ),
-                    subtitle: Row(
-                      children: [
-                        _buildColorCircle(themeInfo['lightPrimary']),
-                        const SizedBox(width: 8),
-                        _buildColorCircle(themeInfo['lightSecondary']),
-                        const SizedBox(width: 16),
-                        _buildColorCircle(themeInfo['darkPrimary']),
-                        const SizedBox(width: 8),
-                        _buildColorCircle(themeInfo['darkSecondary']),
-                      ],
-                    ),
-                    trailing:
-                        isSelected
-                            ? Icon(
-                              Icons.check_circle,
-                              color: themeManager.primaryColor,
-                            )
-                            : null,
-                    onTap: () => themeManager.setTheme(themeType),
                   ),
                 );
               },
