@@ -1,9 +1,7 @@
-version: '3.8'
-
 services:
   # MongoDB Database
   mongodb:
-    image: mongo:7-alpine
+    image: mongo:7
     container_name: dating-app-mongodb
     ports:
       - "127.0.0.1:27017:27017"
@@ -117,7 +115,7 @@ services:
     networks:
       - dating-app-network
     healthcheck:
-      test: ["CMD", "node", "-e", "require('http').get('http://localhost:5002/api/health', (r) => {if (r.statusCode !== 200) throw new Error(r.statusCode)})"]
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:5002/health', (r) => {if (r.statusCode !== 200) throw new Error(r.statusCode)})"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -128,7 +126,7 @@ services:
     image: redis:7-alpine
     container_name: dating-app-redis
     ports:
-      - "127.0.0.1:6379:6379"
+      - "127.0.0.1:6380:6379"
     volumes:
       - redis_data:/data
     restart: unless-stopped
