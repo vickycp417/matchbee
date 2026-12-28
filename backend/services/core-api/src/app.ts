@@ -38,12 +38,26 @@ const allowedOrigins = (process.env.ALLOWED_ORIGINS || 'http://localhost:3000,ht
   .split(',')
   .map((origin) => origin.trim())
   .filter(Boolean);
+
+const isLocalDevelopmentOrigin = (origin: string): boolean => {
+  try {
+    const url = new URL(origin);
+    return url.protocol === 'http:' &&
+      (url.hostname === 'localhost' || url.hostname === '127.0.0.1');
+  } catch {
+    return false;
+  }
+};
+
 app.use(cors({
   origin: (origin, callback) => {
     // Allow requests with no origin (like mobile apps or curl)
     if (!origin) return callback(null, true);
-    
-    if (allowedOrigins.includes(origin)) {
+
+    const isAllowedOrigin = allowedOrigins.includes(origin) ||
+      (process.env.NODE_ENV !== 'production' && isLocalDevelopmentOrigin(origin));
+
+    if (isAllowedOrigin) {
       callback(null, true);
     } else {
       callback(new Error('Not allowed by CORS'));
@@ -51,7 +65,16 @@ app.use(cors({
   },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization', 'X-Request-ID'],
+  allowedHeaders: [
+    'Content-Type',
+    'Authorization',
+    'X-Request-ID',
+    'X-Content-Encrypted',
+    'X-Encryption-Key-Id',
+    'X-Encryption-Supported',
+    'X-Encryption-Version',
+    'X-Key-Rotation-Interval',
+  ],
   maxAge: 86400 // 24 hours
 }));
 

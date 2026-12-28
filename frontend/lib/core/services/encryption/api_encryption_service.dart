@@ -317,9 +317,6 @@ class ApiEncryptionService {
     return {
       'X-Content-Encrypted': 'true',
       'X-Encryption-Key-Id': 'frontend-key',
-      'X-Content-Type-Options': 'nosniff',
-      'X-Frame-Options': 'DENY',
-      'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
       'X-Encryption-Supported': 'true',
       'X-Encryption-Version': '1.0',
       'X-Key-Rotation-Interval': '24h',

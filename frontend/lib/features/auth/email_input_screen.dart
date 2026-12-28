@@ -374,13 +374,7 @@ class _EmailInputScreenState extends State<EmailInputScreen> {
                     onPressed: _handleGoogleSignIn,
                     backgroundColor: Colors.white,
                     textColor: Colors.black87,
-                    iconWidget: Image.asset(
-                      'assets/images/google_logo.png',
-                      height: 20,
-                      width: 20,
-                      errorBuilder: (context, error, stackTrace) => 
-                        const Icon(Icons.login, color: Colors.black87),
-                    ),
+                    iconWidget: const Icon(Icons.login, color: Colors.black87),
                   ),
                   const SizedBox(height: 16),
                   
