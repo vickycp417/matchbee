@@ -131,7 +131,7 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF111418),
+      backgroundColor: Color(0xFFF6F7F3),
       extendBodyBehindAppBar: true,
       appBar: _buildModernAppBar(),
       body: Container(
@@ -140,9 +140,9 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Color(0xFF111418),
-              Color(0xFF1a1a2e),
-              Color(0xFF111418),
+              Color(0xFFF6F7F3),
+              Color(0xFF173D35),
+              Color(0xFFF6F7F3),
             ],
             stops: [0.0, 0.5, 1.0],
           ),
@@ -152,8 +152,8 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
               ? _buildModernLoadingState()
               : RefreshIndicator(
                   onRefresh: _loadModes,
-                  color: const Color(0xFFC84F6A),
-                  backgroundColor: const Color(0xFF1a1a2e),
+                  color: Color(0xFF245E4E),
+                  backgroundColor: Color(0xFF173D35),
                   child: ListView(
                     padding: const EdgeInsets.all(20),
                     children: [
@@ -184,19 +184,19 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
               colors: [
-                const Color(0xFFC84F6A).withOpacity(0.2),
-                const Color(0xFFC84F6A).withOpacity(0.1),
+                Color(0xFF245E4E).withOpacity(0.2),
+                Color(0xFF245E4E).withOpacity(0.1),
               ],
             ),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: const Color(0xFFC84F6A).withOpacity(0.3),
+              color: Color(0xFF245E4E).withOpacity(0.3),
               width: 1,
             ),
           ),
           child: const Icon(
             Icons.arrow_back,
-            color: Color(0xFFC84F6A),
+            color: Color(0xFF245E4E),
             size: 20,
           ),
         ),
@@ -205,7 +205,7 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
       title: const Text(
         'Dating Modes',
         style: TextStyle(
-          color: Color(0xFFC84F6A),
+          color: Color(0xFF245E4E),
           fontSize: 24,
           fontWeight: FontWeight.w700,
         ),
@@ -219,19 +219,19 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  const Color(0xFFC84F6A).withOpacity(0.2),
-                  const Color(0xFFC84F6A).withOpacity(0.1),
+                  Color(0xFF245E4E).withOpacity(0.2),
+                  Color(0xFF245E4E).withOpacity(0.1),
                 ],
               ),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: const Color(0xFFC84F6A).withOpacity(0.3),
+                color: Color(0xFF245E4E).withOpacity(0.3),
                 width: 1,
               ),
             ),
             child: const Icon(
               Icons.refresh,
-              color: Color(0xFFC84F6A),
+              color: Color(0xFF245E4E),
               size: 20,
             ),
           ),
@@ -251,13 +251,13 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              const Color(0xFF1a1a2e).withOpacity(0.3),
-              const Color(0xFF111418).withOpacity(0.3),
+              Color(0xFF173D35).withOpacity(0.3),
+              Color(0xFFF6F7F3).withOpacity(0.3),
             ],
           ),
           borderRadius: BorderRadius.circular(24),
           border: Border.all(
-            color: const Color(0xFFC84F6A).withOpacity(0.3),
+            color: Color(0xFF245E4E).withOpacity(0.3),
             width: 1,
           ),
         ),
@@ -269,21 +269,21 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    const Color(0xFFC84F6A).withOpacity(0.2),
-                    const Color(0xFFC84F6A).withOpacity(0.1),
+                    Color(0xFF245E4E).withOpacity(0.2),
+                    Color(0xFF245E4E).withOpacity(0.1),
                   ],
                 ),
                 borderRadius: BorderRadius.circular(20),
               ),
               child: const CircularProgressIndicator(
-                valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFC84F6A)),
+                valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF245E4E)),
               ),
             ),
             const SizedBox(height: 24),
             const Text(
               'Loading Dating Modes...',
               style: TextStyle(
-                color: Color(0xFFC84F6A),
+                color: Color(0xFF245E4E),
                 fontSize: 18,
                 fontWeight: FontWeight.w600,
               ),
@@ -307,8 +307,8 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  Color(0xFFC84F6A),
-                  Color(0xFFC84F6A),
+                  Color(0xFF245E4E),
+                  Color(0xFF245E4E),
                 ],
               ),
               borderRadius: BorderRadius.circular(2),
@@ -318,7 +318,7 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
           Text(
             title,
             style: const TextStyle(
-              color: Color(0xFFC84F6A),
+              color: Color(0xFF245E4E),
               fontSize: 20,
               fontWeight: FontWeight.w700,
             ),
@@ -338,18 +338,18 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            const Color(0xFFC84F6A).withOpacity(0.2),
-            const Color(0xFFC84F6A).withOpacity(0.1),
+            Color(0xFF245E4E).withOpacity(0.2),
+            Color(0xFF245E4E).withOpacity(0.1),
           ],
         ),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: const Color(0xFFC84F6A).withOpacity(0.4),
+          color: Color(0xFF245E4E).withOpacity(0.4),
           width: 2,
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFFC84F6A).withOpacity(0.2),
+            color: Color(0xFF245E4E).withOpacity(0.2),
             blurRadius: 20,
             spreadRadius: 2,
             offset: const Offset(0, 8),
@@ -368,8 +368,8 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                       colors: [
-                        const Color(0xFFC84F6A).withOpacity(0.3),
-                        const Color(0xFFC84F6A).withOpacity(0.2),
+                        Color(0xFF245E4E).withOpacity(0.3),
+                        Color(0xFF245E4E).withOpacity(0.2),
                       ],
                     ),
                     borderRadius: BorderRadius.circular(16),
@@ -389,8 +389,8 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
                             colors: [
-                              const Color(0xFFC84F6A).withOpacity(0.3),
-                              const Color(0xFFC84F6A).withOpacity(0.2),
+                              Color(0xFF245E4E).withOpacity(0.3),
+                              Color(0xFF245E4E).withOpacity(0.2),
                             ],
                           ),
                           borderRadius: BorderRadius.circular(20),
@@ -398,7 +398,7 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
                         child: const Text(
                           'CURRENTLY ACTIVE',
                           style: TextStyle(
-                            color: Color(0xFFC84F6A),
+                            color: Color(0xFF245E4E),
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 1.2,
@@ -420,12 +420,12 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
                 Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFC84F6A).withOpacity(0.2),
+                    color: Color(0xFF245E4E).withOpacity(0.2),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: const Icon(
                     Icons.verified,
-                    color: Color(0xFFC84F6A),
+                    color: Color(0xFF245E4E),
                     size: 24,
                   ),
                 ),
@@ -439,20 +439,20 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                   colors: [
-                    const Color(0xFF1a1a2e).withOpacity(0.3),
-                    const Color(0xFF111418).withOpacity(0.3),
+                    Color(0xFF173D35).withOpacity(0.3),
+                    Color(0xFFF6F7F3).withOpacity(0.3),
                   ],
                 ),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: const Color(0xFFC84F6A).withOpacity(0.2),
+                  color: Color(0xFF245E4E).withOpacity(0.2),
                   width: 1,
                 ),
               ),
               child: Text(
                 _modeService.getModeDescription(_currentActiveMode!),
                 style: const TextStyle(
-                  color: Color(0xFF9CABBA),
+                  color: Color(0xFF5E6C66),
                   fontSize: 14,
                   height: 1.4,
                 ),
@@ -489,25 +489,25 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
           end: Alignment.bottomRight,
           colors: isActive
               ? [
-                  const Color(0xFFC84F6A).withOpacity(0.2),
-                  const Color(0xFFC84F6A).withOpacity(0.1),
+                  Color(0xFF245E4E).withOpacity(0.2),
+                  Color(0xFF245E4E).withOpacity(0.1),
                 ]
               : [
-                  const Color(0xFF1a1a2e).withOpacity(0.3),
-                  const Color(0xFF111418).withOpacity(0.3),
+                  Color(0xFF173D35).withOpacity(0.3),
+                  Color(0xFFF6F7F3).withOpacity(0.3),
                 ],
         ),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
           color: isActive
-              ? const Color(0xFFC84F6A).withOpacity(0.6)
-              : const Color(0xFFC84F6A).withOpacity(0.2),
+              ? Color(0xFF245E4E).withOpacity(0.6)
+              : Color(0xFF245E4E).withOpacity(0.2),
           width: isActive ? 2 : 1,
         ),
         boxShadow: [
           if (isActive)
             BoxShadow(
-              color: const Color(0xFFC84F6A).withOpacity(0.2),
+              color: Color(0xFF245E4E).withOpacity(0.2),
               blurRadius: 20,
               spreadRadius: 2,
               offset: const Offset(0, 8),
@@ -533,19 +533,19 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
                     gradient: LinearGradient(
                       colors: isActive
                           ? [
-                              const Color(0xFFC84F6A).withOpacity(0.3),
-                              const Color(0xFFC84F6A).withOpacity(0.2),
+                              Color(0xFF245E4E).withOpacity(0.3),
+                              Color(0xFF245E4E).withOpacity(0.2),
                             ]
                           : [
-                              const Color(0xFF1a1a2e).withOpacity(0.5),
-                              const Color(0xFF111418).withOpacity(0.5),
+                              Color(0xFF173D35).withOpacity(0.5),
+                              Color(0xFFF6F7F3).withOpacity(0.5),
                             ],
                     ),
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(
                       color: isActive
-                          ? const Color(0xFFC84F6A).withOpacity(0.4)
-                          : const Color(0xFFC84F6A).withOpacity(0.2),
+                          ? Color(0xFF245E4E).withOpacity(0.4)
+                          : Color(0xFF245E4E).withOpacity(0.2),
                       width: 1,
                     ),
                   ),
@@ -568,7 +568,7 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
                                 fontSize: 18,
                                 fontWeight: FontWeight.w700,
                                 color: isActive
-                                    ? const Color(0xFFC84F6A)
+                                    ? Color(0xFF245E4E)
                                     : Colors.white,
                               ),
                             ),
@@ -579,14 +579,14 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
                               decoration: BoxDecoration(
                                 gradient: LinearGradient(
                                   colors: [
-                                    const Color(0xFFC84F6A),
-                                    const Color(0xFFC84F6A).withOpacity(0.8),
+                                    Color(0xFF245E4E),
+                                    Color(0xFF245E4E).withOpacity(0.8),
                                   ],
                                 ),
                                 borderRadius: BorderRadius.circular(16),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: const Color(0xFFC84F6A).withOpacity(0.3),
+                                    color: Color(0xFF245E4E).withOpacity(0.3),
                                     blurRadius: 8,
                                     spreadRadius: 1,
                                   ),
@@ -595,7 +595,7 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
                               child: const Text(
                                 'ACTIVE',
                                 style: TextStyle(
-                                  color: Color(0xFF111418),
+                                  color: Color(0xFF183D35),
                                   fontSize: 10,
                                   fontWeight: FontWeight.w800,
                                   letterSpacing: 1.2,
@@ -609,7 +609,7 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
                         _modeService.getModeDescription(mode),
                         style: const TextStyle(
                           fontSize: 14,
-                          color: Color(0xFF9CABBA),
+                          color: Color(0xFF5E6C66),
                           height: 1.4,
                         ),
                       ),
@@ -620,13 +620,13 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                       colors: [
-                        const Color(0xFF1a1a2e).withOpacity(0.5),
-                        const Color(0xFF111418).withOpacity(0.5),
+                        Color(0xFF173D35).withOpacity(0.5),
+                        Color(0xFFF6F7F3).withOpacity(0.5),
                       ],
                     ),
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(
-                      color: const Color(0xFFC84F6A).withOpacity(0.3),
+                      color: Color(0xFF245E4E).withOpacity(0.3),
                       width: 1,
                     ),
                   ),
@@ -635,10 +635,10 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
                     child: Switch(
                       value: isEnabled,
                       onChanged: (value) => _toggleMode(mode, value),
-                      activeColor: const Color(0xFFC84F6A),
-                      activeTrackColor: const Color(0xFFC84F6A).withOpacity(0.3),
-                      inactiveThumbColor: const Color(0xFF9CABBA),
-                      inactiveTrackColor: const Color(0xFF1a1a2e),
+                      activeColor: Color(0xFF245E4E),
+                      activeTrackColor: Color(0xFF245E4E).withOpacity(0.3),
+                      inactiveThumbColor: Color(0xFF5E6C66),
+                      inactiveTrackColor: Color(0xFF173D35),
                     ),
                   ),
                 ),
@@ -654,12 +654,12 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: isEnabled 
-                        ? (setupCompleted[mode] == true ? const Color(0xFFC84F6A) : Colors.orange)
-                        : const Color(0xFF9CABBA),
+                        ? (setupCompleted[mode] == true ? Color(0xFF245E4E) : Color(0xFFD8B46D))
+                        : Color(0xFF5E6C66),
                     boxShadow: [
                       if (isEnabled && setupCompleted[mode] == true)
                         BoxShadow(
-                          color: const Color(0xFFC84F6A).withOpacity(0.5),
+                          color: Color(0xFF245E4E).withOpacity(0.5),
                           blurRadius: 8,
                           spreadRadius: 2,
                         ),
@@ -675,8 +675,8 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                     color: isEnabled 
-                        ? (setupCompleted[mode] == true ? const Color(0xFFC84F6A) : Colors.orange)
-                        : const Color(0xFF9CABBA),
+                        ? (setupCompleted[mode] == true ? Color(0xFF245E4E) : Color(0xFFD8B46D))
+                        : Color(0xFF5E6C66),
                   ),
                 ),
               ],
@@ -703,21 +703,21 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
           gradient: LinearGradient(
             colors: [
               // ignore: deprecated_member_use
-Colors.orange.withOpacity(0.8),
+Color(0xFFD8B46D).withOpacity(0.8),
               // ignore: deprecated_member_use
-Colors.orange.withOpacity(0.6),
+Color(0xFFD8B46D).withOpacity(0.6),
             ],
           ),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: // ignore: deprecated_member_use
-Colors.orange.withOpacity(0.6),
+Color(0xFFD8B46D).withOpacity(0.6),
             width: 1,
           ),
           boxShadow: [
             BoxShadow(
               color: // ignore: deprecated_member_use
-Colors.orange.withOpacity(0.3),
+Color(0xFFD8B46D).withOpacity(0.3),
               blurRadius: 12,
               spreadRadius: 1,
               offset: const Offset(0, 4),
@@ -757,26 +757,26 @@ Colors.orange.withOpacity(0.3),
           gradient: isActive
               ? LinearGradient(
                   colors: [
-                    const Color(0xFFC84F6A).withOpacity(0.3),
-                    const Color(0xFFC84F6A).withOpacity(0.2),
+                    Color(0xFF245E4E).withOpacity(0.3),
+                    Color(0xFF245E4E).withOpacity(0.2),
                   ],
                 )
               : LinearGradient(
                   colors: [
-                    const Color(0xFFC84F6A),
-                    const Color(0xFFC84F6A).withOpacity(0.8),
+                    Color(0xFF245E4E),
+                    Color(0xFF245E4E).withOpacity(0.8),
                   ],
                 ),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: const Color(0xFFC84F6A).withOpacity(isActive ? 0.4 : 0.8),
+            color: Color(0xFF245E4E).withOpacity(isActive ? 0.4 : 0.8),
             width: 1,
           ),
           boxShadow: isActive
               ? []
               : [
                   BoxShadow(
-                    color: const Color(0xFFC84F6A).withOpacity(0.3),
+                    color: Color(0xFF245E4E).withOpacity(0.3),
                     blurRadius: 12,
                     spreadRadius: 1,
                     offset: const Offset(0, 4),
@@ -788,14 +788,14 @@ Colors.orange.withOpacity(0.3),
           children: [
             Icon(
               isActive ? Icons.check_circle : Icons.play_arrow,
-              color: isActive ? const Color(0xFFC84F6A) : const Color(0xFF111418),
+              color: isActive ? Color(0xFF245E4E) : Color(0xFFF6F7F3),
               size: 20,
             ),
             const SizedBox(width: 12),
             Text(
               isActive ? 'Currently Active' : 'Switch to This Mode',
               style: TextStyle(
-                color: isActive ? const Color(0xFFC84F6A) : const Color(0xFF111418),
+                color: isActive ? Color(0xFF245E4E) : Color(0xFFF6F7F3),
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
               ),
@@ -819,13 +819,13 @@ Colors.orange.withOpacity(0.3),
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            const Color(0xFF1a1a2e).withOpacity(0.3),
-            const Color(0xFF111418).withOpacity(0.3),
+            Color(0xFF173D35).withOpacity(0.3),
+            Color(0xFFF6F7F3).withOpacity(0.3),
           ],
         ),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: const Color(0xFFC84F6A).withOpacity(0.2),
+          color: Color(0xFF245E4E).withOpacity(0.2),
           width: 1,
         ),
       ),
@@ -839,15 +839,15 @@ Colors.orange.withOpacity(0.3),
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      const Color(0xFFC84F6A).withOpacity(0.2),
-                      const Color(0xFFC84F6A).withOpacity(0.1),
+                      Color(0xFF245E4E).withOpacity(0.2),
+                      Color(0xFF245E4E).withOpacity(0.1),
                     ],
                   ),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: const Icon(
                   Icons.analytics_outlined,
-                  color: Color(0xFFC84F6A),
+                  color: Color(0xFF245E4E),
                   size: 20,
                 ),
               ),
@@ -855,7 +855,7 @@ Colors.orange.withOpacity(0.3),
               const Text(
                 'Dating Modes Overview',
                 style: TextStyle(
-                  color: Color(0xFFC84F6A),
+                  color: Color(0xFF245E4E),
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
                 ),
@@ -871,7 +871,7 @@ Colors.orange.withOpacity(0.3),
               Container(
                 width: 1,
                 height: 40,
-                color: const Color(0xFFC84F6A).withOpacity(0.2),
+                color: Color(0xFF245E4E).withOpacity(0.2),
               ),
               Expanded(
                 child: _buildStatItem('Ready', readyCount.toString(), enabledCount.toString()),
@@ -879,7 +879,7 @@ Colors.orange.withOpacity(0.3),
               Container(
                 width: 1,
                 height: 40,
-                color: const Color(0xFFC84F6A).withOpacity(0.2),
+                color: Color(0xFF245E4E).withOpacity(0.2),
               ),
               Expanded(
                 child: _buildStatItem('Active', _currentActiveMode != null ? '1' : '0', '1'),
@@ -897,7 +897,7 @@ Colors.orange.withOpacity(0.3),
         Text(
           '$value/$total',
           style: const TextStyle(
-            color: Color(0xFFC84F6A),
+            color: Color(0xFF245E4E),
             fontSize: 18,
             fontWeight: FontWeight.w700,
           ),
@@ -906,7 +906,7 @@ Colors.orange.withOpacity(0.3),
         Text(
           label,
           style: const TextStyle(
-            color: Color(0xFF9CABBA),
+            color: Color(0xFF5E6C66),
             fontSize: 12,
             fontWeight: FontWeight.w500,
           ),

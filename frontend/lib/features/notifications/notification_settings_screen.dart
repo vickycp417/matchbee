@@ -99,7 +99,7 @@ class _NotificationSettingsScreenState extends State<NotificationSettingsScreen>
     return Scaffold(
       appBar: AppBar(
         title: Text('Notification Settings'),
-        backgroundColor: Colors.pink,
+        backgroundColor: Color(0xFF245E4E),
       ),
       body: ListView(
         padding: EdgeInsets.all(16),
@@ -184,7 +184,7 @@ class _NotificationSettingsScreenState extends State<NotificationSettingsScreen>
             ListTile(
               title: Text('Test FCM Token Registration'),
               subtitle: Text('Force register FCM token with backend'),
-              leading: Icon(Icons.bug_report, color: Colors.orange),
+              leading: Icon(Icons.bug_report, color: Color(0xFFD8B46D)),
               trailing: ElevatedButton(
                 onPressed: _testFCMRegistration,
                 child: Text('Test'),
@@ -211,7 +211,7 @@ class _NotificationSettingsScreenState extends State<NotificationSettingsScreen>
             content: Text(success 
               ? 'FCM token registered successfully!' 
               : 'FCM token registration failed'),
-            backgroundColor: success ? Colors.green : Colors.red,
+            backgroundColor: success ? Color(0xFF245E4E) : Colors.red,
           ),
         );
       }
@@ -238,7 +238,7 @@ class _NotificationSettingsScreenState extends State<NotificationSettingsScreen>
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
-              color: Colors.pink,
+              color: Color(0xFF245E4E),
             ),
           ),
         ),
@@ -260,10 +260,10 @@ class _NotificationSettingsScreenState extends State<NotificationSettingsScreen>
     return SwitchListTile(
       title: Text(title),
       subtitle: Text(subtitle),
-      secondary: Icon(icon, color: Colors.pink),
+      secondary: Icon(icon, color: Color(0xFF245E4E)),
       value: value,
       onChanged: onChanged,
-      activeColor: Colors.pink,
+      activeColor: Color(0xFF245E4E),
     );
   }
 }

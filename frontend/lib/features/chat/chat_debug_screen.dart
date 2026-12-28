@@ -126,20 +126,20 @@ class _ChatDebugScreenState extends State<ChatDebugScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF111418),
+      backgroundColor: Color(0xFFF6F7F3),
       appBar: AppBar(
-        backgroundColor: const Color(0xFF1a1a2e),
+        backgroundColor: Color(0xFF173D35),
         title: const Text(
           'Chat Debug',
-          style: TextStyle(color: Color(0xFFC84F6A)),
+          style: TextStyle(color: Color(0xFF245E4E)),
         ),
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Color(0xFFC84F6A)),
+          icon: const Icon(Icons.arrow_back, color: Color(0xFF245E4E)),
           onPressed: () => Navigator.pop(context),
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.refresh, color: Color(0xFFC84F6A)),
+            icon: const Icon(Icons.refresh, color: Color(0xFF245E4E)),
             onPressed: _isLoading ? null : _runDebugTests,
           ),
         ],
@@ -150,7 +150,7 @@ class _ChatDebugScreenState extends State<ChatDebugScreen> {
           children: [
             if (_isLoading)
               const LinearProgressIndicator(
-                valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFC84F6A)),
+                valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF245E4E)),
               ),
             const SizedBox(height: 16),
             Expanded(
@@ -158,10 +158,10 @@ class _ChatDebugScreenState extends State<ChatDebugScreen> {
                 width: double.infinity,
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF1a1a2e),
+                  color: Color(0xFF173D35),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
-                    color: const Color(0xFFC84F6A).withOpacity(0.3),
+                    color: Color(0xFF245E4E).withOpacity(0.3),
                   ),
                 ),
                 child: SingleChildScrollView(

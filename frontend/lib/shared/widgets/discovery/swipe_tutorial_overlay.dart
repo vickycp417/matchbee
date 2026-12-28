@@ -100,14 +100,14 @@ class _SwipeTutorialOverlayState extends State<SwipeTutorialOverlay>
                         '👉',
                         'Swipe Right',
                         'Like this profile',
-                        Colors.green,
+                        Color(0xFF245E4E),
                       ),
                       const SizedBox(height: 16),
                       _buildSwipeInstruction(
                         '👆',
                         'Tap Profile',
                         'View full profile details',
-                        Colors.blue,
+                        Color(0xFF1D5145),
                       ),
                       const SizedBox(height: 32),
                       SizedBox(
@@ -115,7 +115,7 @@ class _SwipeTutorialOverlayState extends State<SwipeTutorialOverlay>
                         child: ElevatedButton(
                           onPressed: _dismiss,
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.pink,
+                            backgroundColor: Color(0xFF245E4E),
                             foregroundColor: Colors.white,
                             padding: const EdgeInsets.symmetric(vertical: 16),
                             shape: RoundedRectangleBorder(

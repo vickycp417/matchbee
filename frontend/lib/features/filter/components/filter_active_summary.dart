@@ -90,7 +90,7 @@ class FilterActiveSummary extends StatelessWidget {
       gradientColors: [
         themeManager.primaryColor.withOpacity(0.1),
         // ignore: deprecated_member_use
-Colors.green.withOpacity(0.05),
+Color(0xFF245E4E).withOpacity(0.05),
       ],
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -101,10 +101,10 @@ Colors.green.withOpacity(0.05),
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
                   color: // ignore: deprecated_member_use
-Colors.green.withOpacity(0.2),
+Color(0xFF245E4E).withOpacity(0.2),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Icon(Icons.filter_alt, color: Colors.green, size: 20),
+                child: Icon(Icons.filter_alt, color: Color(0xFF245E4E), size: 20),
               ),
               const SizedBox(width: 12),
               Text(
@@ -112,7 +112,7 @@ Colors.green.withOpacity(0.2),
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
-                  color: Colors.green,
+                  color: Color(0xFF245E4E),
                 ),
               ),
             ],
@@ -135,11 +135,11 @@ Colors.green.withOpacity(0.2),
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
                     color: // ignore: deprecated_member_use
-Colors.green.withOpacity(0.1),
+Color(0xFF245E4E).withOpacity(0.1),
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(
                       color: // ignore: deprecated_member_use
-Colors.green.withOpacity(0.3),
+Color(0xFF245E4E).withOpacity(0.3),
                     ),
                   ),
                   child: Text(

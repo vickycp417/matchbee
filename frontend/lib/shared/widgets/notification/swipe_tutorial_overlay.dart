@@ -89,7 +89,7 @@ class _SwipeTutorialOverlayState extends State<SwipeTutorialOverlay>
                       const Icon(
                         Icons.swipe,
                         size: 48,
-                        color: Colors.blue,
+                        color: Color(0xFF1D5145),
                       ),
                       const SizedBox(height: 16),
                       const Text(
@@ -103,7 +103,7 @@ class _SwipeTutorialOverlayState extends State<SwipeTutorialOverlay>
                       const SizedBox(height: 16),
                       _buildSwipeInstruction(
                         icon: Icons.arrow_forward,
-                        color: Colors.green,
+                        color: Color(0xFF245E4E),
                         title: 'Swipe Right',
                         description: 'Mark as read/unread',
                       ),
@@ -120,7 +120,7 @@ class _SwipeTutorialOverlayState extends State<SwipeTutorialOverlay>
                         child: ElevatedButton(
                           onPressed: _dismiss,
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.blue,
+                            backgroundColor: Color(0xFF1D5145),
                             foregroundColor: Colors.white,
                             padding: const EdgeInsets.symmetric(vertical: 12),
                             shape: RoundedRectangleBorder(

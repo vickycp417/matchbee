@@ -48,12 +48,12 @@ Colors.black.withOpacity(0.1),
                   return Container(
                     height: 200,
                     decoration: BoxDecoration(
-                      color: const Color(0xFF1a1a2e),
+                      color: Color(0xFF173D35),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: const Center(
                       child: CircularProgressIndicator(
-                        valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFC84F6A)),
+                        valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF245E4E)),
                       ),
                     ),
                   );
@@ -62,10 +62,10 @@ Colors.black.withOpacity(0.1),
                   return Container(
                     height: 200,
                     decoration: BoxDecoration(
-                      color: const Color(0xFF1a1a2e),
+                      color: Color(0xFF173D35),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                        color: const Color(0xFFC84F6A).withOpacity(0.3),
+                        color: Color(0xFF245E4E).withOpacity(0.3),
                         width: 1,
                       ),
                     ),
@@ -74,14 +74,14 @@ Colors.black.withOpacity(0.1),
                       children: [
                         Icon(
                           Icons.broken_image,
-                          color: Color(0xFF9CABBA),
+                          color: Color(0xFF5E6C66),
                           size: 48,
                         ),
                         SizedBox(height: 8),
                         Text(
                           'Failed to load image',
                           style: TextStyle(
-                            color: Color(0xFF9CABBA),
+                            color: Color(0xFF5E6C66),
                             fontSize: 14,
                           ),
                         ),
@@ -240,17 +240,17 @@ class _VoiceMessageWidgetState extends State<VoiceMessageWidget>
           end: Alignment.bottomRight,
           colors: widget.isMyMessage
               ? [
-                  const Color(0xFFC84F6A).withOpacity(0.1),
-                  const Color(0xFFC84F6A).withOpacity(0.05),
+                  Color(0xFF245E4E).withOpacity(0.1),
+                  Color(0xFF245E4E).withOpacity(0.05),
                 ]
               : [
-                  const Color(0xFF1a1a2e).withOpacity(0.8),
-                  const Color(0xFF111418).withOpacity(0.8),
+                  Color(0xFF173D35).withOpacity(0.8),
+                  Color(0xFFF6F7F3).withOpacity(0.8),
                 ],
         ),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: const Color(0xFFC84F6A).withOpacity(0.3),
+          color: Color(0xFF245E4E).withOpacity(0.3),
           width: 1,
         ),
       ),
@@ -265,14 +265,14 @@ class _VoiceMessageWidgetState extends State<VoiceMessageWidget>
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    const Color(0xFFC84F6A),
-                    const Color(0xFFC84F6A).withOpacity(0.8),
+                    Color(0xFF245E4E),
+                    Color(0xFF245E4E).withOpacity(0.8),
                   ],
                 ),
                 borderRadius: BorderRadius.circular(20),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFFC84F6A).withOpacity(0.3),
+                    color: Color(0xFF245E4E).withOpacity(0.3),
                     blurRadius: 8,
                     spreadRadius: 0,
                     offset: const Offset(0, 2),
@@ -285,12 +285,12 @@ class _VoiceMessageWidgetState extends State<VoiceMessageWidget>
                       height: 20,
                       child: CircularProgressIndicator(
                         strokeWidth: 2,
-                        valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF111418)),
+                        valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFF6F7F3)),
                       ),
                     )
                   : Icon(
                       _isPlaying ? Icons.pause : Icons.play_arrow,
-                      color: const Color(0xFF111418),
+                      color: const Color(0xFF183D35),
                       size: 20,
                     ),
             ),
@@ -326,8 +326,8 @@ class _VoiceMessageWidgetState extends State<VoiceMessageWidget>
                             height: waveHeight,
                             decoration: BoxDecoration(
                               color: isActive
-                                  ? const Color(0xFFC84F6A)
-                                  : const Color(0xFF9CABBA).withOpacity(0.5),
+                                  ? Color(0xFF245E4E)
+                                  : Color(0xFF5E6C66).withOpacity(0.5),
                               borderRadius: BorderRadius.circular(1),
                             ),
                           );
@@ -346,7 +346,7 @@ class _VoiceMessageWidgetState extends State<VoiceMessageWidget>
                     Text(
                       _formatDuration(_position),
                       style: TextStyle(
-                        color: const Color(0xFF9CABBA).withOpacity(0.8),
+                        color: Color(0xFF5E6C66).withOpacity(0.8),
                         fontSize: 12,
                       ),
                     ),
@@ -355,7 +355,7 @@ class _VoiceMessageWidgetState extends State<VoiceMessageWidget>
                           ? Duration(milliseconds: (widget.message.voiceDuration! * 1000).toInt())
                           : _duration),
                       style: TextStyle(
-                        color: const Color(0xFF9CABBA).withOpacity(0.8),
+                        color: Color(0xFF5E6C66).withOpacity(0.8),
                         fontSize: 12,
                       ),
                     ),
@@ -452,7 +452,7 @@ class FullScreenImageViewer extends StatelessWidget {
                   if (loadingProgress == null) return child;
                   return const Center(
                     child: CircularProgressIndicator(
-                      valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFC84F6A)),
+                      valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF245E4E)),
                     ),
                   );
                 },

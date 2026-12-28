@@ -82,7 +82,7 @@ class MatchCard extends StatelessWidget {
               Icon(
                 user.isOnline ? Icons.circle : Icons.circle_outlined,
                 size: 12,
-                color: user.isOnline ? Colors.green : Colors.grey,
+                color: user.isOnline ? Color(0xFF245E4E) : Colors.grey,
               ),
               const SizedBox(width: 4),
               Text(

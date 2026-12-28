@@ -28,18 +28,18 @@ class EmergencySwipesButton extends StatelessWidget {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              Colors.purple.withOpacity(0.3),
-              Colors.purple.withOpacity(0.1),
+              Color(0xFF1D5145).withOpacity(0.3),
+              Color(0xFF1D5145).withOpacity(0.1),
             ],
           ),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: Colors.purple.withOpacity(0.5),
+            color: Color(0xFF1D5145).withOpacity(0.5),
             width: 1,
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.purple.withOpacity(0.2),
+              color: Color(0xFF1D5145).withOpacity(0.2),
               blurRadius: 8,
               spreadRadius: 0,
               offset: const Offset(0, 2),
@@ -54,8 +54,8 @@ class EmergencySwipesButton extends StatelessWidget {
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    Colors.purple,
-                    Colors.purple.withOpacity(0.8),
+                    Color(0xFF1D5145),
+                    Color(0xFF1D5145).withOpacity(0.8),
                   ],
                 ),
                 borderRadius: BorderRadius.circular(8),
@@ -70,7 +70,7 @@ class EmergencySwipesButton extends StatelessWidget {
             const Text(
               'Get More Swipes',
               style: TextStyle(
-                color: Colors.purple,
+                color: Color(0xFF1D5145),
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
               ),
@@ -92,8 +92,8 @@ class EmergencySwipesButton extends StatelessWidget {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Color(0xFF1a1a2e),
-              Color(0xFF111418),
+              Color(0xFF173D35),
+              Color(0xFFF6F7F3),
             ],
           ),
           borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
@@ -114,7 +114,7 @@ class EmergencySwipesButton extends StatelessWidget {
                     width: 40,
                     height: 4,
                     decoration: BoxDecoration(
-                      color: const Color(0xFF9CABBA).withOpacity(0.5),
+                      color: Color(0xFF5E6C66).withOpacity(0.5),
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),
@@ -130,8 +130,8 @@ class EmergencySwipesButton extends StatelessWidget {
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
                           colors: [
-                            Colors.purple,
-                            Colors.purple.withOpacity(0.8),
+                            Color(0xFF1D5145),
+                            Color(0xFF1D5145).withOpacity(0.8),
                           ],
                         ),
                         borderRadius: BorderRadius.circular(12),
@@ -147,7 +147,7 @@ class EmergencySwipesButton extends StatelessWidget {
                       child: Text(
                         'Emergency Swipes',
                         style: TextStyle(
-                          color: Color(0xFFC84F6A),
+                          color: Color(0xFF245E4E),
                           fontSize: 24,
                           fontWeight: FontWeight.w700,
                         ),
@@ -157,7 +157,7 @@ class EmergencySwipesButton extends StatelessWidget {
                       onPressed: () => Navigator.pop(context),
                       icon: const Icon(
                         Icons.close,
-                        color: Color(0xFF9CABBA),
+                        color: Color(0xFF5E6C66),
                       ),
                     ),
                   ],
@@ -168,7 +168,7 @@ class EmergencySwipesButton extends StatelessWidget {
                 const Text(
                   'Running low on swipes? Earn more through these quick activities!',
                   style: TextStyle(
-                    color: Color(0xFF9CABBA),
+                    color: Color(0xFF5E6C66),
                     fontSize: 16,
                   ),
                 ),

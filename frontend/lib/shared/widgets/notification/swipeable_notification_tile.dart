@@ -133,7 +133,7 @@ class _SwipeableNotificationTileState extends State<SwipeableNotificationTile>
   Color _getSwipeColor() {
     if (_dragExtent > 0) {
       // Right swipe - mark as read (blue/green)
-      return widget.notification.isRead ? Colors.orange : Colors.green;
+      return widget.notification.isRead ? Color(0xFFD8B46D) : Color(0xFF245E4E);
     } else {
       // Left swipe - delete (red)
       return Colors.red;

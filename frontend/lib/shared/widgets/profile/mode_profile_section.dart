@@ -341,11 +341,11 @@ class ModeProfileSection extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
         color: // ignore: deprecated_member_use
-Colors.green.withOpacity(0.1),
+Color(0xFF245E4E).withOpacity(0.1),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: // ignore: deprecated_member_use
-Colors.green.withOpacity(0.3),
+Color(0xFF245E4E).withOpacity(0.3),
         ),
       ),
       child: Text(
@@ -353,7 +353,7 @@ Colors.green.withOpacity(0.3),
         style: const TextStyle(
           fontSize: 12,
           fontWeight: FontWeight.w500,
-          color: Colors.green,
+          color: Color(0xFF245E4E),
         ),
       ),
     );
@@ -365,11 +365,11 @@ Colors.green.withOpacity(0.3),
       case 'backdoor':
         return Colors.red;
       case 'ninja':
-        return Colors.purple;
+        return Color(0xFF1D5145);
       case 'roam':
-        return Colors.blue;
+        return Color(0xFF1D5145);
       default:
-        return Colors.pink;
+        return Color(0xFF245E4E);
     }
   }
 

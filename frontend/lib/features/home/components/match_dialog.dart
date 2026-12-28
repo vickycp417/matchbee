@@ -22,8 +22,8 @@ class MatchDialog extends StatelessWidget {
         decoration: BoxDecoration(
           gradient: LinearGradient(
             colors: [
-              Colors.pink.withValues(alpha: 0.9),
-              Colors.purple.withValues(alpha: 0.9),
+              Color(0xFF245E4E).withValues(alpha: 0.9),
+              Color(0xFF1D5145).withValues(alpha: 0.9),
             ],
           ),
           borderRadius: BorderRadius.circular(20),
@@ -91,7 +91,7 @@ class MatchDialog extends StatelessWidget {
                     onPressed: onSendMessage,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.white,
-                      foregroundColor: Colors.pink,
+                      foregroundColor: Color(0xFF245E4E),
                     ),
                     child: const Text('Send Message'),
                   ),

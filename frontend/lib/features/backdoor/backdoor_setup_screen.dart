@@ -182,15 +182,15 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0f0f23),
+      backgroundColor: Color(0xFFF6F7F3),
       body: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              Color(0xFF0f0f23),
-              Color(0xFF1a1a2e),
+              Color(0xFF173D35),
+              Color(0xFF173D35),
               Color(0xFF16213e),
             ],
           ),
@@ -229,14 +229,14 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(
-                color: const Color(0xFFC84F6A).withOpacity(0.3),
+                color: Color(0xFF245E4E).withOpacity(0.3),
                 width: 1,
               ),
             ),
             child: IconButton(
               icon: const Icon(
                 Icons.arrow_back,
-                color: Color(0xFFC84F6A),
+                color: Color(0xFF245E4E),
               ),
               onPressed: () => Navigator.pop(context),
             ),
@@ -248,7 +248,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
               style: const TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.w700,
-                color: Color(0xFFC84F6A),
+                color: Color(0xFF245E4E),
               ),
             ),
           ),
@@ -273,12 +273,12 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
                     borderRadius: BorderRadius.circular(2),
                     gradient: index <= _currentPage
                         ? const LinearGradient(
-                            colors: [Color(0xFFC84F6A), Color(0xFFE9A18D)],
+                            colors: [Color(0xFF245E4E), Color(0xFFD8B46D)],
                           )
                         : LinearGradient(
                             colors: [
-                              const Color(0xFF1a1a2e).withOpacity(0.3),
-                              const Color(0xFF111418).withOpacity(0.3),
+                              Color(0xFF173D35).withOpacity(0.3),
+                              Color(0xFFF6F7F3).withOpacity(0.3),
                             ],
                           ),
                   ),
@@ -291,7 +291,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
             'Step ${_currentPage + 1} of $_pageCount',
             style: const TextStyle(
               fontSize: 14,
-              color: Color(0xFF9CABBA),
+              color: Color(0xFF5E6C66),
             ),
           ),
         ],
@@ -312,13 +312,13 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  const Color(0xFF1a1a2e).withOpacity(0.3),
-                  const Color(0xFF111418).withOpacity(0.3),
+                  Color(0xFF173D35).withOpacity(0.3),
+                  Color(0xFFF6F7F3).withOpacity(0.3),
                 ],
               ),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: const Color(0xFFC84F6A).withOpacity(0.3),
+                color: Color(0xFF245E4E).withOpacity(0.3),
                 width: 1,
               ),
             ),
@@ -330,7 +330,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFFC84F6A),
+                    color: Color(0xFF245E4E),
                   ),
                 ),
                 SizedBox(height: 8),
@@ -338,7 +338,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
                   'Tell us about yourself for better matches',
                   style: TextStyle(
                     fontSize: 16,
-                    color: Color(0xFF9CABBA),
+                    color: Color(0xFF5E6C66),
                   ),
                 ),
               ],
@@ -386,13 +386,13 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  const Color(0xFF1a1a2e).withOpacity(0.3),
-                  const Color(0xFF111418).withOpacity(0.3),
+                  Color(0xFF173D35).withOpacity(0.3),
+                  Color(0xFFF6F7F3).withOpacity(0.3),
                 ],
               ),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: const Color(0xFFC84F6A).withOpacity(0.3),
+                color: Color(0xFF245E4E).withOpacity(0.3),
                 width: 1,
               ),
             ),
@@ -404,7 +404,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFFC84F6A),
+                    color: Color(0xFF245E4E),
                   ),
                 ),
                 SizedBox(height: 8),
@@ -412,7 +412,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
                   'Help us find the right connections for you',
                   style: TextStyle(
                     fontSize: 16,
-                    color: Color(0xFF9CABBA),
+                    color: Color(0xFF5E6C66),
                   ),
                 ),
               ],
@@ -468,13 +468,13 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  const Color(0xFF1a1a2e).withOpacity(0.3),
-                  const Color(0xFF111418).withOpacity(0.3),
+                  Color(0xFF173D35).withOpacity(0.3),
+                  Color(0xFFF6F7F3).withOpacity(0.3),
                 ],
               ),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: const Color(0xFFC84F6A).withOpacity(0.3),
+                color: Color(0xFF245E4E).withOpacity(0.3),
                 width: 1,
               ),
             ),
@@ -486,7 +486,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFFC84F6A),
+                    color: Color(0xFF245E4E),
                   ),
                 ),
                 SizedBox(height: 8),
@@ -494,7 +494,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
                   'Share your preferences for better compatibility',
                   style: TextStyle(
                     fontSize: 16,
-                    color: Color(0xFF9CABBA),
+                    color: Color(0xFF5E6C66),
                   ),
                 ),
               ],
@@ -566,13 +566,13 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  const Color(0xFF1a1a2e).withOpacity(0.3),
-                  const Color(0xFF111418).withOpacity(0.3),
+                  Color(0xFF173D35).withOpacity(0.3),
+                  Color(0xFFF6F7F3).withOpacity(0.3),
                 ],
               ),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: const Color(0xFFC84F6A).withOpacity(0.3),
+                color: Color(0xFF245E4E).withOpacity(0.3),
                 width: 1,
               ),
             ),
@@ -584,7 +584,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFFC84F6A),
+                    color: Color(0xFF245E4E),
                   ),
                 ),
                 SizedBox(height: 8),
@@ -592,7 +592,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
                   'Write something enticing to attract the right connections',
                   style: TextStyle(
                     fontSize: 16,
-                    color: Color(0xFF9CABBA),
+                    color: Color(0xFF5E6C66),
                   ),
                 ),
               ],
@@ -604,12 +604,12 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
-                  const Color(0xFF1a1a2e).withOpacity(0.3),
-                  const Color(0xFF111418).withOpacity(0.3),
+                  Color(0xFF173D35).withOpacity(0.3),
+                  Color(0xFFF6F7F3).withOpacity(0.3),
                 ],
               ),
               border: Border.all(
-                color: const Color(0xFFC84F6A).withOpacity(0.3),
+                color: Color(0xFF245E4E).withOpacity(0.3),
                 width: 1,
               ),
               borderRadius: BorderRadius.circular(12),
@@ -623,7 +623,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
                 border: InputBorder.none,
                 contentPadding: EdgeInsets.all(16),
                 hintStyle: TextStyle(
-                  color: Color(0xFF9CABBA),
+                  color: Color(0xFF5E6C66),
                 ),
               ),
               style: const TextStyle(
@@ -640,8 +640,8 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
                   colors: [
-                    Color(0xFFC84F6A),
-                    Color(0xFFE9A18D),
+                    Color(0xFF245E4E),
+                    Color(0xFFD8B46D),
                   ],
                 ),
                 borderRadius: BorderRadius.circular(12),
@@ -654,14 +654,14 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
                         height: 16,
                         child: CircularProgressIndicator(
                           strokeWidth: 2,
-                          valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF111418)),
+                          valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFF6F7F3)),
                         ),
                       )
-                    : const Icon(Icons.auto_awesome, color: Color(0xFF111418)),
+                    : const Icon(Icons.auto_awesome, color: Color(0xFF183D35)),
                 label: Text(
                   _isGeneratingSuggestions ? 'Generating...' : 'Generate AI Suggestions',
                   style: const TextStyle(
-                    color: Color(0xFF111418),
+                    color: Color(0xFF183D35),
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -680,7 +680,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
               children: [
                 Icon(
                   Icons.auto_awesome,
-                  color: Color(0xFFC84F6A),
+                  color: Color(0xFF245E4E),
                   size: 20,
                 ),
                 SizedBox(width: 8),
@@ -689,7 +689,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFFC84F6A),
+                    color: Color(0xFF245E4E),
                   ),
                 ),
               ],
@@ -699,7 +699,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
               'Choose a suggestion that resonates with you or use it as inspiration',
               style: TextStyle(
                 fontSize: 14,
-                color: Color(0xFF9CABBA),
+                color: Color(0xFF5E6C66),
               ),
             ),
             const SizedBox(height: 16),
@@ -708,13 +708,13 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    const Color(0xFF1a1a2e).withOpacity(0.3),
-                    const Color(0xFF111418).withOpacity(0.3),
+                    Color(0xFF173D35).withOpacity(0.3),
+                    Color(0xFFF6F7F3).withOpacity(0.3),
                   ],
                 ),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: const Color(0xFFC84F6A).withOpacity(0.3),
+                  color: Color(0xFF245E4E).withOpacity(0.3),
                 ),
               ),
               child: Material(
@@ -727,7 +727,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
                         content: Text('Suggestion applied!'),
-                        backgroundColor: Color(0xFFC84F6A),
+                        backgroundColor: Color(0xFF245E4E),
                       ),
                     );
                   },
@@ -737,7 +737,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
                       children: [
                         const Icon(
                           Icons.lightbulb_outline,
-                          color: Color(0xFFC84F6A),
+                          color: Color(0xFF245E4E),
                           size: 16,
                         ),
                         const SizedBox(width: 8),
@@ -753,7 +753,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
                         ),
                         const Icon(
                           Icons.arrow_forward_ios,
-                          color: Color(0xFF9CABBA),
+                          color: Color(0xFF5E6C66),
                           size: 12,
                         ),
                       ],
@@ -765,10 +765,10 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
             const SizedBox(height: 16),
             TextButton.icon(
               onPressed: () => setState(() => _aiSuggestions = []),
-              icon: const Icon(Icons.close, color: Color(0xFFC84F6A)),
+              icon: const Icon(Icons.close, color: Color(0xFF245E4E)),
               label: const Text(
                 'Dismiss',
-                style: TextStyle(color: Color(0xFFC84F6A)),
+                style: TextStyle(color: Color(0xFF245E4E)),
               ),
             ),
           ],
@@ -785,7 +785,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
         style: const TextStyle(
           fontSize: 18,
           fontWeight: FontWeight.w600,
-          color: Color(0xFFC84F6A),
+          color: Color(0xFF245E4E),
         ),
       ),
     );
@@ -809,21 +809,21 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
               gradient: isSelected 
                   ? const LinearGradient(
                       colors: [
-                        Color(0xFFC84F6A),
-                        Color(0xFFE9A18D),
+                        Color(0xFF245E4E),
+                        Color(0xFFD8B46D),
                       ],
                     )
                   : LinearGradient(
                       colors: [
-                        const Color(0xFF1a1a2e).withOpacity(0.3),
-                        const Color(0xFF111418).withOpacity(0.3),
+                        Color(0xFF173D35).withOpacity(0.3),
+                        Color(0xFFF6F7F3).withOpacity(0.3),
                       ],
                     ),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
                 color: isSelected 
-                    ? const Color(0xFFC84F6A)
-                    : const Color(0xFFC84F6A).withOpacity(0.3),
+                    ? Color(0xFF245E4E)
+                    : Color(0xFF245E4E).withOpacity(0.3),
                 width: 1,
               ),
             ),
@@ -832,7 +832,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
                 word[0].toUpperCase() + word.substring(1)).join(' '),
               style: TextStyle(
                 color: isSelected 
-                    ? const Color(0xFF111418)
+                    ? Color(0xFFF6F7F3)
                     : Colors.white,
                 fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
               ),
@@ -869,21 +869,21 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
               gradient: isSelected 
                   ? const LinearGradient(
                       colors: [
-                        Color(0xFFC84F6A),
-                        Color(0xFFE9A18D),
+                        Color(0xFF245E4E),
+                        Color(0xFFD8B46D),
                       ],
                     )
                   : LinearGradient(
                       colors: [
-                        const Color(0xFF1a1a2e).withOpacity(0.3),
-                        const Color(0xFF111418).withOpacity(0.3),
+                        Color(0xFF173D35).withOpacity(0.3),
+                        Color(0xFFF6F7F3).withOpacity(0.3),
                       ],
                     ),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
                 color: isSelected 
-                    ? const Color(0xFFC84F6A)
-                    : const Color(0xFFC84F6A).withOpacity(0.3),
+                    ? Color(0xFF245E4E)
+                    : Color(0xFF245E4E).withOpacity(0.3),
                 width: 1,
               ),
             ),
@@ -892,7 +892,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
                 word[0].toUpperCase() + word.substring(1)).join(' '),
               style: TextStyle(
                 color: isSelected 
-                    ? const Color(0xFF111418)
+                    ? Color(0xFFF6F7F3)
                     : Colors.white,
                 fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
               ),
@@ -911,13 +911,13 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            const Color(0xFF1a1a2e).withOpacity(0.9),
-            const Color(0xFF111418).withOpacity(0.9),
+            Color(0xFF173D35).withOpacity(0.9),
+            Color(0xFFF6F7F3).withOpacity(0.9),
           ],
         ),
         border: Border(
           top: BorderSide(
-            color: const Color(0xFFC84F6A).withOpacity(0.3),
+            color: Color(0xFF245E4E).withOpacity(0.3),
           ),
         ),
       ),
@@ -928,7 +928,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
               child: Container(
                 decoration: BoxDecoration(
                   border: Border.all(
-                    color: const Color(0xFFC84F6A).withOpacity(0.3),
+                    color: Color(0xFF245E4E).withOpacity(0.3),
                     width: 1,
                   ),
                   borderRadius: BorderRadius.circular(12),
@@ -948,7 +948,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
                   child: const Text(
                     'Back',
                     style: TextStyle(
-                      color: Color(0xFFC84F6A),
+                      color: Color(0xFF245E4E),
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -961,8 +961,8 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    Color(0xFFC84F6A),
-                    Color(0xFFE9A18D),
+                    Color(0xFF245E4E),
+                    Color(0xFFD8B46D),
                   ],
                 ),
                 borderRadius: BorderRadius.all(Radius.circular(12)),
@@ -980,13 +980,13 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
                         width: 20,
                         child: CircularProgressIndicator(
                           strokeWidth: 2,
-                          valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF111418)),
+                          valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFF6F7F3)),
                         ),
                       )
                     : Text(
                         _currentPage == _pageCount - 1 ? 'Complete Setup' : 'Next',
                         style: const TextStyle(
-                          color: Color(0xFF111418),
+                          color: Color(0xFF183D35),
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -1148,7 +1148,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: const Color(0xFFC84F6A),
+        backgroundColor: Color(0xFF245E4E),
       ),
     );
   }

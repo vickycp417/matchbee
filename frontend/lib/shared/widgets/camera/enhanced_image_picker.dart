@@ -26,8 +26,8 @@ class EnhancedImagePicker extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            Color(0xFF1a1a2e),
-            Color(0xFF111418),
+            Color(0xFF173D35),
+            Color(0xFFF6F7F3),
           ],
         ),
         borderRadius: BorderRadius.only(
@@ -45,7 +45,7 @@ class EnhancedImagePicker extends StatelessWidget {
               width: 40,
               height: 4,
               decoration: BoxDecoration(
-                color: const Color(0xFFC84F6A).withOpacity(0.3),
+                color: Color(0xFF245E4E).withOpacity(0.3),
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -60,7 +60,7 @@ class EnhancedImagePicker extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFFC84F6A),
+                      color: Color(0xFF245E4E),
                     ),
                   ),
                   const Spacer(),
@@ -68,17 +68,17 @@ class EnhancedImagePicker extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFC84F6A).withOpacity(0.2),
+                        color: Color(0xFF245E4E).withOpacity(0.2),
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(
-                          color: const Color(0xFFC84F6A),
+                          color: Color(0xFF245E4E),
                           width: 1,
                         ),
                       ),
                       child: const Text(
                         'Filters Available',
                         style: TextStyle(
-                          color: Color(0xFFC84F6A),
+                          color: Color(0xFF245E4E),
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
                         ),
@@ -101,10 +101,10 @@ class EnhancedImagePicker extends StatelessWidget {
                     : 'Take a new photo',
                 onTap: () => _openLiveCamera(context),
                 gradient: [
-                  const Color(0xFFC84F6A).withOpacity(0.2),
-                  const Color(0xFFC84F6A).withOpacity(0.1),
+                  Color(0xFF245E4E).withOpacity(0.2),
+                  Color(0xFF245E4E).withOpacity(0.1),
                 ],
-                iconColor: const Color(0xFFC84F6A),
+                iconColor: Color(0xFF245E4E),
               ),
               
               const SizedBox(height: 16),
@@ -119,10 +119,10 @@ class EnhancedImagePicker extends StatelessWidget {
                   : 'Take a photo with device camera',
               onTap: () => _takePicture(context),
               gradient: [
-                const Color(0xFFC84F6A).withOpacity(0.15),
-                const Color(0xFFC84F6A).withOpacity(0.08),
+                Color(0xFF245E4E).withOpacity(0.15),
+                Color(0xFF245E4E).withOpacity(0.08),
               ],
-              iconColor: const Color(0xFFC84F6A),
+              iconColor: Color(0xFF245E4E),
             ),
             
             const SizedBox(height: 16),
@@ -136,10 +136,10 @@ class EnhancedImagePicker extends StatelessWidget {
                   : 'Select from your photos',
               onTap: () => _pickFromGallery(context),
               gradient: [
-                const Color(0xFFC84F6A).withOpacity(0.15),
-                const Color(0xFFC84F6A).withOpacity(0.08),
+                Color(0xFF245E4E).withOpacity(0.15),
+                Color(0xFF245E4E).withOpacity(0.08),
               ],
-              iconColor: const Color(0xFFC84F6A),
+              iconColor: Color(0xFF245E4E),
             ),
             
             const SizedBox(height: 24),
@@ -173,7 +173,7 @@ class EnhancedImagePicker extends StatelessWidget {
             ),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color: const Color(0xFFC84F6A).withOpacity(0.3),
+              color: Color(0xFF245E4E).withOpacity(0.3),
               width: 1,
             ),
           ),
@@ -213,7 +213,7 @@ class EnhancedImagePicker extends StatelessWidget {
                     Text(
                       subtitle,
                       style: const TextStyle(
-                        color: Color(0xFF9CABBA),
+                        color: Color(0xFF5E6C66),
                         fontSize: 14,
                       ),
                     ),
@@ -352,7 +352,7 @@ Colors.red.withOpacity(0.2),
               ],
             ),
           ),
-          backgroundColor: const Color(0xFF1a1a2e),
+          backgroundColor: Color(0xFF173D35),
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),

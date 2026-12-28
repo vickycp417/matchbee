@@ -57,7 +57,7 @@ class NotificationTile extends StatelessWidget {
                   width: 8,
                   height: 8,
                   decoration: BoxDecoration(
-                    color: Colors.pink,
+                    color: Color(0xFF245E4E),
                     shape: BoxShape.circle,
                   ),
                 )
@@ -79,27 +79,27 @@ class NotificationTile extends StatelessWidget {
         break;
       case 'new_message':
         iconData = Icons.message;
-        iconColor = Colors.blue;
+        iconColor = Color(0xFF1D5145);
         break;
       case 'someone_liked_you':
         iconData = Icons.thumb_up;
-        iconColor = Colors.green;
+        iconColor = Color(0xFF245E4E);
         break;
       case 'super_like_received':
         iconData = Icons.star;
-        iconColor = Colors.amber;
+        iconColor = Color(0xFFD8B46D);
         break;
       case 'profile_view':
         iconData = Icons.visibility;
-        iconColor = Colors.purple;
+        iconColor = Color(0xFF1D5145);
         break;
       case 'swipe_fatigue_recovered':
         iconData = Icons.refresh;
-        iconColor = Colors.orange;
+        iconColor = Color(0xFFD8B46D);
         break;
       case 'popularity_boost':
         iconData = Icons.trending_up;
-        iconColor = Colors.pink;
+        iconColor = Color(0xFF245E4E);
         break;
       case 'location_match':
         iconData = Icons.location_on;

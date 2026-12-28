@@ -89,10 +89,10 @@ class _DatingPostCardState extends State<DatingPostCard>
     return Container(
       margin: const EdgeInsets.only(bottom: 20),
       decoration: BoxDecoration(
-        color: const Color(0xFF1a1a2e),
+        color: Color(0xFF173D35),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: const Color(0xFFC84F6A).withOpacity(0.1),
+          color: Color(0xFF245E4E).withOpacity(0.1),
           width: 1,
         ),
       ),
@@ -124,12 +124,12 @@ class _DatingPostCardState extends State<DatingPostCard>
             backgroundImage: widget.post.userProfile?.profilePictureUrl != null
                 ? CachedNetworkImageProvider(widget.post.userProfile!.profilePictureUrl!)
                 : null,
-            backgroundColor: const Color(0xFFC84F6A).withOpacity(0.2),
+            backgroundColor: Color(0xFF245E4E).withOpacity(0.2),
             child: widget.post.userProfile?.profilePictureUrl == null
                 ? Text(
                     widget.post.userProfile?.name.substring(0, 1).toUpperCase() ?? 'U',
                     style: const TextStyle(
-                      color: Color(0xFFC84F6A),
+                      color: Color(0xFF245E4E),
                       fontWeight: FontWeight.bold,
                     ),
                   )
@@ -156,14 +156,14 @@ class _DatingPostCardState extends State<DatingPostCard>
                       const Text(
                         ' with ',
                         style: TextStyle(
-                          color: Color(0xFF9CABBA),
+                          color: Color(0xFF5E6C66),
                           fontSize: 14,
                         ),
                       ),
                       Text(
                         widget.post.partnerProfile!.name,
                         style: const TextStyle(
-                          color: Color(0xFFC84F6A),
+                          color: Color(0xFF245E4E),
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
                         ),
@@ -177,7 +177,7 @@ class _DatingPostCardState extends State<DatingPostCard>
                     Text(
                       _formatDate(widget.post.createdAt),
                       style: const TextStyle(
-                        color: Color(0xFF9CABBA),
+                        color: Color(0xFF5E6C66),
                         fontSize: 12,
                       ),
                     ),
@@ -216,8 +216,8 @@ class _DatingPostCardState extends State<DatingPostCard>
                     : Icons.star_border,
                 size: 16,
                 color: index < widget.post.experienceRating
-                    ? Colors.amber
-                    : const Color(0xFF9CABBA),
+                    ? Color(0xFFD8B46D)
+                    : Color(0xFF5E6C66),
               );
             }),
           ),
@@ -254,7 +254,7 @@ class _DatingPostCardState extends State<DatingPostCard>
               color: const Color(0xFF0f3460),
               child: const Center(
                 child: CircularProgressIndicator(
-                  valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFC84F6A)),
+                  valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF245E4E)),
                 ),
               ),
             ),
@@ -262,7 +262,7 @@ class _DatingPostCardState extends State<DatingPostCard>
               color: const Color(0xFF0f3460),
               child: const Icon(
                 Icons.error,
-                color: Color(0xFF9CABBA),
+                color: Color(0xFF5E6C66),
                 size: 48,
               ),
             ),
@@ -292,7 +292,7 @@ Colors.black.withOpacity(0.3),
         color: const Color(0xFF0f3460),
         child: const Center(
           child: CircularProgressIndicator(
-            valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFC84F6A)),
+            valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF245E4E)),
           ),
         ),
       ),
@@ -300,7 +300,7 @@ Colors.black.withOpacity(0.3),
         color: const Color(0xFF0f3460),
         child: const Icon(
           Icons.error,
-          color: Color(0xFF9CABBA),
+          color: Color(0xFF5E6C66),
           size: 48,
         ),
       ),
@@ -342,7 +342,7 @@ Colors.black.withOpacity(0.3),
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: _currentMediaIndex == index
-                      ? const Color(0xFFC84F6A)
+                      ? Color(0xFF245E4E)
                       : // ignore: deprecated_member_use
 Colors.white.withOpacity(0.5),
                 ),
@@ -397,14 +397,14 @@ Colors.black.withOpacity(0.6),
                             : Icons.favorite_border,
                         color: widget.post.isLikedByUser
                             ? Colors.red
-                            : const Color(0xFF9CABBA),
+                            : Color(0xFF5E6C66),
                         size: 24,
                       ),
                       const SizedBox(width: 4),
                       Text(
                         '${widget.post.likesCount}',
                         style: const TextStyle(
-                          color: Color(0xFF9CABBA),
+                          color: Color(0xFF5E6C66),
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
                         ),
@@ -426,15 +426,15 @@ Colors.black.withOpacity(0.6),
                 Icon(
                   Icons.chat_bubble_outline,
                   color: _showCommentInput
-                      ? const Color(0xFFC84F6A)
-                      : const Color(0xFF9CABBA),
+                      ? Color(0xFF245E4E)
+                      : Color(0xFF5E6C66),
                   size: 24,
                 ),
                 const SizedBox(width: 4),
                 Text(
                   '${widget.post.commentsCount}',
                   style: const TextStyle(
-                    color: Color(0xFF9CABBA),
+                    color: Color(0xFF5E6C66),
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
                   ),
@@ -451,14 +451,14 @@ Colors.black.withOpacity(0.6),
               children: [
                 const Icon(
                   Icons.star,
-                  color: Colors.amber,
+                  color: Color(0xFFD8B46D),
                   size: 20,
                 ),
                 const SizedBox(width: 4),
                 Text(
                   '+${widget.post.rewardPoints}',
                   style: const TextStyle(
-                    color: Colors.amber,
+                    color: Color(0xFFD8B46D),
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                   ),
@@ -475,8 +475,8 @@ Colors.black.withOpacity(0.6),
             ElevatedButton(
               onPressed: widget.onApprove,
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFC84F6A),
-                foregroundColor: const Color(0xFF1a1a2e),
+                backgroundColor: Color(0xFF245E4E),
+                foregroundColor: Color(0xFF173D35),
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 minimumSize: Size.zero,
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -523,7 +523,7 @@ Colors.black.withOpacity(0.6),
           return Text(
             '#$hashtag',
             style: const TextStyle(
-              color: Color(0xFFC84F6A),
+              color: Color(0xFF245E4E),
               fontSize: 14,
               fontWeight: FontWeight.w500,
             ),
@@ -542,14 +542,14 @@ Colors.black.withOpacity(0.6),
         children: [
           const Icon(
             Icons.location_on,
-            color: Color(0xFF9CABBA),
+            color: Color(0xFF5E6C66),
             size: 16,
           ),
           const SizedBox(width: 4),
           Text(
             widget.post.location!.name,
             style: const TextStyle(
-              color: Color(0xFF9CABBA),
+              color: Color(0xFF5E6C66),
               fontSize: 12,
             ),
           ),
@@ -591,7 +591,7 @@ Colors.black.withOpacity(0.6),
       decoration: const BoxDecoration(
         border: Border(
           top: BorderSide(
-            color: Color(0xFFC84F6A),
+            color: Color(0xFF245E4E),
             width: 0.5,
           ),
         ),
@@ -604,20 +604,20 @@ Colors.black.withOpacity(0.6),
               style: const TextStyle(color: Colors.white),
               decoration: InputDecoration(
                 hintText: 'Add a comment...',
-                hintStyle: const TextStyle(color: Color(0xFF9CABBA)),
+                hintStyle: const TextStyle(color: Color(0xFF5E6C66)),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(20),
-                  borderSide: const BorderSide(color: Color(0xFFC84F6A)),
+                  borderSide: const BorderSide(color: Color(0xFF245E4E)),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(20),
                   borderSide: BorderSide(
-                    color: const Color(0xFFC84F6A).withOpacity(0.3),
+                    color: Color(0xFF245E4E).withOpacity(0.3),
                   ),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(20),
-                  borderSide: const BorderSide(color: Color(0xFFC84F6A)),
+                  borderSide: const BorderSide(color: Color(0xFF245E4E)),
                 ),
                 contentPadding: const EdgeInsets.symmetric(
                   horizontal: 16,
@@ -634,7 +634,7 @@ Colors.black.withOpacity(0.6),
             onPressed: _submitComment,
             icon: const Icon(
               Icons.send,
-              color: Color(0xFFC84F6A),
+              color: Color(0xFF245E4E),
             ),
           ),
         ],
@@ -660,30 +660,30 @@ Colors.black.withOpacity(0.6),
   Color _getDateTypeColor(String dateType) {
     switch (dateType.toLowerCase()) {
       case 'dinner':
-        return Colors.orange;
+        return Color(0xFFD8B46D);
       case 'coffee':
         return Colors.brown;
       case 'adventure':
-        return Colors.green;
+        return Color(0xFF245E4E);
       case 'romantic':
-        return Colors.pink;
+        return Color(0xFF245E4E);
       case 'casual':
-        return Colors.blue;
+        return Color(0xFF1D5145);
       default:
-        return const Color(0xFFC84F6A);
+        return Color(0xFF245E4E);
     }
   }
 
   Color _getStatusColor(String status) {
     switch (status.toLowerCase()) {
       case 'pending':
-        return Colors.orange;
+        return Color(0xFFD8B46D);
       case 'approved':
-        return Colors.green;
+        return Color(0xFF245E4E);
       case 'rejected':
         return Colors.red;
       default:
-        return const Color(0xFF9CABBA);
+        return Color(0xFF5E6C66);
     }
   }
 
@@ -728,7 +728,7 @@ Colors.black.withOpacity(0.6),
                 child: Text(
                   'View all ${widget.post.comments.length} comments',
                   style: const TextStyle(
-                    color: Color(0xFFC84F6A), // Use cyan color for visibility
+                    color: Color(0xFF245E4E), // Use cyan color for visibility
                     fontSize: 13,
                     fontWeight: FontWeight.w500,
                   ),
@@ -753,12 +753,12 @@ Colors.black.withOpacity(0.6),
             backgroundImage: comment.userProfile?.profilePictureUrl != null
                 ? CachedNetworkImageProvider(comment.userProfile!.profilePictureUrl!)
                 : null,
-            backgroundColor: const Color(0xFFC84F6A).withOpacity(0.2),
+            backgroundColor: Color(0xFF245E4E).withOpacity(0.2),
             child: comment.userProfile?.profilePictureUrl == null
                 ? const Icon(
                     Icons.person,
                     size: 14,
-                    color: Color(0xFFC84F6A),
+                    color: Color(0xFF245E4E),
                   )
                 : null,
           ),
@@ -783,7 +783,7 @@ Colors.black.withOpacity(0.6),
                       comment.timeAgo,
                       style: const TextStyle(
                         fontSize: 12,
-                        color: Color(0xFF9CABBA), // Light grey for dark theme
+                        color: Color(0xFF5E6C66), // Light grey for dark theme
                       ),
                     ),
                   ],
@@ -793,7 +793,7 @@ Colors.black.withOpacity(0.6),
                   comment.content,
                   style: const TextStyle(
                     fontSize: 13,
-                    color: Color(0xFF9CABBA), // Light grey for comment text
+                    color: Color(0xFF5E6C66), // Light grey for comment text
                     height: 1.3,
                   ),
                   maxLines: isLatestOnly ? 2 : null,
@@ -806,7 +806,7 @@ Colors.black.withOpacity(0.6),
                       '${comment.likesCount} ${comment.likesCount == 1 ? 'like' : 'likes'}',
                       style: const TextStyle(
                         fontSize: 12,
-                        color: Color(0xFF9CABBA),
+                        color: Color(0xFF5E6C66),
                         fontWeight: FontWeight.w500,
                       ),
                     ),

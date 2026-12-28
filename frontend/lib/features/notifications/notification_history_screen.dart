@@ -102,7 +102,7 @@ class _NotificationHistoryScreenState extends State<NotificationHistoryScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text('Notifications'),
-        backgroundColor: Colors.pink,
+        backgroundColor: Color(0xFF245E4E),
         actions: [
           IconButton(
             icon: Icon(Icons.refresh),

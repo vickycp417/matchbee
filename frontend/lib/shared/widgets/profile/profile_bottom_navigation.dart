@@ -8,10 +8,10 @@ class ProfileBottomNavigation extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: const BoxDecoration(
-        color: Color(0xFF1a1a2e),
+        color: Color(0xFF173D35),
         border: Border(
           top: BorderSide(
-            color: Color(0xFFC84F6A),
+            color: Color(0xFF245E4E),
             width: 0.5,
           ),
         ),
@@ -56,10 +56,10 @@ class ProfileBottomNavigation extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
-          color: isActive ? const Color(0xFFC84F6A).withOpacity(0.1) : null,
+          color: isActive ? Color(0xFF245E4E).withOpacity(0.1) : null,
           border: isActive
               ? Border.all(
-                  color: const Color(0xFFC84F6A),
+                  color: Color(0xFF245E4E),
                   width: 1,
                 )
               : null,
@@ -70,8 +70,8 @@ class ProfileBottomNavigation extends StatelessWidget {
             Icon(
               icon,
               color: isActive
-                  ? const Color(0xFFC84F6A)
-                  : const Color(0xFF9CABBA),
+                  ? Color(0xFF245E4E)
+                  : Color(0xFF5E6C66),
               size: 24,
             ),
             const SizedBox(height: 4),
@@ -79,8 +79,8 @@ class ProfileBottomNavigation extends StatelessWidget {
               label,
               style: TextStyle(
                 color: isActive
-                    ? const Color(0xFFC84F6A)
-                    : const Color(0xFF9CABBA),
+                    ? Color(0xFF245E4E)
+                    : Color(0xFF5E6C66),
                 fontSize: 11,
                 fontWeight: isActive ? FontWeight.w600 : FontWeight.w400,
               ),
@@ -92,7 +92,7 @@ class ProfileBottomNavigation extends StatelessWidget {
                 height: 2,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(1),
-                  color: const Color(0xFFC84F6A),
+                  color: Color(0xFF245E4E),
                 ),
               ),
             ],

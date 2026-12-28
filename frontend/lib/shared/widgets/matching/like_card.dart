@@ -72,7 +72,7 @@ class LikeCard extends StatelessWidget {
                             width: 16,
                             height: 16,
                             decoration: BoxDecoration(
-                              color: Colors.green,
+                              color: Color(0xFF245E4E),
                               shape: BoxShape.circle,
                               border: Border.all(color: Colors.white, width: 2),
                             ),
@@ -118,7 +118,7 @@ class LikeCard extends StatelessWidget {
                                   vertical: 2,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: Colors.pink,
+                                  color: Color(0xFF245E4E),
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                                 child: const Text(

@@ -520,7 +520,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           ),
           if (unreadCount > 0) ...[
             ListTile(
-              leading: const Icon(Icons.mark_email_read, color: Colors.green),
+              leading: const Icon(Icons.mark_email_read, color: Color(0xFF245E4E)),
               title: Text('Mark All as Read ($unreadCount)'),
               onTap: () {
                 Navigator.pop(context);
@@ -537,7 +537,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             },
           ),
           ListTile(
-            leading: const Icon(Icons.refresh, color: Colors.blue),
+            leading: const Icon(Icons.refresh, color: Color(0xFF1D5145)),
             title: const Text('Refresh'),
             onTap: () {
               Navigator.pop(context);

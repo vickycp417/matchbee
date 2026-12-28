@@ -17,7 +17,7 @@ class WeeklyProgressChart extends StatelessWidget {
         const Text(
           'Weekly Progress',
           style: TextStyle(
-            color: Color(0xFFC84F6A),
+            color: Color(0xFF245E4E),
             fontSize: 20,
             fontWeight: FontWeight.w700,
           ),
@@ -32,18 +32,18 @@ class WeeklyProgressChart extends StatelessWidget {
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
               colors: [
-                const Color(0xFF1a1a2e).withOpacity(0.9),
-                const Color(0xFF111418).withOpacity(0.9),
+                Color(0xFF173D35).withOpacity(0.9),
+                Color(0xFFF6F7F3).withOpacity(0.9),
               ],
             ),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color: const Color(0xFFC84F6A).withOpacity(0.3),
+              color: Color(0xFF245E4E).withOpacity(0.3),
               width: 1,
             ),
             boxShadow: [
               BoxShadow(
-                color: const Color(0xFFC84F6A).withOpacity(0.1),
+                color: Color(0xFF245E4E).withOpacity(0.1),
                 blurRadius: 12,
                 spreadRadius: 0,
                 offset: const Offset(0, 2),
@@ -60,7 +60,7 @@ class WeeklyProgressChart extends StatelessWidget {
                       'Points Earned',
                       weeklyProgress.pointsEarned.toString(),
                       Icons.stars,
-                      const Color(0xFFC84F6A),
+                      Color(0xFF245E4E),
                     ),
                   ),
                   Expanded(
@@ -68,7 +68,7 @@ class WeeklyProgressChart extends StatelessWidget {
                       'Challenges',
                       weeklyProgress.challengesCompleted.toString(),
                       Icons.assignment_turned_in,
-                      Colors.green,
+                      Color(0xFF245E4E),
                     ),
                   ),
                   Expanded(
@@ -76,7 +76,7 @@ class WeeklyProgressChart extends StatelessWidget {
                       'Streak Days',
                       weeklyProgress.streakDays.toString(),
                       Icons.local_fire_department,
-                      Colors.orange,
+                      Color(0xFFD8B46D),
                     ),
                   ),
                 ],
@@ -88,7 +88,7 @@ class WeeklyProgressChart extends StatelessWidget {
               const Text(
                 'Daily Activity',
                 style: TextStyle(
-                  color: Color(0xFFC84F6A),
+                  color: Color(0xFF245E4E),
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
                 ),
@@ -135,7 +135,7 @@ class WeeklyProgressChart extends StatelessWidget {
         Text(
           label,
           style: const TextStyle(
-            color: Color(0xFF9CABBA),
+            color: Color(0xFF5E6C66),
             fontSize: 12,
             fontWeight: FontWeight.w400,
           ),
@@ -151,7 +151,7 @@ class WeeklyProgressChart extends StatelessWidget {
         child: Text(
           'No activity data available',
           style: TextStyle(
-            color: Color(0xFF9CABBA),
+            color: Color(0xFF5E6C66),
             fontSize: 14,
           ),
         ),
@@ -181,7 +181,7 @@ class WeeklyProgressChart extends StatelessWidget {
               Text(
                 activity.points.toString(),
                 style: TextStyle(
-                  color: isToday ? const Color(0xFFC84F6A) : const Color(0xFF9CABBA),
+                  color: isToday ? Color(0xFF245E4E) : Color(0xFF5E6C66),
                   fontSize: 10,
                   fontWeight: FontWeight.w600,
                 ),
@@ -199,12 +199,12 @@ class WeeklyProgressChart extends StatelessWidget {
                   end: Alignment.topCenter,
                   colors: isToday
                       ? [
-                          const Color(0xFFC84F6A),
-                          const Color(0xFFC84F6A).withOpacity(0.7),
+                          Color(0xFF245E4E),
+                          Color(0xFF245E4E).withOpacity(0.7),
                         ]
                       : [
-                          const Color(0xFF9CABBA).withOpacity(0.6),
-                          const Color(0xFF9CABBA).withOpacity(0.3),
+                          Color(0xFF5E6C66).withOpacity(0.6),
+                          Color(0xFF5E6C66).withOpacity(0.3),
                         ],
                 ),
                 borderRadius: BorderRadius.circular(4),
@@ -217,7 +217,7 @@ class WeeklyProgressChart extends StatelessWidget {
             Text(
               dayName,
               style: TextStyle(
-                color: isToday ? const Color(0xFFC84F6A) : const Color(0xFF9CABBA),
+                color: isToday ? Color(0xFF245E4E) : Color(0xFF5E6C66),
                 fontSize: 11,
                 fontWeight: isToday ? FontWeight.w600 : FontWeight.w400,
               ),
@@ -233,7 +233,7 @@ class WeeklyProgressChart extends StatelessWidget {
                     width: 4,
                     height: 4,
                     decoration: const BoxDecoration(
-                      color: Colors.green,
+                      color: Color(0xFF245E4E),
                       shape: BoxShape.circle,
                     ),
                   ),
@@ -244,7 +244,7 @@ class WeeklyProgressChart extends StatelessWidget {
                     width: 4,
                     height: 4,
                     decoration: const BoxDecoration(
-                      color: Colors.blue,
+                      color: Color(0xFF1D5145),
                       shape: BoxShape.circle,
                     ),
                   ),

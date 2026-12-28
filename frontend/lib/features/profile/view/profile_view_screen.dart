@@ -126,11 +126,11 @@ class _ProfileViewScreenState extends State<ProfileViewScreen>
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (context, setState) => AlertDialog(
-          backgroundColor: const Color(0xFF1a1a2e),
+          backgroundColor: Color(0xFF173D35),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
             side: BorderSide(
-              color: const Color(0xFFC84F6A).withOpacity(0.3),
+              color: Color(0xFF245E4E).withOpacity(0.3),
               width: 1,
             ),
           ),
@@ -138,7 +138,7 @@ class _ProfileViewScreenState extends State<ProfileViewScreen>
             children: [
               Icon(
                 isMatchFlow ? Icons.timer : Icons.message, 
-                color: const Color(0xFFC84F6A),
+                color: Color(0xFF245E4E),
                 size: 20,
               ),
               const SizedBox(width: 8),
@@ -146,7 +146,7 @@ class _ProfileViewScreenState extends State<ProfileViewScreen>
                 isMatchFlow 
                   ? 'Send Match Secret 💌'
                   : 'Send Secret Message 💌',
-                style: const TextStyle(color: Color(0xFFC84F6A), fontSize: 18),
+                style: const TextStyle(color: Color(0xFF245E4E), fontSize: 18),
               ),
             ],
           ),
@@ -156,7 +156,7 @@ class _ProfileViewScreenState extends State<ProfileViewScreen>
             children: [
               const Text(
                 'Send your first message to start a ninja chat.',
-                style: TextStyle(color: Color(0xFF9CABBA), fontSize: 14),
+                style: TextStyle(color: Color(0xFF5E6C66), fontSize: 14),
               ),
               const SizedBox(height: 16),
               TextField(
@@ -166,14 +166,14 @@ class _ProfileViewScreenState extends State<ProfileViewScreen>
                 style: const TextStyle(color: Colors.white),
                 decoration: InputDecoration(
                   hintText: 'Write a short secret (max 100 chars)...',
-                  hintStyle: const TextStyle(color: Color(0xFF9CABBA)),
+                  hintStyle: const TextStyle(color: Color(0xFF5E6C66)),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
-                    borderSide: BorderSide(color: const Color(0xFFC84F6A).withOpacity(0.3)),
+                    borderSide: BorderSide(color: Color(0xFF245E4E).withOpacity(0.3)),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
-                    borderSide: const BorderSide(color: Color(0xFFC84F6A)),
+                    borderSide: const BorderSide(color: Color(0xFF245E4E)),
                   ),
                   errorText: validationError,
                   errorStyle: const TextStyle(color: Colors.redAccent),
@@ -195,8 +195,8 @@ class _ProfileViewScreenState extends State<ProfileViewScreen>
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
                   color: isMatchFlow 
-                    ? const Color(0xFFFFA726).withOpacity(0.1)
-                    : const Color(0xFFC84F6A).withOpacity(0.1),
+                    ? Color(0xFFD8B46D).withOpacity(0.1)
+                    : Color(0xFF245E4E).withOpacity(0.1),
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
@@ -204,7 +204,7 @@ class _ProfileViewScreenState extends State<ProfileViewScreen>
                     ? '⏰ Match flow: Only one secret per match allowed'
                     : '💬 Profile flow: Start anonymous conversation',
                   style: TextStyle(
-                    color: isMatchFlow ? const Color(0xFFFFA726) : const Color(0xFFC84F6A),
+                    color: isMatchFlow ? Color(0xFFD8B46D) : Color(0xFF245E4E),
                     fontSize: 12,
                   ),
                 ),
@@ -214,7 +214,7 @@ class _ProfileViewScreenState extends State<ProfileViewScreen>
           actions: [
             TextButton(
               onPressed: () => Navigator.of(ctx).pop(false),
-              child: const Text('Cancel', style: TextStyle(color: Color(0xFF9CABBA))),
+              child: const Text('Cancel', style: TextStyle(color: Color(0xFF5E6C66))),
             ),
             ElevatedButton(
               onPressed: () {
@@ -223,8 +223,8 @@ class _ProfileViewScreenState extends State<ProfileViewScreen>
                 Navigator.of(ctx).pop(true);
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: validationError == null ? const Color(0xFFC84F6A) : Colors.grey,
-                foregroundColor: const Color(0xFF111418),
+                backgroundColor: validationError == null ? Color(0xFF245E4E) : Colors.grey,
+                foregroundColor: Colors.white,
               ),
               child: Text(isMatchFlow ? 'Send to Match' : 'Send Anonymous'),
             ),
@@ -253,11 +253,11 @@ class _ProfileViewScreenState extends State<ProfileViewScreen>
       context: context,
       barrierDismissible: false,
       builder: (ctx) => AlertDialog(
-        backgroundColor: const Color(0xFF1a1a2e),
+        backgroundColor: Color(0xFF173D35),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const CircularProgressIndicator(color: Color(0xFFC84F6A)),
+            const CircularProgressIndicator(color: Color(0xFF245E4E)),
             const SizedBox(height: 16),
             Text(
               isMatchFlow ? 'Sending match secret...' : 'Sending secret message...',
@@ -344,7 +344,7 @@ class _ProfileViewScreenState extends State<ProfileViewScreen>
             Expanded(child: Text(message, style: const TextStyle(color: Colors.white))),
           ],
         ),
-        backgroundColor: Colors.green,
+        backgroundColor: Color(0xFF245E4E),
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
@@ -360,19 +360,19 @@ class _ProfileViewScreenState extends State<ProfileViewScreen>
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (context, setState) => AlertDialog(
-          backgroundColor: const Color(0xFF1a1a2e),
+          backgroundColor: Color(0xFF173D35),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
             side: BorderSide(
-              color: const Color(0xFFC84F6A).withOpacity(0.3),
+              color: Color(0xFF245E4E).withOpacity(0.3),
               width: 1,
             ),
           ),
           title: const Row(
             children: [
-              Icon(Icons.bug_report, color: Color(0xFFC84F6A), size: 20),
+              Icon(Icons.bug_report, color: Color(0xFF245E4E), size: 20),
               SizedBox(width: 8),
-              Text('🧪 Test Secret Message', style: TextStyle(color: Color(0xFFC84F6A), fontSize: 18)),
+              Text('🧪 Test Secret Message', style: TextStyle(color: Color(0xFF245E4E), fontSize: 18)),
             ],
           ),
           content: Column(
@@ -381,7 +381,7 @@ class _ProfileViewScreenState extends State<ProfileViewScreen>
             children: [
               const Text(
                 'This is a test version - no API calls will be made.',
-                style: TextStyle(color: Color(0xFFFFA726), fontSize: 14),
+                style: TextStyle(color: Color(0xFFD8B46D), fontSize: 14),
               ),
               const SizedBox(height: 16),
               TextField(
@@ -391,14 +391,14 @@ class _ProfileViewScreenState extends State<ProfileViewScreen>
                 style: const TextStyle(color: Colors.white),
                 decoration: InputDecoration(
                   hintText: 'Write a test secret message...',
-                  hintStyle: const TextStyle(color: Color(0xFF9CABBA)),
+                  hintStyle: const TextStyle(color: Color(0xFF5E6C66)),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
-                    borderSide: BorderSide(color: const Color(0xFFC84F6A).withOpacity(0.3)),
+                    borderSide: BorderSide(color: Color(0xFF245E4E).withOpacity(0.3)),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
-                    borderSide: const BorderSide(color: Color(0xFFC84F6A)),
+                    borderSide: const BorderSide(color: Color(0xFF245E4E)),
                   ),
                   errorText: validationError,
                   errorStyle: const TextStyle(color: Colors.redAccent),
@@ -420,7 +420,7 @@ class _ProfileViewScreenState extends State<ProfileViewScreen>
           actions: [
             TextButton(
               onPressed: () => Navigator.of(ctx).pop(false),
-              child: const Text('Cancel', style: TextStyle(color: Color(0xFF9CABBA))),
+              child: const Text('Cancel', style: TextStyle(color: Color(0xFF5E6C66))),
             ),
             ElevatedButton(
               onPressed: () {
@@ -429,8 +429,8 @@ class _ProfileViewScreenState extends State<ProfileViewScreen>
                 Navigator.of(ctx).pop(true);
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: validationError == null ? const Color(0xFFC84F6A) : Colors.grey,
-                foregroundColor: const Color(0xFF111418),
+                backgroundColor: validationError == null ? Color(0xFF245E4E) : Colors.grey,
+                foregroundColor: Colors.white,
               ),
               child: const Text('Test Send'),
             ),
@@ -634,18 +634,18 @@ class _ProfileViewScreenState extends State<ProfileViewScreen>
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            const Color(0xFFC84F6A).withOpacity(0.2),
-            const Color(0xFFE9A18D).withOpacity(0.1),
+            Color(0xFF245E4E).withOpacity(0.2),
+            Color(0xFFD8B46D).withOpacity(0.1),
           ],
         ),
         borderRadius: BorderRadius.circular(25),
         border: Border.all(
-          color: const Color(0xFFC84F6A).withOpacity(0.3),
+          color: Color(0xFF245E4E).withOpacity(0.3),
           width: 1.5,
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFFC84F6A).withOpacity(0.2),
+            color: Color(0xFF245E4E).withOpacity(0.2),
             blurRadius: 20,
             offset: const Offset(0, 8),
           ),
@@ -661,14 +661,14 @@ class _ProfileViewScreenState extends State<ProfileViewScreen>
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      const Color(0xFFC84F6A).withOpacity(0.3),
-                      const Color(0xFFE9A18D).withOpacity(0.2),
+                      Color(0xFF245E4E).withOpacity(0.3),
+                      Color(0xFFD8B46D).withOpacity(0.2),
                     ],
                   ),
                   borderRadius: BorderRadius.circular(12),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFFC84F6A).withOpacity(0.3),
+                      color: Color(0xFF245E4E).withOpacity(0.3),
                       blurRadius: 8,
                       offset: const Offset(0, 2),
                     ),
@@ -680,7 +680,7 @@ class _ProfileViewScreenState extends State<ProfileViewScreen>
               const Text(
                 'Ninja Mode Profile',
                 style: TextStyle(
-                  color: Color(0xFFC84F6A),
+                  color: Color(0xFF245E4E),
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
                 ),
@@ -726,34 +726,34 @@ class _ProfileViewScreenState extends State<ProfileViewScreen>
             margin: const EdgeInsets.only(bottom: 12),
             decoration: BoxDecoration(
               color: // ignore: deprecated_member_use
-Colors.orange.withOpacity(0.1),
+Color(0xFFD8B46D).withOpacity(0.1),
               borderRadius: BorderRadius.circular(8),
               border: Border.all(color: // ignore: deprecated_member_use
-Colors.orange.withOpacity(0.3)),
+Color(0xFFD8B46D).withOpacity(0.3)),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
                   '🔍 Debug: Secret Message Flow Detection',
-                  style: TextStyle(color: Colors.orange, fontSize: 12, fontWeight: FontWeight.bold),
+                  style: TextStyle(color: Color(0xFFD8B46D), fontSize: 12, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   'Flow: ${ninjaData['matchId'] != null ? "MATCH FLOW (during reveal window)" : "PROFILE FLOW (direct to user)"}',
-                  style: const TextStyle(color: Colors.orange, fontSize: 11, fontWeight: FontWeight.bold),
+                  style: const TextStyle(color: Color(0xFFD8B46D), fontSize: 11, fontWeight: FontWeight.bold),
                 ),
                 Text(
                   'allowSecretMessage: ${ninjaData['allowSecretMessage']}',
-                  style: const TextStyle(color: Colors.orange, fontSize: 11),
+                  style: const TextStyle(color: Color(0xFFD8B46D), fontSize: 11),
                 ),
                 Text(
                   'matchId: ${ninjaData['matchId']}',
-                  style: const TextStyle(color: Colors.orange, fontSize: 11),
+                  style: const TextStyle(color: Color(0xFFD8B46D), fontSize: 11),
                 ),
                 Text(
                   'All keys: ${ninjaData.keys.toList()}',
-                  style: const TextStyle(color: Colors.orange, fontSize: 11),
+                  style: const TextStyle(color: Color(0xFFD8B46D), fontSize: 11),
                 ),
               ],
             ),
@@ -770,8 +770,8 @@ Colors.orange.withOpacity(0.3)),
                   child: ElevatedButton.icon(
                     onPressed: _isLoading ? null : () => _showTestSecretComposer(),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFFC84F6A),
-                      foregroundColor: const Color(0xFF111418),
+                      backgroundColor: Color(0xFF245E4E),
+                      foregroundColor: Colors.white,
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                     ),
@@ -787,8 +787,8 @@ Colors.orange.withOpacity(0.3)),
                     onPressed: _isLoading ? null : () => _showSecretComposer(),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: ninjaData['matchId'] != null 
-                        ? const Color(0xFFFFA726)  // Orange for match flow
-                        : const Color(0xFFC84F6A), // Purple for profile flow
+                        ? Color(0xFFD8B46D)  // Orange for match flow
+                        : Color(0xFF245E4E), // Purple for profile flow
                       foregroundColor: Colors.white,
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -829,7 +829,7 @@ Colors.orange.withOpacity(0.3)),
       children: [
         Icon(
           icon,
-          color: const Color(0xFFC84F6A).withOpacity(0.8),
+          color: Color(0xFF245E4E).withOpacity(0.8),
           size: 18,
         ),
         const SizedBox(width: 8),
@@ -848,7 +848,7 @@ Colors.orange.withOpacity(0.3)),
               Text(
                 description,
                 style: const TextStyle(
-                  color: Color(0xFF9CABBA),
+                  color: Color(0xFF5E6C66),
                   fontSize: 12,
                 ),
               ),
@@ -866,13 +866,13 @@ Colors.orange.withOpacity(0.3)),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            const Color(0xFFC84F6A).withOpacity(0.1),
+            Color(0xFF245E4E).withOpacity(0.1),
             Colors.transparent,
           ],
         ),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: const Color(0xFFC84F6A).withOpacity(0.3),
+          color: Color(0xFF245E4E).withOpacity(0.3),
         ),
       ),
       child: Column(
@@ -882,14 +882,14 @@ Colors.orange.withOpacity(0.3)),
             children: [
               const Icon(
                 Icons.chat_bubble_outline,
-                color: Color(0xFFC84F6A),
+                color: Color(0xFF245E4E),
                 size: 18,
               ),
               const SizedBox(width: 8),
               const Text(
                 'Ninja Chat Available',
                 style: TextStyle(
-                  color: Color(0xFFC84F6A),
+                  color: Color(0xFF245E4E),
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                 ),
@@ -900,7 +900,7 @@ Colors.orange.withOpacity(0.3)),
           const Text(
             'Send your first message to start an anonymous conversation.',
             style: TextStyle(
-              color: Color(0xFF9CABBA),
+              color: Color(0xFF5E6C66),
               fontSize: 12,
             ),
           ),
@@ -923,18 +923,18 @@ Colors.orange.withOpacity(0.3)),
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            const Color(0xFFC84F6A).withOpacity(0.2),
-            const Color(0xFFE9A18D).withOpacity(0.1),
+            Color(0xFF245E4E).withOpacity(0.2),
+            Color(0xFFD8B46D).withOpacity(0.1),
           ],
         ),
         borderRadius: BorderRadius.circular(25),
         border: Border.all(
-          color: const Color(0xFFC84F6A).withOpacity(0.3),
+          color: Color(0xFF245E4E).withOpacity(0.3),
           width: 1.5,
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFFC84F6A).withOpacity(0.2),
+            color: Color(0xFF245E4E).withOpacity(0.2),
             blurRadius: 20,
             offset: const Offset(0, 8),
           ),
@@ -950,8 +950,8 @@ Colors.orange.withOpacity(0.3)),
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      const Color(0xFFC84F6A).withOpacity(0.3),
-                      const Color(0xFFE9A18D).withOpacity(0.2),
+                      Color(0xFF245E4E).withOpacity(0.3),
+                      Color(0xFFD8B46D).withOpacity(0.2),
                     ],
                   ),
                   borderRadius: BorderRadius.circular(12),
@@ -966,7 +966,7 @@ Colors.orange.withOpacity(0.3)),
               const Text(
                 'Basic Info',
                 style: TextStyle(
-                  color: Color(0xFFC84F6A),
+                  color: Color(0xFF245E4E),
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
                 ),
@@ -989,17 +989,17 @@ Colors.orange.withOpacity(0.3)),
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: const Color(0xFFC84F6A).withOpacity(0.1),
+              color: Color(0xFF245E4E).withOpacity(0.1),
               borderRadius: BorderRadius.circular(15),
               border: Border.all(
-                color: const Color(0xFFC84F6A).withOpacity(0.3),
+                color: Color(0xFF245E4E).withOpacity(0.3),
               ),
             ),
             child: Row(
               children: [
                 const Icon(
                   Icons.lock,
-                  color: Color(0xFFC84F6A),
+                  color: Color(0xFF245E4E),
                   size: 16,
                 ),
                 const SizedBox(width: 8),
@@ -1007,7 +1007,7 @@ Colors.orange.withOpacity(0.3)),
                   child: Text(
                     'More details will be revealed after matching',
                     style: TextStyle(
-                      color: Color(0xFF9CABBA),
+                      color: Color(0xFF5E6C66),
                       fontSize: 12,
                       fontStyle: FontStyle.italic,
                     ),
@@ -1026,14 +1026,14 @@ Colors.orange.withOpacity(0.3)),
       children: [
         Icon(
           icon,
-          color: const Color(0xFFC84F6A).withOpacity(0.8),
+          color: Color(0xFF245E4E).withOpacity(0.8),
           size: 18,
         ),
         const SizedBox(width: 8),
         Text(
           '$label: ',
           style: const TextStyle(
-            color: Color(0xFF9CABBA),
+            color: Color(0xFF5E6C66),
             fontSize: 14,
           ),
         ),
@@ -1117,7 +1117,7 @@ Colors.orange.withOpacity(0.3)),
               colors: [
                 // ignore: deprecated_member_use
 Colors.red.withOpacity(0.8),
-                Colors.pink.withOpacity(0.6),
+                Color(0xFF245E4E).withOpacity(0.6),
               ],
             ),
             shape: BoxShape.circle,
@@ -1217,8 +1217,8 @@ Colors.black.withOpacity(0.7),
                                 decoration: BoxDecoration(
                                   gradient: LinearGradient(
                                     colors: [
-                                      const Color(0xFFC84F6A).withOpacity(0.9),
-                                      const Color(0xFFE9A18D).withOpacity(0.8),
+                                      Color(0xFF245E4E).withOpacity(0.9),
+                                      Color(0xFFD8B46D).withOpacity(0.8),
                                     ],
                                   ),
                                   borderRadius: BorderRadius.circular(20),
@@ -1228,7 +1228,7 @@ Colors.white.withOpacity(0.3),
                                   ),
                                   boxShadow: [
                                     BoxShadow(
-                                      color: const Color(0xFFC84F6A).withOpacity(0.5),
+                                      color: Color(0xFF245E4E).withOpacity(0.5),
                                       blurRadius: 10,
                                       spreadRadius: 1,
                                     ),
@@ -1274,13 +1274,13 @@ Colors.white.withOpacity(0.3),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(2),
                           color: _currentPhotoIndex == entry.key
-                              ? Colors.cyan
+                              ? Color(0xFF1D5145)
                               : // ignore: deprecated_member_use
 Colors.white.withOpacity(0.4),
                           boxShadow: _currentPhotoIndex == entry.key ? [
                             BoxShadow(
                               color: // ignore: deprecated_member_use
-Colors.cyan.withOpacity(0.5),
+Color(0xFF1D5145).withOpacity(0.5),
                               blurRadius: 8,
                               spreadRadius: 1,
                             ),
@@ -1325,7 +1325,7 @@ Colors.black.withOpacity(0.8),
                           Shadow(
                             blurRadius: 10,
                             color: // ignore: deprecated_member_use
-Colors.cyan.withOpacity(0.5),
+Color(0xFF1D5145).withOpacity(0.5),
                           ),
                           const Shadow(
                             blurRadius: 20,
@@ -1342,7 +1342,7 @@ Colors.cyan.withOpacity(0.5),
                         Icon(
                           Icons.location_on,
                           color: // ignore: deprecated_member_use
-Colors.cyan.withOpacity(0.8),
+Color(0xFF1D5145).withOpacity(0.8),
                           size: 16,
                         ),
                         const SizedBox(width: 4),
@@ -1354,7 +1354,7 @@ Colors.cyan.withOpacity(0.8),
                                 snapshot.data ?? 'Loading location...',
                                 style: TextStyle(
                                   color: // ignore: deprecated_member_use
-Colors.cyan.withOpacity(0.7),
+Color(0xFF1D5145).withOpacity(0.7),
                                   fontSize: 16,
                                   shadows: [
                                     Shadow(
@@ -1373,12 +1373,12 @@ Colors.cyan.withOpacity(0.7),
                             width: 8,
                             height: 8,
                             decoration: BoxDecoration(
-                              color: Colors.green,
+                              color: Color(0xFF245E4E),
                               shape: BoxShape.circle,
                               boxShadow: [
                                 BoxShadow(
                                   color: // ignore: deprecated_member_use
-Colors.green.withOpacity(0.5),
+Color(0xFF245E4E).withOpacity(0.5),
                                   blurRadius: 8,
                                   spreadRadius: 2,
                                 ),
@@ -1389,7 +1389,7 @@ Colors.green.withOpacity(0.5),
                           const Text(
                             'Online now',
                             style: TextStyle(
-                              color: Colors.green,
+                              color: Color(0xFF245E4E),
                               fontSize: 14,
                               fontWeight: FontWeight.w500,
                             ),
@@ -1416,9 +1416,9 @@ Colors.green.withOpacity(0.5),
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            const Color(0xFF1A0B2E).withOpacity(0.9),
-            const Color(0xFF16213E).withOpacity(0.8),
-            const Color(0xFF0F3460).withOpacity(0.9),
+            Color(0xFF173D35).withOpacity(0.9),
+            Color(0xFF1D5145).withOpacity(0.8),
+            Color(0xFF173D35).withOpacity(0.9),
           ],
         ),
         borderRadius: const BorderRadius.only(
@@ -1428,7 +1428,7 @@ Colors.green.withOpacity(0.5),
         boxShadow: [
           BoxShadow(
             color: // ignore: deprecated_member_use
-Colors.cyan.withOpacity(0.1),
+Color(0xFF1D5145).withOpacity(0.1),
             blurRadius: 20,
             offset: const Offset(0, -5),
           ),
@@ -1464,16 +1464,16 @@ Colors.white.withOpacity(0.05),
                     gradient: LinearGradient(
                       colors: [
                         // ignore: deprecated_member_use
-Colors.cyan.withOpacity(0.6),
+Color(0xFF1D5145).withOpacity(0.6),
                         // ignore: deprecated_member_use
-Colors.purple.withOpacity(0.4),
+Color(0xFF1D5145).withOpacity(0.4),
                       ],
                     ),
                     borderRadius: BorderRadius.circular(2),
                     boxShadow: [
                       BoxShadow(
                         color: // ignore: deprecated_member_use
-Colors.cyan.withOpacity(0.3),
+Color(0xFF1D5145).withOpacity(0.3),
                         blurRadius: 8,
                         spreadRadius: 1,
                       ),
@@ -1628,10 +1628,10 @@ Colors.cyan.withOpacity(0.3),
             gradient: LinearGradient(
               colors: [
                 // ignore: deprecated_member_use
-Colors.cyan.withOpacity(0.3),
+Color(0xFF1D5145).withOpacity(0.3),
                 // ignore: deprecated_member_use
-Colors.purple.withOpacity(0.2),
-                Colors.pink.withOpacity(0.3),
+Color(0xFF1D5145).withOpacity(0.2),
+                Color(0xFF245E4E).withOpacity(0.3),
               ],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
@@ -1639,12 +1639,12 @@ Colors.purple.withOpacity(0.2),
             boxShadow: [
               BoxShadow(
                 color: // ignore: deprecated_member_use
-Colors.cyan.withOpacity(0.3),
+Color(0xFF1D5145).withOpacity(0.3),
                 blurRadius: 20,
                 offset: const Offset(0, 8),
               ),
               BoxShadow(
-                color: Colors.pink.withOpacity(0.2),
+                color: Color(0xFF245E4E).withOpacity(0.2),
                 blurRadius: 15,
                 offset: const Offset(5, 0),
               ),
@@ -1677,9 +1677,9 @@ Colors.black.withOpacity(0.1),
                         colors: [
                           Colors.transparent,
                           // ignore: deprecated_member_use
-Colors.cyan.withOpacity(0.1),
+Color(0xFF1D5145).withOpacity(0.1),
                           // ignore: deprecated_member_use
-Colors.purple.withOpacity(0.2),
+Color(0xFF1D5145).withOpacity(0.2),
                         ],
                         stops: const [0.0, 0.7, 1.0],
                       ),
@@ -1699,9 +1699,9 @@ Colors.purple.withOpacity(0.2),
                         gradient: LinearGradient(
                           colors: [
                             // ignore: deprecated_member_use
-Colors.cyan.withOpacity(0.8),
+Color(0xFF1D5145).withOpacity(0.8),
                             // ignore: deprecated_member_use
-Colors.purple.withOpacity(0.6),
+Color(0xFF1D5145).withOpacity(0.6),
                           ],
                         ),
                         borderRadius: BorderRadius.circular(20),
@@ -1771,7 +1771,7 @@ Colors.black.withOpacity(0.1),
           ),
           BoxShadow(
             color: // ignore: deprecated_member_use
-Colors.cyan.withOpacity(0.1),
+Color(0xFF1D5145).withOpacity(0.1),
             blurRadius: 15,
             offset: const Offset(-5, -5),
           ),
@@ -1787,15 +1787,15 @@ Colors.cyan.withOpacity(0.1),
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      Colors.pink.withOpacity(0.6),
+                      Color(0xFF245E4E).withOpacity(0.6),
                       // ignore: deprecated_member_use
-Colors.purple.withOpacity(0.4),
+Color(0xFF1D5145).withOpacity(0.4),
                     ],
                   ),
                   borderRadius: BorderRadius.circular(12),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.pink.withOpacity(0.3),
+                      color: Color(0xFF245E4E).withOpacity(0.3),
                       blurRadius: 8,
                       offset: const Offset(0, 2),
                     ),
@@ -1822,7 +1822,7 @@ Colors.purple.withOpacity(0.4),
           Text(
             currentUser.bio ?? 'No bio available',
             style: const TextStyle(
-              color: Color(0xFF9CABBA),
+              color: Color(0xFF5E6C66),
               fontSize: 16,
               height: 1.5,
             ),
@@ -1873,7 +1873,7 @@ Colors.black.withOpacity(0.1),
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      Colors.blue.withOpacity(0.6),
+                      Color(0xFF1D5145).withOpacity(0.6),
                       Colors.indigo.withOpacity(0.4),
                     ],
                   ),
@@ -1903,7 +1903,7 @@ Colors.black.withOpacity(0.1),
                 Icon(
                   Icons.business_center,
                   color: // ignore: deprecated_member_use
-Colors.cyan.withOpacity(0.7),
+Color(0xFF1D5145).withOpacity(0.7),
                   size: 18,
                 ),
                 const SizedBox(width: 8),
@@ -1911,7 +1911,7 @@ Colors.cyan.withOpacity(0.7),
                   child: Text(
                     currentUser.job!,
                     style: const TextStyle(
-                      color: Color(0xFF9CABBA),
+                      color: Color(0xFF5E6C66),
                       fontSize: 16,
                     ),
                   ),
@@ -1926,7 +1926,7 @@ Colors.cyan.withOpacity(0.7),
                 Icon(
                   Icons.school,
                   color: // ignore: deprecated_member_use
-Colors.cyan.withOpacity(0.7),
+Color(0xFF1D5145).withOpacity(0.7),
                   size: 18,
                 ),
                 const SizedBox(width: 8),
@@ -1934,7 +1934,7 @@ Colors.cyan.withOpacity(0.7),
                   child: Text(
                     currentUser.education!,
                     style: const TextStyle(
-                      color: Color(0xFF9CABBA),
+                      color: Color(0xFF5E6C66),
                       fontSize: 16,
                     ),
                   ),
@@ -1989,7 +1989,7 @@ Colors.black.withOpacity(0.1),
                   gradient: LinearGradient(
                     colors: [
                       // ignore: deprecated_member_use
-Colors.orange.withOpacity(0.6),
+Color(0xFFD8B46D).withOpacity(0.6),
                       Colors.deepOrange.withOpacity(0.4),
                     ],
                   ),
@@ -2026,15 +2026,15 @@ Colors.orange.withOpacity(0.6),
                   gradient: LinearGradient(
                     colors: [
                       // ignore: deprecated_member_use
-Colors.cyan.withOpacity(0.3),
+Color(0xFF1D5145).withOpacity(0.3),
                       // ignore: deprecated_member_use
-Colors.purple.withOpacity(0.2),
+Color(0xFF1D5145).withOpacity(0.2),
                     ],
                   ),
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
                     color: // ignore: deprecated_member_use
-Colors.cyan.withOpacity(0.4),
+Color(0xFF1D5145).withOpacity(0.4),
                   ),
                 ),
                 child: Text(
@@ -2094,7 +2094,7 @@ Colors.black.withOpacity(0.1),
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      Colors.pink.withOpacity(0.6),
+                      Color(0xFF245E4E).withOpacity(0.6),
                       // ignore: deprecated_member_use
 Colors.red.withOpacity(0.4),
                     ],
@@ -2131,14 +2131,14 @@ Colors.red.withOpacity(0.4),
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      Colors.pink.withOpacity(0.3),
+                      Color(0xFF245E4E).withOpacity(0.3),
                       // ignore: deprecated_member_use
 Colors.red.withOpacity(0.2),
                     ],
                   ),
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
-                    color: Colors.pink.withOpacity(0.4),
+                    color: Color(0xFF245E4E).withOpacity(0.4),
                   ),
                 ),
                 child: Text(
@@ -2199,7 +2199,7 @@ Colors.black.withOpacity(0.1),
                   gradient: LinearGradient(
                     colors: [
                       // ignore: deprecated_member_use
-Colors.green.withOpacity(0.6),
+Color(0xFF245E4E).withOpacity(0.6),
                       Colors.teal.withOpacity(0.4),
                     ],
                   ),
@@ -2313,7 +2313,7 @@ Colors.black.withOpacity(0.1),
           Icon(
             icon,
             color: // ignore: deprecated_member_use
-Colors.cyan.withOpacity(0.7),
+Color(0xFF1D5145).withOpacity(0.7),
             size: 18,
           ),
           const SizedBox(width: 12),
@@ -2528,14 +2528,14 @@ Colors.black.withOpacity(0.3),
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                       colors: [
-                        Colors.blue[400]!,
-                        Colors.blue[600]!,
+                        Color(0xFFD8B46D),
+                        Color(0xFFE2C785),
                       ],
                     ),
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.blue.withOpacity(0.4),
+                        color: Color(0xFF1D5145).withOpacity(0.4),
                         blurRadius: 15,
                         offset: const Offset(0, 5),
                       ),
@@ -2558,15 +2558,15 @@ Colors.black.withOpacity(0.3),
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                       colors: [
-                        Colors.green[400]!,
-                        Colors.green[600]!,
+                        Color(0xFF6A9F7C)!,
+                        Color(0xFF2F704E)!,
                       ],
                     ),
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
                         color: // ignore: deprecated_member_use
-Colors.green.withOpacity(0.4),
+Color(0xFF245E4E).withOpacity(0.4),
                         blurRadius: 15,
                         offset: const Offset(0, 5),
                       ),
@@ -2618,8 +2618,8 @@ Colors.green.withOpacity(0.4),
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              const Color(0xFF1A0B2E).withOpacity(0.9),
-              const Color(0xFF0F3460).withOpacity(0.9),
+              Color(0xFF173D35).withOpacity(0.9),
+              Color(0xFF173D35).withOpacity(0.9),
             ],
           ),
           borderRadius: const BorderRadius.only(
@@ -2760,8 +2760,8 @@ Colors.black.withOpacity(0.5),
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  const Color(0xFFC84F6A).withOpacity(0.9),
-                  const Color(0xFFE9A18D).withOpacity(0.8),
+                  Color(0xFF245E4E).withOpacity(0.9),
+                  Color(0xFFD8B46D).withOpacity(0.8),
                 ],
               ),
               borderRadius: BorderRadius.circular(25),
@@ -2772,7 +2772,7 @@ Colors.white.withOpacity(0.3),
               ),
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFFC84F6A).withOpacity(0.5),
+                  color: Color(0xFF245E4E).withOpacity(0.5),
                   blurRadius: 20,
                   offset: const Offset(0, 8),
                 ),
@@ -2817,7 +2817,7 @@ Colors.white.withOpacity(0.2),
                 const Text(
                   'Photos are protected in ninja mode. Full images will be revealed after matching to maintain anonymity.',
                   style: TextStyle(
-                    color: Color(0xFF9CABBA),
+                    color: Color(0xFF5E6C66),
                     fontSize: 16,
                     height: 1.4,
                   ),

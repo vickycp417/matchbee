@@ -149,9 +149,9 @@ class _MatchHistoryScreenState extends State<MatchHistoryScreen> {
     final themeManager = Provider.of<ThemeManager>(context);
 
     return Scaffold(
-      backgroundColor: const Color(0xFF111418),
+      backgroundColor: Color(0xFFF6F7F3),
       appBar: AppBar(
-        backgroundColor: const Color(0xFF111418),
+        backgroundColor: Color(0xFF173D35),
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.white),
@@ -178,15 +178,15 @@ class _MatchHistoryScreenState extends State<MatchHistoryScreen> {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            Color(0xFF111418),
-            Color(0xFF1a1a2e),
+            Color(0xFFF6F7F3),
+            Color(0xFF173D35),
           ],
         ),
       ),
       child: _isLoading
           ? const Center(
               child: CircularProgressIndicator(
-                valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFC84F6A)),
+                valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF245E4E)),
               ),
             )
           : _errorMessage != null
@@ -195,8 +195,8 @@ class _MatchHistoryScreenState extends State<MatchHistoryScreen> {
                   ? _buildEmptyState(themeManager)
                   : RefreshIndicator(
                       onRefresh: _loadSwipeHistory,
-                      backgroundColor: const Color(0xFF1a1a2e),
-                      color: const Color(0xFFC84F6A),
+                      backgroundColor: Color(0xFF173D35),
+                      color: Color(0xFF245E4E),
                       child: ListView.builder(
                         controller: _scrollController,
                         padding: const EdgeInsets.all(16),
@@ -207,7 +207,7 @@ class _MatchHistoryScreenState extends State<MatchHistoryScreen> {
                               padding: EdgeInsets.all(16),
                               child: Center(
                                 child: CircularProgressIndicator(
-                                  valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFC84F6A)),
+                                  valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF245E4E)),
                                 ),
                               ),
                             );
@@ -226,15 +226,15 @@ class _MatchHistoryScreenState extends State<MatchHistoryScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
       decoration: BoxDecoration(
-        color: const Color(0xFF1a1a2e),
+        color: Color(0xFF173D35),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: isLike ? const Color(0xFFC84F6A) : const Color(0xFFff6b6b),
+          color: isLike ? Color(0xFF245E4E) : const Color(0xFFff6b6b),
           width: 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: (isLike ? const Color(0xFFC84F6A) : const Color(0xFFff6b6b)).withValues(alpha: 0.1),
+            color: (isLike ? Color(0xFF245E4E) : const Color(0xFFff6b6b)).withValues(alpha: 0.1),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -250,7 +250,7 @@ class _MatchHistoryScreenState extends State<MatchHistoryScreen> {
                 shape: BoxShape.circle,
                 boxShadow: [
                   BoxShadow(
-                    color: (isLike ? const Color(0xFFC84F6A) : const Color(0xFFff6b6b)).withValues(alpha: 0.3),
+                    color: (isLike ? Color(0xFF245E4E) : const Color(0xFFff6b6b)).withValues(alpha: 0.3),
                     blurRadius: 8,
                     spreadRadius: 2,
                   ),
@@ -263,7 +263,7 @@ class _MatchHistoryScreenState extends State<MatchHistoryScreen> {
                     ? NetworkImage(swipe.targetUser.profilePictures.first)
                     : null,
                 child: swipe.targetUser.profilePictures.isEmpty
-                    ? Icon(Icons.person, color: const Color(0xFFC84F6A), size: 30)
+                    ? Icon(Icons.person, color: Color(0xFF245E4E), size: 30)
                     : null,
               ),
             ),
@@ -306,10 +306,10 @@ class _MatchHistoryScreenState extends State<MatchHistoryScreen> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               decoration: BoxDecoration(
-                color: (isLike ? const Color(0xFFC84F6A) : const Color(0xFFff6b6b)).withValues(alpha: 0.1),
+                color: (isLike ? Color(0xFF245E4E) : const Color(0xFFff6b6b)).withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(
-                  color: isLike ? const Color(0xFFC84F6A) : const Color(0xFFff6b6b),
+                  color: isLike ? Color(0xFF245E4E) : const Color(0xFFff6b6b),
                   width: 1,
                 ),
               ),
@@ -318,14 +318,14 @@ class _MatchHistoryScreenState extends State<MatchHistoryScreen> {
                 children: [
                   Icon(
                     isLike ? Icons.favorite : Icons.close,
-                    color: isLike ? const Color(0xFFC84F6A) : const Color(0xFFff6b6b),
+                    color: isLike ? Color(0xFF245E4E) : const Color(0xFFff6b6b),
                     size: 16,
                   ),
                   const SizedBox(width: 4),
                   Text(
                     isLike ? 'Liked' : 'Passed',
                     style: TextStyle(
-                      color: isLike ? const Color(0xFFC84F6A) : const Color(0xFFff6b6b),
+                      color: isLike ? Color(0xFF245E4E) : const Color(0xFFff6b6b),
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                     ),
@@ -378,7 +378,7 @@ class _MatchHistoryScreenState extends State<MatchHistoryScreen> {
           Container(
             decoration: BoxDecoration(
               gradient: const LinearGradient(
-                colors: [Color(0xFFC84F6A), Color(0xFF0099cc)],
+                colors: [Color(0xFF245E4E), Color(0xFF1D5145)],
               ),
               borderRadius: BorderRadius.circular(25),
             ),
@@ -415,17 +415,17 @@ class _MatchHistoryScreenState extends State<MatchHistoryScreen> {
           Container(
             padding: const EdgeInsets.all(30),
             decoration: BoxDecoration(
-              color: const Color(0xFFC84F6A).withValues(alpha: 0.1),
+              color: Color(0xFF245E4E).withValues(alpha: 0.1),
               shape: BoxShape.circle,
               border: Border.all(
-                color: const Color(0xFFC84F6A).withValues(alpha: 0.3),
+                color: Color(0xFF245E4E).withValues(alpha: 0.3),
                 width: 2,
               ),
             ),
             child: const Icon(
               Icons.history,
               size: 80,
-              color: Color(0xFFC84F6A),
+              color: Color(0xFF245E4E),
             ),
           ),
           const SizedBox(height: 32),
@@ -450,7 +450,7 @@ class _MatchHistoryScreenState extends State<MatchHistoryScreen> {
           Container(
             decoration: BoxDecoration(
               gradient: const LinearGradient(
-                colors: [Color(0xFFC84F6A), Color(0xFF0099cc)],
+                colors: [Color(0xFF245E4E), Color(0xFF1D5145)],
               ),
               borderRadius: BorderRadius.circular(25),
             ),

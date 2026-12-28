@@ -204,10 +204,10 @@ class _ProfileScreenState extends State<ProfileScreen>
       child: Container(
         padding: const EdgeInsets.all(32),
         decoration: BoxDecoration(
-          color: const Color(0xFF1a1a2e).withOpacity(0.3),
+          color: Color(0xFF173D35).withOpacity(0.3),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: const Color(0xFFC84F6A).withOpacity(0.3),
+            color: Color(0xFF245E4E).withOpacity(0.3),
             width: 1,
           ),
         ),
@@ -220,14 +220,14 @@ class _ProfileScreenState extends State<ProfileScreen>
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    const Color(0xFFC84F6A),
-                    const Color(0xFFC84F6A).withOpacity(0.6),
+                    Color(0xFF245E4E),
+                    Color(0xFF245E4E).withOpacity(0.6),
                   ],
                 ),
                 borderRadius: BorderRadius.circular(30),
               ),
               child: const CircularProgressIndicator(
-                valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF111418)),
+                valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFF6F7F3)),
                 strokeWidth: 3,
               ),
             ),
@@ -235,7 +235,7 @@ class _ProfileScreenState extends State<ProfileScreen>
             Text(
               'Loading Profile...',
               style: TextStyle(
-                color: const Color(0xFFC84F6A),
+                color: Color(0xFF245E4E),
                 fontSize: 18,
                 fontWeight: FontWeight.w500,
               ),
@@ -244,7 +244,7 @@ class _ProfileScreenState extends State<ProfileScreen>
             Text(
               'Please wait while we fetch your details',
               style: TextStyle(
-                color: const Color(0xFF9CABBA),
+                color: Color(0xFF5E6C66),
                 fontSize: 14,
               ),
             ),
@@ -260,7 +260,7 @@ class _ProfileScreenState extends State<ProfileScreen>
         margin: const EdgeInsets.all(24),
         padding: const EdgeInsets.all(32),
         decoration: BoxDecoration(
-          color: const Color(0xFF1a1a2e).withOpacity(0.3),
+          color: Color(0xFF173D35).withOpacity(0.3),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: // ignore: deprecated_member_use
@@ -304,7 +304,7 @@ Colors.red.withOpacity(0.3),
               _error!,
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: const Color(0xFF9CABBA),
+                color: Color(0xFF5E6C66),
                 fontSize: 16,
                 height: 1.4,
               ),
@@ -319,8 +319,8 @@ Colors.red.withOpacity(0.3),
                 _loadProfile();
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFC84F6A),
-                foregroundColor: const Color(0xFF111418),
+                backgroundColor: Color(0xFF245E4E),
+                foregroundColor: Colors.white,
                 elevation: 0,
                 padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
                 shape: RoundedRectangleBorder(
@@ -392,12 +392,12 @@ Colors.red.withOpacity(0.3),
                             ),
                             borderRadius: BorderRadius.circular(16),
                             border: Border.all(
-                              color: const Color(0xFFC84F6A).withOpacity(0.12),
+                              color: Color(0xFF245E4E).withOpacity(0.12),
                               width: 1,
                             ),
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xFFC84F6A).withOpacity(0.035),
+                                color: Color(0xFF245E4E).withOpacity(0.035),
                                 blurRadius: 10,
                                 spreadRadius: 0,
                                 offset: const Offset(0, 4),
@@ -430,12 +430,12 @@ Colors.red.withOpacity(0.3),
                           ),
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
-                            color: const Color(0xFFC84F6A).withOpacity(0.12),
+                            color: Color(0xFF245E4E).withOpacity(0.12),
                             width: 1,
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: const Color(0xFFC84F6A).withOpacity(0.035),
+                              color: Color(0xFF245E4E).withOpacity(0.035),
                               blurRadius: 10,
                               spreadRadius: 0,
                               offset: const Offset(0, 4),
@@ -464,12 +464,12 @@ Colors.red.withOpacity(0.3),
                           ),
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
-                            color: const Color(0xFFC84F6A).withOpacity(0.12),
+                            color: Color(0xFF245E4E).withOpacity(0.12),
                             width: 1,
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: const Color(0xFFC84F6A).withOpacity(0.035),
+                              color: Color(0xFF245E4E).withOpacity(0.035),
                               blurRadius: 10,
                               spreadRadius: 0,
                               offset: const Offset(0, 4),
@@ -501,12 +501,12 @@ Colors.red.withOpacity(0.3),
                             ),
                             borderRadius: BorderRadius.circular(16),
                             border: Border.all(
-                              color: const Color(0xFFC84F6A).withOpacity(0.12),
+                              color: Color(0xFF245E4E).withOpacity(0.12),
                               width: 1,
                             ),
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xFFC84F6A).withOpacity(0.035),
+                                color: Color(0xFF245E4E).withOpacity(0.035),
                                 blurRadius: 10,
                                 spreadRadius: 0,
                                 offset: const Offset(0, 4),
@@ -544,12 +544,12 @@ Colors.red.withOpacity(0.3),
                             ),
                             borderRadius: BorderRadius.circular(16),
                             border: Border.all(
-                              color: const Color(0xFFC84F6A).withOpacity(0.12),
+                              color: Color(0xFF245E4E).withOpacity(0.12),
                               width: 1,
                             ),
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xFFC84F6A).withOpacity(0.035),
+                                color: Color(0xFF245E4E).withOpacity(0.035),
                                 blurRadius: 10,
                                 spreadRadius: 0,
                                 offset: const Offset(0, 4),
@@ -587,12 +587,12 @@ Colors.red.withOpacity(0.3),
                           ),
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
-                            color: const Color(0xFFC84F6A).withOpacity(0.12),
+                            color: Color(0xFF245E4E).withOpacity(0.12),
                             width: 1,
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: const Color(0xFFC84F6A).withOpacity(0.035),
+                              color: Color(0xFF245E4E).withOpacity(0.035),
                               blurRadius: 10,
                               spreadRadius: 0,
                               offset: const Offset(0, 4),
@@ -624,12 +624,12 @@ Colors.red.withOpacity(0.3),
                             ),
                             borderRadius: BorderRadius.circular(16),
                             border: Border.all(
-                              color: const Color(0xFFC84F6A).withOpacity(0.12),
+                              color: Color(0xFF245E4E).withOpacity(0.12),
                               width: 1,
                             ),
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xFFC84F6A).withOpacity(0.035),
+                                color: Color(0xFF245E4E).withOpacity(0.035),
                                 blurRadius: 10,
                                 spreadRadius: 0,
                                 offset: const Offset(0, 4),
@@ -664,12 +664,12 @@ Colors.red.withOpacity(0.3),
                             ),
                             borderRadius: BorderRadius.circular(16),
                             border: Border.all(
-                              color: const Color(0xFFC84F6A).withOpacity(0.12),
+                              color: Color(0xFF245E4E).withOpacity(0.12),
                               width: 1,
                             ),
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xFFC84F6A).withOpacity(0.035),
+                                color: Color(0xFF245E4E).withOpacity(0.035),
                                 blurRadius: 10,
                                 spreadRadius: 0,
                                 offset: const Offset(0, 4),
@@ -708,12 +708,12 @@ Colors.red.withOpacity(0.3),
                             ),
                             borderRadius: BorderRadius.circular(16),
                             border: Border.all(
-                              color: const Color(0xFFC84F6A).withOpacity(0.12),
+                              color: Color(0xFF245E4E).withOpacity(0.12),
                               width: 1,
                             ),
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xFFC84F6A).withOpacity(0.035),
+                                color: Color(0xFF245E4E).withOpacity(0.035),
                                 blurRadius: 10,
                                 spreadRadius: 0,
                                 offset: const Offset(0, 4),

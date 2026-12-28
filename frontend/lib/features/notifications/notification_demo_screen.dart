@@ -45,7 +45,7 @@ class _NotificationDemoScreenState extends State<NotificationDemoScreen> {
         content: Text(success 
           ? 'FCM token registered successfully!' 
           : 'Failed to register FCM token'),
-        backgroundColor: success ? Colors.green : Colors.red,
+        backgroundColor: success ? Color(0xFF245E4E) : Colors.red,
       ),
     );
   }
@@ -55,7 +55,7 @@ class _NotificationDemoScreenState extends State<NotificationDemoScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text('Notifications'),
-        backgroundColor: Colors.pink,
+        backgroundColor: Color(0xFF245E4E),
         actions: [
           if (_unreadCount > 0)
             Padding(
@@ -96,7 +96,7 @@ class _NotificationDemoScreenState extends State<NotificationDemoScreen> {
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
-                        color: Colors.pink,
+                        color: Color(0xFF245E4E),
                       ),
                     ),
                     SizedBox(height: 8),
@@ -110,19 +110,19 @@ class _NotificationDemoScreenState extends State<NotificationDemoScreen> {
                         padding: EdgeInsets.all(12),
                         decoration: BoxDecoration(
                           color: // ignore: deprecated_member_use
-Colors.orange.withOpacity(0.1),
+Color(0xFFD8B46D).withOpacity(0.1),
                           borderRadius: BorderRadius.circular(8),
                           border: Border.all(color: // ignore: deprecated_member_use
-Colors.orange.withOpacity(0.3)),
+Color(0xFFD8B46D).withOpacity(0.3)),
                         ),
                         child: Row(
                           children: [
-                            Icon(Icons.notifications_active, color: Colors.orange),
+                            Icon(Icons.notifications_active, color: Color(0xFFD8B46D)),
                             SizedBox(width: 8),
                             Text(
                               'You have $_unreadCount unread notifications',
                               style: TextStyle(
-                                color: Colors.orange[800],
+                                color: Color(0xFF87651F),
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
@@ -137,7 +137,7 @@ Colors.orange.withOpacity(0.3)),
             _buildActionButton(
               'View Notifications',
               Icons.notifications,
-              Colors.blue,
+              Color(0xFF1D5145),
               () => Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => NotificationHistoryScreen()),
@@ -147,7 +147,7 @@ Colors.orange.withOpacity(0.3)),
             _buildActionButton(
               'Notification Settings',
               Icons.settings,
-              Colors.green,
+              Color(0xFF245E4E),
               () => Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => NotificationSettingsScreen()),
@@ -157,7 +157,7 @@ Colors.orange.withOpacity(0.3)),
             _buildActionButton(
               'Notification Stats',
               Icons.analytics,
-              Colors.purple,
+              Color(0xFF1D5145),
               () => Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => NotificationStatsScreen()),
@@ -167,7 +167,7 @@ Colors.orange.withOpacity(0.3)),
             _buildActionButton(
               'Register FCM Token',
               Icons.cloud_upload,
-              Colors.orange,
+              Color(0xFFD8B46D),
               _isLoading ? null : _registerFCMToken,
             ),
             SizedBox(height: 24),

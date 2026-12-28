@@ -18,18 +18,18 @@ class PointsCard extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            const Color(0xFF1a1a2e).withOpacity(0.9),
-            const Color(0xFF111418).withOpacity(0.9),
+            Color(0xFF173D35).withOpacity(0.9),
+            Color(0xFFF6F7F3).withOpacity(0.9),
           ],
         ),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: const Color(0xFFC84F6A).withOpacity(0.3),
+          color: Color(0xFF245E4E).withOpacity(0.3),
           width: 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFFC84F6A).withOpacity(0.1),
+            color: Color(0xFF245E4E).withOpacity(0.1),
             blurRadius: 12,
             spreadRadius: 0,
             offset: const Offset(0, 2),
@@ -46,15 +46,15 @@ class PointsCard extends StatelessWidget {
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      const Color(0xFFC84F6A),
-                      const Color(0xFFC84F6A).withOpacity(0.8),
+                      Color(0xFF245E4E),
+                      Color(0xFF245E4E).withOpacity(0.8),
                     ],
                   ),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: const Icon(
                   Icons.stars,
-                  color: Color(0xFF111418),
+                  color: Color(0xFF183D35),
                   size: 20,
                 ),
               ),
@@ -63,7 +63,7 @@ class PointsCard extends StatelessWidget {
                 child: Text(
                   'Points',
                   style: TextStyle(
-                    color: Color(0xFFC84F6A),
+                    color: Color(0xFF245E4E),
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                   ),
@@ -77,12 +77,12 @@ class PointsCard extends StatelessWidget {
           Text(
             _formatPoints(pointsInfo.balance),
             style: const TextStyle(
-              color: Color(0xFFC84F6A),
+              color: Color(0xFF245E4E),
               fontSize: 28,
               fontWeight: FontWeight.w700,
               shadows: [
                 Shadow(
-                  color: Color(0xFFC84F6A),
+                  color: Color(0xFF245E4E),
                   blurRadius: 8,
                 ),
               ],
@@ -96,10 +96,10 @@ class PointsCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                 decoration: BoxDecoration(
-                  color: Colors.green.withOpacity(0.2),
+                  color: Color(0xFF245E4E).withOpacity(0.2),
                   borderRadius: BorderRadius.circular(8),
                   border: Border.all(
-                    color: Colors.green.withOpacity(0.3),
+                    color: Color(0xFF245E4E).withOpacity(0.3),
                     width: 1,
                   ),
                 ),
@@ -108,14 +108,14 @@ class PointsCard extends StatelessWidget {
                   children: [
                     const Icon(
                       Icons.trending_up,
-                      color: Colors.green,
+                      color: Color(0xFF245E4E),
                       size: 12,
                     ),
                     const SizedBox(width: 4),
                     Text(
                       '+${pointsInfo.todayEarned}',
                       style: const TextStyle(
-                        color: Colors.green,
+                        color: Color(0xFF245E4E),
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                       ),
@@ -127,7 +127,7 @@ class PointsCard extends StatelessWidget {
               const Text(
                 'today',
                 style: TextStyle(
-                  color: Color(0xFF9CABBA),
+                  color: Color(0xFF5E6C66),
                   fontSize: 12,
                   fontWeight: FontWeight.w400,
                 ),
@@ -144,7 +144,7 @@ class PointsCard extends StatelessWidget {
                 'Total Earned',
                 pointsInfo.totalEarned,
                 Icons.add_circle_outline,
-                Colors.green,
+                Color(0xFF245E4E),
               ),
               const SizedBox(height: 4),
               _buildPointsRow(
@@ -158,7 +158,7 @@ class PointsCard extends StatelessWidget {
                 'This Week',
                 pointsInfo.weeklyEarned,
                 Icons.calendar_today,
-                const Color(0xFFC84F6A),
+                Color(0xFF245E4E),
               ),
             ],
           ),
@@ -179,7 +179,7 @@ class PointsCard extends StatelessWidget {
         Text(
           label,
           style: const TextStyle(
-            color: Color(0xFF9CABBA),
+            color: Color(0xFF5E6C66),
             fontSize: 12,
             fontWeight: FontWeight.w400,
           ),

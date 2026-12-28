@@ -19,7 +19,7 @@ class StreakCards extends StatelessWidget {
         const Text(
           'Streaks',
           style: TextStyle(
-            color: Color(0xFFC84F6A),
+            color: Color(0xFF245E4E),
             fontSize: 20,
             fontWeight: FontWeight.w700,
           ),
@@ -33,7 +33,7 @@ class StreakCards extends StatelessWidget {
                 current: streakData.loginStreak.current,
                 longest: streakData.loginStreak.longest,
                 icon: Icons.login,
-                color: Colors.green,
+                color: Color(0xFF245E4E),
                 canClaim: streakData.loginStreak.canClaim,
                 rewardPoints: streakData.loginStreak.rewardPoints,
                 onClaim: onClaimLoginReward,
@@ -46,7 +46,7 @@ class StreakCards extends StatelessWidget {
                 current: streakData.challengeStreak.current,
                 longest: streakData.challengeStreak.longest,
                 icon: Icons.assignment_turned_in,
-                color: Colors.blue,
+                color: Color(0xFF1D5145),
                 multiplier: streakData.challengeStreak.bonusMultiplier,
               ),
             ),
@@ -76,8 +76,8 @@ class StreakCards extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            const Color(0xFF1a1a2e).withOpacity(0.9),
-            const Color(0xFF111418).withOpacity(0.9),
+            Color(0xFF173D35).withOpacity(0.9),
+            Color(0xFFF6F7F3).withOpacity(0.9),
           ],
         ),
         borderRadius: BorderRadius.circular(16),
@@ -147,7 +147,7 @@ class StreakCards extends StatelessWidget {
           Text(
             'Best: $longest',
             style: const TextStyle(
-              color: Color(0xFF9CABBA),
+              color: Color(0xFF5E6C66),
               fontSize: 12,
               fontWeight: FontWeight.w400,
             ),
@@ -232,18 +232,18 @@ class StreakCards extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            const Color(0xFF1a1a2e).withOpacity(0.9),
-            const Color(0xFF111418).withOpacity(0.9),
+            Color(0xFF173D35).withOpacity(0.9),
+            Color(0xFFF6F7F3).withOpacity(0.9),
           ],
         ),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: Colors.purple.withOpacity(0.3),
+          color: Color(0xFF1D5145).withOpacity(0.3),
           width: 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.purple.withOpacity(0.1),
+            color: Color(0xFF1D5145).withOpacity(0.1),
             blurRadius: 12,
             spreadRadius: 0,
             offset: const Offset(0, 2),
@@ -255,12 +255,12 @@ class StreakCards extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: Colors.purple.withOpacity(0.2),
+              color: Color(0xFF1D5145).withOpacity(0.2),
               borderRadius: BorderRadius.circular(12),
             ),
             child: const Icon(
               Icons.quiz,
-              color: Colors.purple,
+              color: Color(0xFF1D5145),
               size: 24,
             ),
           ),
@@ -274,7 +274,7 @@ class StreakCards extends StatelessWidget {
                 const Text(
                   'Quiz Streak',
                   style: TextStyle(
-                    color: Colors.purple,
+                    color: Color(0xFF1D5145),
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                   ),
@@ -285,7 +285,7 @@ class StreakCards extends StatelessWidget {
                     Text(
                       '${quizStreak.current} days',
                       style: const TextStyle(
-                        color: Colors.purple,
+                        color: Color(0xFF1D5145),
                         fontSize: 20,
                         fontWeight: FontWeight.w700,
                       ),
@@ -294,7 +294,7 @@ class StreakCards extends StatelessWidget {
                     Text(
                       '(Best: ${quizStreak.longest})',
                       style: const TextStyle(
-                        color: Color(0xFF9CABBA),
+                        color: Color(0xFF5E6C66),
                         fontSize: 12,
                         fontWeight: FontWeight.w400,
                       ),
@@ -309,10 +309,10 @@ class StreakCards extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
-                color: Colors.purple.withOpacity(0.2),
+                color: Color(0xFF1D5145).withOpacity(0.2),
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(
-                  color: Colors.purple.withOpacity(0.3),
+                  color: Color(0xFF1D5145).withOpacity(0.3),
                   width: 1,
                 ),
               ),
@@ -321,14 +321,14 @@ class StreakCards extends StatelessWidget {
                 children: [
                   const Icon(
                     Icons.star,
-                    color: Colors.purple,
+                    color: Color(0xFF1D5145),
                     size: 12,
                   ),
                   const SizedBox(width: 4),
                   Text(
                     '+${quizStreak.bonusPoints}',
                     style: const TextStyle(
-                      color: Colors.purple,
+                      color: Color(0xFF1D5145),
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                     ),

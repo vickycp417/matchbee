@@ -137,7 +137,7 @@ class _BackdoorPrivacyScreenState extends State<BackdoorPrivacyScreen> {
         gradient: LinearGradient(
           colors: [
             // ignore: deprecated_member_use
-Colors.orange.withOpacity(0.1),
+Color(0xFFD8B46D).withOpacity(0.1),
             // ignore: deprecated_member_use
 Colors.red.withOpacity(0.1),
           ],
@@ -147,7 +147,7 @@ Colors.red.withOpacity(0.1),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
           color: // ignore: deprecated_member_use
-Colors.orange.withOpacity(0.3),
+Color(0xFFD8B46D).withOpacity(0.3),
         ),
       ),
       child: Column(
@@ -157,7 +157,7 @@ Colors.orange.withOpacity(0.3),
             children: [
               Icon(
                 Icons.warning_amber,
-                color: Colors.orange[700],
+                color: Color(0xFF87651F),
                 size: 24,
               ),
               const SizedBox(width: 12),
@@ -166,7 +166,7 @@ Colors.orange.withOpacity(0.3),
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
-                  color: Colors.orange[700],
+                  color: Color(0xFF87651F),
                 ),
               ),
             ],
@@ -491,7 +491,7 @@ Colors.red.withOpacity(0.3),
         border: Border.all(
           color: isHighPrivacy && value
               ? // ignore: deprecated_member_use
-Colors.green.withOpacity(0.3)
+Color(0xFF245E4E).withOpacity(0.3)
               : // ignore: deprecated_member_use
 Colors.grey.withOpacity(0.2),
         ),
@@ -501,13 +501,13 @@ Colors.grey.withOpacity(0.2),
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: (isHighPrivacy && value ? Colors.green : themeManager.primaryColor)
+              color: (isHighPrivacy && value ? Color(0xFF245E4E) : themeManager.primaryColor)
                   .withOpacity(0.1),
               borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(
               icon,
-              color: isHighPrivacy && value ? Colors.green : themeManager.primaryColor,
+              color: isHighPrivacy && value ? Color(0xFF245E4E) : themeManager.primaryColor,
               size: 24,
             ),
           ),
@@ -540,7 +540,7 @@ Colors.grey.withOpacity(0.2),
           Switch(
             value: value,
             onChanged: onChanged,
-            activeColor: isHighPrivacy ? Colors.green : themeManager.primaryColor,
+            activeColor: isHighPrivacy ? Color(0xFF245E4E) : themeManager.primaryColor,
           ),
         ],
       ),
@@ -657,7 +657,7 @@ Colors.grey.withOpacity(0.2),
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: Colors.green,
+        backgroundColor: Color(0xFF245E4E),
       ),
     );
   }

@@ -125,7 +125,7 @@ class _FilterSelectionScreenState extends State<FilterSelectionScreen> {
               child: const Text(
                 'Apply',
                 style: TextStyle(
-                  color: Colors.blue,
+                  color: Color(0xFF1D5145),
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
                 ),
@@ -139,7 +139,7 @@ class _FilterSelectionScreenState extends State<FilterSelectionScreen> {
                 height: 20,
                 child: CircularProgressIndicator(
                   strokeWidth: 2,
-                  valueColor: AlwaysStoppedAnimation<Color>(Colors.blue),
+                  valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF1D5145)),
                 ),
               ),
             ),
@@ -200,7 +200,7 @@ class _FilterSelectionScreenState extends State<FilterSelectionScreen> {
             child: _isGeneratingPreviews
                 ? const Center(
                     child: CircularProgressIndicator(
-                      valueColor: AlwaysStoppedAnimation<Color>(Colors.blue),
+                      valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF1D5145)),
                     ),
                   )
                 : ListView.builder(
@@ -227,7 +227,7 @@ class _FilterSelectionScreenState extends State<FilterSelectionScreen> {
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(8),
                                   border: Border.all(
-                                    color: isSelected ? Colors.blue : Colors.transparent,
+                                    color: isSelected ? Color(0xFF1D5145) : Colors.transparent,
                                     width: 2,
                                   ),
                                 ),
@@ -252,7 +252,7 @@ class _FilterSelectionScreenState extends State<FilterSelectionScreen> {
                               Text(
                                 filterPreview.displayName,
                                 style: TextStyle(
-                                  color: isSelected ? Colors.blue : Colors.white,
+                                  color: isSelected ? Color(0xFF1D5145) : Colors.white,
                                   fontSize: 12,
                                   fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
                                 ),
@@ -288,7 +288,7 @@ class _FilterSelectionScreenState extends State<FilterSelectionScreen> {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const Center(
             child: CircularProgressIndicator(
-              valueColor: AlwaysStoppedAnimation<Color>(Colors.blue),
+              valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF1D5145)),
             ),
           );
         }

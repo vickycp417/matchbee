@@ -19,10 +19,10 @@ class PendingApprovalCard extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
       decoration: BoxDecoration(
-        color: const Color(0xFF1a1a2e),
+        color: Color(0xFF173D35),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: const Color(0xFFC84F6A).withOpacity(0.3),
+          color: Color(0xFF245E4E).withOpacity(0.3),
           width: 1,
         ),
       ),
@@ -50,7 +50,7 @@ class PendingApprovalCard extends StatelessWidget {
                 ? CachedNetworkImageProvider(post.authorId.profilePictureUrl!)
                 : null,
             child: post.authorId.profilePictureUrl?.isEmpty != false
-                ? const Icon(Icons.person, color: Color(0xFF9CABBA))
+                ? const Icon(Icons.person, color: Color(0xFF5E6C66))
                 : null,
           ),
           const SizedBox(width: 12),
@@ -69,7 +69,7 @@ class PendingApprovalCard extends StatelessWidget {
                 Text(
                   '${post.hoursAgo} hours ago',
                   style: const TextStyle(
-                    color: Color(0xFF9CABBA),
+                    color: Color(0xFF5E6C66),
                     fontSize: 12,
                   ),
                 ),
@@ -79,17 +79,17 @@ class PendingApprovalCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             decoration: BoxDecoration(
-              color: const Color(0xFFFF6B6B).withOpacity(0.2),
+              color: Color(0xFFB42318).withOpacity(0.2),
               borderRadius: BorderRadius.circular(8),
               border: Border.all(
-                color: const Color(0xFFFF6B6B),
+                color: Color(0xFFB42318),
                 width: 1,
               ),
             ),
             child: const Text(
               'PENDING',
               style: TextStyle(
-                color: Color(0xFFFF6B6B),
+                color: Color(0xFFB42318),
                 fontSize: 10,
                 fontWeight: FontWeight.bold,
               ),
@@ -122,13 +122,13 @@ class PendingApprovalCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFC84F6A).withOpacity(0.2),
+                  color: Color(0xFF245E4E).withOpacity(0.2),
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
                   post.dateType.toUpperCase(),
                   style: const TextStyle(
-                    color: Color(0xFFC84F6A),
+                    color: Color(0xFF245E4E),
                     fontSize: 10,
                     fontWeight: FontWeight.bold,
                   ),
@@ -140,8 +140,8 @@ class PendingApprovalCard extends StatelessWidget {
                   return Icon(
                     index < post.experienceRating ? Icons.star : Icons.star_border,
                     color: index < post.experienceRating
-                        ? const Color(0xFFFFD700)
-                        : const Color(0xFF9CABBA),
+                        ? Color(0xFFD8B46D)
+                        : Color(0xFF5E6C66),
                     size: 16,
                   );
                 }),
@@ -150,14 +150,14 @@ class PendingApprovalCard extends StatelessWidget {
               if (post.mediaCount > 0) ...[
                 Icon(
                   post.mediaCount > 1 ? Icons.photo_library : Icons.photo,
-                  color: const Color(0xFF9CABBA),
+                  color: Color(0xFF5E6C66),
                   size: 16,
                 ),
                 const SizedBox(width: 4),
                 Text(
                   '${post.mediaCount}',
                   style: const TextStyle(
-                    color: Color(0xFF9CABBA),
+                    color: Color(0xFF5E6C66),
                     fontSize: 12,
                   ),
                 ),
@@ -171,7 +171,7 @@ class PendingApprovalCard extends StatelessWidget {
               children: post.hashtags.map((tag) => Text(
                 '#$tag',
                 style: const TextStyle(
-                  color: Color(0xFFC84F6A),
+                  color: Color(0xFF245E4E),
                   fontSize: 12,
                 ),
               )).toList(),
@@ -204,7 +204,7 @@ class PendingApprovalCard extends StatelessWidget {
                   color: const Color(0xFF0f3460),
                   child: const Center(
                     child: CircularProgressIndicator(
-                      valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFC84F6A)),
+                      valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF245E4E)),
                       strokeWidth: 2,
                     ),
                   ),
@@ -213,7 +213,7 @@ class PendingApprovalCard extends StatelessWidget {
                   color: const Color(0xFF0f3460),
                   child: const Icon(
                     Icons.broken_image,
-                    color: Color(0xFF9CABBA),
+                    color: Color(0xFF5E6C66),
                     size: 32,
                   ),
                 ),
@@ -248,7 +248,7 @@ class PendingApprovalCard extends StatelessWidget {
                   ),
                   errorWidget: (context, url, error) => Container(
                     color: const Color(0xFF0f3460),
-                    child: const Icon(Icons.broken_image, color: Color(0xFF9CABBA)),
+                    child: const Icon(Icons.broken_image, color: Color(0xFF5E6C66)),
                   ),
                 ),
                 Container(
@@ -276,7 +276,7 @@ class PendingApprovalCard extends StatelessWidget {
             ),
             errorWidget: (context, url, error) => Container(
               color: const Color(0xFF0f3460),
-              child: const Icon(Icons.broken_image, color: Color(0xFF9CABBA)),
+              child: const Icon(Icons.broken_image, color: Color(0xFF5E6C66)),
             ),
           );
         },
@@ -296,14 +296,14 @@ class PendingApprovalCard extends StatelessWidget {
               color: const Color(0xFF0f3460).withOpacity(0.5),
               borderRadius: BorderRadius.circular(8),
               border: Border.all(
-                color: const Color(0xFFC84F6A).withOpacity(0.3),
+                color: Color(0xFF245E4E).withOpacity(0.3),
               ),
             ),
             child: Row(
               children: [
                 Icon(
                   Icons.info_outline,
-                  color: const Color(0xFFC84F6A),
+                  color: Color(0xFF245E4E),
                   size: 16,
                 ),
                 const SizedBox(width: 8),
@@ -311,7 +311,7 @@ class PendingApprovalCard extends StatelessWidget {
                   child: Text(
                     '${post.authorName} wants to share this experience with you. Approve to make it visible on your profile.',
                     style: const TextStyle(
-                      color: Color(0xFF9CABBA),
+                      color: Color(0xFF5E6C66),
                       fontSize: 12,
                       height: 1.3,
                     ),
@@ -329,8 +329,8 @@ class PendingApprovalCard extends StatelessWidget {
                   icon: const Icon(Icons.close, size: 16),
                   label: const Text('Decline'),
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: const Color(0xFFFF6B6B),
-                    side: const BorderSide(color: Color(0xFFFF6B6B)),
+                    foregroundColor: Color(0xFFB42318),
+                    side: const BorderSide(color: Color(0xFFB42318)),
                     padding: const EdgeInsets.symmetric(vertical: 12),
                   ),
                 ),
@@ -342,8 +342,8 @@ class PendingApprovalCard extends StatelessWidget {
                   icon: const Icon(Icons.check, size: 16),
                   label: const Text('Approve'),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFC84F6A),
-                    foregroundColor: const Color(0xFF1a1a2e),
+                    backgroundColor: Color(0xFF245E4E),
+                    foregroundColor: Color(0xFF173D35),
                     padding: const EdgeInsets.symmetric(vertical: 12),
                   ),
                 ),

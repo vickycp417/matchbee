@@ -51,7 +51,7 @@ class _HomeDrawerState extends State<HomeDrawer> {
     final themeManager = Provider.of<ThemeManager>(context);
 
     return Drawer(
-      backgroundColor: const Color(0xFF111418),
+      backgroundColor: Color(0xFFF6F7F3),
       child: Column(
         children: [
           _buildDrawerHeader(themeManager),
@@ -62,8 +62,8 @@ class _HomeDrawerState extends State<HomeDrawer> {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    Color(0xFF111418),
-                    Color(0xFF1a1a2e),
+                    Color(0xFFF6F7F3),
+                    Color(0xFF173D35),
                   ],
                 ),
               ),
@@ -108,7 +108,7 @@ class _HomeDrawerState extends State<HomeDrawer> {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
                           content: Text('Updating location...'),
-                          backgroundColor: Color(0xFFC84F6A),
+                          backgroundColor: Color(0xFF245E4E),
                         ),
                       );
                       final success = await LocationService().forceUpdateLocation();
@@ -120,7 +120,7 @@ class _HomeDrawerState extends State<HomeDrawer> {
                                 ? 'Location updated successfully!'
                                 : 'Failed to update location. Please check permissions.',
                           ),
-                          backgroundColor: success ? const Color(0xFF00ff88) : const Color(0xFFff6b6b),
+                          backgroundColor: success ? Color(0xFF245E4E) : const Color(0xFFff6b6b),
                         ),
                       );
                     }, themeManager),
@@ -140,7 +140,7 @@ class _HomeDrawerState extends State<HomeDrawer> {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
                           content: Text('Settings coming soon!'),
-                          backgroundColor: Color(0xFFC84F6A),
+                          backgroundColor: Color(0xFF245E4E),
                         ),
                       );
                     }, themeManager),
@@ -159,11 +159,11 @@ class _HomeDrawerState extends State<HomeDrawer> {
                     _buildModernDrawerItem(Icons.flash_on, 'Boost Profile', () {
                       Navigator.pop(context);
                       _showBoostDialog(context);
-                    }, themeManager, isSpecial: true, specialColor: const Color(0xFFffaa00)),
+                    }, themeManager, isSpecial: true, specialColor: Color(0xFFD8B46D)),
                     _buildModernDrawerItem(Icons.star, 'Go Premium', () {
                       Navigator.pop(context);
                       _showPremiumDialog(context);
-                    }, themeManager, isSpecial: true, specialColor: const Color(0xFFffdd00)),
+                    }, themeManager, isSpecial: true, specialColor: Color(0xFFE2C785)),
                   ], themeManager),
                   
                   const SizedBox(height: 24),
@@ -174,7 +174,7 @@ class _HomeDrawerState extends State<HomeDrawer> {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
                           content: Text('Help & Support coming soon!'),
-                          backgroundColor: Color(0xFFC84F6A),
+                          backgroundColor: Color(0xFF245E4E),
                         ),
                       );
                     }, themeManager),
@@ -211,19 +211,19 @@ class _HomeDrawerState extends State<HomeDrawer> {
       margin: const EdgeInsets.symmetric(horizontal: 8),
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: const Color(0xFF1a1a2e),
+        color: Color(0xFF173D35),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
           color: isBackdoorMode 
             ? const Color(0xFFff6b6b).withOpacity(0.5)
-            : const Color(0xFFC84F6A).withOpacity(0.3),
+            : Color(0xFF245E4E).withOpacity(0.3),
           width: 1,
         ),
         boxShadow: [
           BoxShadow(
             color: isBackdoorMode 
               ? const Color(0xFFff6b6b).withOpacity(0.1)
-              : const Color(0xFFC84F6A).withOpacity(0.1),
+              : Color(0xFF245E4E).withOpacity(0.1),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),
@@ -239,12 +239,12 @@ class _HomeDrawerState extends State<HomeDrawer> {
                 decoration: BoxDecoration(
                   color: isBackdoorMode 
                     ? const Color(0xFFff6b6b).withOpacity(0.2)
-                    : const Color(0xFFC84F6A).withOpacity(0.2),
+                    : Color(0xFF245E4E).withOpacity(0.2),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
                     color: isBackdoorMode 
                       ? const Color(0xFFff6b6b)
-                      : const Color(0xFFC84F6A),
+                      : Color(0xFF245E4E),
                     width: 1,
                   ),
                 ),
@@ -258,7 +258,7 @@ class _HomeDrawerState extends State<HomeDrawer> {
                       _modeService.getModeIcon(_currentActiveMode ?? 'swipeSizzle'),
                       style: const TextStyle(
                         fontSize: 20,
-                        color: Color(0xFFC84F6A),
+                        color: Color(0xFF245E4E),
                       ),
                     ),
               ),
@@ -310,7 +310,7 @@ class _HomeDrawerState extends State<HomeDrawer> {
                 gradient: LinearGradient(
                   colors: isBackdoorMode 
                     ? [const Color(0xFFff6b6b), const Color(0xFFff4757)]
-                    : [const Color(0xFFC84F6A), const Color(0xFF0099cc)],
+                    : [Color(0xFF245E4E), Color(0xFF1D5145)],
                 ),
                 borderRadius: BorderRadius.circular(12),
               ),
@@ -366,8 +366,8 @@ class _HomeDrawerState extends State<HomeDrawer> {
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
               colors: [
-                Color(0xFFC84F6A),
-                Color(0xFF0099cc),
+                Color(0xFF245E4E),
+                Color(0xFF1D5145),
                 Color(0xFF006699),
               ],
             ),
@@ -530,7 +530,7 @@ Colors.white.withOpacity(0.3),
                       children: [
                         Icon(
                           Icons.star,
-                          color: Colors.amber,
+                          color: Color(0xFFD8B46D),
                           size: 14,
                         ),
                         SizedBox(width: 6),
@@ -565,7 +565,7 @@ Colors.white.withOpacity(0.3),
             style: const TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w700,
-              color: Color(0xFFC84F6A),
+              color: Color(0xFF245E4E),
               letterSpacing: 1.2,
             ),
           ),
@@ -596,10 +596,10 @@ Colors.white.withOpacity(0.3),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
         color: isSpecial 
-            ? (specialColor?.withOpacity(0.1) ?? const Color(0xFF1a1a2e))
+            ? (specialColor?.withOpacity(0.1) ?? Color(0xFF173D35))
             : isDangerous
                 ? const Color(0xFFff6b6b).withOpacity(0.1)
-                : const Color(0xFF1a1a2e).withOpacity(0.5),
+                : Color(0xFF173D35).withOpacity(0.5),
         border: Border.all(
           color: isSpecial || isDangerous
               ? itemColor.withOpacity(0.3)
@@ -642,12 +642,12 @@ Colors.white.withOpacity(0.1),
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [Color(0xFFC84F6A), Color(0xFF0099cc)],
+                    colors: [Color(0xFF245E4E), Color(0xFF1D5145)],
                   ),
                   borderRadius: BorderRadius.circular(16),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFFC84F6A).withOpacity(0.3),
+                      color: Color(0xFF245E4E).withOpacity(0.3),
                       blurRadius: 8,
                       offset: const Offset(0, 2),
                     ),
@@ -683,11 +683,11 @@ Colors.white.withOpacity(0.1),
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: const Color(0xFF1a1a2e),
+        backgroundColor: Color(0xFF173D35),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
           side: BorderSide(
-            color: const Color(0xFFffaa00).withOpacity(0.3),
+            color: Color(0xFFD8B46D).withOpacity(0.3),
             width: 1,
           ),
         ),
@@ -715,7 +715,7 @@ Colors.white.withOpacity(0.1),
           Container(
             decoration: BoxDecoration(
               gradient: const LinearGradient(
-                colors: [Color(0xFFffaa00), Color(0xFFff8800)],
+                colors: [Color(0xFFD8B46D), Color(0xFFD8B46D)],
               ),
               borderRadius: BorderRadius.circular(12),
             ),
@@ -725,7 +725,7 @@ Colors.white.withOpacity(0.1),
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
                     content: Text('Boost feature coming soon!'),
-                    backgroundColor: Color(0xFFffaa00),
+                    backgroundColor: Color(0xFFD8B46D),
                   ),
                 );
               },
@@ -748,11 +748,11 @@ Colors.white.withOpacity(0.1),
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: const Color(0xFF1a1a2e),
+        backgroundColor: Color(0xFF173D35),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
           side: BorderSide(
-            color: const Color(0xFFffdd00).withOpacity(0.3),
+            color: Color(0xFFE2C785).withOpacity(0.3),
             width: 1,
           ),
         ),
@@ -780,7 +780,7 @@ Colors.white.withOpacity(0.1),
           Container(
             decoration: BoxDecoration(
               gradient: const LinearGradient(
-                colors: [Color(0xFFffdd00), Color(0xFFffaa00)],
+                colors: [Color(0xFFE2C785), Color(0xFFD8B46D)],
               ),
               borderRadius: BorderRadius.circular(12),
             ),
@@ -790,7 +790,7 @@ Colors.white.withOpacity(0.1),
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
                     content: Text('Premium features coming soon!'),
-                    backgroundColor: Color(0xFFffdd00),
+                    backgroundColor: Color(0xFFE2C785),
                   ),
                 );
               },

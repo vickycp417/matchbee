@@ -23,7 +23,7 @@ class ThemeScreen extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: themeManager.cardColor,
-                  borderRadius: BorderRadius.circular(24),
+              borderRadius: BorderRadius.circular(24),
               border: Border.all(
                 color: themeManager.primaryColor.withValues(alpha: 0.2),
               ),
@@ -53,7 +53,7 @@ class ThemeScreen extends StatelessWidget {
             child: Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                'YOUR MATCHBEE PALETTE',
+                'FOREST GREEN PALETTE',
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                   letterSpacing: 1.1,
@@ -94,7 +94,7 @@ class ThemeScreen extends StatelessWidget {
                     child: ListTile(
                       contentPadding: const EdgeInsets.all(16),
                       title: Text(
-                        'Warm Rose',
+                        'Forest Green',
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           color: themeManager.textColor,

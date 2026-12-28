@@ -52,7 +52,7 @@ class _EmergencySwipesSectionState extends State<EmergencySwipesSection> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Swipes earned from watching ad!'),
-            backgroundColor: Colors.green,
+            backgroundColor: Color(0xFF245E4E),
           ),
         );
         widget.onRefresh?.call();
@@ -82,7 +82,7 @@ class _EmergencySwipesSectionState extends State<EmergencySwipesSection> {
         const Text(
           'Earn Emergency Swipes',
           style: TextStyle(
-            color: Color(0xFFC84F6A),
+            color: Color(0xFF245E4E),
             fontSize: 20,
             fontWeight: FontWeight.w700,
           ),
@@ -97,19 +97,19 @@ class _EmergencySwipesSectionState extends State<EmergencySwipesSection> {
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  const Color(0xFF1a1a2e).withOpacity(0.9),
-                  const Color(0xFF111418).withOpacity(0.9),
+                  Color(0xFF173D35).withOpacity(0.9),
+                  Color(0xFFF6F7F3).withOpacity(0.9),
                 ],
               ),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: const Color(0xFFC84F6A).withOpacity(0.3),
+                color: Color(0xFF245E4E).withOpacity(0.3),
                 width: 1,
               ),
             ),
             child: const Center(
               child: CircularProgressIndicator(
-                valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFC84F6A)),
+                valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF245E4E)),
               ),
             ),
           ),
@@ -123,20 +123,20 @@ class _EmergencySwipesSectionState extends State<EmergencySwipesSection> {
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  const Color(0xFF1a1a2e).withOpacity(0.9),
-                  const Color(0xFF111418).withOpacity(0.9),
+                  Color(0xFF173D35).withOpacity(0.9),
+                  Color(0xFFF6F7F3).withOpacity(0.9),
                 ],
               ),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: const Color(0xFF9CABBA).withOpacity(0.3),
+                color: Color(0xFF5E6C66).withOpacity(0.3),
                 width: 1,
               ),
             ),
             child: const Text(
               'Emergency swipe options not available',
               style: TextStyle(
-                color: Color(0xFF9CABBA),
+                color: Color(0xFF5E6C66),
                 fontSize: 14,
               ),
             ),
@@ -180,15 +180,15 @@ class _EmergencySwipesSectionState extends State<EmergencySwipesSection> {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            const Color(0xFF1a1a2e).withOpacity(0.9),
-            const Color(0xFF111418).withOpacity(0.9),
+            Color(0xFF173D35).withOpacity(0.9),
+            Color(0xFFF6F7F3).withOpacity(0.9),
           ],
         ),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: canWatch 
-              ? Colors.green.withOpacity(0.3)
-              : const Color(0xFF9CABBA).withOpacity(0.3),
+              ? Color(0xFF245E4E).withOpacity(0.3)
+              : Color(0xFF5E6C66).withOpacity(0.3),
           width: 1,
         ),
       ),
@@ -198,13 +198,13 @@ class _EmergencySwipesSectionState extends State<EmergencySwipesSection> {
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               color: canWatch 
-                  ? Colors.green.withOpacity(0.2)
-                  : const Color(0xFF9CABBA).withOpacity(0.2),
+                  ? Color(0xFF245E4E).withOpacity(0.2)
+                  : Color(0xFF5E6C66).withOpacity(0.2),
               borderRadius: BorderRadius.circular(12),
             ),
             child: Icon(
               Icons.play_circle_filled,
-              color: canWatch ? Colors.green : const Color(0xFF9CABBA),
+              color: canWatch ? Color(0xFF245E4E) : Color(0xFF5E6C66),
               size: 24,
             ),
           ),
@@ -218,7 +218,7 @@ class _EmergencySwipesSectionState extends State<EmergencySwipesSection> {
                 Text(
                   'Watch Ad',
                   style: TextStyle(
-                    color: canWatch ? Colors.green : const Color(0xFF9CABBA),
+                    color: canWatch ? Color(0xFF245E4E) : Color(0xFF5E6C66),
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                   ),
@@ -227,7 +227,7 @@ class _EmergencySwipesSectionState extends State<EmergencySwipesSection> {
                 Text(
                   'Earn ${watchAd.swipesReward} swipes',
                   style: const TextStyle(
-                    color: Color(0xFF9CABBA),
+                    color: Color(0xFF5E6C66),
                     fontSize: 12,
                   ),
                 ),
@@ -236,7 +236,7 @@ class _EmergencySwipesSectionState extends State<EmergencySwipesSection> {
                   Text(
                     '${watchAd.adsWatchedToday}/${watchAd.maxDailyAds} watched today',
                     style: const TextStyle(
-                      color: Color(0xFF9CABBA),
+                      color: Color(0xFF5E6C66),
                       fontSize: 11,
                     ),
                   ),
@@ -253,8 +253,8 @@ class _EmergencySwipesSectionState extends State<EmergencySwipesSection> {
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      Colors.green,
-                      Colors.green.withOpacity(0.8),
+                      Color(0xFF245E4E),
+                      Color(0xFF245E4E).withOpacity(0.8),
                     ],
                   ),
                   borderRadius: BorderRadius.circular(12),
@@ -286,15 +286,15 @@ class _EmergencySwipesSectionState extends State<EmergencySwipesSection> {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            const Color(0xFF1a1a2e).withOpacity(0.9),
-            const Color(0xFF111418).withOpacity(0.9),
+            Color(0xFF173D35).withOpacity(0.9),
+            Color(0xFFF6F7F3).withOpacity(0.9),
           ],
         ),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: canComplete 
-              ? Colors.blue.withOpacity(0.3)
-              : const Color(0xFF9CABBA).withOpacity(0.3),
+              ? Color(0xFF1D5145).withOpacity(0.3)
+              : Color(0xFF5E6C66).withOpacity(0.3),
           width: 1,
         ),
       ),
@@ -304,13 +304,13 @@ class _EmergencySwipesSectionState extends State<EmergencySwipesSection> {
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               color: canComplete 
-                  ? Colors.blue.withOpacity(0.2)
-                  : const Color(0xFF9CABBA).withOpacity(0.2),
+                  ? Color(0xFF1D5145).withOpacity(0.2)
+                  : Color(0xFF5E6C66).withOpacity(0.2),
               borderRadius: BorderRadius.circular(12),
             ),
             child: Icon(
               Icons.quiz,
-              color: canComplete ? Colors.blue : const Color(0xFF9CABBA),
+              color: canComplete ? Color(0xFF1D5145) : Color(0xFF5E6C66),
               size: 24,
             ),
           ),
@@ -324,7 +324,7 @@ class _EmergencySwipesSectionState extends State<EmergencySwipesSection> {
                 Text(
                   'Mini Challenge',
                   style: TextStyle(
-                    color: canComplete ? Colors.blue : const Color(0xFF9CABBA),
+                    color: canComplete ? Color(0xFF1D5145) : Color(0xFF5E6C66),
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                   ),
@@ -333,7 +333,7 @@ class _EmergencySwipesSectionState extends State<EmergencySwipesSection> {
                 const Text(
                   'Answer quick questions',
                   style: TextStyle(
-                    color: Color(0xFF9CABBA),
+                    color: Color(0xFF5E6C66),
                     fontSize: 12,
                   ),
                 ),
@@ -342,7 +342,7 @@ class _EmergencySwipesSectionState extends State<EmergencySwipesSection> {
                   Text(
                     '${miniChallenge.challengesCompletedToday}/${miniChallenge.maxDailyChallenges} completed today',
                     style: const TextStyle(
-                      color: Color(0xFF9CABBA),
+                      color: Color(0xFF5E6C66),
                       fontSize: 11,
                     ),
                   ),
@@ -357,8 +357,8 @@ class _EmergencySwipesSectionState extends State<EmergencySwipesSection> {
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    Colors.blue,
-                    Colors.blue.withOpacity(0.8),
+                    Color(0xFF1D5145),
+                    Color(0xFF1D5145).withOpacity(0.8),
                   ],
                 ),
                 borderRadius: BorderRadius.circular(12),
@@ -388,13 +388,13 @@ class _EmergencySwipesSectionState extends State<EmergencySwipesSection> {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            const Color(0xFF1a1a2e).withOpacity(0.9),
-            const Color(0xFF111418).withOpacity(0.9),
+            Color(0xFF173D35).withOpacity(0.9),
+            Color(0xFFF6F7F3).withOpacity(0.9),
           ],
         ),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: const Color(0xFFC84F6A).withOpacity(0.3),
+          color: Color(0xFF245E4E).withOpacity(0.3),
           width: 1,
         ),
       ),
@@ -403,12 +403,12 @@ class _EmergencySwipesSectionState extends State<EmergencySwipesSection> {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: const Color(0xFFC84F6A).withOpacity(0.2),
+              color: Color(0xFF245E4E).withOpacity(0.2),
               borderRadius: BorderRadius.circular(12),
             ),
             child: const Icon(
               Icons.shopping_cart,
-              color: Color(0xFFC84F6A),
+              color: Color(0xFF245E4E),
               size: 24,
             ),
           ),
@@ -422,7 +422,7 @@ class _EmergencySwipesSectionState extends State<EmergencySwipesSection> {
                 const Text(
                   'Use Points',
                   style: TextStyle(
-                    color: Color(0xFFC84F6A),
+                    color: Color(0xFF245E4E),
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                   ),
@@ -431,7 +431,7 @@ class _EmergencySwipesSectionState extends State<EmergencySwipesSection> {
                 Text(
                   'You have ${pointsPurchase.currentPoints} points',
                   style: const TextStyle(
-                    color: Color(0xFF9CABBA),
+                    color: Color(0xFF5E6C66),
                     fontSize: 12,
                   ),
                 ),
@@ -444,8 +444,8 @@ class _EmergencySwipesSectionState extends State<EmergencySwipesSection> {
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
-                  const Color(0xFFC84F6A),
-                  const Color(0xFFC84F6A).withOpacity(0.8),
+                  Color(0xFF245E4E),
+                  Color(0xFF245E4E).withOpacity(0.8),
                 ],
               ),
               borderRadius: BorderRadius.circular(12),
@@ -453,7 +453,7 @@ class _EmergencySwipesSectionState extends State<EmergencySwipesSection> {
             child: const Text(
               'Shop',
               style: TextStyle(
-                color: Color(0xFF111418),
+                color: Color(0xFF183D35),
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
               ),

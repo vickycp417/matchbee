@@ -70,11 +70,11 @@ class EncryptionIndicator extends StatelessWidget {
       case EncryptionLevel.none:
         return Colors.grey;
       case EncryptionLevel.standard:
-        return Colors.blue;
+        return Color(0xFF1D5145);
       case EncryptionLevel.enhanced:
-        return Colors.orange;
+        return Color(0xFFD8B46D);
       case EncryptionLevel.endToEnd:
-        return isNinjaMode ? const Color(0xFF6a4c93) : Colors.green;
+        return isNinjaMode ? Color(0xFF1D5145) : Color(0xFF245E4E);
     }
   }
 
@@ -178,11 +178,11 @@ class EncryptionStatusBanner extends StatelessWidget {
       case EncryptionLevel.none:
         return Colors.grey;
       case EncryptionLevel.standard:
-        return Colors.blue;
+        return Color(0xFF1D5145);
       case EncryptionLevel.enhanced:
-        return Colors.orange;
+        return Color(0xFFD8B46D);
       case EncryptionLevel.endToEnd:
-        return isNinjaMode ? const Color(0xFF6a4c93) : Colors.green;
+        return isNinjaMode ? Color(0xFF1D5145) : Color(0xFF245E4E);
     }
   }
 

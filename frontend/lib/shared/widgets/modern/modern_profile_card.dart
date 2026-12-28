@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../shared/models/user_model.dart';
 import '../../../core/utils/blur_utils.dart';
-import '../../../core/theme/warm_rose_tokens.dart';
+import '../../../core/theme/app_color_tokens.dart';
 
 class ModernProfileCard extends StatefulWidget {
   final UserModel user;
@@ -382,7 +382,9 @@ class _ModernProfileCardState extends State<ModernProfileCard>
                             Theme.of(context).colorScheme.tertiary.withOpacity(
                               0.5 * _glowAnimation.value,
                             ),
-                            Colors.blue.withOpacity(0.3 * _glowAnimation.value),
+                            const Color(
+                              0xFF1D5145,
+                            ).withOpacity(0.3 * _glowAnimation.value),
                           ],
                         ),
                         boxShadow: [
@@ -610,7 +612,7 @@ class _ModernProfileCardState extends State<ModernProfileCard>
                                 boxShadow: [
                                   BoxShadow(
                                     color: const Color(
-                                      0xFF6a4c93,
+                                      0xFF1D5145,
                                     ).withOpacity(0.5),
                                     blurRadius: 8,
                                     spreadRadius: 1,
@@ -866,13 +868,13 @@ class _ModernProfileCardState extends State<ModernProfileCard>
                     ),
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
-                        colors: [Colors.green, Colors.green[300]!],
+                        colors: [Color(0xFF245E4E), Color(0xFF8FBBA0)!],
                       ),
                       borderRadius: BorderRadius.circular(15),
                       boxShadow: [
                         BoxShadow(
                           color: // ignore: deprecated_member_use
-                              Colors.green.withOpacity(0.5),
+                              Color(0xFF245E4E).withOpacity(0.5),
                           blurRadius: 8,
                           spreadRadius: 2,
                         ),
@@ -1041,17 +1043,17 @@ class _ModernProfileCardState extends State<ModernProfileCard>
 
     switch (_swipeDirection) {
       case 'like':
-        indicatorColor = WarmRoseTokens.like;
+        indicatorColor = AppColorTokens.like;
         indicatorIcon = Icons.favorite;
         indicatorText = 'LIKE';
         break;
       case 'pass':
-        indicatorColor = WarmRoseTokens.pass;
+        indicatorColor = AppColorTokens.pass;
         indicatorIcon = Icons.close;
         indicatorText = 'PASS';
         break;
       case 'super_like':
-        indicatorColor = WarmRoseTokens.superLike;
+        indicatorColor = AppColorTokens.superLike;
         indicatorIcon = Icons.star;
         indicatorText = 'SUPER LIKE';
         break;

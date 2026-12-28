@@ -47,7 +47,7 @@ class _NotificationStatsScreenState extends State<NotificationStatsScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text('Notification Stats'),
-        backgroundColor: Colors.pink,
+        backgroundColor: Color(0xFF245E4E),
         actions: [IconButton(icon: Icon(Icons.refresh), onPressed: _loadStats)],
       ),
       body:
@@ -105,7 +105,7 @@ class _NotificationStatsScreenState extends State<NotificationStatsScreen> {
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
-                color: Colors.pink,
+                color: Color(0xFF245E4E),
               ),
             ),
             SizedBox(height: 16),
@@ -116,7 +116,7 @@ class _NotificationStatsScreenState extends State<NotificationStatsScreen> {
                     'Total',
                     overall.total.toString(),
                     Icons.notifications,
-                    Colors.blue,
+                    Color(0xFF1D5145),
                   ),
                 ),
                 Expanded(
@@ -124,7 +124,7 @@ class _NotificationStatsScreenState extends State<NotificationStatsScreen> {
                     'Sent',
                     overall.sent.toString(),
                     Icons.send,
-                    Colors.green,
+                    Color(0xFF245E4E),
                   ),
                 ),
               ],
@@ -137,7 +137,7 @@ class _NotificationStatsScreenState extends State<NotificationStatsScreen> {
                     'Opened',
                     overall.opened.toString(),
                     Icons.mark_email_read,
-                    Colors.orange,
+                    Color(0xFFD8B46D),
                   ),
                 ),
                 Expanded(
@@ -145,7 +145,7 @@ class _NotificationStatsScreenState extends State<NotificationStatsScreen> {
                     'Open Rate',
                     '${overall.openRate.toStringAsFixed(1)}%',
                     Icons.analytics,
-                    Colors.purple,
+                    Color(0xFF1D5145),
                   ),
                 ),
               ],
@@ -165,7 +165,7 @@ class _NotificationStatsScreenState extends State<NotificationStatsScreen> {
           style: TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.bold,
-            color: Colors.pink,
+            color: Color(0xFF245E4E),
           ),
         ),
         SizedBox(height: 12),
@@ -186,7 +186,7 @@ class _NotificationStatsScreenState extends State<NotificationStatsScreen> {
               children: [
                 Icon(
                   _getTypeIcon(typeStats.type),
-                  color: Colors.pink,
+                  color: Color(0xFF245E4E),
                   size: 20,
                 ),
                 SizedBox(width: 8),
@@ -304,8 +304,8 @@ class _NotificationStatsScreenState extends State<NotificationStatsScreen> {
   }
 
   Color _getOpenRateColor(double openRate) {
-    if (openRate >= 80) return Colors.green;
-    if (openRate >= 60) return Colors.orange;
+    if (openRate >= 80) return Color(0xFF245E4E);
+    if (openRate >= 60) return Color(0xFFD8B46D);
     return Colors.red;
   }
 }

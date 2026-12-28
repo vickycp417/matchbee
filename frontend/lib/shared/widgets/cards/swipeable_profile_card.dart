@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../../core/theme/theme_manager.dart';
-import '../../../core/theme/warm_rose_tokens.dart';
+import '../../../core/theme/app_color_tokens.dart';
 import '../../models/user_model.dart';
 
 class SwipeableProfileCard extends StatefulWidget {
@@ -29,10 +29,9 @@ class _SwipeableProfileCardState extends State<SwipeableProfileCard>
   late Animation<double> _rotationAnimation;
   late Animation<Offset> _positionAnimation;
 
-  
   Offset _dragOffset = Offset.zero;
   bool _isDragging = false;
-  
+
   static const double _swipeThreshold = 100.0;
   static const double _rotationFactor = 0.3;
 
@@ -43,24 +42,17 @@ class _SwipeableProfileCardState extends State<SwipeableProfileCard>
       duration: const Duration(milliseconds: 300),
       vsync: this,
     );
-    
-    _rotationAnimation = Tween<double>(
-      begin: 0.0,
-      end: 0.0,
-    ).animate(CurvedAnimation(
-      parent: _animationController,
-      curve: Curves.easeOut,
-    ));
-    
+
+    _rotationAnimation = Tween<double>(begin: 0.0, end: 0.0).animate(
+      CurvedAnimation(parent: _animationController, curve: Curves.easeOut),
+    );
+
     _positionAnimation = Tween<Offset>(
       begin: Offset.zero,
       end: Offset.zero,
-    ).animate(CurvedAnimation(
-      parent: _animationController,
-      curve: Curves.easeOut,
-    ));
-    
-
+    ).animate(
+      CurvedAnimation(parent: _animationController, curve: Curves.easeOut),
+    );
   }
 
   @override
@@ -75,11 +67,11 @@ class _SwipeableProfileCardState extends State<SwipeableProfileCard>
 
   void _handlePanUpdate(DragUpdateDetails details) {
     if (!_isDragging) return;
-    
+
     setState(() {
       _dragOffset += details.delta;
     });
-    
+
     // Add haptic feedback when crossing threshold
     final distance = _dragOffset.dx.abs();
     if (distance > _swipeThreshold && distance < _swipeThreshold + 10) {
@@ -89,11 +81,11 @@ class _SwipeableProfileCardState extends State<SwipeableProfileCard>
 
   void _handlePanEnd(DragEndDetails details) {
     if (!_isDragging) return;
-    
+
     _isDragging = false;
     final distance = _dragOffset.dx.abs();
     final velocity = details.velocity.pixelsPerSecond.dx.abs();
-    
+
     // Determine if swipe should trigger action
     if (distance > _swipeThreshold || velocity > 1000) {
       final isLike = _dragOffset.dx > 0;
@@ -105,30 +97,28 @@ class _SwipeableProfileCardState extends State<SwipeableProfileCard>
 
   void _performSwipe(bool isLike) {
     HapticFeedback.mediumImpact();
-    
+
     // Animate card off screen
     final screenWidth = MediaQuery.of(context).size.width;
     final endOffset = Offset(
       isLike ? screenWidth * 1.5 : -screenWidth * 1.5,
       _dragOffset.dy,
     );
-    
+
     _positionAnimation = Tween<Offset>(
       begin: _dragOffset,
       end: endOffset,
-    ).animate(CurvedAnimation(
-      parent: _animationController,
-      curve: Curves.easeOut,
-    ));
-    
+    ).animate(
+      CurvedAnimation(parent: _animationController, curve: Curves.easeOut),
+    );
+
     _rotationAnimation = Tween<double>(
       begin: _dragOffset.dx * _rotationFactor / 100,
       end: isLike ? 0.3 : -0.3,
-    ).animate(CurvedAnimation(
-      parent: _animationController,
-      curve: Curves.easeOut,
-    ));
-    
+    ).animate(
+      CurvedAnimation(parent: _animationController, curve: Curves.easeOut),
+    );
+
     _animationController.forward().then((_) {
       widget.onSwipe?.call(isLike);
     });
@@ -138,19 +128,17 @@ class _SwipeableProfileCardState extends State<SwipeableProfileCard>
     _positionAnimation = Tween<Offset>(
       begin: _dragOffset,
       end: Offset.zero,
-    ).animate(CurvedAnimation(
-      parent: _animationController,
-      curve: Curves.elasticOut,
-    ));
-    
+    ).animate(
+      CurvedAnimation(parent: _animationController, curve: Curves.elasticOut),
+    );
+
     _rotationAnimation = Tween<double>(
       begin: _dragOffset.dx * _rotationFactor / 100,
       end: 0.0,
-    ).animate(CurvedAnimation(
-      parent: _animationController,
-      curve: Curves.elasticOut,
-    ));
-    
+    ).animate(
+      CurvedAnimation(parent: _animationController, curve: Curves.elasticOut),
+    );
+
     _animationController.forward().then((_) {
       setState(() {
         _dragOffset = Offset.zero;
@@ -161,9 +149,9 @@ class _SwipeableProfileCardState extends State<SwipeableProfileCard>
 
   Color _getSwipeColor() {
     if (_dragOffset.dx > _swipeThreshold) {
-      return WarmRoseTokens.like;
+      return AppColorTokens.like;
     } else if (_dragOffset.dx < -_swipeThreshold) {
-      return WarmRoseTokens.pass;
+      return AppColorTokens.pass;
     }
     return Colors.transparent;
   }
@@ -186,28 +174,27 @@ class _SwipeableProfileCardState extends State<SwipeableProfileCard>
     return '';
   }
 
-
-
-
-
   @override
   Widget build(BuildContext context) {
     final themeManager = Provider.of<ThemeManager>(context);
     final screenSize = MediaQuery.of(context).size;
-    
+
     return AnimatedBuilder(
       animation: _animationController,
       builder: (context, child) {
-        final currentOffset = _animationController.isAnimating 
-            ? _positionAnimation.value 
-            : _dragOffset;
-        final currentRotation = _animationController.isAnimating 
-            ? _rotationAnimation.value 
-            : _dragOffset.dx * _rotationFactor / 100;
-        final currentScale = widget.isTopCard 
-            ? 1.0 
-            : 0.95 + (_dragOffset.dx.abs() / screenSize.width) * 0.05;
-            
+        final currentOffset =
+            _animationController.isAnimating
+                ? _positionAnimation.value
+                : _dragOffset;
+        final currentRotation =
+            _animationController.isAnimating
+                ? _rotationAnimation.value
+                : _dragOffset.dx * _rotationFactor / 100;
+        final currentScale =
+            widget.isTopCard
+                ? 1.0
+                : 0.95 + (_dragOffset.dx.abs() / screenSize.width) * 0.05;
+
         return Transform.translate(
           offset: currentOffset,
           child: Transform.rotate(
@@ -237,9 +224,7 @@ class _SwipeableProfileCardState extends State<SwipeableProfileCard>
     return Card(
       elevation: widget.isTopCard ? 12 : 4,
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(20),
         child: Container(
@@ -248,10 +233,7 @@ class _SwipeableProfileCardState extends State<SwipeableProfileCard>
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [
-                Colors.transparent,
-                Colors.black.withValues(alpha: 0.7),
-              ],
+              colors: [Colors.transparent, Colors.black.withValues(alpha: 0.7)],
               stops: const [0.6, 1.0],
             ),
           ),
@@ -268,28 +250,27 @@ class _SwipeableProfileCardState extends State<SwipeableProfileCard>
   }
 
   Widget _buildProfileImage() {
-    final imageUrl = widget.user.profilePictures.isNotEmpty
-        ? widget.user.profilePictures.first
-        : null;
+    final imageUrl =
+        widget.user.profilePictures.isNotEmpty
+            ? widget.user.profilePictures.first
+            : null;
     return Positioned.fill(
-      child: imageUrl == null || imageUrl.isEmpty
-          ? _profileImageFallback()
-          : Image.network(
-              imageUrl,
-              fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) => _profileImageFallback(),
-            ),
+      child:
+          imageUrl == null || imageUrl.isEmpty
+              ? _profileImageFallback()
+              : Image.network(
+                imageUrl,
+                fit: BoxFit.cover,
+                errorBuilder:
+                    (context, error, stackTrace) => _profileImageFallback(),
+              ),
     );
   }
 
   Widget _profileImageFallback() {
     return Container(
       color: Colors.grey[300],
-      child: const Icon(
-        Icons.person,
-        size: 100,
-        color: Colors.grey,
-      ),
+      child: const Icon(Icons.person, size: 100, color: Colors.grey),
     );
   }
 
@@ -304,10 +285,7 @@ class _SwipeableProfileCardState extends State<SwipeableProfileCard>
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [
-              Colors.transparent,
-              Colors.black.withValues(alpha: 0.8),
-            ],
+            colors: [Colors.transparent, Colors.black.withValues(alpha: 0.8)],
           ),
         ),
         child: Column(
@@ -324,7 +302,7 @@ class _SwipeableProfileCardState extends State<SwipeableProfileCard>
               ),
             ),
             const SizedBox(height: 8),
-            
+
             // Job/Profession
             if (widget.user.job != null) ...[
               Row(
@@ -371,8 +349,6 @@ class _SwipeableProfileCardState extends State<SwipeableProfileCard>
     );
   }
 
-
-
   Widget _buildProfileScore() {
     return Positioned(
       top: 20,
@@ -386,7 +362,7 @@ class _SwipeableProfileCardState extends State<SwipeableProfileCard>
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.star, color: Colors.amber, size: 16),
+            const Icon(Icons.star, color: Color(0xFFD8B46D), size: 16),
             const SizedBox(width: 4),
             Text(
               '${widget.user.profileScore}',
@@ -407,7 +383,7 @@ class _SwipeableProfileCardState extends State<SwipeableProfileCard>
     final swipeIcon = _getSwipeIcon();
     final swipeText = _getSwipeText();
     final opacity = (_dragOffset.dx.abs() / _swipeThreshold).clamp(0.0, 1.0);
-    
+
     return Positioned.fill(
       child: Container(
         decoration: BoxDecoration(
@@ -422,11 +398,7 @@ class _SwipeableProfileCardState extends State<SwipeableProfileCard>
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(
-                swipeIcon,
-                color: swipeColor,
-                size: 80 * opacity,
-              ),
+              Icon(swipeIcon, color: swipeColor, size: 80 * opacity),
               const SizedBox(height: 16),
               Text(
                 swipeText,

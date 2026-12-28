@@ -95,7 +95,7 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
 
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF1a1a2e),
+      backgroundColor: Color(0xFF173D35),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -115,7 +115,7 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
             const SizedBox(height: 20),
             
             ListTile(
-              leading: const Icon(Icons.camera_alt, color: Color(0xFFC84F6A)),
+              leading: const Icon(Icons.camera_alt, color: Color(0xFF245E4E)),
               title: const Text('Camera', style: TextStyle(color: Colors.white)),
               onTap: () {
                 Navigator.pop(context);
@@ -124,7 +124,7 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
             ),
             
             ListTile(
-              leading: const Icon(Icons.photo_library, color: Color(0xFFC84F6A)),
+              leading: const Icon(Icons.photo_library, color: Color(0xFF245E4E)),
               title: const Text('Gallery', style: TextStyle(color: Colors.white)),
               onTap: () {
                 Navigator.pop(context);
@@ -133,7 +133,7 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
             ),
             
             ListTile(
-              leading: const Icon(Icons.videocam, color: Color(0xFFC84F6A)),
+              leading: const Icon(Icons.videocam, color: Color(0xFF245E4E)),
               title: const Text('Video', style: TextStyle(color: Colors.white)),
               onTap: () {
                 Navigator.pop(context);
@@ -269,7 +269,7 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Dating post created successfully!'),
-            backgroundColor: Colors.green,
+            backgroundColor: Color(0xFF245E4E),
           ),
         );
       }
@@ -297,7 +297,7 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
     return Container(
       height: MediaQuery.of(context).size.height * 0.9,
       decoration: const BoxDecoration(
-        color: Color(0xFF1a1a2e),
+        color: Color(0xFF173D35),
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       child: Column(
@@ -339,7 +339,7 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
       decoration: const BoxDecoration(
         border: Border(
           bottom: BorderSide(
-            color: Color(0xFFC84F6A),
+            color: Color(0xFF245E4E),
             width: 0.5,
           ),
         ),
@@ -350,7 +350,7 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
             onTap: () => Navigator.pop(context),
             child: const Icon(
               Icons.close,
-              color: Color(0xFF9CABBA),
+              color: Color(0xFF5E6C66),
               size: 24,
             ),
           ),
@@ -371,7 +371,7 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
               height: 20,
               child: CircularProgressIndicator(
                 strokeWidth: 2,
-                valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFC84F6A)),
+                valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF245E4E)),
               ),
             ),
         ],
@@ -400,7 +400,7 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
                 height: 16,
                 child: CircularProgressIndicator(
                   strokeWidth: 2,
-                  valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFC84F6A)),
+                  valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF245E4E)),
                 ),
               ),
           ],
@@ -411,13 +411,13 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
           Container(
             height: 56,
             decoration: BoxDecoration(
-              border: Border.all(color: const Color(0xFFC84F6A).withOpacity(0.3)),
+              border: Border.all(color: Color(0xFF245E4E).withOpacity(0.3)),
               borderRadius: BorderRadius.circular(12),
             ),
             child: const Center(
               child: Text(
                 'Loading matched partners...',
-                style: TextStyle(color: Color(0xFF9CABBA)),
+                style: TextStyle(color: Color(0xFF5E6C66)),
               ),
             ),
           )
@@ -425,20 +425,20 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
           Container(
             height: 56,
             decoration: BoxDecoration(
-              border: Border.all(color: const Color(0xFFC84F6A).withOpacity(0.3)),
+              border: Border.all(color: Color(0xFF245E4E).withOpacity(0.3)),
               borderRadius: BorderRadius.circular(12),
             ),
             child: const Center(
               child: Text(
                 'No matched partners found',
-                style: TextStyle(color: Color(0xFF9CABBA)),
+                style: TextStyle(color: Color(0xFF5E6C66)),
               ),
             ),
           )
         else
           Container(
             decoration: BoxDecoration(
-              border: Border.all(color: const Color(0xFFC84F6A).withOpacity(0.3)),
+              border: Border.all(color: Color(0xFF245E4E).withOpacity(0.3)),
               borderRadius: BorderRadius.circular(12),
             ),
             child: DropdownButtonHideUnderline(
@@ -448,11 +448,11 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
                   padding: EdgeInsets.symmetric(horizontal: 16),
                   child: Text(
                     'Choose partner...',
-                    style: TextStyle(color: Color(0xFF9CABBA)),
+                    style: TextStyle(color: Color(0xFF5E6C66)),
                   ),
                 ),
                 isExpanded: true,
-                dropdownColor: const Color(0xFF1a1a2e),
+                dropdownColor: Color(0xFF173D35),
                 style: const TextStyle(color: Colors.white),
                 items: _matchedPartners.map((partner) {
                   return DropdownMenuItem<String>(
@@ -466,12 +466,12 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
                             backgroundImage: partner['profileUrl'] != null
                                 ? NetworkImage(partner['profileUrl']!)
                                 : null,
-                            backgroundColor: const Color(0xFFC84F6A).withOpacity(0.2),
+                            backgroundColor: Color(0xFF245E4E).withOpacity(0.2),
                             child: partner['profileUrl'] == null
                                 ? Text(
                                     partner['name'].substring(0, 1).toUpperCase(),
                                     style: const TextStyle(
-                                      color: Color(0xFFC84F6A),
+                                      color: Color(0xFF245E4E),
                                       fontWeight: FontWeight.bold,
                                       fontSize: 12,
                                     ),
@@ -496,7 +496,7 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
                                     'Mode: ${partner['mode']}',
                                     style: const TextStyle(
                                       fontSize: 12,
-                                      color: Color(0xFF9CABBA),
+                                      color: Color(0xFF5E6C66),
                                     ),
                                   ),
                               ],
@@ -523,14 +523,14 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
               Icon(
                 Icons.info_outline,
                 size: 14,
-                color: const Color(0xFF9CABBA).withOpacity(0.7),
+                color: Color(0xFF5E6C66).withOpacity(0.7),
               ),
               const SizedBox(width: 4),
               Text(
                 '${_matchedPartners.length} matched partner${_matchedPartners.length != 1 ? 's' : ''} available',
                 style: TextStyle(
                   fontSize: 12,
-                  color: const Color(0xFF9CABBA).withOpacity(0.7),
+                  color: Color(0xFF5E6C66).withOpacity(0.7),
                 ),
               ),
             ],
@@ -568,19 +568,19 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 decoration: BoxDecoration(
                   color: isSelected
-                      ? const Color(0xFFC84F6A).withOpacity(0.2)
+                      ? Color(0xFF245E4E).withOpacity(0.2)
                       : const Color(0xFF0f3460),
                   borderRadius: BorderRadius.circular(20),
                   border: isSelected
-                      ? Border.all(color: const Color(0xFFC84F6A))
+                      ? Border.all(color: Color(0xFF245E4E))
                       : null,
                 ),
                 child: Text(
                   type.toUpperCase(),
                   style: TextStyle(
                     color: isSelected
-                        ? const Color(0xFFC84F6A)
-                        : const Color(0xFF9CABBA),
+                        ? Color(0xFF245E4E)
+                        : Color(0xFF5E6C66),
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                   ),
@@ -622,8 +622,8 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
                       ? Icons.star
                       : Icons.star_border,
                   color: rating <= _experienceRating
-                      ? Colors.amber
-                      : const Color(0xFF9CABBA),
+                      ? Color(0xFFD8B46D)
+                      : Color(0xFF5E6C66),
                   size: 32,
                 ),
               ),
@@ -652,7 +652,7 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
             Text(
               '${_selectedMedia.length}/5',
               style: const TextStyle(
-                color: Color(0xFF9CABBA),
+                color: Color(0xFF5E6C66),
                 fontSize: 14,
               ),
             ),
@@ -716,7 +716,7 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
             height: 100,
             decoration: BoxDecoration(
               border: Border.all(
-                color: const Color(0xFFC84F6A).withOpacity(0.3),
+                color: Color(0xFF245E4E).withOpacity(0.3),
                 style: BorderStyle.solid,
               ),
               borderRadius: BorderRadius.circular(12),
@@ -727,14 +727,14 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
                 children: [
                   Icon(
                     Icons.add_photo_alternate,
-                    color: Color(0xFFC84F6A),
+                    color: Color(0xFF245E4E),
                     size: 32,
                   ),
                   SizedBox(height: 8),
                   Text(
                     'Add Photos/Videos',
                     style: TextStyle(
-                      color: Color(0xFFC84F6A),
+                      color: Color(0xFF245E4E),
                       fontSize: 14,
                       fontWeight: FontWeight.w500,
                     ),
@@ -768,22 +768,22 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
           onChanged: (_) => setState(() {}),
           decoration: InputDecoration(
             hintText: 'Share your amazing date experience...',
-            hintStyle: const TextStyle(color: Color(0xFF9CABBA)),
+            hintStyle: const TextStyle(color: Color(0xFF5E6C66)),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
               borderSide: BorderSide(
-                color: const Color(0xFFC84F6A).withOpacity(0.3),
+                color: Color(0xFF245E4E).withOpacity(0.3),
               ),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
               borderSide: BorderSide(
-                color: const Color(0xFFC84F6A).withOpacity(0.3),
+                color: Color(0xFF245E4E).withOpacity(0.3),
               ),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: Color(0xFFC84F6A)),
+              borderSide: const BorderSide(color: Color(0xFF245E4E)),
             ),
           ),
         ),
@@ -809,22 +809,22 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
           style: const TextStyle(color: Colors.white),
           decoration: InputDecoration(
             hintText: '#romantic #firstdate #amazing',
-            hintStyle: const TextStyle(color: Color(0xFF9CABBA)),
+            hintStyle: const TextStyle(color: Color(0xFF5E6C66)),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
               borderSide: BorderSide(
-                color: const Color(0xFFC84F6A).withOpacity(0.3),
+                color: Color(0xFF245E4E).withOpacity(0.3),
               ),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
               borderSide: BorderSide(
-                color: const Color(0xFFC84F6A).withOpacity(0.3),
+                color: Color(0xFF245E4E).withOpacity(0.3),
               ),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: Color(0xFFC84F6A)),
+              borderSide: const BorderSide(color: Color(0xFF245E4E)),
             ),
           ),
         ),
@@ -850,26 +850,26 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
           style: const TextStyle(color: Colors.white),
           decoration: InputDecoration(
             hintText: 'Where did you go?',
-            hintStyle: const TextStyle(color: Color(0xFF9CABBA)),
+            hintStyle: const TextStyle(color: Color(0xFF5E6C66)),
             prefixIcon: const Icon(
               Icons.location_on,
-              color: Color(0xFFC84F6A),
+              color: Color(0xFF245E4E),
             ),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
               borderSide: BorderSide(
-                color: const Color(0xFFC84F6A).withOpacity(0.3),
+                color: Color(0xFF245E4E).withOpacity(0.3),
               ),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
               borderSide: BorderSide(
-                color: const Color(0xFFC84F6A).withOpacity(0.3),
+                color: Color(0xFF245E4E).withOpacity(0.3),
               ),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: Color(0xFFC84F6A)),
+              borderSide: const BorderSide(color: Color(0xFF245E4E)),
             ),
           ),
         ),
@@ -883,8 +883,8 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
       child: ElevatedButton(
         onPressed: _isCreating ? null : _createPost,
         style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFFC84F6A),
-          foregroundColor: const Color(0xFF1a1a2e),
+          backgroundColor: Color(0xFF245E4E),
+          foregroundColor: Color(0xFF173D35),
           padding: const EdgeInsets.symmetric(vertical: 16),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
@@ -896,7 +896,7 @@ class _CreatePostBottomSheetState extends State<CreatePostBottomSheet> {
                 height: 20,
                 child: CircularProgressIndicator(
                   strokeWidth: 2,
-                  valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF1a1a2e)),
+                  valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF173D35)),
                 ),
               )
             : const Text(

@@ -88,15 +88,15 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0f0f23),
+      backgroundColor: Color(0xFFF6F7F3),
       body: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              Color(0xFF0f0f23),
-              Color(0xFF1a1a2e),
+              Color(0xFF173D35),
+              Color(0xFF173D35),
               Color(0xFF16213e),
             ],
           ),
@@ -140,19 +140,19 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    const Color(0xFF6a4c93).withOpacity(0.3),
-                    const Color(0xFF6a4c93).withOpacity(0.1),
+                    Color(0xFF1D5145).withOpacity(0.3),
+                    Color(0xFF1D5145).withOpacity(0.1),
                   ],
                 ),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: const Color(0xFF6a4c93).withOpacity(0.3),
+                  color: Color(0xFF1D5145).withOpacity(0.3),
                   width: 1,
                 ),
               ),
               child: const Icon(
                 Icons.arrow_back,
-                color: Color(0xFF6a4c93),
+                color: Color(0xFF1D5145),
                 size: 20,
               ),
             ),
@@ -173,7 +173,7 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
                     Text(
                       widget.isEditing ? 'Edit Ninja Profile' : 'Ninja Mode Setup',
                       style: const TextStyle(
-                        color: Color(0xFF6a4c93),
+                        color: Color(0xFF1D5145),
                         fontSize: 24,
                         fontWeight: FontWeight.w700,
                       ),
@@ -184,7 +184,7 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
                 const Text(
                   'Anonymous dating until you both match',
                   style: TextStyle(
-                    color: Color(0xFF9CABBA),
+                    color: Color(0xFF5E6C66),
                     fontSize: 14,
                   ),
                 ),
@@ -209,10 +209,10 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
               decoration: BoxDecoration(
                 gradient: index <= _currentPage
                     ? const LinearGradient(
-                        colors: [Color(0xFF6a4c93), Color(0xFF9b59b6)],
+                        colors: [Color(0xFF1D5145), Color(0xFFD8B46D)],
                       )
                     : null,
-                color: index <= _currentPage ? null : const Color(0xFF1a1a2e),
+                color: index <= _currentPage ? null : Color(0xFF173D35),
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -403,13 +403,13 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  const Color(0xFF6a4c93).withOpacity(0.2),
-                  const Color(0xFF6a4c93).withOpacity(0.1),
+                  Color(0xFF1D5145).withOpacity(0.2),
+                  Color(0xFF1D5145).withOpacity(0.1),
                 ],
               ),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: const Color(0xFF6a4c93).withOpacity(0.3),
+                color: Color(0xFF1D5145).withOpacity(0.3),
                 width: 1,
               ),
             ),
@@ -423,8 +423,8 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
                           colors: [
-                            const Color(0xFF6a4c93).withOpacity(0.3),
-                            const Color(0xFF6a4c93).withOpacity(0.2),
+                            Color(0xFF1D5145).withOpacity(0.3),
+                            Color(0xFF1D5145).withOpacity(0.2),
                           ],
                         ),
                         borderRadius: BorderRadius.circular(12),
@@ -441,7 +441,7 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
                                 ? _anonymousNameController.text 
                                 : 'Anonymous',
                             style: const TextStyle(
-                              color: Color(0xFF6a4c93),
+                              color: Color(0xFF1D5145),
                               fontSize: 20,
                               fontWeight: FontWeight.w700,
                             ),
@@ -450,7 +450,7 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
                           Text(
                             '${_selectedAgeRange ?? 'Age range'} • ${_selectedCity ?? 'City'}',
                             style: const TextStyle(
-                              color: Color(0xFF9CABBA),
+                              color: Color(0xFF5E6C66),
                               fontSize: 14,
                             ),
                           ),
@@ -463,7 +463,7 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF1a1a2e).withOpacity(0.5),
+                    color: Color(0xFF173D35).withOpacity(0.5),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
@@ -471,7 +471,7 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
                         ? _shortIntroController.text 
                         : 'Your introduction will appear here...',
                     style: const TextStyle(
-                      color: Color(0xFF9CABBA),
+                      color: Color(0xFF5E6C66),
                       fontSize: 14,
                       height: 1.4,
                     ),
@@ -493,10 +493,10 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: const Color(0xFF1a1a2e).withOpacity(0.3),
+              color: Color(0xFF173D35).withOpacity(0.3),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: const Color(0xFF6a4c93).withOpacity(0.2),
+                color: Color(0xFF1D5145).withOpacity(0.2),
                 width: 1,
               ),
             ),
@@ -504,14 +504,14 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
               children: [
                 const Icon(
                   Icons.security,
-                  color: Color(0xFF6a4c93),
+                  color: Color(0xFF1D5145),
                   size: 24,
                 ),
                 const SizedBox(height: 8),
                 const Text(
                   'Your Privacy is Protected',
                   style: TextStyle(
-                    color: Color(0xFF6a4c93),
+                    color: Color(0xFF1D5145),
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                   ),
@@ -520,7 +520,7 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
                 const Text(
                   'Your real identity stays hidden until you choose to reveal it or both match.',
                   style: TextStyle(
-                    color: Color(0xFF9CABBA),
+                    color: Color(0xFF5E6C66),
                     fontSize: 12,
                     height: 1.4,
                   ),
@@ -538,7 +538,7 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
     return Text(
       title,
       style: const TextStyle(
-        color: Color(0xFF6a4c93),
+        color: Color(0xFF1D5145),
         fontSize: 20,
         fontWeight: FontWeight.w700,
       ),
@@ -565,7 +565,7 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
         Text(
           subtitle,
           style: const TextStyle(
-            color: Color(0xFF9CABBA),
+            color: Color(0xFF5E6C66),
             fontSize: 14,
           ),
         ),
@@ -589,25 +589,25 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
       style: const TextStyle(color: Colors.white),
       decoration: InputDecoration(
         hintText: hintText,
-        hintStyle: const TextStyle(color: Color(0xFF9CABBA)),
+        hintStyle: const TextStyle(color: Color(0xFF5E6C66)),
         filled: true,
-        fillColor: const Color(0xFF1a1a2e).withOpacity(0.5),
+        fillColor: Color(0xFF173D35).withOpacity(0.5),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(
-            color: const Color(0xFF6a4c93).withOpacity(0.3),
+            color: Color(0xFF1D5145).withOpacity(0.3),
           ),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(
-            color: const Color(0xFF6a4c93).withOpacity(0.3),
+            color: Color(0xFF1D5145).withOpacity(0.3),
           ),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(
-            color: Color(0xFF6a4c93),
+            color: Color(0xFF1D5145),
             width: 2,
           ),
         ),
@@ -629,22 +629,22 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
             decoration: BoxDecoration(
               gradient: isSelected
                   ? const LinearGradient(
-                      colors: [Color(0xFF6a4c93), Color(0xFF9b59b6)],
+                      colors: [Color(0xFF1D5145), Color(0xFFD8B46D)],
                     )
                   : null,
-              color: isSelected ? null : const Color(0xFF1a1a2e).withOpacity(0.5),
+              color: isSelected ? null : Color(0xFF173D35).withOpacity(0.5),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
                 color: isSelected 
-                    ? const Color(0xFF6a4c93) 
-                    : const Color(0xFF6a4c93).withOpacity(0.3),
+                    ? Color(0xFF1D5145)
+                    : Color(0xFF1D5145).withOpacity(0.3),
                 width: 1,
               ),
             ),
             child: Text(
               range,
               style: TextStyle(
-                color: isSelected ? Colors.white : const Color(0xFF9CABBA),
+                color: isSelected ? Colors.white : Color(0xFF5E6C66),
                 fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
               ),
             ),
@@ -673,22 +673,22 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
                 decoration: BoxDecoration(
                   gradient: isSelected
                       ? const LinearGradient(
-                          colors: [Color(0xFF6a4c93), Color(0xFF9b59b6)],
+                          colors: [Color(0xFF1D5145), Color(0xFFD8B46D)],
                         )
                       : null,
-                  color: isSelected ? null : const Color(0xFF1a1a2e).withOpacity(0.5),
+                  color: isSelected ? null : Color(0xFF173D35).withOpacity(0.5),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
                     color: isSelected 
-                        ? const Color(0xFF6a4c93) 
-                        : const Color(0xFF6a4c93).withOpacity(0.3),
+                        ? Color(0xFF1D5145)
+                        : Color(0xFF1D5145).withOpacity(0.3),
                     width: 1,
                   ),
                 ),
                 child: Text(
                   city,
                   style: TextStyle(
-                    color: isSelected ? Colors.white : const Color(0xFF9CABBA),
+                    color: isSelected ? Colors.white : Color(0xFF5E6C66),
                     fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
                   ),
                 ),
@@ -703,7 +703,7 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
             const Text(
               'Or type your city:',
               style: TextStyle(
-                color: Color(0xFF9CABBA),
+                color: Color(0xFF5E6C66),
                 fontSize: 14,
               ),
             ),
@@ -714,25 +714,25 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
                 style: const TextStyle(color: Colors.white),
                 decoration: InputDecoration(
                   hintText: 'Enter city name',
-                  hintStyle: const TextStyle(color: Color(0xFF9CABBA)),
+                  hintStyle: const TextStyle(color: Color(0xFF5E6C66)),
                   filled: true,
-                  fillColor: const Color(0xFF1a1a2e).withOpacity(0.5),
+                  fillColor: Color(0xFF173D35).withOpacity(0.5),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                     borderSide: BorderSide(
-                      color: const Color(0xFF6a4c93).withOpacity(0.3),
+                      color: Color(0xFF1D5145).withOpacity(0.3),
                     ),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                     borderSide: BorderSide(
-                      color: const Color(0xFF6a4c93).withOpacity(0.3),
+                      color: Color(0xFF1D5145).withOpacity(0.3),
                     ),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                     borderSide: const BorderSide(
-                      color: Color(0xFF6a4c93),
+                      color: Color(0xFF1D5145),
                       width: 2,
                     ),
                   ),
@@ -772,7 +772,7 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
         const Text(
           'Control how much information others can see about you',
           style: TextStyle(
-            color: Color(0xFF9CABBA),
+            color: Color(0xFF5E6C66),
             fontSize: 14,
           ),
         ),
@@ -789,17 +789,17 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
                   gradient: isSelected
                       ? LinearGradient(
                           colors: [
-                            const Color(0xFF6a4c93).withOpacity(0.3),
-                            const Color(0xFF6a4c93).withOpacity(0.1),
+                            Color(0xFF1D5145).withOpacity(0.3),
+                            Color(0xFF1D5145).withOpacity(0.1),
                           ],
                         )
                       : null,
-                  color: isSelected ? null : const Color(0xFF1a1a2e).withOpacity(0.3),
+                  color: isSelected ? null : Color(0xFF173D35).withOpacity(0.3),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
                     color: isSelected 
-                        ? const Color(0xFF6a4c93) 
-                        : const Color(0xFF6a4c93).withOpacity(0.3),
+                        ? Color(0xFF1D5145)
+                        : Color(0xFF1D5145).withOpacity(0.3),
                     width: 1,
                   ),
                 ),
@@ -809,15 +809,15 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
                         color: isSelected 
-                            ? const Color(0xFF6a4c93).withOpacity(0.3)
-                            : const Color(0xFF9CABBA).withOpacity(0.2),
+                            ? Color(0xFF1D5145).withOpacity(0.3)
+                            : Color(0xFF5E6C66).withOpacity(0.2),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Icon(
                         level['value'] == 'low' ? Icons.visibility :
                         level['value'] == 'medium' ? Icons.visibility_outlined :
                         Icons.visibility_off,
-                        color: isSelected ? const Color(0xFF6a4c93) : const Color(0xFF9CABBA),
+                        color: isSelected ? Color(0xFF1D5145): Color(0xFF5E6C66),
                         size: 20,
                       ),
                     ),
@@ -829,7 +829,7 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
                           Text(
                             level['title']!,
                             style: TextStyle(
-                              color: isSelected ? const Color(0xFF6a4c93) : Colors.white,
+                              color: isSelected ? Color(0xFF1D5145): Colors.white,
                               fontSize: 16,
                               fontWeight: FontWeight.w600,
                             ),
@@ -838,7 +838,7 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
                           Text(
                             level['subtitle']!,
                             style: const TextStyle(
-                              color: Color(0xFF9CABBA),
+                              color: Color(0xFF5E6C66),
                               fontSize: 14,
                             ),
                           ),
@@ -848,7 +848,7 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
                     if (isSelected) ...[
                       const Icon(
                         Icons.check_circle,
-                        color: Color(0xFF6a4c93),
+                        color: Color(0xFF1D5145),
                         size: 20,
                       ),
                     ],
@@ -871,10 +871,10 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFF1a1a2e).withOpacity(0.5),
+        color: Color(0xFF173D35).withOpacity(0.5),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: const Color(0xFF6a4c93).withOpacity(0.3),
+          color: Color(0xFF1D5145).withOpacity(0.3),
           width: 1,
         ),
       ),
@@ -896,7 +896,7 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
                 Text(
                   subtitle,
                   style: const TextStyle(
-                    color: Color(0xFF9CABBA),
+                    color: Color(0xFF5E6C66),
                     fontSize: 14,
                   ),
                 ),
@@ -906,10 +906,10 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
           Switch(
             value: value,
             onChanged: onChanged,
-            activeColor: const Color(0xFF6a4c93),
-            activeTrackColor: const Color(0xFF6a4c93).withOpacity(0.3),
-            inactiveThumbColor: const Color(0xFF9CABBA),
-            inactiveTrackColor: const Color(0xFF1a1a2e),
+            activeColor: Color(0xFF1D5145),
+            activeTrackColor: Color(0xFF1D5145).withOpacity(0.3),
+            inactiveThumbColor: Color(0xFF5E6C66),
+            inactiveTrackColor: Color(0xFF173D35),
           ),
         ],
       ),
@@ -926,10 +926,10 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             decoration: BoxDecoration(
-              color: const Color(0xFF1a1a2e).withOpacity(0.5),
+              color: Color(0xFF173D35).withOpacity(0.5),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
-                color: const Color(0xFF6a4c93).withOpacity(0.3),
+                color: Color(0xFF1D5145).withOpacity(0.3),
                 width: 1,
               ),
             ),
@@ -939,14 +939,14 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
                 Text(
                   suggestion,
                   style: const TextStyle(
-                    color: Color(0xFF9CABBA),
+                    color: Color(0xFF5E6C66),
                     fontSize: 12,
                   ),
                 ),
                 const SizedBox(width: 4),
                 const Icon(
                   Icons.add,
-                  color: Color(0xFF6a4c93),
+                  color: Color(0xFF1D5145),
                   size: 16,
                 ),
               ],
@@ -965,13 +965,13 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
         decoration: BoxDecoration(
           gradient: LinearGradient(
             colors: [
-              const Color(0xFF6a4c93).withOpacity(0.2),
-              const Color(0xFF6a4c93).withOpacity(0.1),
+              Color(0xFF1D5145).withOpacity(0.2),
+              Color(0xFF1D5145).withOpacity(0.1),
             ],
           ),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: const Color(0xFF6a4c93).withOpacity(0.3),
+            color: Color(0xFF1D5145).withOpacity(0.3),
             width: 1,
           ),
         ),
@@ -984,14 +984,14 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
                 height: 16,
                 child: CircularProgressIndicator(
                   strokeWidth: 2,
-                  valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF6a4c93)),
+                  valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF1D5145)),
                 ),
               ),
               const SizedBox(width: 8),
             ] else ...[
               const Icon(
                 Icons.auto_awesome,
-                color: Color(0xFF6a4c93),
+                color: Color(0xFF1D5145),
                 size: 16,
               ),
               const SizedBox(width: 8),
@@ -999,7 +999,7 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
             Text(
               text,
               style: const TextStyle(
-                color: Color(0xFF6a4c93),
+                color: Color(0xFF1D5145),
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
               ),
@@ -1019,14 +1019,14 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
           Text(
             label,
             style: const TextStyle(
-              color: Color(0xFF9CABBA),
+              color: Color(0xFF5E6C66),
               fontSize: 14,
             ),
           ),
           Text(
             value,
             style: const TextStyle(
-              color: Color(0xFF6a4c93),
+              color: Color(0xFF1D5145),
               fontSize: 14,
               fontWeight: FontWeight.w600,
             ),
@@ -1048,10 +1048,10 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
                 child: Container(
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF1a1a2e).withOpacity(0.5),
+                    color: Color(0xFF173D35).withOpacity(0.5),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
-                      color: const Color(0xFF6a4c93).withOpacity(0.3),
+                      color: Color(0xFF1D5145).withOpacity(0.3),
                       width: 1,
                     ),
                   ),
@@ -1059,7 +1059,7 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
                     'Previous',
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      color: Color(0xFF9CABBA),
+                      color: Color(0xFF5E6C66),
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
                     ),
@@ -1076,12 +1076,12 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
                 padding: const EdgeInsets.symmetric(vertical: 16),
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [Color(0xFF6a4c93), Color(0xFF9b59b6)],
+                    colors: [Color(0xFF1D5145), Color(0xFFD8B46D)],
                   ),
                   borderRadius: BorderRadius.circular(12),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFF6a4c93).withOpacity(0.3),
+                      color: Color(0xFF1D5145).withOpacity(0.3),
                       blurRadius: 12,
                       spreadRadius: 1,
                       offset: const Offset(0, 4),
@@ -1315,7 +1315,7 @@ class _NinjaSetupScreenState extends State<NinjaSetupScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: isError ? Colors.red : const Color(0xFF6a4c93),
+        backgroundColor: isError ? Colors.red : Color(0xFF1D5145),
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(8),

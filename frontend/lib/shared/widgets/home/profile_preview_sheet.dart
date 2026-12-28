@@ -326,11 +326,11 @@ Colors.black.withOpacity(0.2),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             decoration: BoxDecoration(
-              color: widget.user.isOnline ? Colors.green : Colors.grey,
+              color: widget.user.isOnline ? Color(0xFF245E4E) : Colors.grey,
               borderRadius: BorderRadius.circular(16),
               boxShadow: [
                 BoxShadow(
-                  color: (widget.user.isOnline ? Colors.green : Colors.grey)
+                  color: (widget.user.isOnline ? Color(0xFF245E4E) : Colors.grey)
                       .withValues(alpha: 0.3),
                   blurRadius: 8,
                   offset: const Offset(0, 2),
@@ -398,7 +398,7 @@ Colors.black.withOpacity(0.2),
           // Profile Score
           Row(
             children: [
-              Icon(Icons.star, color: Colors.amber, size: 20),
+              Icon(Icons.star, color: Color(0xFFD8B46D), size: 20),
               const SizedBox(width: 4),
               Text(
                 'Profile Score: ${widget.user.profileScore}',
@@ -517,26 +517,26 @@ Colors.black.withOpacity(0.2),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            Colors.purple.withValues(alpha: 0.05),
-            Colors.purple.withValues(alpha: 0.1),
+            Color(0xFF1D5145).withValues(alpha: 0.05),
+            Color(0xFF1D5145).withValues(alpha: 0.1),
           ],
         ),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.purple.withValues(alpha: 0.2)),
+        border: Border.all(color: Color(0xFF1D5145).withValues(alpha: 0.2)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(Icons.interests, color: Colors.purple, size: 24),
+              Icon(Icons.interests, color: Color(0xFF1D5145), size: 24),
               const SizedBox(width: 8),
               const Text(
                 'Interests',
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
-                  color: Colors.purple,
+                  color: Color(0xFF1D5145),
                 ),
               ),
             ],
@@ -555,14 +555,14 @@ Colors.black.withOpacity(0.2),
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         colors: [
-                          Colors.purple.withValues(alpha: 0.8),
-                          Colors.purple,
+                          Color(0xFF1D5145).withValues(alpha: 0.8),
+                          Color(0xFF1D5145),
                         ],
                       ),
                       borderRadius: BorderRadius.circular(20),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.purple.withValues(alpha: 0.3),
+                          color: Color(0xFF1D5145).withValues(alpha: 0.3),
                           blurRadius: 6,
                           offset: const Offset(0, 2),
                         ),
@@ -737,22 +737,22 @@ Colors.black.withOpacity(0.2),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            Colors.blue.withValues(alpha: 0.05),
-            Colors.blue.withValues(alpha: 0.1),
+            Color(0xFF1D5145).withValues(alpha: 0.05),
+            Color(0xFF1D5145).withValues(alpha: 0.1),
           ],
         ),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.blue.withValues(alpha: 0.2)),
+        border: Border.all(color: Color(0xFF1D5145).withValues(alpha: 0.2)),
       ),
       child: Row(
         children: [
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: Colors.blue.withValues(alpha: 0.1),
+              color: Color(0xFF1D5145).withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: const Icon(Icons.location_on, color: Colors.blue, size: 28),
+            child: const Icon(Icons.location_on, color: Color(0xFF1D5145), size: 28),
           ),
           const SizedBox(width: 16),
           Expanded(
@@ -763,7 +763,7 @@ Colors.black.withOpacity(0.2),
                   'Location',
                   style: TextStyle(
                     fontSize: 14,
-                    color: Colors.blue,
+                    color: Color(0xFF1D5145),
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -956,7 +956,7 @@ Colors.black.withOpacity(0.8),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               decoration: BoxDecoration(
-                color: Colors.amber.withOpacity(0.9),
+                color: Color(0xFFD8B46D).withOpacity(0.9),
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Row(
@@ -986,13 +986,13 @@ Colors.black.withOpacity(0.8),
       decoration: BoxDecoration(
         color: widget.user.isOnline 
             ? // ignore: deprecated_member_use
-Colors.green.withOpacity(0.9)
+Color(0xFF245E4E).withOpacity(0.9)
             : // ignore: deprecated_member_use
 Colors.grey.withOpacity(0.9),
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: (widget.user.isOnline ? Colors.green : Colors.grey)
+            color: (widget.user.isOnline ? Color(0xFF245E4E) : Colors.grey)
                 .withOpacity(0.4),
             blurRadius: 8,
             offset: const Offset(0, 2),
@@ -1448,8 +1448,8 @@ Colors.black.withOpacity(0.6),
       showGradient: true,
       gradientColors: [
         // ignore: deprecated_member_use
-Colors.purple.withOpacity(0.1),
-        Colors.blue.withOpacity(0.05),
+Color(0xFF1D5145).withOpacity(0.1),
+        Color(0xFF1D5145).withOpacity(0.05),
       ],
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1458,7 +1458,7 @@ Colors.purple.withOpacity(0.1),
             children: [
               Icon(
                 Icons.interests,
-                color: Colors.purple,
+                color: Color(0xFF1D5145),
                 size: 24,
               ),
               const SizedBox(width: 8),
@@ -1467,7 +1467,7 @@ Colors.purple.withOpacity(0.1),
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.w700,
-                  color: Colors.purple,
+                  color: Color(0xFF1D5145),
                 ),
               ),
             ],
@@ -1481,13 +1481,13 @@ Colors.purple.withOpacity(0.1),
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [Colors.purple, Colors.blue],
+                    colors: [Color(0xFF1D5145), Color(0xFF1D5145)],
                   ),
                   borderRadius: BorderRadius.circular(20),
                   boxShadow: [
                     BoxShadow(
                       color: // ignore: deprecated_member_use
-Colors.purple.withOpacity(0.3),
+Color(0xFF1D5145).withOpacity(0.3),
                       blurRadius: 6,
                       offset: const Offset(0, 2),
                     ),
@@ -1516,21 +1516,21 @@ Colors.purple.withOpacity(0.3),
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       showGradient: true,
       gradientColors: [
-        Colors.blue.withOpacity(0.1),
+        Color(0xFF1D5145).withOpacity(0.1),
         // ignore: deprecated_member_use
-Colors.cyan.withOpacity(0.05),
+Color(0xFF1D5145).withOpacity(0.05),
       ],
       child: Row(
         children: [
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: Colors.blue.withOpacity(0.2),
+              color: Color(0xFF1D5145).withOpacity(0.2),
               borderRadius: BorderRadius.circular(16),
             ),
             child: const Icon(
               Icons.location_on,
-              color: Colors.blue,
+              color: Color(0xFF1D5145),
               size: 32,
             ),
           ),
@@ -1543,7 +1543,7 @@ Colors.cyan.withOpacity(0.05),
                   'Location',
                   style: TextStyle(
                     fontSize: 14,
-                    color: Colors.blue,
+                    color: Color(0xFF1D5145),
                     fontWeight: FontWeight.w600,
                   ),
                 ),

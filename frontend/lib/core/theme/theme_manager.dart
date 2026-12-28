@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'app_themes.dart';
-import 'warm_rose_tokens.dart';
+import 'app_color_tokens.dart';
 
 class ThemeManager extends ChangeNotifier {
   static const String _themeKey = 'selected_theme';
@@ -33,7 +33,7 @@ class ThemeManager extends ChangeNotifier {
       final savedThemeIndex = prefs.getInt(_themeKey) ?? 0;
       final isDark = prefs.getBool(_brightnessKey) ?? false;
 
-      // Migrate old palette selections to the MatchBee brand while preserving
+      // Migrate old palette selections to Forest Green while preserving
       // the user's light/dark preference.
       _currentTheme = AppThemeType.modernTinder;
       _isDarkMode = isDark;
@@ -100,8 +100,8 @@ class ThemeManager extends ChangeNotifier {
       'name': theme.name,
       'lightPrimary': lightTheme.colorScheme.primary,
       'lightSecondary': lightTheme.colorScheme.secondary,
-      'darkPrimary': WarmRoseTokens.like,
-      'darkSecondary': WarmRoseTokens.superLike,
+      'darkPrimary': AppColorTokens.like,
+      'darkSecondary': AppColorTokens.superLike,
       'isCurrent': _currentTheme == themeType,
     };
   }

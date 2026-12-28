@@ -179,13 +179,13 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
   Widget build(BuildContext context) {
     if (_isLoading) {
       return const Scaffold(
-        backgroundColor: Color(0xFF0A0A0A),
+        backgroundColor: Color(0xFFF6F7F3),
         body: LoadingWidget(message: 'Loading profile details...'),
       );
     }
 
     return Scaffold(
-      backgroundColor: const Color(0xFF0A0A0A),
+      backgroundColor: Color(0xFFF6F7F3),
       extendBodyBehindAppBar: true,
       body: Stack(
         children: [
@@ -233,11 +233,11 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            const Color(0xFF0A0A0A),
-            const Color(0xFF1A0B2E).withOpacity(0.8),
-            const Color(0xFF16213E).withOpacity(0.6),
-            const Color(0xFF0F3460).withOpacity(0.8),
-            const Color(0xFF0A0A0A),
+            Color(0xFFF6F7F3),
+            Color(0xFF173D35).withOpacity(0.8),
+            Color(0xFF1D5145).withOpacity(0.6),
+            Color(0xFF173D35).withOpacity(0.8),
+            Color(0xFFF6F7F3),
           ],
           stops: const [0.0, 0.2, 0.5, 0.8, 1.0],
         ),
@@ -258,7 +258,7 @@ class _ProfilePreviewScreenState extends State<ProfilePreviewScreen>
               colors: [
                 // ignore: deprecated_member_use
 Colors.red.withOpacity(0.8),
-                Colors.pink.withOpacity(0.6),
+                Color(0xFF245E4E).withOpacity(0.6),
               ],
             ),
             shape: BoxShape.circle,
@@ -353,13 +353,13 @@ Colors.black.withOpacity(0.7),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(2),
                           color: _currentPhotoIndex == entry.key
-                              ? Colors.cyan
+                              ? Color(0xFF1D5145)
                               : // ignore: deprecated_member_use
 Colors.white.withOpacity(0.4),
                           boxShadow: _currentPhotoIndex == entry.key ? [
                             BoxShadow(
                               color: // ignore: deprecated_member_use
-Colors.cyan.withOpacity(0.5),
+Color(0xFF1D5145).withOpacity(0.5),
                               blurRadius: 8,
                               spreadRadius: 1,
                             ),
@@ -404,7 +404,7 @@ Colors.black.withOpacity(0.8),
                           Shadow(
                             blurRadius: 10,
                             color: // ignore: deprecated_member_use
-Colors.cyan.withOpacity(0.5),
+Color(0xFF1D5145).withOpacity(0.5),
                           ),
                           const Shadow(
                             blurRadius: 20,
@@ -421,7 +421,7 @@ Colors.cyan.withOpacity(0.5),
                         Icon(
                           Icons.location_on,
                           color: // ignore: deprecated_member_use
-Colors.cyan.withOpacity(0.8),
+Color(0xFF1D5145).withOpacity(0.8),
                           size: 16,
                         ),
                         const SizedBox(width: 4),
@@ -433,7 +433,7 @@ Colors.cyan.withOpacity(0.8),
                                 snapshot.data ?? 'Loading location...',
                                 style: TextStyle(
                                   color: // ignore: deprecated_member_use
-Colors.cyan.withOpacity(0.7),
+Color(0xFF1D5145).withOpacity(0.7),
                                   fontSize: 16,
                                   shadows: [
                                     Shadow(
@@ -452,12 +452,12 @@ Colors.cyan.withOpacity(0.7),
                             width: 8,
                             height: 8,
                             decoration: BoxDecoration(
-                              color: Colors.green,
+                              color: Color(0xFF245E4E),
                               shape: BoxShape.circle,
                               boxShadow: [
                                 BoxShadow(
                                   color: // ignore: deprecated_member_use
-Colors.green.withOpacity(0.5),
+Color(0xFF245E4E).withOpacity(0.5),
                                   blurRadius: 8,
                                   spreadRadius: 2,
                                 ),
@@ -468,7 +468,7 @@ Colors.green.withOpacity(0.5),
                           const Text(
                             'Online now',
                             style: TextStyle(
-                              color: Colors.green,
+                              color: Color(0xFF245E4E),
                               fontSize: 14,
                               fontWeight: FontWeight.w500,
                             ),
@@ -495,9 +495,9 @@ Colors.green.withOpacity(0.5),
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            const Color(0xFF1A0B2E).withOpacity(0.9),
-            const Color(0xFF16213E).withOpacity(0.8),
-            const Color(0xFF0F3460).withOpacity(0.9),
+            Color(0xFF173D35).withOpacity(0.9),
+            Color(0xFF1D5145).withOpacity(0.8),
+            Color(0xFF173D35).withOpacity(0.9),
           ],
         ),
         borderRadius: const BorderRadius.only(
@@ -507,7 +507,7 @@ Colors.green.withOpacity(0.5),
         boxShadow: [
           BoxShadow(
             color: // ignore: deprecated_member_use
-Colors.cyan.withOpacity(0.1),
+Color(0xFF1D5145).withOpacity(0.1),
             blurRadius: 20,
             offset: const Offset(0, -5),
           ),
@@ -543,16 +543,16 @@ Colors.white.withOpacity(0.05),
                     gradient: LinearGradient(
                       colors: [
                         // ignore: deprecated_member_use
-Colors.cyan.withOpacity(0.6),
+Color(0xFF1D5145).withOpacity(0.6),
                         // ignore: deprecated_member_use
-Colors.purple.withOpacity(0.4),
+Color(0xFF1D5145).withOpacity(0.4),
                       ],
                     ),
                     borderRadius: BorderRadius.circular(2),
                     boxShadow: [
                       BoxShadow(
                         color: // ignore: deprecated_member_use
-Colors.cyan.withOpacity(0.3),
+Color(0xFF1D5145).withOpacity(0.3),
                         blurRadius: 8,
                         spreadRadius: 1,
                       ),
@@ -668,10 +668,10 @@ Colors.cyan.withOpacity(0.3),
             gradient: LinearGradient(
               colors: [
                 // ignore: deprecated_member_use
-Colors.cyan.withOpacity(0.3),
+Color(0xFF1D5145).withOpacity(0.3),
                 // ignore: deprecated_member_use
-Colors.purple.withOpacity(0.2),
-                Colors.pink.withOpacity(0.3),
+Color(0xFF1D5145).withOpacity(0.2),
+                Color(0xFF245E4E).withOpacity(0.3),
               ],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
@@ -679,12 +679,12 @@ Colors.purple.withOpacity(0.2),
             boxShadow: [
               BoxShadow(
                 color: // ignore: deprecated_member_use
-Colors.cyan.withOpacity(0.3),
+Color(0xFF1D5145).withOpacity(0.3),
                 blurRadius: 20,
                 offset: const Offset(0, 8),
               ),
               BoxShadow(
-                color: Colors.pink.withOpacity(0.2),
+                color: Color(0xFF245E4E).withOpacity(0.2),
                 blurRadius: 15,
                 offset: const Offset(5, 0),
               ),
@@ -717,9 +717,9 @@ Colors.black.withOpacity(0.1),
                         colors: [
                           Colors.transparent,
                           // ignore: deprecated_member_use
-Colors.cyan.withOpacity(0.1),
+Color(0xFF1D5145).withOpacity(0.1),
                           // ignore: deprecated_member_use
-Colors.purple.withOpacity(0.2),
+Color(0xFF1D5145).withOpacity(0.2),
                         ],
                         stops: const [0.0, 0.7, 1.0],
                       ),
@@ -739,9 +739,9 @@ Colors.purple.withOpacity(0.2),
                         gradient: LinearGradient(
                           colors: [
                             // ignore: deprecated_member_use
-Colors.cyan.withOpacity(0.8),
+Color(0xFF1D5145).withOpacity(0.8),
                             // ignore: deprecated_member_use
-Colors.purple.withOpacity(0.6),
+Color(0xFF1D5145).withOpacity(0.6),
                           ],
                         ),
                         borderRadius: BorderRadius.circular(20),
@@ -811,7 +811,7 @@ Colors.black.withOpacity(0.1),
           ),
           BoxShadow(
             color: // ignore: deprecated_member_use
-Colors.cyan.withOpacity(0.1),
+Color(0xFF1D5145).withOpacity(0.1),
             blurRadius: 15,
             offset: const Offset(-5, -5),
           ),
@@ -827,15 +827,15 @@ Colors.cyan.withOpacity(0.1),
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      Colors.pink.withOpacity(0.6),
+                      Color(0xFF245E4E).withOpacity(0.6),
                       // ignore: deprecated_member_use
-Colors.purple.withOpacity(0.4),
+Color(0xFF1D5145).withOpacity(0.4),
                     ],
                   ),
                   borderRadius: BorderRadius.circular(12),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.pink.withOpacity(0.3),
+                      color: Color(0xFF245E4E).withOpacity(0.3),
                       blurRadius: 8,
                       offset: const Offset(0, 2),
                     ),
@@ -862,7 +862,7 @@ Colors.purple.withOpacity(0.4),
           Text(
             currentUser.bio ?? 'No bio available',
             style: const TextStyle(
-              color: Color(0xFF9CABBA),
+              color: Color(0xFF5E6C66),
               fontSize: 16,
               height: 1.5,
             ),
@@ -913,7 +913,7 @@ Colors.black.withOpacity(0.1),
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      Colors.blue.withOpacity(0.6),
+                      Color(0xFF1D5145).withOpacity(0.6),
                       Colors.indigo.withOpacity(0.4),
                     ],
                   ),
@@ -943,7 +943,7 @@ Colors.black.withOpacity(0.1),
                 Icon(
                   Icons.business_center,
                   color: // ignore: deprecated_member_use
-Colors.cyan.withOpacity(0.7),
+Color(0xFF1D5145).withOpacity(0.7),
                   size: 18,
                 ),
                 const SizedBox(width: 8),
@@ -951,7 +951,7 @@ Colors.cyan.withOpacity(0.7),
                   child: Text(
                     currentUser.job!,
                     style: const TextStyle(
-                      color: Color(0xFF9CABBA),
+                      color: Color(0xFF5E6C66),
                       fontSize: 16,
                     ),
                   ),
@@ -966,7 +966,7 @@ Colors.cyan.withOpacity(0.7),
                 Icon(
                   Icons.school,
                   color: // ignore: deprecated_member_use
-Colors.cyan.withOpacity(0.7),
+Color(0xFF1D5145).withOpacity(0.7),
                   size: 18,
                 ),
                 const SizedBox(width: 8),
@@ -974,7 +974,7 @@ Colors.cyan.withOpacity(0.7),
                   child: Text(
                     currentUser.education!,
                     style: const TextStyle(
-                      color: Color(0xFF9CABBA),
+                      color: Color(0xFF5E6C66),
                       fontSize: 16,
                     ),
                   ),
@@ -1029,7 +1029,7 @@ Colors.black.withOpacity(0.1),
                   gradient: LinearGradient(
                     colors: [
                       // ignore: deprecated_member_use
-Colors.orange.withOpacity(0.6),
+Color(0xFFD8B46D).withOpacity(0.6),
                       Colors.deepOrange.withOpacity(0.4),
                     ],
                   ),
@@ -1066,15 +1066,15 @@ Colors.orange.withOpacity(0.6),
                   gradient: LinearGradient(
                     colors: [
                       // ignore: deprecated_member_use
-Colors.cyan.withOpacity(0.3),
+Color(0xFF1D5145).withOpacity(0.3),
                       // ignore: deprecated_member_use
-Colors.purple.withOpacity(0.2),
+Color(0xFF1D5145).withOpacity(0.2),
                     ],
                   ),
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
                     color: // ignore: deprecated_member_use
-Colors.cyan.withOpacity(0.4),
+Color(0xFF1D5145).withOpacity(0.4),
                   ),
                 ),
                 child: Text(
@@ -1134,7 +1134,7 @@ Colors.black.withOpacity(0.1),
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      Colors.pink.withOpacity(0.6),
+                      Color(0xFF245E4E).withOpacity(0.6),
                       // ignore: deprecated_member_use
 Colors.red.withOpacity(0.4),
                     ],
@@ -1171,14 +1171,14 @@ Colors.red.withOpacity(0.4),
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      Colors.pink.withOpacity(0.3),
+                      Color(0xFF245E4E).withOpacity(0.3),
                       // ignore: deprecated_member_use
 Colors.red.withOpacity(0.2),
                     ],
                   ),
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
-                    color: Colors.pink.withOpacity(0.4),
+                    color: Color(0xFF245E4E).withOpacity(0.4),
                   ),
                 ),
                 child: Text(
@@ -1239,7 +1239,7 @@ Colors.black.withOpacity(0.1),
                   gradient: LinearGradient(
                     colors: [
                       // ignore: deprecated_member_use
-Colors.green.withOpacity(0.6),
+Color(0xFF245E4E).withOpacity(0.6),
                       Colors.teal.withOpacity(0.4),
                     ],
                   ),
@@ -1353,7 +1353,7 @@ Colors.black.withOpacity(0.1),
           Icon(
             icon,
             color: // ignore: deprecated_member_use
-Colors.cyan.withOpacity(0.7),
+Color(0xFF1D5145).withOpacity(0.7),
             size: 18,
           ),
           const SizedBox(width: 12),
@@ -1525,8 +1525,8 @@ Colors.white.withOpacity(0.2),
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              const Color(0xFF1A0B2E).withOpacity(0.9),
-              const Color(0xFF0F3460).withOpacity(0.9),
+              Color(0xFF173D35).withOpacity(0.9),
+              Color(0xFF173D35).withOpacity(0.9),
             ],
           ),
           borderRadius: const BorderRadius.only(

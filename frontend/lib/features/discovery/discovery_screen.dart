@@ -700,12 +700,12 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                           width: 16,
                           height: 16,
                           decoration: BoxDecoration(
-                            color: const Color(0xFF00ff88),
+                            color: Color(0xFF245E4E),
                             shape: BoxShape.circle,
                             border: Border.all(color: Colors.white, width: 2),
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xFF00ff88).withOpacity(0.5),
+                                color: Color(0xFF245E4E).withOpacity(0.5),
                                 blurRadius: 8,
                                 spreadRadius: 2,
                               ),

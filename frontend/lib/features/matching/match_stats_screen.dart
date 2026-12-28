@@ -97,9 +97,9 @@ class _MatchStatsScreenState extends State<MatchStatsScreen> {
     final themeManager = Provider.of<ThemeManager>(context);
 
     return Scaffold(
-      backgroundColor: const Color(0xFF111418),
+      backgroundColor: Color(0xFFF6F7F3),
       appBar: AppBar(
-        backgroundColor: const Color(0xFF111418),
+        backgroundColor: Color(0xFF173D35),
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.white),
@@ -116,7 +116,7 @@ class _MatchStatsScreenState extends State<MatchStatsScreen> {
         centerTitle: true,
         actions: [
           IconButton(
-            icon: const Icon(Icons.history, color: Color(0xFFC84F6A)),
+            icon: const Icon(Icons.history, color: Color(0xFF245E4E)),
             onPressed: () {
               Navigator.push(
                 context,
@@ -128,7 +128,7 @@ class _MatchStatsScreenState extends State<MatchStatsScreen> {
             tooltip: 'View History',
           ),
           IconButton(
-            icon: const Icon(Icons.refresh, color: Color(0xFFC84F6A)),
+            icon: const Icon(Icons.refresh, color: Color(0xFF245E4E)),
             onPressed: _loadStats,
             tooltip: 'Refresh Stats',
           ),
@@ -176,15 +176,15 @@ class _MatchStatsScreenState extends State<MatchStatsScreen> {
       margin: const EdgeInsets.all(16),
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: const Color(0xFF1a1a2e),
+        color: Color(0xFF173D35),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: const Color(0xFFC84F6A).withOpacity(0.3),
+          color: Color(0xFF245E4E).withOpacity(0.3),
           width: 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFFC84F6A).withOpacity(0.1),
+            color: Color(0xFF245E4E).withOpacity(0.1),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -198,7 +198,7 @@ class _MatchStatsScreenState extends State<MatchStatsScreen> {
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w700,
-              color: Color(0xFFC84F6A),
+              color: Color(0xFF245E4E),
             ),
           ),
           const SizedBox(height: 20),
@@ -209,7 +209,7 @@ class _MatchStatsScreenState extends State<MatchStatsScreen> {
                   'Total Swipes',
                   _stats!.totalSwipes.toString(),
                   Icons.swipe_rounded,
-                  const Color(0xFFC84F6A),
+                  Color(0xFF245E4E),
                 ),
               ),
               Expanded(
@@ -238,7 +238,7 @@ class _MatchStatsScreenState extends State<MatchStatsScreen> {
                   'Total Matches',
                   _stats!.totalMatches.toString(),
                   Icons.favorite_border,
-                  Colors.green,
+                  Color(0xFF245E4E),
                 ),
               ),
             ],
@@ -280,15 +280,15 @@ class _MatchStatsScreenState extends State<MatchStatsScreen> {
       margin: const EdgeInsets.symmetric(horizontal: 16),
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: const Color(0xFF1a1a2e),
+        color: Color(0xFF173D35),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: const Color(0xFFC84F6A).withOpacity(0.3),
+          color: Color(0xFF245E4E).withOpacity(0.3),
           width: 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFFC84F6A).withOpacity(0.1),
+            color: Color(0xFF245E4E).withOpacity(0.1),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -302,7 +302,7 @@ class _MatchStatsScreenState extends State<MatchStatsScreen> {
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w700,
-              color: Color(0xFFC84F6A),
+              color: Color(0xFF245E4E),
             ),
           ),
           const SizedBox(height: 20),
@@ -313,7 +313,7 @@ class _MatchStatsScreenState extends State<MatchStatsScreen> {
                   'Swipes Today',
                   swipesToday.toString(),
                   Icons.today_rounded,
-                  const Color(0xFFC84F6A),
+                  Color(0xFF245E4E),
                 ),
               ),
               Expanded(
@@ -342,7 +342,7 @@ class _MatchStatsScreenState extends State<MatchStatsScreen> {
                   'Remaining',
                   '${100 - swipesToday}', // Assuming 100 daily limit
                   Icons.hourglass_bottom_rounded,
-                  Colors.orange,
+                  Color(0xFFD8B46D),
                 ),
               ),
             ],
@@ -361,15 +361,15 @@ class _MatchStatsScreenState extends State<MatchStatsScreen> {
       margin: const EdgeInsets.symmetric(horizontal: 16),
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: const Color(0xFF1a1a2e),
+        color: Color(0xFF173D35),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: const Color(0xFFC84F6A).withOpacity(0.3),
+          color: Color(0xFF245E4E).withOpacity(0.3),
           width: 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFFC84F6A).withOpacity(0.1),
+            color: Color(0xFF245E4E).withOpacity(0.1),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -383,7 +383,7 @@ class _MatchStatsScreenState extends State<MatchStatsScreen> {
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w700,
-              color: Color(0xFFC84F6A),
+              color: Color(0xFF245E4E),
             ),
           ),
           const SizedBox(height: 20),
@@ -391,14 +391,14 @@ class _MatchStatsScreenState extends State<MatchStatsScreen> {
             'Like Rate',
             likeRate,
             '${_stats!.likeRate}%',
-            Colors.blue,
+            Color(0xFF1D5145),
           ),
           const SizedBox(height: 20),
           _buildProgressBar(
             'Match Rate',
             matchRate,
             '${_stats!.matchRate}%',
-            Colors.green,
+            Color(0xFF245E4E),
           ),
         ],
       ),
@@ -413,7 +413,7 @@ class _MatchStatsScreenState extends State<MatchStatsScreen> {
         side: BorderSide(
           color: _stats!.fatigueTriggered 
               ? // ignore: deprecated_member_use
-Colors.orange.withOpacity(0.3)
+Color(0xFFD8B46D).withOpacity(0.3)
               : themeManager.primaryColor.withOpacity(0.1),
         ),
       ),
@@ -426,7 +426,7 @@ Colors.orange.withOpacity(0.3)
               children: [
                 Icon(
                   _stats!.fatigueTriggered ? Icons.warning : Icons.check_circle,
-                  color: _stats!.fatigueTriggered ? Colors.orange : Colors.green,
+                  color: _stats!.fatigueTriggered ? Color(0xFFD8B46D): Color(0xFF245E4E),
                 ),
                 const SizedBox(width: 8),
                 Text(
@@ -447,8 +447,8 @@ Colors.orange.withOpacity(0.3)
               style: TextStyle(
                 fontSize: 16,
                 color: _stats!.fatigueTriggered 
-                    ? Colors.orange 
-                    : Colors.green,
+                    ? Color(0xFFD8B46D)
+                    : Color(0xFF245E4E),
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -493,7 +493,7 @@ Colors.orange.withOpacity(0.3)
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFF0f0f23),
+        color: Color(0xFF173D35),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
           color: color.withOpacity(0.3),

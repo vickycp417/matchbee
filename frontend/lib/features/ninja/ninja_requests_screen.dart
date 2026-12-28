@@ -234,7 +234,7 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(message),
-          backgroundColor: isError ? Colors.red : Colors.green,
+          backgroundColor: isError ? Colors.red : Color(0xFF245E4E),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -244,20 +244,20 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF111418),
+      backgroundColor: Color(0xFFF6F7F3),
       appBar: AppBar(
         title: const Text(
           'Ninja Requests',
           style: TextStyle(
-            color: Color(0xFFC84F6A),
+            color: Color(0xFF245E4E),
             fontSize: 24,
             fontWeight: FontWeight.w600,
           ),
         ),
-        backgroundColor: const Color(0xFF1a1a2e),
+        backgroundColor: Color(0xFF173D35),
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Color(0xFFC84F6A)),
+          icon: const Icon(Icons.arrow_back, color: Color(0xFF245E4E)),
           onPressed: () {
             if (Navigator.canPop(context)) {
               Navigator.pop(context);
@@ -272,9 +272,9 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
         ),
         bottom: TabBar(
           controller: _tabController,
-          indicatorColor: const Color(0xFFC84F6A),
-          labelColor: const Color(0xFFC84F6A),
-          unselectedLabelColor: const Color(0xFF9CABBA),
+          indicatorColor: Color(0xFF245E4E),
+          labelColor: Color(0xFF245E4E),
+          unselectedLabelColor: Color(0xFF5E6C66),
           tabs: const [Tab(text: 'Received'), Tab(text: 'Sent')],
         ),
       ),
@@ -282,7 +282,7 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
           _isLoading
               ? const Center(
                 child: CircularProgressIndicator(
-                  valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFC84F6A)),
+                  valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF245E4E)),
                 ),
               )
               : _error != null
@@ -314,14 +314,14 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
             const SizedBox(height: 8),
             Text(
               _error!,
-              style: const TextStyle(color: Color(0xFF9CABBA), fontSize: 14),
+              style: const TextStyle(color: Color(0xFF5E6C66), fontSize: 14),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 24),
             ElevatedButton(
               onPressed: _loadRequests,
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFC84F6A),
+                backgroundColor: Color(0xFF245E4E),
                 foregroundColor: Colors.black,
               ),
               child: const Text('Retry'),
@@ -341,7 +341,7 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
               },
               child: const Text(
                 'Go Back',
-                style: TextStyle(color: Color(0xFF9CABBA)),
+                style: TextStyle(color: Color(0xFF5E6C66)),
               ),
             ),
           ],
@@ -359,16 +359,16 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.inbox, color: Color(0xFF9CABBA), size: 64),
+            Icon(Icons.inbox, color: Color(0xFF5E6C66), size: 64),
             SizedBox(height: 16),
             Text(
               'No received requests',
-              style: TextStyle(color: Color(0xFF9CABBA), fontSize: 18),
+              style: TextStyle(color: Color(0xFF5E6C66), fontSize: 18),
             ),
             SizedBox(height: 8),
             Text(
               'When someone sends you a chat request or\nwants to reveal profiles, they\'ll appear here',
-              style: TextStyle(color: Color(0xFF9CABBA), fontSize: 14),
+              style: TextStyle(color: Color(0xFF5E6C66), fontSize: 14),
               textAlign: TextAlign.center,
             ),
           ],
@@ -378,7 +378,7 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
 
     return RefreshIndicator(
       onRefresh: _loadRequests,
-      color: const Color(0xFFC84F6A),
+      color: Color(0xFF245E4E),
       child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -386,7 +386,7 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
             const Text(
               'Chat Requests',
               style: TextStyle(
-                color: Color(0xFFC84F6A),
+                color: Color(0xFF245E4E),
                 fontSize: 18,
                 fontWeight: FontWeight.w600,
               ),
@@ -401,7 +401,7 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
             const Text(
               'Profile Reveal Requests',
               style: TextStyle(
-                color: Color(0xFFC84F6A),
+                color: Color(0xFF245E4E),
                 fontSize: 18,
                 fontWeight: FontWeight.w600,
               ),
@@ -424,16 +424,16 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.send, color: Color(0xFF9CABBA), size: 64),
+            Icon(Icons.send, color: Color(0xFF5E6C66), size: 64),
             SizedBox(height: 16),
             Text(
               'No sent requests',
-              style: TextStyle(color: Color(0xFF9CABBA), fontSize: 18),
+              style: TextStyle(color: Color(0xFF5E6C66), fontSize: 18),
             ),
             SizedBox(height: 8),
             Text(
               'Your sent chat requests and profile\nreveal requests will appear here',
-              style: TextStyle(color: Color(0xFF9CABBA), fontSize: 14),
+              style: TextStyle(color: Color(0xFF5E6C66), fontSize: 14),
               textAlign: TextAlign.center,
             ),
           ],
@@ -443,7 +443,7 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
 
     return RefreshIndicator(
       onRefresh: _loadRequests,
-      color: const Color(0xFFC84F6A),
+      color: Color(0xFF245E4E),
       child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -451,7 +451,7 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
             const Text(
               'Chat Requests',
               style: TextStyle(
-                color: Color(0xFFC84F6A),
+                color: Color(0xFF245E4E),
                 fontSize: 18,
                 fontWeight: FontWeight.w600,
               ),
@@ -466,7 +466,7 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
             const Text(
               'Profile Reveal Requests',
               style: TextStyle(
-                color: Color(0xFFC84F6A),
+                color: Color(0xFF245E4E),
                 fontSize: 18,
                 fontWeight: FontWeight.w600,
               ),
@@ -492,9 +492,9 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
             : (request.toUser ?? request.fromUser);
     final statusColor =
         request.isPending
-            ? Colors.orange
+            ? Color(0xFFD8B46D)
             : request.isAccepted
-            ? Colors.green
+            ? Color(0xFF245E4E)
             : Colors.red;
 
     return Container(
@@ -505,8 +505,8 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            const Color(0xFF1a1a2e).withValues(alpha: 0.3),
-            const Color(0xFF111418).withValues(alpha: 0.3),
+            Color(0xFF173D35).withValues(alpha: 0.3),
+            Color(0xFFF6F7F3).withValues(alpha: 0.3),
           ],
         ),
         borderRadius: BorderRadius.circular(16),
@@ -519,7 +519,7 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
             children: [
               CircleAvatar(
                 radius: 20,
-                backgroundColor: const Color(0xFF1a1a2e),
+                backgroundColor: Color(0xFF173D35),
                 child:
                     user?.profilePictures.isNotEmpty == true
                         ? ClipOval(
@@ -530,7 +530,7 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
                             fit: BoxFit.cover,
                           ),
                         )
-                        : const Icon(Icons.person, color: Color(0xFFC84F6A)),
+                        : const Icon(Icons.person, color: Color(0xFF245E4E)),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -548,7 +548,7 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
                     Text(
                       isReceived ? 'Wants to chat' : 'Chat request sent',
                       style: const TextStyle(
-                        color: Color(0xFF9CABBA),
+                        color: Color(0xFF5E6C66),
                         fontSize: 12,
                       ),
                     ),
@@ -576,7 +576,7 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: const Color(0xFF1a1a2e).withValues(alpha: 0.5),
+              color: Color(0xFF173D35).withValues(alpha: 0.5),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Text(
@@ -604,9 +604,9 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
                     onPressed: () => _respondToChatRequest(request, 'accept'),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(
-                        0xFFC84F6A,
+                        0xFF245E4E,
                       ).withValues(alpha: 0.2),
-                      foregroundColor: const Color(0xFFC84F6A),
+                      foregroundColor: Color(0xFF245E4E),
                     ),
                     child: const Text('Accept'),
                   ),
@@ -654,9 +654,9 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
                 request.requestedByUser);
     final statusColor =
         request.isPending
-            ? Colors.orange
+            ? Color(0xFFD8B46D)
             : request.isRevealed
-            ? Colors.green
+            ? Color(0xFF245E4E)
             : Colors.red;
 
     return Container(
@@ -667,8 +667,8 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            const Color(0xFF1a1a2e).withValues(alpha: 0.3),
-            const Color(0xFF111418).withValues(alpha: 0.3),
+            Color(0xFF173D35).withValues(alpha: 0.3),
+            Color(0xFFF6F7F3).withValues(alpha: 0.3),
           ],
         ),
         borderRadius: BorderRadius.circular(16),
@@ -681,7 +681,7 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
             children: [
               CircleAvatar(
                 radius: 20,
-                backgroundColor: const Color(0xFF1a1a2e),
+                backgroundColor: Color(0xFF173D35),
                 child:
                     user?.profilePictures.isNotEmpty == true
                         ? ClipOval(
@@ -692,7 +692,7 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
                             fit: BoxFit.cover,
                           ),
                         )
-                        : const Icon(Icons.person, color: Color(0xFFC84F6A)),
+                        : const Icon(Icons.person, color: Color(0xFF245E4E)),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -712,7 +712,7 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
                           ? 'Wants to reveal profiles'
                           : 'Profile reveal sent',
                       style: const TextStyle(
-                        color: Color(0xFF9CABBA),
+                        color: Color(0xFF5E6C66),
                         fontSize: 12,
                       ),
                     ),
@@ -740,14 +740,14 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: const Color(0xFF1a1a2e).withValues(alpha: 0.5),
+              color: Color(0xFF173D35).withValues(alpha: 0.5),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Row(
               children: [
                 const Icon(
                   Icons.visibility,
-                  color: Color(0xFFC84F6A),
+                  color: Color(0xFF245E4E),
                   size: 16,
                 ),
                 const SizedBox(width: 8),
@@ -780,9 +780,9 @@ class _NinjaRequestsScreenState extends State<NinjaRequestsScreen>
                     onPressed: () => _respondToProfileReveal(request, 'accept'),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(
-                        0xFFC84F6A,
+                        0xFF245E4E,
                       ).withValues(alpha: 0.2),
-                      foregroundColor: const Color(0xFFC84F6A),
+                      foregroundColor: Color(0xFF245E4E),
                     ),
                     child: const Text('Accept'),
                   ),
