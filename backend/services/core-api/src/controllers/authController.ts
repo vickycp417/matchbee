@@ -2,7 +2,7 @@ import { Request, Response } from "express";
 import User from "../models/User";
 import jwt from "jsonwebtoken";
 import { getAuth, initializeFirebase } from "../config/firebase";
-import { generateOTP, sendOtpEmail, sendOtpSMS, verifyOTP } from "../services/auth/otp";
+import { discardOTP, generateOTP, sendOtpEmail, sendOtpSMS, verifyOTP } from "../services/auth/otp";
 import { gamificationInitService } from "../services/gamification/core/gamificationInitService";
 import { SecureAuthFlow } from "../utils/secureAuthFlow";
 import { EncryptedRequest } from "../middleware/security/apiEncryptionMiddleware";
@@ -70,7 +70,7 @@ export const verifyUserOTP = async (req: EncryptedRequest, res: Response) => {
       return res.status(400).json(response);
     }
     
-    const isValid = verifyOTP(identifier, otp);
+    const isValid = await verifyOTP(identifier, otp);
 
     if (!isValid) {
       SecureAuthFlow.logAuthAttempt(req, 'otp', false, undefined, 'Invalid OTP');
@@ -212,11 +212,22 @@ export const getIn = async (req: EncryptedRequest, res: Response) => {
     }
     let otp;
     if (email) {
-      otp = generateOTP(email); // generateOTP is not async
-      await sendOtpEmail(email, otp);
+      const normalizedEmail = String(email).trim().toLowerCase();
+      otp = await generateOTP(normalizedEmail, req.ip);
+      try {
+        await sendOtpEmail(normalizedEmail, otp);
+      } catch (error) {
+        await discardOTP(normalizedEmail);
+        throw error;
+      }
     } else if (phone) {
-      otp = generateOTP(phone); // generateOTP is not async
-      await sendOtpSMS(phone, otp);
+      otp = await generateOTP(phone, req.ip);
+      try {
+        await sendOtpSMS(phone, otp);
+      } catch (error) {
+        await discardOTP(phone);
+        throw error;
+      }
     }
     // Log successful OTP send
     SecureAuthFlow.logAuthAttempt(req, 'login', true, undefined, 'OTP sent');

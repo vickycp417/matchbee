@@ -104,14 +104,15 @@ CLOUDINARY_API_SECRET=your-cloudinary-api-secret
 ### Email Service
 
 ```env
-# SendGrid email service
-EMAIL_SERVICE=sendgrid
-SENDGRID_API_KEY=SG.your-sendgrid-api-key
-
-# Alternative: Mailtrap for testing
-MAILTRAP_USER=your-mailtrap-user
-MAILTRAP_PASS=your-mailtrap-password
+# Transactional email for login OTPs (Core API only)
+RESEND_API_KEY=re_your_server_side_api_key
+OTP_FROM_EMAIL=MatchBee <login@your-verified-domain.com>
+# Generate a random secret with at least 32 characters; keep it server-side.
+OTP_SECRET=your_random_server_side_secret
 ```
+
+Verify a sending domain in Resend, then use an address on that domain in
+`OTP_FROM_EMAIL`. Never put the Resend API key in the Flutter application.
 
 ### SMS Service (Twilio)
 

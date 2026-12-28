@@ -17,6 +17,7 @@ if (envError && envError.code !== 'ENOENT') {
 
 import config from './config/environment';
 import connectDB from './config/database';
+import { connectRedis, redisClient } from './config/redis';
 import { errorHandler } from './middleware/errorHandler';
 import { configureSecurityHeaders } from './middleware/security/securityHeaders';
 import { auditLogger, initializeAuditLogger } from './middleware/security/auditLogger';
@@ -124,6 +125,9 @@ const initializeApp = async (): Promise<void> => {
     await connectDB();
     console.log('[Core API] Database initialization complete');
 
+    await connectRedis();
+    console.log('[Core API] Redis connection ready');
+
     // Import and initialize routes
     const authRoutes = require('./routes/auth').default;
     console.log('[Core API] Auth routes loaded:', typeof authRoutes);
@@ -211,6 +215,7 @@ const startServer = async (): Promise<void> => {
       const { stopEventProcessor } = require('./services/match/eventProcessor');
       stopEventProcessor();
       server.close(() => {
+        void redisClient.quit();
         console.log('[Core API] Server closed');
         process.exit(0);
       });
@@ -221,6 +226,7 @@ const startServer = async (): Promise<void> => {
       const { stopEventProcessor } = require('./services/match/eventProcessor');
       stopEventProcessor();
       server.close(() => {
+        void redisClient.quit();
         console.log('[Core API] Server closed');
         process.exit(0);
       });

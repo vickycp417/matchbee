@@ -74,11 +74,9 @@ class _EmailInputScreenState extends State<EmailInputScreen> {
       _email = _emailController.text;
 
       try {
-        final response = await ApiService().post('/api/auth/getin', {
-          'email': _email,
-        });
+        final response = await AuthApiService().sendOTP(_email!);
 
-        if (response.statusCode == 200) {
+        if (response['success'] == true) {
           setState(() {
             _otpSent = true;
             _isLoading = false;
@@ -103,11 +101,15 @@ class _EmailInputScreenState extends State<EmailInputScreen> {
 
   Future<void> _handleResend() async {
     if (_email != null) {
-      final response = await ApiService().post('/api/auth/getin', {
-        'email': _email,
-      });
-      if (response.statusCode == 200) {
-        _startTimer();
+      try {
+        final response = await AuthApiService().sendOTP(_email!);
+        if (response['success'] == true) _startTimer();
+      } catch (_) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Could not resend the code. Please wait and try again.')),
+          );
+        }
       }
     }
   }

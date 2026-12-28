@@ -142,7 +142,15 @@ export class SecureAuthFlow {
     // Log the error for monitoring
     this.logAuthAttempt(req, authType as any, false, undefined, error.message);
 
-    if (/Failed to send OTP email|Email delivery is not configured|SMS delivery is not configured/i.test(error.message)) {
+    if (/OTP rate limit exceeded/.test(error.message)) {
+      res.status(429).json(this.createSecureResponse(false, null, {
+        code: 'OTP_004',
+        message: 'Please wait before requesting another verification code.'
+      }));
+      return;
+    }
+
+    if (/Email delivery is not configured|Email delivery failed|Email provider rejected request|SMS delivery is not configured|Twilio credentials not set/i.test(error.message)) {
       res.status(503).json(this.createSecureResponse(false, null, {
         code: 'OTP_003',
         message: 'Unable to send the verification code. Please try again later.'

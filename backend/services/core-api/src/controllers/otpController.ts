@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { generateOTP, sendOtpEmail, sendOtpSMS, verifyOTP } from '../services/auth/otp';
+import { discardOTP, generateOTP, sendOtpEmail, sendOtpSMS, verifyOTP } from '../services/auth/otp';
 import { SecureAuthFlow } from '../utils/secureAuthFlow';
 import { EncryptedRequest } from '../middleware/security/apiEncryptionMiddleware';
 
@@ -26,10 +26,14 @@ export const sendOtp = async (req: EncryptedRequest, res: Response) => {
             return res.status(400).json(response);
         }
         
-        const otp = generateOTP(target);
-
-        if (email) await sendOtpEmail(email, otp);
-        if (phone) await sendOtpSMS(phone, otp);
+        const otp = await generateOTP(target, req.ip);
+        try {
+            if (email) await sendOtpEmail(email, otp);
+            if (phone) await sendOtpSMS(phone, otp);
+        } catch (error) {
+            await discardOTP(target);
+            throw error;
+        }
 
         // Log successful OTP send
         SecureAuthFlow.logAuthAttempt(req, 'otp', true, undefined, 'OTP sent');
@@ -43,7 +47,7 @@ export const sendOtp = async (req: EncryptedRequest, res: Response) => {
     }
 };
 
-export const verifyOtp = (req: EncryptedRequest, res: Response) => {
+export const verifyOtp = async (req: EncryptedRequest, res: Response) => {
     try {
         // Extract secure credentials from encrypted request
         const credentials = SecureAuthFlow.extractSecureCredentials(req);
@@ -66,7 +70,7 @@ export const verifyOtp = (req: EncryptedRequest, res: Response) => {
             return res.status(400).json(response);
         }
         
-        const valid = verifyOTP(target, otp);
+        const valid = await verifyOTP(target, otp);
         
         if (valid) {
             // Log successful OTP verification

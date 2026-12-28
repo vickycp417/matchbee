@@ -49,6 +49,8 @@ services:
         condition: service_healthy
       worker-service:
         condition: service_healthy
+      redis:
+        condition: service_healthy
     restart: unless-stopped
     networks:
       - dating-app-network

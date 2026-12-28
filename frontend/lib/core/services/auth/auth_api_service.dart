@@ -75,12 +75,12 @@ class AuthApiService {
     return result;
   }
 
-  /// Send OTP to email for login (legacy method - now calls login)
-  @Deprecated('Use login() method instead')
+  /// Request a one-time email code from the backend.
+  /// The backend sends it through its configured transactional email provider.
   Future<Map<String, dynamic>> sendOTP(String email) async {
-    // This is now deprecated as per the documentation
-    // The backend expects email + password for /api/auth/getin
-    throw Exception('sendOTP is deprecated. Use login() with email and password instead.');
+    return _apiService.postDecrypted('/api/auth/getin', {
+      'email': email.trim().toLowerCase(),
+    });
   }
 
   /// OTP Verification - POST /api/auth/otp/verify
