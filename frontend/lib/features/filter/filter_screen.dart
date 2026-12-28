@@ -555,7 +555,7 @@ class _FilterScreenState extends State<FilterScreen> {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
           side: BorderSide(
-            color: const Color(0xFF00ffff).withOpacity(0.3),
+            color: const Color(0xFFC84F6A).withOpacity(0.3),
             width: 1,
           ),
         ),
@@ -579,7 +579,7 @@ Colors.orange.withOpacity(0.3),
             const Text(
               'Reset Filters',
               style: TextStyle(
-                color: Color(0xFF00ffff),
+                color: Color(0xFFC84F6A),
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -696,12 +696,12 @@ Colors.orange.withOpacity(0.3),
           ),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: const Color(0xFF00ffff).withOpacity(0.3),
+            color: const Color(0xFFC84F6A).withOpacity(0.3),
             width: 1,
           ),
           boxShadow: [
             BoxShadow(
-              color: const Color(0xFF00ffff).withOpacity(0.1),
+              color: const Color(0xFFC84F6A).withOpacity(0.1),
               blurRadius: 20,
               spreadRadius: 0,
               offset: const Offset(0, 4),
@@ -717,8 +717,8 @@ Colors.orange.withOpacity(0.3),
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    const Color(0xFF00ffff),
-                    const Color(0xFF00ffff).withOpacity(0.6),
+                    const Color(0xFFC84F6A),
+                    const Color(0xFFC84F6A).withOpacity(0.6),
                   ],
                 ),
                 borderRadius: BorderRadius.circular(30),
@@ -732,7 +732,7 @@ Colors.orange.withOpacity(0.3),
             const Text(
               'Loading Filters...',
               style: TextStyle(
-                color: Color(0xFF00ffff),
+                color: Color(0xFFC84F6A),
                 fontSize: 18,
                 fontWeight: FontWeight.w500,
               ),
@@ -765,12 +765,12 @@ Colors.orange.withOpacity(0.3),
         ),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: const Color(0xFF00ffff).withOpacity(0.3),
+          color: const Color(0xFFC84F6A).withOpacity(0.3),
           width: 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF00ffff).withOpacity(0.1),
+            color: const Color(0xFFC84F6A).withOpacity(0.1),
             blurRadius: 20,
             spreadRadius: 0,
             offset: const Offset(0, 4),
@@ -786,19 +786,19 @@ Colors.orange.withOpacity(0.3),
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      const Color(0xFF00ffff).withOpacity(0.2),
-                      const Color(0xFF00ffff).withOpacity(0.1),
+                      const Color(0xFFC84F6A).withOpacity(0.2),
+                      const Color(0xFFC84F6A).withOpacity(0.1),
                     ],
                   ),
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
-                    color: const Color(0xFF00ffff).withOpacity(0.3),
+                    color: const Color(0xFFC84F6A).withOpacity(0.3),
                     width: 1,
                   ),
                 ),
                 child: const Icon(
                   Icons.tune,
-                  color: Color(0xFF00ffff),
+                  color: Color(0xFFC84F6A),
                   size: 28,
                 ),
               ),
@@ -810,7 +810,7 @@ Colors.orange.withOpacity(0.3),
                     Text(
                       _hasActiveFilters ? 'Active Filters' : 'No Filters Set',
                       style: const TextStyle(
-                        color: Color(0xFF00ffff),
+                        color: Color(0xFFC84F6A),
                         fontSize: 20,
                         fontWeight: FontWeight.w600,
                       ),
@@ -837,7 +837,7 @@ Colors.orange.withOpacity(0.3),
               color: const Color(0xFF1a1a2e).withOpacity(0.4),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: const Color(0xFF00ffff).withOpacity(0.2),
+                color: const Color(0xFFC84F6A).withOpacity(0.2),
                 width: 1,
               ),
             ),
@@ -878,18 +878,18 @@ Colors.orange.withOpacity(0.3),
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            const Color(0xFF00ffff).withOpacity(0.1),
-            const Color(0xFF00ffff).withOpacity(0.05),
+            const Color(0xFFC84F6A).withOpacity(0.1),
+            const Color(0xFFC84F6A).withOpacity(0.05),
           ],
         ),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: const Color(0xFF00ffff).withOpacity(0.4),
+          color: const Color(0xFFC84F6A).withOpacity(0.4),
           width: 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF00ffff).withOpacity(0.15),
+            color: const Color(0xFFC84F6A).withOpacity(0.15),
             blurRadius: 20,
             spreadRadius: 0,
             offset: const Offset(0, 4),
@@ -906,8 +906,8 @@ Colors.orange.withOpacity(0.3),
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      const Color(0xFF00ffff),
-                      const Color(0xFF00ffff).withOpacity(0.8),
+                      const Color(0xFFC84F6A),
+                      const Color(0xFFC84F6A).withOpacity(0.8),
                     ],
                   ),
                   borderRadius: BorderRadius.circular(12),
@@ -922,7 +922,7 @@ Colors.orange.withOpacity(0.3),
               const Text(
                 'Active Filters',
                 style: TextStyle(
-                  color: Color(0xFF00ffff),
+                  color: Color(0xFFC84F6A),
                   fontSize: 18,
                   fontWeight: FontWeight.w600,
                 ),
@@ -931,17 +931,17 @@ Colors.orange.withOpacity(0.3),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF00ffff).withOpacity(0.2),
+                  color: const Color(0xFFC84F6A).withOpacity(0.2),
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
-                    color: const Color(0xFF00ffff).withOpacity(0.3),
+                    color: const Color(0xFFC84F6A).withOpacity(0.3),
                     width: 1,
                   ),
                 ),
                 child: Text(
                   '${activeFilters.length}',
                   style: const TextStyle(
-                    color: Color(0xFF00ffff),
+                    color: Color(0xFFC84F6A),
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                   ),
@@ -960,7 +960,7 @@ Colors.orange.withOpacity(0.3),
                   color: const Color(0xFF1a1a2e).withOpacity(0.6),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
-                    color: const Color(0xFF00ffff).withOpacity(0.2),
+                    color: const Color(0xFFC84F6A).withOpacity(0.2),
                     width: 1,
                   ),
                 ),
@@ -1003,12 +1003,12 @@ Colors.orange.withOpacity(0.3),
         ),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: const Color(0xFF00ffff).withOpacity(0.3),
+          color: const Color(0xFFC84F6A).withOpacity(0.3),
           width: 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF00ffff).withOpacity(0.1),
+            color: const Color(0xFFC84F6A).withOpacity(0.1),
             blurRadius: 20,
             spreadRadius: 0,
             offset: const Offset(0, 4),
@@ -1024,8 +1024,8 @@ Colors.orange.withOpacity(0.3),
                 begin: Alignment.centerLeft,
                 end: Alignment.centerRight,
                 colors: [
-                  const Color(0xFF00ffff).withOpacity(0.1),
-                  const Color(0xFF00ffff).withOpacity(0.05),
+                  const Color(0xFFC84F6A).withOpacity(0.1),
+                  const Color(0xFFC84F6A).withOpacity(0.05),
                 ],
               ),
               borderRadius: const BorderRadius.only(
@@ -1034,7 +1034,7 @@ Colors.orange.withOpacity(0.3),
               ),
               border: Border(
                 bottom: BorderSide(
-                  color: const Color(0xFF00ffff).withOpacity(0.2),
+                  color: const Color(0xFFC84F6A).withOpacity(0.2),
                   width: 1,
                 ),
               ),
@@ -1046,19 +1046,19 @@ Colors.orange.withOpacity(0.3),
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                       colors: [
-                        const Color(0xFF00ffff).withOpacity(0.2),
-                        const Color(0xFF00ffff).withOpacity(0.1),
+                        const Color(0xFFC84F6A).withOpacity(0.2),
+                        const Color(0xFFC84F6A).withOpacity(0.1),
                       ],
                     ),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
-                      color: const Color(0xFF00ffff).withOpacity(0.3),
+                      color: const Color(0xFFC84F6A).withOpacity(0.3),
                       width: 1,
                     ),
                   ),
                   child: Icon(
                     icon,
-                    color: const Color(0xFF00ffff),
+                    color: const Color(0xFFC84F6A),
                     size: 24,
                   ),
                 ),
@@ -1066,7 +1066,7 @@ Colors.orange.withOpacity(0.3),
                 Text(
                   title,
                   style: const TextStyle(
-                    color: Color(0xFF00ffff),
+                    color: Color(0xFFC84F6A),
                     fontSize: 18,
                     fontWeight: FontWeight.w600,
                   ),
@@ -1086,16 +1086,12 @@ Colors.orange.withOpacity(0.3),
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF111418),
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       extendBodyBehindAppBar: true,
       appBar: AppBar(
         title: Text(
           'Filters ${_hasActiveFilters ? '(Active)' : ''}',
-          style: const TextStyle(
-            color: Color(0xFF00ffff),
-            fontSize: 24,
-            fontWeight: FontWeight.w600,
-          ),
+          style: Theme.of(context).textTheme.headlineSmall,
         ),
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -1103,16 +1099,16 @@ Colors.orange.withOpacity(0.3),
           icon: Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: const Color(0xFF00ffff).withOpacity(0.1),
+              color: const Color(0xFFC84F6A).withOpacity(0.1),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: const Color(0xFF00ffff).withOpacity(0.3),
+                color: const Color(0xFFC84F6A).withOpacity(0.3),
                 width: 1,
               ),
             ),
             child: const Icon(
               Icons.arrow_back_ios_new,
-              color: Color(0xFF00ffff),
+              color: Color(0xFFC84F6A),
               size: 18,
             ),
           ),
@@ -1127,17 +1123,17 @@ Colors.orange.withOpacity(0.3),
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
                   color: _aiSuggestions.isNotEmpty 
-                      ? const Color(0xFF00ffff).withOpacity(0.2)
-                      : const Color(0xFF00ffff).withOpacity(0.1),
+                      ? const Color(0xFFC84F6A).withOpacity(0.2)
+                      : const Color(0xFFC84F6A).withOpacity(0.1),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
-                    color: const Color(0xFF00ffff).withOpacity(0.3),
+                    color: const Color(0xFFC84F6A).withOpacity(0.3),
                     width: 1,
                   ),
                 ),
                 child: const Icon(
                   Icons.auto_awesome,
-                  color: Color(0xFF00ffff),
+                  color: Color(0xFFC84F6A),
                   size: 20,
                 ),
               ),
@@ -1151,16 +1147,16 @@ Colors.orange.withOpacity(0.3),
               icon: Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF00ffff).withOpacity(0.1),
+                  color: const Color(0xFFC84F6A).withOpacity(0.1),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
-                    color: const Color(0xFF00ffff).withOpacity(0.3),
+                    color: const Color(0xFFC84F6A).withOpacity(0.3),
                     width: 1,
                   ),
                 ),
                 child: const Icon(
                   Icons.refresh,
-                  color: Color(0xFF00ffff),
+                  color: Color(0xFFC84F6A),
                   size: 20,
                 ),
               ),
@@ -1402,14 +1398,14 @@ Colors.orange.withOpacity(0.3),
               begin: Alignment.centerLeft,
               end: Alignment.centerRight,
               colors: [
-                const Color(0xFF00ffff),
-                const Color(0xFF00ffff).withOpacity(0.8),
+                const Color(0xFFC84F6A),
+                const Color(0xFFC84F6A).withOpacity(0.8),
               ],
             ),
             borderRadius: BorderRadius.circular(16),
             boxShadow: [
               BoxShadow(
-                color: const Color(0xFF00ffff).withOpacity(0.3),
+                color: const Color(0xFFC84F6A).withOpacity(0.3),
                 blurRadius: 20,
                 spreadRadius: 0,
                 offset: const Offset(0, 8),

@@ -116,7 +116,7 @@ class _MatchStatsScreenState extends State<MatchStatsScreen> {
         centerTitle: true,
         actions: [
           IconButton(
-            icon: const Icon(Icons.history, color: Color(0xFF00ffff)),
+            icon: const Icon(Icons.history, color: Color(0xFFC84F6A)),
             onPressed: () {
               Navigator.push(
                 context,
@@ -128,7 +128,7 @@ class _MatchStatsScreenState extends State<MatchStatsScreen> {
             tooltip: 'View History',
           ),
           IconButton(
-            icon: const Icon(Icons.refresh, color: Color(0xFF00ffff)),
+            icon: const Icon(Icons.refresh, color: Color(0xFFC84F6A)),
             onPressed: _loadStats,
             tooltip: 'Refresh Stats',
           ),
@@ -179,12 +179,12 @@ class _MatchStatsScreenState extends State<MatchStatsScreen> {
         color: const Color(0xFF1a1a2e),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: const Color(0xFF00ffff).withOpacity(0.3),
+          color: const Color(0xFFC84F6A).withOpacity(0.3),
           width: 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF00ffff).withOpacity(0.1),
+            color: const Color(0xFFC84F6A).withOpacity(0.1),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -198,7 +198,7 @@ class _MatchStatsScreenState extends State<MatchStatsScreen> {
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w700,
-              color: Color(0xFF00ffff),
+              color: Color(0xFFC84F6A),
             ),
           ),
           const SizedBox(height: 20),
@@ -209,7 +209,7 @@ class _MatchStatsScreenState extends State<MatchStatsScreen> {
                   'Total Swipes',
                   _stats!.totalSwipes.toString(),
                   Icons.swipe_rounded,
-                  const Color(0xFF00ffff),
+                  const Color(0xFFC84F6A),
                 ),
               ),
               Expanded(
@@ -283,12 +283,12 @@ class _MatchStatsScreenState extends State<MatchStatsScreen> {
         color: const Color(0xFF1a1a2e),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: const Color(0xFF00ffff).withOpacity(0.3),
+          color: const Color(0xFFC84F6A).withOpacity(0.3),
           width: 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF00ffff).withOpacity(0.1),
+            color: const Color(0xFFC84F6A).withOpacity(0.1),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -302,7 +302,7 @@ class _MatchStatsScreenState extends State<MatchStatsScreen> {
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w700,
-              color: Color(0xFF00ffff),
+              color: Color(0xFFC84F6A),
             ),
           ),
           const SizedBox(height: 20),
@@ -313,7 +313,7 @@ class _MatchStatsScreenState extends State<MatchStatsScreen> {
                   'Swipes Today',
                   swipesToday.toString(),
                   Icons.today_rounded,
-                  const Color(0xFF00ffff),
+                  const Color(0xFFC84F6A),
                 ),
               ),
               Expanded(
@@ -364,12 +364,12 @@ class _MatchStatsScreenState extends State<MatchStatsScreen> {
         color: const Color(0xFF1a1a2e),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: const Color(0xFF00ffff).withOpacity(0.3),
+          color: const Color(0xFFC84F6A).withOpacity(0.3),
           width: 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF00ffff).withOpacity(0.1),
+            color: const Color(0xFFC84F6A).withOpacity(0.1),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -383,7 +383,7 @@ class _MatchStatsScreenState extends State<MatchStatsScreen> {
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w700,
-              color: Color(0xFF00ffff),
+              color: Color(0xFFC84F6A),
             ),
           ),
           const SizedBox(height: 20),

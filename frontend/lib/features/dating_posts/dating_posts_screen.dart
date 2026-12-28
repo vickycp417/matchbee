@@ -443,10 +443,10 @@ class _DatingPostsScreenState extends State<DatingPostsScreen>
                         });
                       },
                       backgroundColor: const Color(0xFF0f3460),
-                      selectedColor: const Color(0xFF00ffff).withOpacity(0.2),
+                      selectedColor: const Color(0xFFC84F6A).withOpacity(0.2),
                       labelStyle: TextStyle(
                         color: _selectedDateType == type
-                            ? const Color(0xFF00ffff)
+                            ? const Color(0xFFC84F6A)
                             : const Color(0xFF9CABBA),
                       ),
                     ))
@@ -479,11 +479,11 @@ class _DatingPostsScreenState extends State<DatingPostsScreen>
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
                     color: _minRating == rating
-                        ? const Color(0xFF00ffff).withOpacity(0.2)
+                        ? const Color(0xFFC84F6A).withOpacity(0.2)
                         : const Color(0xFF0f3460),
                     borderRadius: BorderRadius.circular(8),
                     border: _minRating == rating
-                        ? Border.all(color: const Color(0xFF00ffff))
+                        ? Border.all(color: const Color(0xFFC84F6A))
                         : null,
                   ),
                   child: Row(
@@ -493,7 +493,7 @@ class _DatingPostsScreenState extends State<DatingPostsScreen>
                         Icons.star,
                         size: 16,
                         color: _minRating == rating
-                            ? const Color(0xFF00ffff)
+                            ? const Color(0xFFC84F6A)
                             : const Color(0xFF9CABBA),
                       ),
                       const SizedBox(width: 4),
@@ -501,7 +501,7 @@ class _DatingPostsScreenState extends State<DatingPostsScreen>
                         '$rating+',
                         style: TextStyle(
                           color: _minRating == rating
-                              ? const Color(0xFF00ffff)
+                              ? const Color(0xFFC84F6A)
                               : const Color(0xFF9CABBA),
                           fontSize: 12,
                           fontWeight: FontWeight.w500,
@@ -543,7 +543,7 @@ class _DatingPostsScreenState extends State<DatingPostsScreen>
                     _loadFeedPosts(refresh: true);
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF00ffff),
+                    backgroundColor: const Color(0xFFC84F6A),
                     foregroundColor: const Color(0xFF1a1a2e),
                   ),
                   child: const Text('Apply'),
@@ -570,32 +570,28 @@ class _DatingPostsScreenState extends State<DatingPostsScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0f3460),
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF1a1a2e),
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         elevation: 0,
-        title: const Text(
+        title: Text(
           'Dating Posts',
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-          ),
+          style: Theme.of(context).textTheme.headlineSmall,
         ),
         actions: [
           IconButton(
             onPressed: _showFilterBottomSheet,
-            icon: const Icon(Icons.filter_list, color: Color(0xFF00ffff)),
+            icon: const Icon(Icons.filter_list, color: Color(0xFFC84F6A)),
           ),
           IconButton(
             onPressed: _showCreatePostBottomSheet,
-            icon: const Icon(Icons.add, color: Color(0xFF00ffff)),
+            icon: const Icon(Icons.add, color: Color(0xFFC84F6A)),
           ),
         ],
         bottom: TabBar(
           controller: _tabController,
-          indicatorColor: const Color(0xFF00ffff),
-          labelColor: const Color(0xFF00ffff),
+          indicatorColor: const Color(0xFFC84F6A),
+          labelColor: const Color(0xFFC84F6A),
           unselectedLabelColor: const Color(0xFF9CABBA),
           isScrollable: true,
           tabs: [
@@ -650,7 +646,7 @@ class _DatingPostsScreenState extends State<DatingPostsScreen>
     if (_feedPosts.isEmpty && _isLoadingFeed) {
       return const Center(
         child: CircularProgressIndicator(
-          valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF00ffff)),
+          valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFC84F6A)),
         ),
       );
     }
@@ -686,7 +682,7 @@ class _DatingPostsScreenState extends State<DatingPostsScreen>
             ElevatedButton(
               onPressed: _showCreatePostBottomSheet,
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF00ffff),
+                backgroundColor: const Color(0xFFC84F6A),
                 foregroundColor: const Color(0xFF1a1a2e),
                 padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
               ),
@@ -699,7 +695,7 @@ class _DatingPostsScreenState extends State<DatingPostsScreen>
 
     return RefreshIndicator(
       onRefresh: () => _loadFeedPosts(refresh: true),
-      color: const Color(0xFF00ffff),
+      color: const Color(0xFFC84F6A),
       backgroundColor: const Color(0xFF1a1a2e),
       child: ListView.builder(
         controller: _feedScrollController,
@@ -711,7 +707,7 @@ class _DatingPostsScreenState extends State<DatingPostsScreen>
               child: Padding(
                 padding: EdgeInsets.all(16),
                 child: CircularProgressIndicator(
-                  valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF00ffff)),
+                  valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFC84F6A)),
                 ),
               ),
             );
@@ -735,7 +731,7 @@ class _DatingPostsScreenState extends State<DatingPostsScreen>
     if (_userPosts.isEmpty && _isLoadingUserPosts) {
       return const Center(
         child: CircularProgressIndicator(
-          valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF00ffff)),
+          valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFC84F6A)),
         ),
       );
     }
@@ -771,7 +767,7 @@ class _DatingPostsScreenState extends State<DatingPostsScreen>
             ElevatedButton(
               onPressed: _showCreatePostBottomSheet,
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF00ffff),
+                backgroundColor: const Color(0xFFC84F6A),
                 foregroundColor: const Color(0xFF1a1a2e),
                 padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
               ),
@@ -784,7 +780,7 @@ class _DatingPostsScreenState extends State<DatingPostsScreen>
 
     return RefreshIndicator(
       onRefresh: () => _loadUserPosts(refresh: true),
-      color: const Color(0xFF00ffff),
+      color: const Color(0xFFC84F6A),
       backgroundColor: const Color(0xFF1a1a2e),
       child: ListView.builder(
         controller: _userPostsScrollController,
@@ -796,7 +792,7 @@ class _DatingPostsScreenState extends State<DatingPostsScreen>
               child: Padding(
                 padding: EdgeInsets.all(16),
                 child: CircularProgressIndicator(
-                  valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF00ffff)),
+                  valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFC84F6A)),
                 ),
               ),
             );
@@ -825,7 +821,7 @@ class _DatingPostsScreenState extends State<DatingPostsScreen>
     if (_pendingPosts.isEmpty && _isLoadingPending) {
       return const Center(
         child: CircularProgressIndicator(
-          valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF00ffff)),
+          valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFC84F6A)),
         ),
       );
     }
@@ -864,7 +860,7 @@ class _DatingPostsScreenState extends State<DatingPostsScreen>
 
     return RefreshIndicator(
       onRefresh: () => _loadPendingPosts(refresh: true),
-      color: const Color(0xFF00ffff),
+      color: const Color(0xFFC84F6A),
       backgroundColor: const Color(0xFF1a1a2e),
       child: Column(
         children: [
@@ -880,7 +876,7 @@ class _DatingPostsScreenState extends State<DatingPostsScreen>
                     child: Padding(
                       padding: EdgeInsets.all(16),
                       child: CircularProgressIndicator(
-                        valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF00ffff)),
+                        valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFC84F6A)),
                       ),
                     ),
                   );

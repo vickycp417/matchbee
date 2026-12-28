@@ -108,7 +108,7 @@ class _HomeDrawerState extends State<HomeDrawer> {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
                           content: Text('Updating location...'),
-                          backgroundColor: Color(0xFF00ffff),
+                          backgroundColor: Color(0xFFC84F6A),
                         ),
                       );
                       final success = await LocationService().forceUpdateLocation();
@@ -140,7 +140,7 @@ class _HomeDrawerState extends State<HomeDrawer> {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
                           content: Text('Settings coming soon!'),
-                          backgroundColor: Color(0xFF00ffff),
+                          backgroundColor: Color(0xFFC84F6A),
                         ),
                       );
                     }, themeManager),
@@ -174,7 +174,7 @@ class _HomeDrawerState extends State<HomeDrawer> {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
                           content: Text('Help & Support coming soon!'),
-                          backgroundColor: Color(0xFF00ffff),
+                          backgroundColor: Color(0xFFC84F6A),
                         ),
                       );
                     }, themeManager),
@@ -216,14 +216,14 @@ class _HomeDrawerState extends State<HomeDrawer> {
         border: Border.all(
           color: isBackdoorMode 
             ? const Color(0xFFff6b6b).withOpacity(0.5)
-            : const Color(0xFF00ffff).withOpacity(0.3),
+            : const Color(0xFFC84F6A).withOpacity(0.3),
           width: 1,
         ),
         boxShadow: [
           BoxShadow(
             color: isBackdoorMode 
               ? const Color(0xFFff6b6b).withOpacity(0.1)
-              : const Color(0xFF00ffff).withOpacity(0.1),
+              : const Color(0xFFC84F6A).withOpacity(0.1),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),
@@ -239,12 +239,12 @@ class _HomeDrawerState extends State<HomeDrawer> {
                 decoration: BoxDecoration(
                   color: isBackdoorMode 
                     ? const Color(0xFFff6b6b).withOpacity(0.2)
-                    : const Color(0xFF00ffff).withOpacity(0.2),
+                    : const Color(0xFFC84F6A).withOpacity(0.2),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
                     color: isBackdoorMode 
                       ? const Color(0xFFff6b6b)
-                      : const Color(0xFF00ffff),
+                      : const Color(0xFFC84F6A),
                     width: 1,
                   ),
                 ),
@@ -258,7 +258,7 @@ class _HomeDrawerState extends State<HomeDrawer> {
                       _modeService.getModeIcon(_currentActiveMode ?? 'swipeSizzle'),
                       style: const TextStyle(
                         fontSize: 20,
-                        color: Color(0xFF00ffff),
+                        color: Color(0xFFC84F6A),
                       ),
                     ),
               ),
@@ -310,7 +310,7 @@ class _HomeDrawerState extends State<HomeDrawer> {
                 gradient: LinearGradient(
                   colors: isBackdoorMode 
                     ? [const Color(0xFFff6b6b), const Color(0xFFff4757)]
-                    : [const Color(0xFF00ffff), const Color(0xFF0099cc)],
+                    : [const Color(0xFFC84F6A), const Color(0xFF0099cc)],
                 ),
                 borderRadius: BorderRadius.circular(12),
               ),
@@ -366,7 +366,7 @@ class _HomeDrawerState extends State<HomeDrawer> {
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
               colors: [
-                Color(0xFF00ffff),
+                Color(0xFFC84F6A),
                 Color(0xFF0099cc),
                 Color(0xFF006699),
               ],
@@ -565,7 +565,7 @@ Colors.white.withOpacity(0.3),
             style: const TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w700,
-              color: Color(0xFF00ffff),
+              color: Color(0xFFC84F6A),
               letterSpacing: 1.2,
             ),
           ),
@@ -642,12 +642,12 @@ Colors.white.withOpacity(0.1),
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [Color(0xFF00ffff), Color(0xFF0099cc)],
+                    colors: [Color(0xFFC84F6A), Color(0xFF0099cc)],
                   ),
                   borderRadius: BorderRadius.circular(16),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFF00ffff).withOpacity(0.3),
+                      color: const Color(0xFFC84F6A).withOpacity(0.3),
                       blurRadius: 8,
                       offset: const Offset(0, 2),
                     ),

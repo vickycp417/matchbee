@@ -24,12 +24,12 @@ class PointsCard extends StatelessWidget {
         ),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: const Color(0xFF00ffff).withOpacity(0.3),
+          color: const Color(0xFFC84F6A).withOpacity(0.3),
           width: 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF00ffff).withOpacity(0.1),
+            color: const Color(0xFFC84F6A).withOpacity(0.1),
             blurRadius: 12,
             spreadRadius: 0,
             offset: const Offset(0, 2),
@@ -46,8 +46,8 @@ class PointsCard extends StatelessWidget {
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      const Color(0xFF00ffff),
-                      const Color(0xFF00ffff).withOpacity(0.8),
+                      const Color(0xFFC84F6A),
+                      const Color(0xFFC84F6A).withOpacity(0.8),
                     ],
                   ),
                   borderRadius: BorderRadius.circular(10),
@@ -63,7 +63,7 @@ class PointsCard extends StatelessWidget {
                 child: Text(
                   'Points',
                   style: TextStyle(
-                    color: Color(0xFF00ffff),
+                    color: Color(0xFFC84F6A),
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                   ),
@@ -77,12 +77,12 @@ class PointsCard extends StatelessWidget {
           Text(
             _formatPoints(pointsInfo.balance),
             style: const TextStyle(
-              color: Color(0xFF00ffff),
+              color: Color(0xFFC84F6A),
               fontSize: 28,
               fontWeight: FontWeight.w700,
               shadows: [
                 Shadow(
-                  color: Color(0xFF00ffff),
+                  color: Color(0xFFC84F6A),
                   blurRadius: 8,
                 ),
               ],
@@ -158,7 +158,7 @@ class PointsCard extends StatelessWidget {
                 'This Week',
                 pointsInfo.weeklyEarned,
                 Icons.calendar_today,
-                const Color(0xFF00ffff),
+                const Color(0xFFC84F6A),
               ),
             ],
           ),

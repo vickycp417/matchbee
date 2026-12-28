@@ -26,12 +26,12 @@ class DashboardHeader extends StatelessWidget {
         ),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: const Color(0xFF00ffff).withOpacity(0.3),
+          color: const Color(0xFFC84F6A).withOpacity(0.3),
           width: 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF00ffff).withOpacity(0.1),
+            color: const Color(0xFFC84F6A).withOpacity(0.1),
             blurRadius: 20,
             spreadRadius: 0,
             offset: const Offset(0, 4),
@@ -48,14 +48,14 @@ class DashboardHeader extends StatelessWidget {
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      const Color(0xFF00ffff),
-                      const Color(0xFF00ffff).withOpacity(0.8),
+                      const Color(0xFFC84F6A),
+                      const Color(0xFFC84F6A).withOpacity(0.8),
                     ],
                   ),
                   borderRadius: BorderRadius.circular(16),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFF00ffff).withOpacity(0.3),
+                      color: const Color(0xFFC84F6A).withOpacity(0.3),
                       blurRadius: 8,
                       spreadRadius: 0,
                       offset: const Offset(0, 2),
@@ -76,12 +76,12 @@ class DashboardHeader extends StatelessWidget {
                     Text(
                       'Level $level',
                       style: const TextStyle(
-                        color: Color(0xFF00ffff),
+                        color: Color(0xFFC84F6A),
                         fontSize: 24,
                         fontWeight: FontWeight.w700,
                         shadows: [
                           Shadow(
-                            color: Color(0xFF00ffff),
+                            color: Color(0xFFC84F6A),
                             blurRadius: 8,
                           ),
                         ],
@@ -110,7 +110,7 @@ class DashboardHeader extends StatelessWidget {
               color: const Color(0xFF111418).withOpacity(0.5),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: const Color(0xFF00ffff).withOpacity(0.2),
+                color: const Color(0xFFC84F6A).withOpacity(0.2),
                 width: 1,
               ),
             ),
@@ -120,7 +120,7 @@ class DashboardHeader extends StatelessWidget {
                 const Text(
                   'Today\'s Progress',
                   style: TextStyle(
-                    color: Color(0xFF00ffff),
+                    color: Color(0xFFC84F6A),
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                   ),
@@ -133,7 +133,7 @@ class DashboardHeader extends StatelessWidget {
                         icon: Icons.stars,
                         label: 'Points',
                         value: todaysSummary.pointsEarned.toString(),
-                        color: const Color(0xFF00ffff),
+                        color: const Color(0xFFC84F6A),
                       ),
                     ),
                     Expanded(

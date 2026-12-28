@@ -33,16 +33,16 @@ class ProfileHeader extends StatelessWidget {
               icon: Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF00ffff).withOpacity(0.1),
+                  color: const Color(0xFFC84F6A).withOpacity(0.1),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
-                    color: const Color(0xFF00ffff).withOpacity(0.3),
+                    color: const Color(0xFFC84F6A).withOpacity(0.3),
                     width: 1,
                   ),
                 ),
                 child: const Icon(
                   Icons.arrow_back_ios_new,
-                  color: Color(0xFF00ffff),
+                  color: Color(0xFFC84F6A),
                   size: 18,
                 ),
               ),
@@ -96,12 +96,12 @@ class ProfileHeader extends StatelessWidget {
                     ),
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(
-                      color: const Color(0xFF00ffff).withOpacity(0.3),
+                      color: const Color(0xFFC84F6A).withOpacity(0.3),
                       width: 1,
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xFF00ffff).withOpacity(0.1),
+                        color: const Color(0xFFC84F6A).withOpacity(0.1),
                         blurRadius: 20,
                         spreadRadius: 0,
                         offset: const Offset(0, 4),
@@ -116,12 +116,12 @@ class ProfileHeader extends StatelessWidget {
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             border: Border.all(
-                              color: const Color(0xFF00ffff), 
+                              color: const Color(0xFFC84F6A),
                               width: 3
                             ),
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xFF00ffff).withOpacity(0.3),
+                                color: const Color(0xFFC84F6A).withOpacity(0.3),
                                 blurRadius: 15,
                                 spreadRadius: 2,
                                 offset: const Offset(0, 5),
@@ -137,7 +137,7 @@ class ProfileHeader extends StatelessWidget {
                                 ? const Icon(
                                     Icons.person,
                                     size: 55,
-                                    color: Color(0xFF00ffff),
+                                    color: Color(0xFFC84F6A),
                                   )
                                 : null,
                           ),
@@ -154,10 +154,10 @@ class ProfileHeader extends StatelessWidget {
                               style: const TextStyle(
                                 fontSize: 28,
                                 fontWeight: FontWeight.bold,
-                                color: Color(0xFF00ffff),
+                                color: Color(0xFFC84F6A),
                                 shadows: [
                                   Shadow(
-                                    color: Color(0xFF00ffff),
+                                    color: Color(0xFFC84F6A),
                                     blurRadius: 10,
                                   ),
                                 ],
@@ -247,16 +247,16 @@ Colors.green.withOpacity(0.6),
                   icon: Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF00ffff).withOpacity(0.1),
+                      color: const Color(0xFFC84F6A).withOpacity(0.1),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                        color: const Color(0xFF00ffff).withOpacity(0.3),
+                        color: const Color(0xFFC84F6A).withOpacity(0.3),
                         width: 1,
                       ),
                     ),
                     child: const Icon(
                       Icons.settings,
-                      color: Color(0xFF00ffff),
+                      color: Color(0xFFC84F6A),
                       size: 20,
                     ),
                   ),

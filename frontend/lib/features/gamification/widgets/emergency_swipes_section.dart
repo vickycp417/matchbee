@@ -82,7 +82,7 @@ class _EmergencySwipesSectionState extends State<EmergencySwipesSection> {
         const Text(
           'Earn Emergency Swipes',
           style: TextStyle(
-            color: Color(0xFF00ffff),
+            color: Color(0xFFC84F6A),
             fontSize: 20,
             fontWeight: FontWeight.w700,
           ),
@@ -103,13 +103,13 @@ class _EmergencySwipesSectionState extends State<EmergencySwipesSection> {
               ),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: const Color(0xFF00ffff).withOpacity(0.3),
+                color: const Color(0xFFC84F6A).withOpacity(0.3),
                 width: 1,
               ),
             ),
             child: const Center(
               child: CircularProgressIndicator(
-                valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF00ffff)),
+                valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFC84F6A)),
               ),
             ),
           ),
@@ -394,7 +394,7 @@ class _EmergencySwipesSectionState extends State<EmergencySwipesSection> {
         ),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: const Color(0xFF00ffff).withOpacity(0.3),
+          color: const Color(0xFFC84F6A).withOpacity(0.3),
           width: 1,
         ),
       ),
@@ -403,12 +403,12 @@ class _EmergencySwipesSectionState extends State<EmergencySwipesSection> {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: const Color(0xFF00ffff).withOpacity(0.2),
+              color: const Color(0xFFC84F6A).withOpacity(0.2),
               borderRadius: BorderRadius.circular(12),
             ),
             child: const Icon(
               Icons.shopping_cart,
-              color: Color(0xFF00ffff),
+              color: Color(0xFFC84F6A),
               size: 24,
             ),
           ),
@@ -422,7 +422,7 @@ class _EmergencySwipesSectionState extends State<EmergencySwipesSection> {
                 const Text(
                   'Use Points',
                   style: TextStyle(
-                    color: Color(0xFF00ffff),
+                    color: Color(0xFFC84F6A),
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                   ),
@@ -444,8 +444,8 @@ class _EmergencySwipesSectionState extends State<EmergencySwipesSection> {
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
-                  const Color(0xFF00ffff),
-                  const Color(0xFF00ffff).withOpacity(0.8),
+                  const Color(0xFFC84F6A),
+                  const Color(0xFFC84F6A).withOpacity(0.8),
                 ],
               ),
               borderRadius: BorderRadius.circular(12),

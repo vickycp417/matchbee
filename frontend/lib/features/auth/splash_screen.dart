@@ -13,7 +13,8 @@ class SplashScreen extends StatefulWidget {
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMixin {
+class _SplashScreenState extends State<SplashScreen>
+    with TickerProviderStateMixin {
   late AnimationController _fadeController;
   late AnimationController _scaleController;
   late Animation<double> _fadeAnimation;
@@ -22,51 +23,43 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
   @override
   void initState() {
     super.initState();
-    
+
     _fadeController = AnimationController(
       duration: const Duration(milliseconds: 1500),
       vsync: this,
     );
-    
+
     _scaleController = AnimationController(
       duration: const Duration(milliseconds: 1000),
       vsync: this,
     );
-    
-    _fadeAnimation = Tween<double>(
-      begin: 0.0,
-      end: 1.0,
-    ).animate(CurvedAnimation(
-      parent: _fadeController,
-      curve: Curves.easeInOut,
-    ));
-    
-    _scaleAnimation = Tween<double>(
-      begin: 0.8,
-      end: 1.0,
-    ).animate(CurvedAnimation(
-      parent: _scaleController,
-      curve: Curves.elasticOut,
-    ));
-    
+
+    _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(parent: _fadeController, curve: Curves.easeInOut),
+    );
+
+    _scaleAnimation = Tween<double>(begin: 0.8, end: 1.0).animate(
+      CurvedAnimation(parent: _scaleController, curve: Curves.elasticOut),
+    );
+
     _fadeController.forward();
     _scaleController.forward();
-    
+
     _navigateAfterDelay();
   }
 
   Future<void> _navigateAfterDelay() async {
     await Future.delayed(const Duration(seconds: 3));
-    
+
     if (!mounted) return;
-    
+
     try {
       final tokenManager = TokenManager();
-      
+
       // Check if user is fully authenticated
       final isAuthenticated = await tokenManager.isUserAuthenticated();
       final tokenInfo = await tokenManager.getTokenInfo();
-      
+
       if (kDebugMode) {
         print('Splash Debug - Authenticated: $isAuthenticated');
       }
@@ -87,7 +80,7 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
             print('FCM token registration failed: $e');
           }
         }
-        
+
         // User is fully authenticated and onboarded, go to home
         if (mounted) {
           Navigator.pushReplacement(
@@ -140,35 +133,49 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
                   alignment: Alignment.center,
                   children: [
                     Container(
-                      width: 160,
-                      height: 160,
+                      width: 176,
+                      height: 176,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        gradient: LinearGradient(
-                          colors: [
-                            themeManager.primaryColor.withValues(alpha: 0.4),
-                            themeManager.accentColor.withValues(alpha: 0.4),
-                          ],
+                        color: themeManager.primaryColor.withValues(
+                          alpha: 0.08,
+                        ),
+                        border: Border.all(
+                          color: themeManager.primaryColor.withValues(
+                            alpha: 0.16,
+                          ),
                         ),
                       ),
                     ),
                     Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
+                        Icon(
+                          Icons.favorite_rounded,
+                          size: 38,
+                          color: themeManager.primaryColor,
+                        ),
+                        const SizedBox(height: 8),
                         Text(
-                          'match',
-                          style: TextStyle(
-                            fontSize: 32,
+                          'MatchBee',
+                          style: Theme.of(
+                            context,
+                          ).textTheme.headlineMedium?.copyWith(
                             color: themeManager.textColor,
-                            fontWeight: FontWeight.w300,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
+                        const SizedBox(height: 4),
                         Text(
-                          'GPT',
-                          style: TextStyle(
-                            fontSize: 32,
-                            color: themeManager.accentColor,
-                            fontWeight: FontWeight.bold,
+                          'A little closer to your person',
+                          style: Theme.of(
+                            context,
+                          ).textTheme.bodySmall?.copyWith(
+                            color:
+                                themeManager
+                                    .currentThemeData
+                                    .colorScheme
+                                    .onSurfaceVariant,
                           ),
                         ),
                       ],

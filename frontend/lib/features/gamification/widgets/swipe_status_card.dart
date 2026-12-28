@@ -27,12 +27,12 @@ class SwipeStatusCard extends StatelessWidget {
         ),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: const Color(0xFF00ffff).withOpacity(0.3),
+          color: const Color(0xFFC84F6A).withOpacity(0.3),
           width: 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF00ffff).withOpacity(0.1),
+            color: const Color(0xFFC84F6A).withOpacity(0.1),
             blurRadius: 12,
             spreadRadius: 0,
             offset: const Offset(0, 2),
@@ -66,7 +66,7 @@ class SwipeStatusCard extends StatelessWidget {
                 child: Text(
                   'Swipes',
                   style: TextStyle(
-                    color: Color(0xFF00ffff),
+                    color: Color(0xFFC84F6A),
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                   ),
@@ -184,10 +184,10 @@ class SwipeStatusCard extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
-                color: const Color(0xFF00ffff).withOpacity(0.2),
+                color: const Color(0xFFC84F6A).withOpacity(0.2),
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(
-                  color: const Color(0xFF00ffff).withOpacity(0.3),
+                  color: const Color(0xFFC84F6A).withOpacity(0.3),
                   width: 1,
                 ),
               ),
@@ -196,14 +196,14 @@ class SwipeStatusCard extends StatelessWidget {
                 children: [
                   Icon(
                     Icons.add_circle_outline,
-                    color: Color(0xFF00ffff),
+                    color: Color(0xFFC84F6A),
                     size: 14,
                   ),
                   SizedBox(width: 4),
                   Text(
                     'Earn more',
                     style: TextStyle(
-                      color: Color(0xFF00ffff),
+                      color: Color(0xFFC84F6A),
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                     ),

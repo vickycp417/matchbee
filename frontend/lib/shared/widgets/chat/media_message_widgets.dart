@@ -53,7 +53,7 @@ Colors.black.withOpacity(0.1),
                     ),
                     child: const Center(
                       child: CircularProgressIndicator(
-                        valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF00ffff)),
+                        valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFC84F6A)),
                       ),
                     ),
                   );
@@ -65,7 +65,7 @@ Colors.black.withOpacity(0.1),
                       color: const Color(0xFF1a1a2e),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                        color: const Color(0xFF00ffff).withOpacity(0.3),
+                        color: const Color(0xFFC84F6A).withOpacity(0.3),
                         width: 1,
                       ),
                     ),
@@ -240,8 +240,8 @@ class _VoiceMessageWidgetState extends State<VoiceMessageWidget>
           end: Alignment.bottomRight,
           colors: widget.isMyMessage
               ? [
-                  const Color(0xFF00ffff).withOpacity(0.1),
-                  const Color(0xFF00ffff).withOpacity(0.05),
+                  const Color(0xFFC84F6A).withOpacity(0.1),
+                  const Color(0xFFC84F6A).withOpacity(0.05),
                 ]
               : [
                   const Color(0xFF1a1a2e).withOpacity(0.8),
@@ -250,7 +250,7 @@ class _VoiceMessageWidgetState extends State<VoiceMessageWidget>
         ),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: const Color(0xFF00ffff).withOpacity(0.3),
+          color: const Color(0xFFC84F6A).withOpacity(0.3),
           width: 1,
         ),
       ),
@@ -265,14 +265,14 @@ class _VoiceMessageWidgetState extends State<VoiceMessageWidget>
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    const Color(0xFF00ffff),
-                    const Color(0xFF00ffff).withOpacity(0.8),
+                    const Color(0xFFC84F6A),
+                    const Color(0xFFC84F6A).withOpacity(0.8),
                   ],
                 ),
                 borderRadius: BorderRadius.circular(20),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFF00ffff).withOpacity(0.3),
+                    color: const Color(0xFFC84F6A).withOpacity(0.3),
                     blurRadius: 8,
                     spreadRadius: 0,
                     offset: const Offset(0, 2),
@@ -326,7 +326,7 @@ class _VoiceMessageWidgetState extends State<VoiceMessageWidget>
                             height: waveHeight,
                             decoration: BoxDecoration(
                               color: isActive
-                                  ? const Color(0xFF00ffff)
+                                  ? const Color(0xFFC84F6A)
                                   : const Color(0xFF9CABBA).withOpacity(0.5),
                               borderRadius: BorderRadius.circular(1),
                             ),
@@ -452,7 +452,7 @@ class FullScreenImageViewer extends StatelessWidget {
                   if (loadingProgress == null) return child;
                   return const Center(
                     child: CircularProgressIndicator(
-                      valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF00ffff)),
+                      valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFC84F6A)),
                     ),
                   );
                 },

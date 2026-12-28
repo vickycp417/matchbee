@@ -147,7 +147,7 @@ class EmergencySwipesButton extends StatelessWidget {
                       child: Text(
                         'Emergency Swipes',
                         style: TextStyle(
-                          color: Color(0xFF00ffff),
+                          color: Color(0xFFC84F6A),
                           fontSize: 24,
                           fontWeight: FontWeight.w700,
                         ),

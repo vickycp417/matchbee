@@ -131,15 +131,15 @@ class _ChatDebugScreenState extends State<ChatDebugScreen> {
         backgroundColor: const Color(0xFF1a1a2e),
         title: const Text(
           'Chat Debug',
-          style: TextStyle(color: Color(0xFF00ffff)),
+          style: TextStyle(color: Color(0xFFC84F6A)),
         ),
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Color(0xFF00ffff)),
+          icon: const Icon(Icons.arrow_back, color: Color(0xFFC84F6A)),
           onPressed: () => Navigator.pop(context),
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.refresh, color: Color(0xFF00ffff)),
+            icon: const Icon(Icons.refresh, color: Color(0xFFC84F6A)),
             onPressed: _isLoading ? null : _runDebugTests,
           ),
         ],
@@ -150,7 +150,7 @@ class _ChatDebugScreenState extends State<ChatDebugScreen> {
           children: [
             if (_isLoading)
               const LinearProgressIndicator(
-                valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF00ffff)),
+                valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFC84F6A)),
               ),
             const SizedBox(height: 16),
             Expanded(
@@ -161,7 +161,7 @@ class _ChatDebugScreenState extends State<ChatDebugScreen> {
                   color: const Color(0xFF1a1a2e),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
-                    color: const Color(0xFF00ffff).withOpacity(0.3),
+                    color: const Color(0xFFC84F6A).withOpacity(0.3),
                   ),
                 ),
                 child: SingleChildScrollView(

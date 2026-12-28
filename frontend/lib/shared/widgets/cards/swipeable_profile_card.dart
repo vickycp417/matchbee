@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../../core/theme/theme_manager.dart';
+import '../../../core/theme/warm_rose_tokens.dart';
 import '../../models/user_model.dart';
 
 class SwipeableProfileCard extends StatefulWidget {
@@ -160,9 +161,9 @@ class _SwipeableProfileCardState extends State<SwipeableProfileCard>
 
   Color _getSwipeColor() {
     if (_dragOffset.dx > _swipeThreshold) {
-      return Colors.green;
+      return WarmRoseTokens.like;
     } else if (_dragOffset.dx < -_swipeThreshold) {
-      return Colors.red;
+      return WarmRoseTokens.pass;
     }
     return Colors.transparent;
   }

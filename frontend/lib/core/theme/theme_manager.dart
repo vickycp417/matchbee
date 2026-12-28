@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'app_themes.dart';
+import 'warm_rose_tokens.dart';
 
 class ThemeManager extends ChangeNotifier {
   static const String _themeKey = 'selected_theme';
@@ -20,7 +21,7 @@ class ThemeManager extends ChangeNotifier {
   String get currentThemeName => AppThemes.themes[_currentTheme]!.name;
 
   // Get all available themes for UI
-  List<AppThemeType> get availableThemes => AppThemeType.values;
+  List<AppThemeType> get availableThemes => const [AppThemeType.modernTinder];
 
   ThemeManager() {
     _loadThemeFromPreferences();
@@ -29,11 +30,16 @@ class ThemeManager extends ChangeNotifier {
   Future<void> _loadThemeFromPreferences() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      final themeIndex = prefs.getInt(_themeKey) ?? 0;
+      final savedThemeIndex = prefs.getInt(_themeKey) ?? 0;
       final isDark = prefs.getBool(_brightnessKey) ?? false;
 
-      _currentTheme = AppThemeType.values[themeIndex];
+      // Migrate old palette selections to the MatchBee brand while preserving
+      // the user's light/dark preference.
+      _currentTheme = AppThemeType.modernTinder;
       _isDarkMode = isDark;
+      if (savedThemeIndex != AppThemeType.modernTinder.index) {
+        await prefs.setInt(_themeKey, AppThemeType.modernTinder.index);
+      }
       notifyListeners();
     } catch (e) {
       // Use default theme if loading fails
@@ -79,7 +85,7 @@ class ThemeManager extends ChangeNotifier {
   // Get theme colors for easy access
   Color get primaryColor => currentThemeData.colorScheme.primary;
   Color get accentColor => currentThemeData.colorScheme.secondary;
-  Color get backgroundColor => currentThemeData.colorScheme.surface;
+  Color get backgroundColor => currentThemeData.scaffoldBackgroundColor;
   Color get textColor => currentThemeData.colorScheme.onSurface;
   Color get cardColor => currentThemeData.colorScheme.surface;
   Color get buttonColor => currentThemeData.colorScheme.primary;
@@ -89,14 +95,13 @@ class ThemeManager extends ChangeNotifier {
   Map<String, dynamic> getThemeInfo(AppThemeType themeType) {
     final theme = AppThemes.themes[themeType]!;
     final lightTheme = theme.lightTheme;
-    final darkTheme = theme.darkTheme;
 
     return {
       'name': theme.name,
       'lightPrimary': lightTheme.colorScheme.primary,
       'lightSecondary': lightTheme.colorScheme.secondary,
-      'darkPrimary': darkTheme.colorScheme.primary,
-      'darkSecondary': darkTheme.colorScheme.secondary,
+      'darkPrimary': WarmRoseTokens.like,
+      'darkSecondary': WarmRoseTokens.superLike,
       'isCurrent': _currentTheme == themeType,
     };
   }

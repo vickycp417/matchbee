@@ -19,7 +19,7 @@ class StreakCards extends StatelessWidget {
         const Text(
           'Streaks',
           style: TextStyle(
-            color: Color(0xFF00ffff),
+            color: Color(0xFFC84F6A),
             fontSize: 20,
             fontWeight: FontWeight.w700,
           ),

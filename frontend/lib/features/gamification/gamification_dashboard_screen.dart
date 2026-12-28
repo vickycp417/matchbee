@@ -124,12 +124,12 @@ class _GamificationDashboardScreenState extends State<GamificationDashboardScree
         title: const Text(
           'Gamification',
           style: TextStyle(
-            color: Color(0xFF00ffff),
+            color: Color(0xFFC84F6A),
             fontSize: 24,
             fontWeight: FontWeight.w600,
             shadows: [
               Shadow(
-                color: Color(0xFF00ffff),
+                color: Color(0xFFC84F6A),
                 blurRadius: 10,
               ),
             ],
@@ -144,18 +144,18 @@ class _GamificationDashboardScreenState extends State<GamificationDashboardScree
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
               colors: [
-                const Color(0xFF00ffff).withOpacity(0.2),
-                const Color(0xFF00ffff).withOpacity(0.1),
+                const Color(0xFFC84F6A).withOpacity(0.2),
+                const Color(0xFFC84F6A).withOpacity(0.1),
               ],
             ),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: const Color(0xFF00ffff).withOpacity(0.3),
+              color: const Color(0xFFC84F6A).withOpacity(0.3),
               width: 1,
             ),
           ),
           child: IconButton(
-            icon: const Icon(Icons.arrow_back, color: Color(0xFF00ffff), size: 24),
+            icon: const Icon(Icons.arrow_back, color: Color(0xFFC84F6A), size: 24),
             onPressed: () => Navigator.pop(context),
           ),
         ),
@@ -167,18 +167,18 @@ class _GamificationDashboardScreenState extends State<GamificationDashboardScree
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  const Color(0xFF00ffff).withOpacity(0.2),
-                  const Color(0xFF00ffff).withOpacity(0.1),
+                  const Color(0xFFC84F6A).withOpacity(0.2),
+                  const Color(0xFFC84F6A).withOpacity(0.1),
                 ],
               ),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: const Color(0xFF00ffff).withOpacity(0.3),
+                color: const Color(0xFFC84F6A).withOpacity(0.3),
                 width: 1,
               ),
             ),
             child: IconButton(
-              icon: const Icon(Icons.refresh, color: Color(0xFF00ffff), size: 24),
+              icon: const Icon(Icons.refresh, color: Color(0xFFC84F6A), size: 24),
               onPressed: _loadDashboard,
             ),
           ),
@@ -254,7 +254,7 @@ class _GamificationDashboardScreenState extends State<GamificationDashboardScree
                   const Text(
                     'Failed to load gamification data',
                     style: TextStyle(
-                      color: Color(0xFF00ffff),
+                      color: Color(0xFFC84F6A),
                       fontSize: 18,
                       fontWeight: FontWeight.w600,
                     ),
@@ -272,7 +272,7 @@ class _GamificationDashboardScreenState extends State<GamificationDashboardScree
                   ElevatedButton(
                     onPressed: _loadDashboard,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF00ffff),
+                      backgroundColor: const Color(0xFFC84F6A),
                       foregroundColor: const Color(0xFF111418),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -303,7 +303,7 @@ class _GamificationDashboardScreenState extends State<GamificationDashboardScree
     return RefreshIndicator(
       onRefresh: _loadDashboard,
       backgroundColor: const Color(0xFF1a1a2e),
-      color: const Color(0xFF00ffff),
+      color: const Color(0xFFC84F6A),
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.all(16),

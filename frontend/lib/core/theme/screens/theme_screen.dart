@@ -11,8 +11,8 @@ class ThemeScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Choose Theme'),
-        backgroundColor: themeManager.primaryColor,
+        title: const Text('Appearance'),
+        backgroundColor: themeManager.backgroundColor,
         elevation: 0,
       ),
       body: Column(
@@ -23,7 +23,7 @@ class ThemeScreen extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: themeManager.cardColor,
-              borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(24),
               border: Border.all(
                 color: themeManager.primaryColor.withValues(alpha: 0.2),
               ),
@@ -48,6 +48,21 @@ class ThemeScreen extends StatelessWidget {
             ),
           ),
 
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                'YOUR MATCHBEE PALETTE',
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  letterSpacing: 1.1,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ),
+
           // Theme Selection
           Expanded(
             child: ListView.builder(
@@ -61,7 +76,7 @@ class ThemeScreen extends StatelessWidget {
                 return Container(
                   margin: const EdgeInsets.only(bottom: 12),
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(24),
                     border: Border.all(
                       color:
                           isSelected
@@ -74,12 +89,12 @@ class ThemeScreen extends StatelessWidget {
                   ),
                   child: Material(
                     color: Colors.transparent,
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(24),
                     clipBehavior: Clip.antiAlias,
                     child: ListTile(
                       contentPadding: const EdgeInsets.all(16),
                       title: Text(
-                        themeInfo['name'],
+                        'Warm Rose',
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           color: themeManager.textColor,

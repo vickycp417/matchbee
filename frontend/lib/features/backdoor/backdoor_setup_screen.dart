@@ -229,14 +229,14 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(
-                color: const Color(0xFF00ffff).withOpacity(0.3),
+                color: const Color(0xFFC84F6A).withOpacity(0.3),
                 width: 1,
               ),
             ),
             child: IconButton(
               icon: const Icon(
                 Icons.arrow_back,
-                color: Color(0xFF00ffff),
+                color: Color(0xFFC84F6A),
               ),
               onPressed: () => Navigator.pop(context),
             ),
@@ -248,7 +248,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
               style: const TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.w700,
-                color: Color(0xFF00ffff),
+                color: Color(0xFFC84F6A),
               ),
             ),
           ),
@@ -273,7 +273,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
                     borderRadius: BorderRadius.circular(2),
                     gradient: index <= _currentPage
                         ? const LinearGradient(
-                            colors: [Color(0xFF00ffff), Color(0xFF00cccc)],
+                            colors: [Color(0xFFC84F6A), Color(0xFFE9A18D)],
                           )
                         : LinearGradient(
                             colors: [
@@ -318,7 +318,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
               ),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: const Color(0xFF00ffff).withOpacity(0.3),
+                color: const Color(0xFFC84F6A).withOpacity(0.3),
                 width: 1,
               ),
             ),
@@ -330,7 +330,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF00ffff),
+                    color: Color(0xFFC84F6A),
                   ),
                 ),
                 SizedBox(height: 8),
@@ -392,7 +392,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
               ),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: const Color(0xFF00ffff).withOpacity(0.3),
+                color: const Color(0xFFC84F6A).withOpacity(0.3),
                 width: 1,
               ),
             ),
@@ -404,7 +404,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF00ffff),
+                    color: Color(0xFFC84F6A),
                   ),
                 ),
                 SizedBox(height: 8),
@@ -474,7 +474,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
               ),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: const Color(0xFF00ffff).withOpacity(0.3),
+                color: const Color(0xFFC84F6A).withOpacity(0.3),
                 width: 1,
               ),
             ),
@@ -486,7 +486,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF00ffff),
+                    color: Color(0xFFC84F6A),
                   ),
                 ),
                 SizedBox(height: 8),
@@ -572,7 +572,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
               ),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: const Color(0xFF00ffff).withOpacity(0.3),
+                color: const Color(0xFFC84F6A).withOpacity(0.3),
                 width: 1,
               ),
             ),
@@ -584,7 +584,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF00ffff),
+                    color: Color(0xFFC84F6A),
                   ),
                 ),
                 SizedBox(height: 8),
@@ -609,7 +609,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
                 ],
               ),
               border: Border.all(
-                color: const Color(0xFF00ffff).withOpacity(0.3),
+                color: const Color(0xFFC84F6A).withOpacity(0.3),
                 width: 1,
               ),
               borderRadius: BorderRadius.circular(12),
@@ -640,8 +640,8 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
                   colors: [
-                    Color(0xFF00ffff),
-                    Color(0xFF00cccc),
+                    Color(0xFFC84F6A),
+                    Color(0xFFE9A18D),
                   ],
                 ),
                 borderRadius: BorderRadius.circular(12),
@@ -680,7 +680,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
               children: [
                 Icon(
                   Icons.auto_awesome,
-                  color: Color(0xFF00ffff),
+                  color: Color(0xFFC84F6A),
                   size: 20,
                 ),
                 SizedBox(width: 8),
@@ -689,7 +689,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF00ffff),
+                    color: Color(0xFFC84F6A),
                   ),
                 ),
               ],
@@ -714,7 +714,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
                 ),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: const Color(0xFF00ffff).withOpacity(0.3),
+                  color: const Color(0xFFC84F6A).withOpacity(0.3),
                 ),
               ),
               child: Material(
@@ -727,7 +727,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
                         content: Text('Suggestion applied!'),
-                        backgroundColor: Color(0xFF00ffff),
+                        backgroundColor: Color(0xFFC84F6A),
                       ),
                     );
                   },
@@ -737,7 +737,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
                       children: [
                         const Icon(
                           Icons.lightbulb_outline,
-                          color: Color(0xFF00ffff),
+                          color: Color(0xFFC84F6A),
                           size: 16,
                         ),
                         const SizedBox(width: 8),
@@ -765,10 +765,10 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
             const SizedBox(height: 16),
             TextButton.icon(
               onPressed: () => setState(() => _aiSuggestions = []),
-              icon: const Icon(Icons.close, color: Color(0xFF00ffff)),
+              icon: const Icon(Icons.close, color: Color(0xFFC84F6A)),
               label: const Text(
                 'Dismiss',
-                style: TextStyle(color: Color(0xFF00ffff)),
+                style: TextStyle(color: Color(0xFFC84F6A)),
               ),
             ),
           ],
@@ -785,7 +785,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
         style: const TextStyle(
           fontSize: 18,
           fontWeight: FontWeight.w600,
-          color: Color(0xFF00ffff),
+          color: Color(0xFFC84F6A),
         ),
       ),
     );
@@ -809,8 +809,8 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
               gradient: isSelected 
                   ? const LinearGradient(
                       colors: [
-                        Color(0xFF00ffff),
-                        Color(0xFF00cccc),
+                        Color(0xFFC84F6A),
+                        Color(0xFFE9A18D),
                       ],
                     )
                   : LinearGradient(
@@ -822,8 +822,8 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
                 color: isSelected 
-                    ? const Color(0xFF00ffff)
-                    : const Color(0xFF00ffff).withOpacity(0.3),
+                    ? const Color(0xFFC84F6A)
+                    : const Color(0xFFC84F6A).withOpacity(0.3),
                 width: 1,
               ),
             ),
@@ -869,8 +869,8 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
               gradient: isSelected 
                   ? const LinearGradient(
                       colors: [
-                        Color(0xFF00ffff),
-                        Color(0xFF00cccc),
+                        Color(0xFFC84F6A),
+                        Color(0xFFE9A18D),
                       ],
                     )
                   : LinearGradient(
@@ -882,8 +882,8 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
                 color: isSelected 
-                    ? const Color(0xFF00ffff)
-                    : const Color(0xFF00ffff).withOpacity(0.3),
+                    ? const Color(0xFFC84F6A)
+                    : const Color(0xFFC84F6A).withOpacity(0.3),
                 width: 1,
               ),
             ),
@@ -917,7 +917,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
         ),
         border: Border(
           top: BorderSide(
-            color: const Color(0xFF00ffff).withOpacity(0.3),
+            color: const Color(0xFFC84F6A).withOpacity(0.3),
           ),
         ),
       ),
@@ -928,7 +928,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
               child: Container(
                 decoration: BoxDecoration(
                   border: Border.all(
-                    color: const Color(0xFF00ffff).withOpacity(0.3),
+                    color: const Color(0xFFC84F6A).withOpacity(0.3),
                     width: 1,
                   ),
                   borderRadius: BorderRadius.circular(12),
@@ -948,7 +948,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
                   child: const Text(
                     'Back',
                     style: TextStyle(
-                      color: Color(0xFF00ffff),
+                      color: Color(0xFFC84F6A),
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -961,8 +961,8 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    Color(0xFF00ffff),
-                    Color(0xFF00cccc),
+                    Color(0xFFC84F6A),
+                    Color(0xFFE9A18D),
                   ],
                 ),
                 borderRadius: BorderRadius.all(Radius.circular(12)),
@@ -1148,7 +1148,7 @@ class _BackdoorSetupScreenState extends State<BackdoorSetupScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: const Color(0xFF00ffff),
+        backgroundColor: const Color(0xFFC84F6A),
       ),
     );
   }

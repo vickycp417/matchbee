@@ -92,7 +92,7 @@ class _DatingPostCardState extends State<DatingPostCard>
         color: const Color(0xFF1a1a2e),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: const Color(0xFF00ffff).withOpacity(0.1),
+          color: const Color(0xFFC84F6A).withOpacity(0.1),
           width: 1,
         ),
       ),
@@ -124,12 +124,12 @@ class _DatingPostCardState extends State<DatingPostCard>
             backgroundImage: widget.post.userProfile?.profilePictureUrl != null
                 ? CachedNetworkImageProvider(widget.post.userProfile!.profilePictureUrl!)
                 : null,
-            backgroundColor: const Color(0xFF00ffff).withOpacity(0.2),
+            backgroundColor: const Color(0xFFC84F6A).withOpacity(0.2),
             child: widget.post.userProfile?.profilePictureUrl == null
                 ? Text(
                     widget.post.userProfile?.name.substring(0, 1).toUpperCase() ?? 'U',
                     style: const TextStyle(
-                      color: Color(0xFF00ffff),
+                      color: Color(0xFFC84F6A),
                       fontWeight: FontWeight.bold,
                     ),
                   )
@@ -163,7 +163,7 @@ class _DatingPostCardState extends State<DatingPostCard>
                       Text(
                         widget.post.partnerProfile!.name,
                         style: const TextStyle(
-                          color: Color(0xFF00ffff),
+                          color: Color(0xFFC84F6A),
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
                         ),
@@ -254,7 +254,7 @@ class _DatingPostCardState extends State<DatingPostCard>
               color: const Color(0xFF0f3460),
               child: const Center(
                 child: CircularProgressIndicator(
-                  valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF00ffff)),
+                  valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFC84F6A)),
                 ),
               ),
             ),
@@ -292,7 +292,7 @@ Colors.black.withOpacity(0.3),
         color: const Color(0xFF0f3460),
         child: const Center(
           child: CircularProgressIndicator(
-            valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF00ffff)),
+            valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFC84F6A)),
           ),
         ),
       ),
@@ -342,7 +342,7 @@ Colors.black.withOpacity(0.3),
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: _currentMediaIndex == index
-                      ? const Color(0xFF00ffff)
+                      ? const Color(0xFFC84F6A)
                       : // ignore: deprecated_member_use
 Colors.white.withOpacity(0.5),
                 ),
@@ -426,7 +426,7 @@ Colors.black.withOpacity(0.6),
                 Icon(
                   Icons.chat_bubble_outline,
                   color: _showCommentInput
-                      ? const Color(0xFF00ffff)
+                      ? const Color(0xFFC84F6A)
                       : const Color(0xFF9CABBA),
                   size: 24,
                 ),
@@ -475,7 +475,7 @@ Colors.black.withOpacity(0.6),
             ElevatedButton(
               onPressed: widget.onApprove,
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF00ffff),
+                backgroundColor: const Color(0xFFC84F6A),
                 foregroundColor: const Color(0xFF1a1a2e),
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 minimumSize: Size.zero,
@@ -523,7 +523,7 @@ Colors.black.withOpacity(0.6),
           return Text(
             '#$hashtag',
             style: const TextStyle(
-              color: Color(0xFF00ffff),
+              color: Color(0xFFC84F6A),
               fontSize: 14,
               fontWeight: FontWeight.w500,
             ),
@@ -591,7 +591,7 @@ Colors.black.withOpacity(0.6),
       decoration: const BoxDecoration(
         border: Border(
           top: BorderSide(
-            color: Color(0xFF00ffff),
+            color: Color(0xFFC84F6A),
             width: 0.5,
           ),
         ),
@@ -607,17 +607,17 @@ Colors.black.withOpacity(0.6),
                 hintStyle: const TextStyle(color: Color(0xFF9CABBA)),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(20),
-                  borderSide: const BorderSide(color: Color(0xFF00ffff)),
+                  borderSide: const BorderSide(color: Color(0xFFC84F6A)),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(20),
                   borderSide: BorderSide(
-                    color: const Color(0xFF00ffff).withOpacity(0.3),
+                    color: const Color(0xFFC84F6A).withOpacity(0.3),
                   ),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(20),
-                  borderSide: const BorderSide(color: Color(0xFF00ffff)),
+                  borderSide: const BorderSide(color: Color(0xFFC84F6A)),
                 ),
                 contentPadding: const EdgeInsets.symmetric(
                   horizontal: 16,
@@ -634,7 +634,7 @@ Colors.black.withOpacity(0.6),
             onPressed: _submitComment,
             icon: const Icon(
               Icons.send,
-              color: Color(0xFF00ffff),
+              color: Color(0xFFC84F6A),
             ),
           ),
         ],
@@ -670,7 +670,7 @@ Colors.black.withOpacity(0.6),
       case 'casual':
         return Colors.blue;
       default:
-        return const Color(0xFF00ffff);
+        return const Color(0xFFC84F6A);
     }
   }
 
@@ -728,7 +728,7 @@ Colors.black.withOpacity(0.6),
                 child: Text(
                   'View all ${widget.post.comments.length} comments',
                   style: const TextStyle(
-                    color: Color(0xFF00ffff), // Use cyan color for visibility
+                    color: Color(0xFFC84F6A), // Use cyan color for visibility
                     fontSize: 13,
                     fontWeight: FontWeight.w500,
                   ),
@@ -753,12 +753,12 @@ Colors.black.withOpacity(0.6),
             backgroundImage: comment.userProfile?.profilePictureUrl != null
                 ? CachedNetworkImageProvider(comment.userProfile!.profilePictureUrl!)
                 : null,
-            backgroundColor: const Color(0xFF00ffff).withOpacity(0.2),
+            backgroundColor: const Color(0xFFC84F6A).withOpacity(0.2),
             child: comment.userProfile?.profilePictureUrl == null
                 ? const Icon(
                     Icons.person,
                     size: 14,
-                    color: Color(0xFF00ffff),
+                    color: Color(0xFFC84F6A),
                   )
                 : null,
           ),

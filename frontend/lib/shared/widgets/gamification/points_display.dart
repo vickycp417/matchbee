@@ -32,18 +32,18 @@ class PointsDisplay extends StatelessWidget {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              const Color(0xFF00ffff).withOpacity(0.2),
-              const Color(0xFF00ffff).withOpacity(0.1),
+              const Color(0xFFC84F6A).withOpacity(0.2),
+              const Color(0xFFC84F6A).withOpacity(0.1),
             ],
           ),
           borderRadius: BorderRadius.circular(compact ? 16 : 20),
           border: Border.all(
-            color: const Color(0xFF00ffff).withOpacity(0.3),
+            color: const Color(0xFFC84F6A).withOpacity(0.3),
             width: 1,
           ),
           boxShadow: [
             BoxShadow(
-              color: const Color(0xFF00ffff).withOpacity(0.1),
+              color: const Color(0xFFC84F6A).withOpacity(0.1),
               blurRadius: 8,
               spreadRadius: 0,
               offset: const Offset(0, 2),
@@ -58,8 +58,8 @@ class PointsDisplay extends StatelessWidget {
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    const Color(0xFF00ffff),
-                    const Color(0xFF00ffff).withOpacity(0.8),
+                    const Color(0xFFC84F6A),
+                    const Color(0xFFC84F6A).withOpacity(0.8),
                   ],
                 ),
                 borderRadius: BorderRadius.circular(compact ? 8 : 10),
@@ -74,12 +74,12 @@ class PointsDisplay extends StatelessWidget {
             Text(
               _formatPoints(points),
               style: TextStyle(
-                color: textColor ?? const Color(0xFF00ffff),
+                color: textColor ?? const Color(0xFFC84F6A),
                 fontSize: fontSize ?? (compact ? 14 : 16),
                 fontWeight: FontWeight.w600,
                 shadows: const [
                   Shadow(
-                    color: Color(0xFF00ffff),
+                    color: Color(0xFFC84F6A),
                     blurRadius: 4,
                   ),
                 ],
@@ -90,7 +90,7 @@ class PointsDisplay extends StatelessWidget {
               Text(
                 'pts',
                 style: TextStyle(
-                  color: (textColor ?? const Color(0xFF00ffff)).withOpacity(0.7),
+                  color: (textColor ?? const Color(0xFFC84F6A)).withOpacity(0.7),
                   fontSize: (fontSize ?? 16) * 0.8,
                   fontWeight: FontWeight.w400,
                 ),

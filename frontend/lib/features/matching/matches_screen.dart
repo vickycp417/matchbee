@@ -403,31 +403,27 @@ class _MatchesScreenState extends State<MatchesScreen> {
     final themeManager = Provider.of<ThemeManager>(context);
 
     return Scaffold(
-      backgroundColor: const Color(0xFF111418),
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF111418),
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         elevation: 0,
         leading: const SizedBox.shrink(),
-        title: const Text(
+        title: Text(
           'Matches',
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: 24,
-            fontWeight: FontWeight.w700,
-          ),
+          style: Theme.of(context).textTheme.headlineSmall,
         ),
         centerTitle: true,
         actions: [
           IconButton(
             icon: const Icon(
               Icons.analytics_outlined,
-              color: Color(0xFF00ffff),
+              color: Color(0xFFC84F6A),
             ),
             onPressed: _navigateToStats,
             tooltip: 'View Statistics',
           ),
           IconButton(
-            icon: const Icon(Icons.refresh, color: Colors.white),
+            icon: Icon(Icons.refresh, color: Theme.of(context).colorScheme.primary),
             onPressed: () {
               _loadMatches();
               _loadStats();
@@ -583,12 +579,12 @@ class _MatchesScreenState extends State<MatchesScreen> {
           color: const Color(0xFF1a1a2e),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: const Color(0xFF00ffff).withOpacity(0.3),
+            color: const Color(0xFFC84F6A).withOpacity(0.3),
             width: 1,
           ),
           boxShadow: [
             BoxShadow(
-              color: const Color(0xFF00ffff).withOpacity(0.1),
+              color: const Color(0xFFC84F6A).withOpacity(0.1),
               blurRadius: 8,
               offset: const Offset(0, 2),
             ),
@@ -603,7 +599,7 @@ class _MatchesScreenState extends State<MatchesScreen> {
                 const Text(
                   'Quick Stats',
                   style: TextStyle(
-                    color: Color(0xFF00ffff),
+                    color: Color(0xFFC84F6A),
                     fontSize: 20,
                     fontWeight: FontWeight.w700,
                   ),
@@ -616,17 +612,17 @@ class _MatchesScreenState extends State<MatchesScreen> {
                       vertical: 6,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF00ffff).withOpacity(0.1),
+                      color: const Color(0xFFC84F6A).withOpacity(0.1),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                        color: const Color(0xFF00ffff),
+                        color: const Color(0xFFC84F6A),
                         width: 1,
                       ),
                     ),
                     child: const Text(
                       'View All',
                       style: TextStyle(
-                        color: Color(0xFF00ffff),
+                        color: Color(0xFFC84F6A),
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                       ),
@@ -643,7 +639,7 @@ class _MatchesScreenState extends State<MatchesScreen> {
                   width: 24,
                   child: CircularProgressIndicator(
                     strokeWidth: 2,
-                    color: Color(0xFF00ffff),
+                    color: Color(0xFFC84F6A),
                   ),
                 ),
               )
@@ -664,7 +660,7 @@ class _MatchesScreenState extends State<MatchesScreen> {
                       'Today',
                       _stats!.matchesToday.toString(),
                       Icons.today,
-                      const Color(0xFF00ffff),
+                      const Color(0xFFC84F6A),
                     ),
                   ),
                   const SizedBox(width: 16),
@@ -899,17 +895,17 @@ class _MatchesScreenState extends State<MatchesScreen> {
                       vertical: 6,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF00ffff).withOpacity(0.1),
+                      color: const Color(0xFFC84F6A).withOpacity(0.1),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                        color: const Color(0xFF00ffff),
+                        color: const Color(0xFFC84F6A),
                         width: 1,
                       ),
                     ),
                     child: Text(
                       'View All ${_likes.length}',
                       style: const TextStyle(
-                        color: Color(0xFF00ffff),
+                        color: Color(0xFFC84F6A),
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                       ),
@@ -926,12 +922,12 @@ class _MatchesScreenState extends State<MatchesScreen> {
                 color: const Color(0xFF1a1a2e),
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(
-                  color: const Color(0xFF00ffff).withOpacity(0.3),
+                  color: const Color(0xFFC84F6A).withOpacity(0.3),
                   width: 1,
                 ),
               ),
               child: const Center(
-                child: CircularProgressIndicator(color: Color(0xFF00ffff)),
+                child: CircularProgressIndicator(color: Color(0xFFC84F6A)),
               ),
             )
           else if (_likes.isEmpty)
@@ -941,7 +937,7 @@ class _MatchesScreenState extends State<MatchesScreen> {
                 color: const Color(0xFF1a1a2e),
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(
-                  color: const Color(0xFF00ffff).withOpacity(0.3),
+                  color: const Color(0xFFC84F6A).withOpacity(0.3),
                   width: 1,
                 ),
               ),
@@ -954,7 +950,7 @@ class _MatchesScreenState extends State<MatchesScreen> {
                         const Text(
                           'No likes yet',
                           style: TextStyle(
-                            color: Color(0xFF00ffff),
+                            color: Color(0xFFC84F6A),
                             fontSize: 18,
                             fontWeight: FontWeight.w700,
                           ),
@@ -970,7 +966,7 @@ class _MatchesScreenState extends State<MatchesScreen> {
                   const SizedBox(width: 16),
                   const Icon(
                     Icons.favorite_border,
-                    color: Color(0xFF00ffff),
+                    color: Color(0xFFC84F6A),
                     size: 40,
                   ),
                 ],
@@ -1005,14 +1001,14 @@ class _MatchesScreenState extends State<MatchesScreen> {
             border: Border.all(
               color:
                   like.isViewed
-                      ? const Color(0xFF00ffff).withOpacity(0.3)
-                      : const Color(0xFF00ffff),
+                      ? const Color(0xFFC84F6A).withOpacity(0.3)
+                      : const Color(0xFFC84F6A),
               width: like.isViewed ? 1 : 2,
             ),
             boxShadow: [
               if (!like.isViewed)
                 BoxShadow(
-                  color: const Color(0xFF00ffff).withOpacity(0.3),
+                  color: const Color(0xFFC84F6A).withOpacity(0.3),
                   blurRadius: 8,
                   offset: const Offset(0, 2),
                 ),
@@ -1127,17 +1123,17 @@ class _MatchesScreenState extends State<MatchesScreen> {
                                 ),
                                 decoration: BoxDecoration(
                                   color: const Color(
-                                    0xFF00ffff,
+                                    0xFFC84F6A,
                                   ).withOpacity(0.2),
                                   borderRadius: BorderRadius.circular(8),
                                   border: Border.all(
-                                    color: const Color(0xFF00ffff),
+                                    color: const Color(0xFFC84F6A),
                                     width: 1,
                                   ),
                                 ),
                                 child: const Icon(
                                   Icons.favorite,
-                                  color: Color(0xFF00ffff),
+                                  color: Color(0xFFC84F6A),
                                   size: 16,
                                 ),
                               ),
@@ -1222,12 +1218,12 @@ class _MatchesScreenState extends State<MatchesScreen> {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: const Color(0xFF00ffff).withOpacity(0.3),
+            color: const Color(0xFFC84F6A).withOpacity(0.3),
             width: 1,
           ),
           boxShadow: [
             BoxShadow(
-              color: const Color(0xFF00ffff).withOpacity(0.1),
+              color: const Color(0xFFC84F6A).withOpacity(0.1),
               blurRadius: 8,
               offset: const Offset(0, 2),
             ),
@@ -1314,17 +1310,17 @@ class _MatchesScreenState extends State<MatchesScreen> {
                           vertical: 4,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF00ffff).withOpacity(0.2),
+                          color: const Color(0xFFC84F6A).withOpacity(0.2),
                           borderRadius: BorderRadius.circular(8),
                           border: Border.all(
-                            color: const Color(0xFF00ffff),
+                            color: const Color(0xFFC84F6A),
                             width: 1,
                           ),
                         ),
                         child: const Text(
                           'Chat Now',
                           style: TextStyle(
-                            color: Color(0xFF00ffff),
+                            color: Color(0xFFC84F6A),
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
                           ),

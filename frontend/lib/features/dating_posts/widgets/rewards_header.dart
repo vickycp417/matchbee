@@ -18,7 +18,7 @@ class RewardsHeader extends StatelessWidget {
     if (isLoading) {
       return const Center(
         child: CircularProgressIndicator(
-          valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF00ffff)),
+          valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFC84F6A)),
         ),
       );
     }
@@ -46,7 +46,7 @@ class RewardsHeader extends StatelessWidget {
             ElevatedButton(
               onPressed: onRefresh,
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF00ffff),
+                backgroundColor: const Color(0xFFC84F6A),
                 foregroundColor: const Color(0xFF1a1a2e),
               ),
               child: const Text('Retry'),
@@ -60,7 +60,7 @@ class RewardsHeader extends StatelessWidget {
       onRefresh: () async {
         onRefresh?.call();
       },
-      color: const Color(0xFF00ffff),
+      color: const Color(0xFFC84F6A),
       backgroundColor: const Color(0xFF1a1a2e),
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
@@ -93,7 +93,7 @@ class RewardsHeader extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            Color(0xFF00ffff),
+            Color(0xFFC84F6A),
             Color(0xFF0099cc),
           ],
         ),
@@ -234,7 +234,7 @@ Colors.white.withOpacity(0.2),
         color: const Color(0xFF1a1a2e),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: const Color(0xFF00ffff).withOpacity(0.1),
+          color: const Color(0xFFC84F6A).withOpacity(0.1),
           width: 1,
         ),
       ),
@@ -245,7 +245,7 @@ Colors.white.withOpacity(0.2),
             children: [
               const Icon(
                 Icons.trending_up,
-                color: Color(0xFF00ffff),
+                color: Color(0xFFC84F6A),
                 size: 24,
               ),
               const SizedBox(width: 8),
@@ -261,7 +261,7 @@ Colors.white.withOpacity(0.2),
               Text(
                 'Level $currentLevel',
                 style: const TextStyle(
-                  color: Color(0xFF00ffff),
+                  color: Color(0xFFC84F6A),
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
                 ),
@@ -273,7 +273,7 @@ Colors.white.withOpacity(0.2),
           LinearProgressIndicator(
             value: progress.clamp(0.0, 1.0),
             backgroundColor: const Color(0xFF0f3460),
-            valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF00ffff)),
+            valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFFC84F6A)),
             minHeight: 8,
           ),
           
@@ -311,7 +311,7 @@ Colors.white.withOpacity(0.2),
         color: const Color(0xFF1a1a2e),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: const Color(0xFF00ffff).withOpacity(0.1),
+          color: const Color(0xFFC84F6A).withOpacity(0.1),
           width: 1,
         ),
       ),
@@ -376,7 +376,7 @@ Colors.white.withOpacity(0.2),
                     Text(
                       '${streak.longest} days',
                       style: const TextStyle(
-                        color: Color(0xFF00ffff),
+                        color: Color(0xFFC84F6A),
                         fontSize: 24,
                         fontWeight: FontWeight.bold,
                       ),
@@ -398,7 +398,7 @@ Colors.white.withOpacity(0.2),
         color: const Color(0xFF1a1a2e),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: const Color(0xFF00ffff).withOpacity(0.1),
+          color: const Color(0xFFC84F6A).withOpacity(0.1),
           width: 1,
         ),
       ),
@@ -494,7 +494,7 @@ Colors.white.withOpacity(0.2),
         color: const Color(0xFF1a1a2e),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: const Color(0xFF00ffff).withOpacity(0.1),
+          color: const Color(0xFFC84F6A).withOpacity(0.1),
           width: 1,
         ),
       ),
@@ -505,7 +505,7 @@ Colors.white.withOpacity(0.2),
             children: [
               Icon(
                 Icons.celebration,
-                color: Color(0xFF00ffff),
+                color: Color(0xFFC84F6A),
                 size: 24,
               ),
               SizedBox(width: 8),
@@ -592,7 +592,7 @@ Colors.white.withOpacity(0.2),
         color: const Color(0xFF1a1a2e),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: const Color(0xFF00ffff).withOpacity(0.1),
+          color: const Color(0xFFC84F6A).withOpacity(0.1),
           width: 1,
         ),
       ),
@@ -603,7 +603,7 @@ Colors.white.withOpacity(0.2),
             children: [
               Icon(
                 Icons.history,
-                color: Color(0xFF00ffff),
+                color: Color(0xFFC84F6A),
                 size: 24,
               ),
               SizedBox(width: 8),
@@ -723,7 +723,7 @@ Colors.white.withOpacity(0.2),
         return {
           'name': badge.replaceAll('_', ' ').toUpperCase(),
           'icon': Icons.star,
-          'color': const Color(0xFF00ffff),
+          'color': const Color(0xFFC84F6A),
         };
     }
   }

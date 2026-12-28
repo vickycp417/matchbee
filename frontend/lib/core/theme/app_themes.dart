@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
+import 'warm_rose_tokens.dart';
 
+// Keep legacy enum values so saved theme preferences remain readable.
 enum AppThemeType {
-  modernTinder, // Legacy key retained for saved preferences; now MatchBee
-  elegantBumble, // Bumble-inspired yellow/black sophisticated
-  classicHinge, // Hinge-inspired deep blues and whites
-  luxuryRose, // Premium rose gold and deep purples
-  minimalistMint, // Clean mint and grays
-  vibrantCoral, // Coral and teal modern palette
+  modernTinder,
+  elegantBumble,
+  classicHinge,
+  luxuryRose,
+  minimalistMint,
+  vibrantCoral,
 }
 
 class AppTheme {
@@ -22,1122 +24,266 @@ class AppTheme {
 }
 
 class AppThemes {
+  static final _warmRoseLight = _buildTheme(Brightness.light);
+  static final _warmRoseDark = _buildTheme(Brightness.dark);
+
+  // Existing theme choices resolve to the same MatchBee brand system so a
+  // saved preference cannot make screens switch to unrelated palettes.
   static final Map<AppThemeType, AppTheme> themes = {
-    AppThemeType.modernTinder: AppTheme(
-      name: 'MatchBee',
-      lightTheme: _modernTinderLightTheme,
-      darkTheme: _modernTinderDarkTheme,
-    ),
-    AppThemeType.elegantBumble: AppTheme(
-      name: 'Elegant Bumble',
-      lightTheme: _elegantBumbleLightTheme,
-      darkTheme: _elegantBumbleDarkTheme,
-    ),
-    AppThemeType.classicHinge: AppTheme(
-      name: 'Classic Hinge',
-      lightTheme: _classicHingeLightTheme,
-      darkTheme: _classicHingeDarkTheme,
-    ),
-    AppThemeType.luxuryRose: AppTheme(
-      name: 'Luxury Rose',
-      lightTheme: _luxuryRoseLightTheme,
-      darkTheme: _luxuryRoseDarkTheme,
-    ),
-    AppThemeType.minimalistMint: AppTheme(
-      name: 'Minimalist Mint',
-      lightTheme: _minimalistMintLightTheme,
-      darkTheme: _minimalistMintDarkTheme,
-    ),
-    AppThemeType.vibrantCoral: AppTheme(
-      name: 'Vibrant Coral',
-      lightTheme: _vibrantCoralLightTheme,
-      darkTheme: _vibrantCoralDarkTheme,
-    ),
+    for (final type in AppThemeType.values)
+      type: AppTheme(
+        name: 'Warm Rose',
+        lightTheme: _warmRoseLight,
+        darkTheme: _warmRoseDark,
+      ),
   };
 
-  // MatchBee - warm ivory, plum, and honey accents
-  static final _modernTinderLightTheme = ThemeData(
-    brightness: Brightness.light,
-    primaryColor: const Color(0xFF6A3FC7),
-    colorScheme: const ColorScheme.light(
-      primary: Color(0xFF6A3FC7),
-      secondary: Color(0xFFF4B942),
-      tertiary: Color(0xFFEF7182),
-      surface: Color(0xFFFFF9F4),
-      surfaceContainerHighest: Color(0xFFF3ECFA),
-      error: Color(0xFFD9505E),
-      onPrimary: Colors.white,
-      onSecondary: Colors.white,
-      onSurface: Color(0xFF261D30),
-      onSurfaceVariant: Color(0xFF6F6277),
-      onError: Colors.white,
-      outline: Color(0xFFE5DCEC),
-      shadow: Color(0x1A6A3FC7),
-    ),
-    scaffoldBackgroundColor: const Color(0xFFFFF9F4),
-    cardColor: Colors.white,
-    dividerColor: const Color(0xFFEFE8F3),
-    textTheme: const TextTheme(
+  static ThemeData _buildTheme(Brightness brightness) {
+    final isDark = brightness == Brightness.dark;
+    final surface = isDark ? const Color(0xFF211C20) : WarmRoseTokens.surface;
+    final background =
+        isDark ? const Color(0xFF171316) : WarmRoseTokens.background;
+    final heading = isDark ? const Color(0xFFFFF8F6) : WarmRoseTokens.heading;
+    final body = isDark ? const Color(0xFFD0C3C6) : WarmRoseTokens.body;
+    final border = isDark ? const Color(0xFF40363A) : WarmRoseTokens.border;
+    final scheme = ColorScheme.fromSeed(
+      seedColor: WarmRoseTokens.primary,
+      brightness: brightness,
+      primary: isDark ? const Color(0xFFE47C91) : WarmRoseTokens.primary,
+      // The supplied rose is slightly below white text's AA threshold; plum
+      // text keeps primary actions readable while preserving the exact brand hue.
+      onPrimary: WarmRoseTokens.heading,
+      secondary: isDark ? const Color(0xFFF1B19E) : WarmRoseTokens.secondary,
+      onSecondary: WarmRoseTokens.heading,
+      surface: surface,
+      onSurface: heading,
+      error: isDark ? const Color(0xFFFF8A80) : WarmRoseTokens.error,
+      outline: border,
+    ).copyWith(
+      onSurfaceVariant: body,
+      outlineVariant: border,
+      surfaceContainerHighest:
+          isDark ? const Color(0xFF30282C) : const Color(0xFFFFF0EC),
+    );
+
+    final textTheme = const TextTheme(
       displayLarge: TextStyle(
-        color: Color(0xFF1A1A1A),
-        fontWeight: FontWeight.w800,
-        letterSpacing: -0.5,
-        height: 1.1,
+        fontFamily: 'Playfair Display',
+        fontSize: 57,
+        height: 1.08,
+        fontWeight: FontWeight.w600,
+      ),
+      displayMedium: TextStyle(
+        fontFamily: 'Playfair Display',
+        fontSize: 45,
+        height: 1.12,
+        fontWeight: FontWeight.w600,
+      ),
+      displaySmall: TextStyle(
+        fontFamily: 'Playfair Display',
+        fontSize: 36,
+        height: 1.16,
+        fontWeight: FontWeight.w600,
       ),
       headlineLarge: TextStyle(
-        color: Color(0xFF1A1A1A),
-        fontWeight: FontWeight.w700,
-        letterSpacing: -0.25,
-      ),
-      titleLarge: TextStyle(
-        color: Color(0xFF1A1A1A),
-        fontWeight: FontWeight.w600,
-        letterSpacing: 0,
-      ),
-      bodyLarge: TextStyle(
-        color: Color(0xFF1A1A1A),
-        fontWeight: FontWeight.w400,
-        height: 1.6,
-      ),
-      bodyMedium: TextStyle(
-        color: Color(0xFF666666),
-        fontWeight: FontWeight.w400,
-        height: 1.5,
-      ),
-      labelLarge: TextStyle(
-        color: Color(0xFF1A1A1A),
-        fontWeight: FontWeight.w600,
-        letterSpacing: 0.5,
-      ),
-    ),
-    elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: const Color(0xFF6A3FC7),
-        foregroundColor: Colors.white,
-        elevation: 0,
-        shadowColor: const Color(0x406A3FC7),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-        textStyle: const TextStyle(
-          fontWeight: FontWeight.w600,
-          fontSize: 16,
-          letterSpacing: 0.5,
-        ),
-      ),
-    ),
-    cardTheme: CardThemeData(
-      color: Colors.white,
-      elevation: 8,
-      shadowColor: const Color(0x126A3FC7),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      margin: const EdgeInsets.all(8),
-    ),
-    appBarTheme: const AppBarTheme(
-      backgroundColor: Color(0xFF6A3FC7),
-      foregroundColor: Colors.white,
-      elevation: 0,
-      centerTitle: true,
-      titleTextStyle: TextStyle(
-        color: Colors.white,
-        fontSize: 22,
-        fontWeight: FontWeight.w700,
-        letterSpacing: 0.5,
-      ),
-    ),
-  );
-
-  static final _modernTinderDarkTheme = ThemeData(
-    brightness: Brightness.dark,
-    primaryColor: const Color(0xFF9D80E8),
-    colorScheme: const ColorScheme.dark(
-      primary: Color(0xFFB49AF3),
-      secondary: Color(0xFFF4C45E),
-      tertiary: Color(0xFFF18492),
-      surface: Color(0xFF211A29),
-      surfaceContainerHighest: Color(0xFF30263A),
-      error: Color(0xFFFF7885),
-      onPrimary: Colors.white,
-      onSecondary: Color(0xFF2A2031),
-      onSurface: Color(0xFFFBF7FF),
-      onSurfaceVariant: Color(0xFFC8BBD0),
-      onError: Colors.white,
-      outline: Color(0xFF4C4055),
-      shadow: Color(0x40B49AF3),
-    ),
-    scaffoldBackgroundColor: const Color(0xFF17121C),
-    cardColor: const Color(0xFF211A29),
-    dividerColor: const Color(0xFF342B3D),
-    textTheme: const TextTheme(
-      displayLarge: TextStyle(
-        color: Color(0xFFF8F8F8),
-        fontWeight: FontWeight.w800,
-        letterSpacing: -0.5,
-        height: 1.1,
-      ),
-      headlineLarge: TextStyle(
-        color: Color(0xFFF8F8F8),
-        fontWeight: FontWeight.w700,
-        letterSpacing: -0.25,
-      ),
-      titleLarge: TextStyle(
-        color: Color(0xFFF8F8F8),
-        fontWeight: FontWeight.w600,
-        letterSpacing: 0,
-      ),
-      bodyLarge: TextStyle(
-        color: Color(0xFFF8F8F8),
-        fontWeight: FontWeight.w400,
-        height: 1.6,
-      ),
-      bodyMedium: TextStyle(
-        color: Color(0xFFB8B8B8),
-        fontWeight: FontWeight.w400,
-        height: 1.5,
-      ),
-      labelLarge: TextStyle(
-        color: Color(0xFFF8F8F8),
-        fontWeight: FontWeight.w600,
-        letterSpacing: 0.5,
-      ),
-    ),
-    elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: const Color(0xFF9D80E8),
-        foregroundColor: Colors.white,
-        elevation: 0,
-        shadowColor: const Color(0x609D80E8),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-        textStyle: const TextStyle(
-          fontWeight: FontWeight.w600,
-          fontSize: 16,
-          letterSpacing: 0.5,
-        ),
-      ),
-    ),
-    cardTheme: CardThemeData(
-      color: const Color(0xFF211A29),
-      elevation: 12,
-      shadowColor: const Color(0x20000000),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      margin: const EdgeInsets.all(8),
-    ),
-    appBarTheme: const AppBarTheme(
-      backgroundColor: Color(0xFF211A29),
-      foregroundColor: Color(0xFFFBF7FF),
-      elevation: 0,
-      centerTitle: true,
-      titleTextStyle: TextStyle(
-        color: Color(0xFFFBF7FF),
-        fontSize: 22,
-        fontWeight: FontWeight.w700,
-        letterSpacing: 0.5,
-      ),
-    ),
-  );
-
-  // Elegant Bumble - Sophisticated yellow/black with premium feel
-  static final _elegantBumbleLightTheme = ThemeData(
-    brightness: Brightness.light,
-    primaryColor: const Color(0xFFFFBD00),
-    colorScheme: const ColorScheme.light(
-      primary: Color(0xFFFFBD00), // Bumble yellow
-      secondary: Color(0xFF1A1A1A), // Deep black
-      tertiary: Color(0xFFF7931E), // Orange accent
-      surface: Color(0xFFFFFDF7), // Warm white
-      surfaceContainerHighest: Color(0xFFFFF9E6), // Light yellow tint
-      error: Color(0xFFDC2626),
-      onPrimary: Color(0xFF1A1A1A),
-      onSecondary: Colors.white,
-      onSurface: Color(0xFF1A1A1A),
-      onSurfaceVariant: Color(0xFF525252),
-      onError: Colors.white,
-      outline: Color(0xFFE5E7EB),
-      shadow: Color(0x1AFFBD00),
-    ),
-    scaffoldBackgroundColor: const Color(0xFFFFFDF7),
-    cardColor: Colors.white,
-    dividerColor: const Color(0xFFF3F4F6),
-    textTheme: const TextTheme(
-      displayLarge: TextStyle(
-        color: Color(0xFF1A1A1A),
-        fontWeight: FontWeight.w900,
-        letterSpacing: -0.75,
-        height: 1.0,
-      ),
-      headlineLarge: TextStyle(
-        color: Color(0xFF1A1A1A),
-        fontWeight: FontWeight.w800,
-        letterSpacing: -0.5,
-      ),
-      titleLarge: TextStyle(
-        color: Color(0xFF1A1A1A),
-        fontWeight: FontWeight.w700,
-        letterSpacing: -0.25,
-      ),
-      bodyLarge: TextStyle(
-        color: Color(0xFF1A1A1A),
-        fontWeight: FontWeight.w500,
-        height: 1.7,
-      ),
-      bodyMedium: TextStyle(
-        color: Color(0xFF525252),
-        fontWeight: FontWeight.w400,
-        height: 1.6,
-      ),
-      labelLarge: TextStyle(
-        color: Color(0xFF1A1A1A),
-        fontWeight: FontWeight.w700,
-        letterSpacing: 1.0,
-      ),
-    ),
-    elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: const Color(0xFFFFBD00),
-        foregroundColor: const Color(0xFF1A1A1A),
-        elevation: 0,
-        shadowColor: const Color(0x40FFBD00),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
-        padding: const EdgeInsets.symmetric(horizontal: 36, vertical: 18),
-        textStyle: const TextStyle(
-          fontWeight: FontWeight.w700,
-          fontSize: 16,
-          letterSpacing: 0.75,
-        ),
-      ),
-    ),
-    cardTheme: CardThemeData(
-      color: Colors.white,
-      elevation: 6,
-      shadowColor: const Color(0x08000000),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-      margin: const EdgeInsets.all(8),
-    ),
-    appBarTheme: const AppBarTheme(
-      backgroundColor: Color(0xFFFFBD00),
-      foregroundColor: Color(0xFF1A1A1A),
-      elevation: 0,
-      centerTitle: true,
-      titleTextStyle: TextStyle(
-        color: Color(0xFF1A1A1A),
-        fontSize: 24,
-        fontWeight: FontWeight.w800,
-        letterSpacing: 0.25,
-      ),
-    ),
-  );
-
-  static final _elegantBumbleDarkTheme = ThemeData(
-    brightness: Brightness.dark,
-    primaryColor: const Color(0xFFFFBD00),
-    colorScheme: const ColorScheme.dark(
-      primary: Color(0xFFFFBD00),
-      secondary: Color(0xFFF3F4F6),
-      tertiary: Color(0xFFF7931E),
-      surface: Color(0xFF1A1A1A),
-      surfaceContainerHighest: Color(0xFF2D2D2D),
-      error: Color(0xFFEF4444),
-      onPrimary: Color(0xFF1A1A1A),
-      onSecondary: Color(0xFF1A1A1A),
-      onSurface: Color(0xFFF9FAFB),
-      onSurfaceVariant: Color(0xFFD1D5DB),
-      onError: Colors.white,
-      outline: Color(0xFF374151),
-      shadow: Color(0x40FFBD00),
-    ),
-    scaffoldBackgroundColor: const Color(0xFF0F0F0F),
-    cardColor: const Color(0xFF1A1A1A),
-    dividerColor: const Color(0xFF2D2D2D),
-    textTheme: const TextTheme(
-      displayLarge: TextStyle(
-        color: Color(0xFFF9FAFB),
-        fontWeight: FontWeight.w900,
-        letterSpacing: -0.75,
-        height: 1.0,
-      ),
-      headlineLarge: TextStyle(
-        color: Color(0xFFF9FAFB),
-        fontWeight: FontWeight.w800,
-        letterSpacing: -0.5,
-      ),
-      titleLarge: TextStyle(
-        color: Color(0xFFF9FAFB),
-        fontWeight: FontWeight.w700,
-        letterSpacing: -0.25,
-      ),
-      bodyLarge: TextStyle(
-        color: Color(0xFFF9FAFB),
-        fontWeight: FontWeight.w500,
-        height: 1.7,
-      ),
-      bodyMedium: TextStyle(
-        color: Color(0xFFD1D5DB),
-        fontWeight: FontWeight.w400,
-        height: 1.6,
-      ),
-      labelLarge: TextStyle(
-        color: Color(0xFFF9FAFB),
-        fontWeight: FontWeight.w700,
-        letterSpacing: 1.0,
-      ),
-    ),
-    elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: const Color(0xFFFFBD00),
-        foregroundColor: const Color(0xFF1A1A1A),
-        elevation: 0,
-        shadowColor: const Color(0x60FFBD00),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
-        padding: const EdgeInsets.symmetric(horizontal: 36, vertical: 18),
-        textStyle: const TextStyle(
-          fontWeight: FontWeight.w700,
-          fontSize: 16,
-          letterSpacing: 0.75,
-        ),
-      ),
-    ),
-    cardTheme: CardThemeData(
-      color: const Color(0xFF1A1A1A),
-      elevation: 12,
-      shadowColor: const Color(0x20000000),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-      margin: const EdgeInsets.all(8),
-    ),
-    appBarTheme: const AppBarTheme(
-      backgroundColor: Color(0xFF1A1A1A),
-      foregroundColor: Color(0xFFFFBD00),
-      elevation: 0,
-      centerTitle: true,
-      titleTextStyle: TextStyle(
-        color: Color(0xFFFFBD00),
-        fontSize: 24,
-        fontWeight: FontWeight.w800,
-        letterSpacing: 0.25,
-      ),
-    ),
-  );
-
-  // Classic Hinge - Deep blues and whites with sophisticated typography
-  static final _classicHingeLightTheme = ThemeData(
-    brightness: Brightness.light,
-    primaryColor: const Color(0xFF1E3A8A),
-    colorScheme: const ColorScheme.light(
-      primary: Color(0xFF1E3A8A), // Deep blue
-      secondary: Color(0xFF3B82F6), // Bright blue
-      tertiary: Color(0xFF06B6D4), // Cyan accent
-      surface: Color(0xFFFAFAFA), // Off white
-      surfaceContainerHighest: Color(0xFFF1F5F9), // Light blue tint
-      error: Color(0xFFDC2626),
-      onPrimary: Colors.white,
-      onSecondary: Colors.white,
-      onSurface: Color(0xFF0F172A),
-      onSurfaceVariant: Color(0xFF475569),
-      onError: Colors.white,
-      outline: Color(0xFFCBD5E1),
-      shadow: Color(0x1A1E3A8A),
-    ),
-    scaffoldBackgroundColor: const Color(0xFFFAFAFA),
-    cardColor: Colors.white,
-    dividerColor: const Color(0xFFE2E8F0),
-    textTheme: const TextTheme(
-      displayLarge: TextStyle(
-        color: Color(0xFF0F172A),
-        fontWeight: FontWeight.w700,
-        letterSpacing: -0.5,
+        fontFamily: 'Playfair Display',
+        fontSize: 32,
         height: 1.2,
-      ),
-      headlineLarge: TextStyle(
-        color: Color(0xFF0F172A),
         fontWeight: FontWeight.w600,
-        letterSpacing: -0.25,
+      ),
+      headlineMedium: TextStyle(
+        fontFamily: 'Playfair Display',
+        fontSize: 28,
+        height: 1.22,
+        fontWeight: FontWeight.w600,
+      ),
+      headlineSmall: TextStyle(
+        fontFamily: 'Playfair Display',
+        fontSize: 24,
+        height: 1.25,
+        fontWeight: FontWeight.w600,
       ),
       titleLarge: TextStyle(
-        color: Color(0xFF0F172A),
-        fontWeight: FontWeight.w600,
-        letterSpacing: 0,
-      ),
-      bodyLarge: TextStyle(
-        color: Color(0xFF0F172A),
-        fontWeight: FontWeight.w400,
-        height: 1.6,
-      ),
-      bodyMedium: TextStyle(
-        color: Color(0xFF475569),
-        fontWeight: FontWeight.w400,
-        height: 1.5,
-      ),
-      labelLarge: TextStyle(
-        color: Color(0xFF0F172A),
-        fontWeight: FontWeight.w500,
-        letterSpacing: 0.25,
-      ),
-    ),
-    elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: const Color(0xFF1E3A8A),
-        foregroundColor: Colors.white,
-        elevation: 2,
-        shadowColor: const Color(0x401E3A8A),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
-        textStyle: const TextStyle(
-          fontWeight: FontWeight.w600,
-          fontSize: 16,
-          letterSpacing: 0.25,
-        ),
-      ),
-    ),
-    cardTheme: CardThemeData(
-      color: Colors.white,
-      elevation: 4,
-      shadowColor: const Color(0x0A000000),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      margin: const EdgeInsets.all(8),
-    ),
-    appBarTheme: const AppBarTheme(
-      backgroundColor: Color(0xFF1E3A8A),
-      foregroundColor: Colors.white,
-      elevation: 0,
-      centerTitle: true,
-      titleTextStyle: TextStyle(
-        color: Colors.white,
+        fontFamily: 'Inter',
         fontSize: 20,
+        height: 1.3,
         fontWeight: FontWeight.w600,
-        letterSpacing: 0.25,
       ),
-    ),
-  );
-
-  static final _classicHingeDarkTheme = ThemeData(
-    brightness: Brightness.dark,
-    primaryColor: const Color(0xFF3B82F6),
-    colorScheme: const ColorScheme.dark(
-      primary: Color(0xFF3B82F6),
-      secondary: Color(0xFF06B6D4),
-      tertiary: Color(0xFF8B5CF6),
-      surface: Color(0xFF1E293B),
-      surfaceContainerHighest: Color(0xFF334155),
-      error: Color(0xFFEF4444),
-      onPrimary: Colors.white,
-      onSecondary: Colors.white,
-      onSurface: Color(0xFFF1F5F9),
-      onSurfaceVariant: Color(0xFFCBD5E1),
-      onError: Colors.white,
-      outline: Color(0xFF475569),
-      shadow: Color(0x403B82F6),
-    ),
-    scaffoldBackgroundColor: const Color(0xFF0F172A),
-    cardColor: const Color(0xFF1E293B),
-    dividerColor: const Color(0xFF334155),
-    textTheme: const TextTheme(
-      displayLarge: TextStyle(
-        color: Color(0xFFF1F5F9),
-        fontWeight: FontWeight.w700,
-        letterSpacing: -0.5,
-        height: 1.2,
-      ),
-      headlineLarge: TextStyle(
-        color: Color(0xFFF1F5F9),
+      titleMedium: TextStyle(
+        fontFamily: 'Inter',
+        fontSize: 16,
+        height: 1.4,
         fontWeight: FontWeight.w600,
-        letterSpacing: -0.25,
       ),
-      titleLarge: TextStyle(
-        color: Color(0xFFF1F5F9),
+      titleSmall: TextStyle(
+        fontFamily: 'Inter',
+        fontSize: 14,
+        height: 1.4,
         fontWeight: FontWeight.w600,
-        letterSpacing: 0,
       ),
-      bodyLarge: TextStyle(
-        color: Color(0xFFF1F5F9),
-        fontWeight: FontWeight.w400,
-        height: 1.6,
-      ),
-      bodyMedium: TextStyle(
-        color: Color(0xFFCBD5E1),
-        fontWeight: FontWeight.w400,
-        height: 1.5,
-      ),
+      bodyLarge: TextStyle(fontFamily: 'Inter', fontSize: 16, height: 1.55),
+      bodyMedium: TextStyle(fontFamily: 'Inter', fontSize: 14, height: 1.5),
+      bodySmall: TextStyle(fontFamily: 'Inter', fontSize: 12, height: 1.45),
       labelLarge: TextStyle(
-        color: Color(0xFFF1F5F9),
+        fontFamily: 'Inter',
+        fontSize: 14,
+        fontWeight: FontWeight.w600,
+      ),
+      labelMedium: TextStyle(
+        fontFamily: 'Inter',
+        fontSize: 12,
         fontWeight: FontWeight.w500,
-        letterSpacing: 0.25,
       ),
-    ),
-    elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: const Color(0xFF3B82F6),
-        foregroundColor: Colors.white,
-        elevation: 4,
-        shadowColor: const Color(0x603B82F6),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
-        textStyle: const TextStyle(
-          fontWeight: FontWeight.w600,
-          fontSize: 16,
-          letterSpacing: 0.25,
-        ),
-      ),
-    ),
-    cardTheme: CardThemeData(
-      color: const Color(0xFF1E293B),
-      elevation: 8,
-      shadowColor: const Color(0x20000000),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      margin: const EdgeInsets.all(8),
-    ),
-    appBarTheme: const AppBarTheme(
-      backgroundColor: Color(0xFF1E293B),
-      foregroundColor: Color(0xFF3B82F6),
-      elevation: 0,
-      centerTitle: true,
-      titleTextStyle: TextStyle(
-        color: Color(0xFF3B82F6),
-        fontSize: 20,
-        fontWeight: FontWeight.w600,
-        letterSpacing: 0.25,
-      ),
-    ),
-  );
-
-  // Luxury Rose - Premium rose gold and deep purples
-  static final _luxuryRoseLightTheme = ThemeData(
-    brightness: Brightness.light,
-    primaryColor: const Color(0xFFE91E63),
-    colorScheme: const ColorScheme.light(
-      primary: Color(0xFFE91E63), // Rose pink
-      secondary: Color(0xFFAD1457), // Deep rose
-      tertiary: Color(0xFF9C27B0), // Purple accent
-      surface: Color(0xFFFDF2F8), // Light rose tint
-      surfaceContainerHighest: Color(0xFFFCE7F3), // Lighter rose
-      error: Color(0xFFDC2626),
-      onPrimary: Colors.white,
-      onSecondary: Colors.white,
-      onSurface: Color(0xFF1F2937),
-      onSurfaceVariant: Color(0xFF6B7280),
-      onError: Colors.white,
-      outline: Color(0xFFE5E7EB),
-      shadow: Color(0x1AE91E63),
-    ),
-    scaffoldBackgroundColor: const Color(0xFFFDF2F8),
-    cardColor: Colors.white,
-    dividerColor: const Color(0xFFF3F4F6),
-    textTheme: const TextTheme(
-      displayLarge: TextStyle(
-        color: Color(0xFF1F2937),
-        fontWeight: FontWeight.w800,
-        letterSpacing: -0.75,
-        height: 1.1,
-      ),
-      headlineLarge: TextStyle(
-        color: Color(0xFF1F2937),
-        fontWeight: FontWeight.w700,
-        letterSpacing: -0.5,
-      ),
-      titleLarge: TextStyle(
-        color: Color(0xFF1F2937),
-        fontWeight: FontWeight.w600,
-        letterSpacing: -0.25,
-      ),
-      bodyLarge: TextStyle(
-        color: Color(0xFF1F2937),
-        fontWeight: FontWeight.w400,
-        height: 1.6,
-      ),
-      bodyMedium: TextStyle(
-        color: Color(0xFF6B7280),
-        fontWeight: FontWeight.w400,
-        height: 1.5,
-      ),
-      labelLarge: TextStyle(
-        color: Color(0xFF1F2937),
-        fontWeight: FontWeight.w600,
-        letterSpacing: 0.5,
-      ),
-    ),
-    elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: const Color(0xFFE91E63),
-        foregroundColor: Colors.white,
-        elevation: 3,
-        shadowColor: const Color(0x40E91E63),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
-        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-        textStyle: const TextStyle(
-          fontWeight: FontWeight.w600,
-          fontSize: 16,
-          letterSpacing: 0.5,
-        ),
-      ),
-    ),
-    cardTheme: CardThemeData(
-      color: Colors.white,
-      elevation: 6,
-      shadowColor: const Color(0x10E91E63),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      margin: const EdgeInsets.all(8),
-    ),
-    appBarTheme: const AppBarTheme(
-      backgroundColor: Color(0xFFE91E63),
-      foregroundColor: Colors.white,
-      elevation: 0,
-      centerTitle: true,
-      titleTextStyle: TextStyle(
-        color: Colors.white,
-        fontSize: 22,
-        fontWeight: FontWeight.w700,
-        letterSpacing: 0.25,
-      ),
-    ),
-  );
-
-  static final _luxuryRoseDarkTheme = ThemeData(
-    brightness: Brightness.dark,
-    primaryColor: const Color(0xFFE91E63),
-    colorScheme: const ColorScheme.dark(
-      primary: Color(0xFFE91E63),
-      secondary: Color(0xFFAD1457),
-      tertiary: Color(0xFF9C27B0),
-      surface: Color(0xFF1F1B1F),
-      surfaceContainerHighest: Color(0xFF2D2A2D),
-      error: Color(0xFFEF4444),
-      onPrimary: Colors.white,
-      onSecondary: Colors.white,
-      onSurface: Color(0xFFF9FAFB),
-      onSurfaceVariant: Color(0xFFD1D5DB),
-      onError: Colors.white,
-      outline: Color(0xFF374151),
-      shadow: Color(0x40E91E63),
-    ),
-    scaffoldBackgroundColor: const Color(0xFF111827),
-    cardColor: const Color(0xFF1F1B1F),
-    dividerColor: const Color(0xFF2D2A2D),
-    textTheme: const TextTheme(
-      displayLarge: TextStyle(
-        color: Color(0xFFF9FAFB),
-        fontWeight: FontWeight.w800,
-        letterSpacing: -0.75,
-        height: 1.1,
-      ),
-      headlineLarge: TextStyle(
-        color: Color(0xFFF9FAFB),
-        fontWeight: FontWeight.w700,
-        letterSpacing: -0.5,
-      ),
-      titleLarge: TextStyle(
-        color: Color(0xFFF9FAFB),
-        fontWeight: FontWeight.w600,
-        letterSpacing: -0.25,
-      ),
-      bodyLarge: TextStyle(
-        color: Color(0xFFF9FAFB),
-        fontWeight: FontWeight.w400,
-        height: 1.6,
-      ),
-      bodyMedium: TextStyle(
-        color: Color(0xFFD1D5DB),
-        fontWeight: FontWeight.w400,
-        height: 1.5,
-      ),
-      labelLarge: TextStyle(
-        color: Color(0xFFF9FAFB),
-        fontWeight: FontWeight.w600,
-        letterSpacing: 0.5,
-      ),
-    ),
-    elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: const Color(0xFFE91E63),
-        foregroundColor: Colors.white,
-        elevation: 6,
-        shadowColor: const Color(0x60E91E63),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
-        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-        textStyle: const TextStyle(
-          fontWeight: FontWeight.w600,
-          fontSize: 16,
-          letterSpacing: 0.5,
-        ),
-      ),
-    ),
-    cardTheme: CardThemeData(
-      color: const Color(0xFF1F1B1F),
-      elevation: 12,
-      shadowColor: const Color(0x20000000),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      margin: const EdgeInsets.all(8),
-    ),
-    appBarTheme: const AppBarTheme(
-      backgroundColor: Color(0xFF1F1B1F),
-      foregroundColor: Color(0xFFE91E63),
-      elevation: 0,
-      centerTitle: true,
-      titleTextStyle: TextStyle(
-        color: Color(0xFFE91E63),
-        fontSize: 22,
-        fontWeight: FontWeight.w700,
-        letterSpacing: 0.25,
-      ),
-    ),
-  );
-
-  // Minimalist Mint - Clean mint and grays with modern minimalism
-  static final _minimalistMintLightTheme = ThemeData(
-    brightness: Brightness.light,
-    primaryColor: const Color(0xFF10B981),
-    colorScheme: const ColorScheme.light(
-      primary: Color(0xFF10B981), // Emerald green
-      secondary: Color(0xFF6B7280), // Cool gray
-      tertiary: Color(0xFF06B6D4), // Cyan accent
-      surface: Color(0xFFFAFAFA), // Almost white
-      surfaceContainerHighest: Color(0xFFF0FDF4), // Light mint tint
-      error: Color(0xFFDC2626),
-      onPrimary: Colors.white,
-      onSecondary: Colors.white,
-      onSurface: Color(0xFF111827),
-      onSurfaceVariant: Color(0xFF6B7280),
-      onError: Colors.white,
-      outline: Color(0xFFD1D5DB),
-      shadow: Color(0x1A10B981),
-    ),
-    scaffoldBackgroundColor: const Color(0xFFFAFAFA),
-    cardColor: Colors.white,
-    dividerColor: const Color(0xFFE5E7EB),
-    textTheme: const TextTheme(
-      displayLarge: TextStyle(
-        color: Color(0xFF111827),
-        fontWeight: FontWeight.w300,
-        letterSpacing: -1.0,
-        height: 1.1,
-      ),
-      headlineLarge: TextStyle(
-        color: Color(0xFF111827),
-        fontWeight: FontWeight.w400,
-        letterSpacing: -0.5,
-      ),
-      titleLarge: TextStyle(
-        color: Color(0xFF111827),
+      labelSmall: TextStyle(
+        fontFamily: 'Inter',
+        fontSize: 11,
         fontWeight: FontWeight.w500,
-        letterSpacing: 0,
       ),
-      bodyLarge: TextStyle(
-        color: Color(0xFF111827),
-        fontWeight: FontWeight.w400,
-        height: 1.7,
-      ),
-      bodyMedium: TextStyle(
-        color: Color(0xFF6B7280),
-        fontWeight: FontWeight.w400,
-        height: 1.6,
-      ),
-      labelLarge: TextStyle(
-        color: Color(0xFF111827),
-        fontWeight: FontWeight.w400,
-        letterSpacing: 0.25,
-      ),
-    ),
-    elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: const Color(0xFF10B981),
-        foregroundColor: Colors.white,
+    ).apply(bodyColor: body, displayColor: heading);
+
+    return ThemeData(
+      useMaterial3: true,
+      brightness: brightness,
+      colorScheme: scheme,
+      scaffoldBackgroundColor: background,
+      canvasColor: background,
+      dividerColor: border,
+      textTheme: textTheme,
+      appBarTheme: AppBarTheme(
+        backgroundColor: background,
+        foregroundColor: heading,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
-        shadowColor: const Color(0x4010B981),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-        textStyle: const TextStyle(
-          fontWeight: FontWeight.w500,
-          fontSize: 16,
-          letterSpacing: 0.25,
+        centerTitle: false,
+        titleTextStyle: textTheme.titleLarge?.copyWith(color: heading),
+      ),
+      cardTheme: CardThemeData(
+        color: surface,
+        surfaceTintColor: Colors.transparent,
+        elevation: 1,
+        shadowColor: const Color(0x14000000),
+        margin: EdgeInsets.zero,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(WarmRoseTokens.profileRadius),
+          side: BorderSide(color: border),
         ),
       ),
-    ),
-    cardTheme: CardThemeData(
-      color: Colors.white,
-      elevation: 2,
-      shadowColor: const Color(0x0510B981),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      margin: const EdgeInsets.all(8),
-    ),
-    appBarTheme: const AppBarTheme(
-      backgroundColor: Color(0xFF10B981),
-      foregroundColor: Colors.white,
-      elevation: 0,
-      centerTitle: true,
-      titleTextStyle: TextStyle(
-        color: Colors.white,
-        fontSize: 18,
-        fontWeight: FontWeight.w500,
-        letterSpacing: 0.25,
-      ),
-    ),
-  );
-
-  static final _minimalistMintDarkTheme = ThemeData(
-    brightness: Brightness.dark,
-    primaryColor: const Color(0xFF10B981),
-    colorScheme: const ColorScheme.dark(
-      primary: Color(0xFF10B981),
-      secondary: Color(0xFF9CA3AF),
-      tertiary: Color(0xFF06B6D4),
-      surface: Color(0xFF1F2937),
-      surfaceContainerHighest: Color(0xFF374151),
-      error: Color(0xFFEF4444),
-      onPrimary: Colors.white,
-      onSecondary: Color(0xFF1F2937),
-      onSurface: Color(0xFFF9FAFB),
-      onSurfaceVariant: Color(0xFFD1D5DB),
-      onError: Colors.white,
-      outline: Color(0xFF4B5563),
-      shadow: Color(0x4010B981),
-    ),
-    scaffoldBackgroundColor: const Color(0xFF111827),
-    cardColor: const Color(0xFF1F2937),
-    dividerColor: const Color(0xFF374151),
-    textTheme: const TextTheme(
-      displayLarge: TextStyle(
-        color: Color(0xFFF9FAFB),
-        fontWeight: FontWeight.w300,
-        letterSpacing: -1.0,
-        height: 1.1,
-      ),
-      headlineLarge: TextStyle(
-        color: Color(0xFFF9FAFB),
-        fontWeight: FontWeight.w400,
-        letterSpacing: -0.5,
-      ),
-      titleLarge: TextStyle(
-        color: Color(0xFFF9FAFB),
-        fontWeight: FontWeight.w500,
-        letterSpacing: 0,
-      ),
-      bodyLarge: TextStyle(
-        color: Color(0xFFF9FAFB),
-        fontWeight: FontWeight.w400,
-        height: 1.7,
-      ),
-      bodyMedium: TextStyle(
-        color: Color(0xFFD1D5DB),
-        fontWeight: FontWeight.w400,
-        height: 1.6,
-      ),
-      labelLarge: TextStyle(
-        color: Color(0xFFF9FAFB),
-        fontWeight: FontWeight.w400,
-        letterSpacing: 0.25,
-      ),
-    ),
-    elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: const Color(0xFF10B981),
-        foregroundColor: Colors.white,
-        elevation: 0,
-        shadowColor: const Color(0x6010B981),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-        textStyle: const TextStyle(
-          fontWeight: FontWeight.w500,
-          fontSize: 16,
-          letterSpacing: 0.25,
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: scheme.primary,
+          foregroundColor: scheme.onPrimary,
+          disabledBackgroundColor: scheme.primary.withValues(alpha: .35),
+          elevation: 0,
+          minimumSize: const Size(48, 52),
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(WarmRoseTokens.buttonRadius),
+          ),
+          textStyle: textTheme.labelLarge,
         ),
       ),
-    ),
-    cardTheme: CardThemeData(
-      color: const Color(0xFF1F2937),
-      elevation: 4,
-      shadowColor: const Color(0x20000000),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      margin: const EdgeInsets.all(8),
-    ),
-    appBarTheme: const AppBarTheme(
-      backgroundColor: Color(0xFF1F2937),
-      foregroundColor: Color(0xFF10B981),
-      elevation: 0,
-      centerTitle: true,
-      titleTextStyle: TextStyle(
-        color: Color(0xFF10B981),
-        fontSize: 18,
-        fontWeight: FontWeight.w500,
-        letterSpacing: 0.25,
-      ),
-    ),
-  );
-
-  // Vibrant Coral - Coral and teal modern palette
-  static final _vibrantCoralLightTheme = ThemeData(
-    brightness: Brightness.light,
-    primaryColor: const Color(0xFFFF6B6B),
-    colorScheme: const ColorScheme.light(
-      primary: Color(0xFFFF6B6B), // Coral
-      secondary: Color(0xFF4ECDC4), // Teal
-      tertiary: Color(0xFFFFE66D), // Warm yellow
-      surface: Color(0xFFFFFAF0), // Warm cream
-      surfaceContainerHighest: Color(0xFFFFF5F5), // Light coral tint
-      error: Color(0xFFDC2626),
-      onPrimary: Colors.white,
-      onSecondary: Colors.white,
-      onSurface: Color(0xFF2D3748),
-      onSurfaceVariant: Color(0xFF718096),
-      onError: Colors.white,
-      outline: Color(0xFFE2E8F0),
-      shadow: Color(0x1AFF6B6B),
-    ),
-    scaffoldBackgroundColor: const Color(0xFFFFFAF0),
-    cardColor: Colors.white,
-    dividerColor: const Color(0xFFF7FAFC),
-    textTheme: const TextTheme(
-      displayLarge: TextStyle(
-        color: Color(0xFF2D3748),
-        fontWeight: FontWeight.w800,
-        letterSpacing: -0.5,
-        height: 1.1,
-      ),
-      headlineLarge: TextStyle(
-        color: Color(0xFF2D3748),
-        fontWeight: FontWeight.w700,
-        letterSpacing: -0.25,
-      ),
-      titleLarge: TextStyle(
-        color: Color(0xFF2D3748),
-        fontWeight: FontWeight.w600,
-        letterSpacing: 0,
-      ),
-      bodyLarge: TextStyle(
-        color: Color(0xFF2D3748),
-        fontWeight: FontWeight.w400,
-        height: 1.6,
-      ),
-      bodyMedium: TextStyle(
-        color: Color(0xFF718096),
-        fontWeight: FontWeight.w400,
-        height: 1.5,
-      ),
-      labelLarge: TextStyle(
-        color: Color(0xFF2D3748),
-        fontWeight: FontWeight.w600,
-        letterSpacing: 0.5,
-      ),
-    ),
-    elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: const Color(0xFFFF6B6B),
-        foregroundColor: Colors.white,
-        elevation: 2,
-        shadowColor: const Color(0x40FF6B6B),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
-        textStyle: const TextStyle(
-          fontWeight: FontWeight.w600,
-          fontSize: 16,
-          letterSpacing: 0.5,
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: scheme.primary,
+          minimumSize: const Size(48, 50),
+          side: BorderSide(color: border),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(WarmRoseTokens.buttonRadius),
+          ),
+          textStyle: textTheme.labelLarge,
         ),
       ),
-    ),
-    cardTheme: CardThemeData(
-      color: Colors.white,
-      elevation: 6,
-      shadowColor: const Color(0x08FF6B6B),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-      margin: const EdgeInsets.all(8),
-    ),
-    appBarTheme: const AppBarTheme(
-      backgroundColor: Color(0xFFFF6B6B),
-      foregroundColor: Colors.white,
-      elevation: 0,
-      centerTitle: true,
-      titleTextStyle: TextStyle(
-        color: Colors.white,
-        fontSize: 22,
-        fontWeight: FontWeight.w700,
-        letterSpacing: 0.25,
-      ),
-    ),
-  );
-
-  static final _vibrantCoralDarkTheme = ThemeData(
-    brightness: Brightness.dark,
-    primaryColor: const Color(0xFFFF6B6B),
-    colorScheme: const ColorScheme.dark(
-      primary: Color(0xFFFF6B6B),
-      secondary: Color(0xFF4ECDC4),
-      tertiary: Color(0xFFFFE66D),
-      surface: Color(0xFF1A202C),
-      surfaceContainerHighest: Color(0xFF2D3748),
-      error: Color(0xFFEF4444),
-      onPrimary: Colors.white,
-      onSecondary: Colors.white,
-      onSurface: Color(0xFFF7FAFC),
-      onSurfaceVariant: Color(0xFFE2E8F0),
-      onError: Colors.white,
-      outline: Color(0xFF4A5568),
-      shadow: Color(0x40FF6B6B),
-    ),
-    scaffoldBackgroundColor: const Color(0xFF0F1419),
-    cardColor: const Color(0xFF1A202C),
-    dividerColor: const Color(0xFF2D3748),
-    textTheme: const TextTheme(
-      displayLarge: TextStyle(
-        color: Color(0xFFF7FAFC),
-        fontWeight: FontWeight.w800,
-        letterSpacing: -0.5,
-        height: 1.1,
-      ),
-      headlineLarge: TextStyle(
-        color: Color(0xFFF7FAFC),
-        fontWeight: FontWeight.w700,
-        letterSpacing: -0.25,
-      ),
-      titleLarge: TextStyle(
-        color: Color(0xFFF7FAFC),
-        fontWeight: FontWeight.w600,
-        letterSpacing: 0,
-      ),
-      bodyLarge: TextStyle(
-        color: Color(0xFFF7FAFC),
-        fontWeight: FontWeight.w400,
-        height: 1.6,
-      ),
-      bodyMedium: TextStyle(
-        color: Color(0xFFE2E8F0),
-        fontWeight: FontWeight.w400,
-        height: 1.5,
-      ),
-      labelLarge: TextStyle(
-        color: Color(0xFFF7FAFC),
-        fontWeight: FontWeight.w600,
-        letterSpacing: 0.5,
-      ),
-    ),
-    elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: const Color(0xFFFF6B6B),
-        foregroundColor: Colors.white,
-        elevation: 4,
-        shadowColor: const Color(0x60FF6B6B),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
-        textStyle: const TextStyle(
-          fontWeight: FontWeight.w600,
-          fontSize: 16,
-          letterSpacing: 0.5,
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: scheme.primary,
+          textStyle: textTheme.labelLarge,
         ),
       ),
-    ),
-    cardTheme: CardThemeData(
-      color: const Color(0xFF1A202C),
-      elevation: 10,
-      shadowColor: const Color(0x20000000),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-      margin: const EdgeInsets.all(8),
-    ),
-    appBarTheme: const AppBarTheme(
-      backgroundColor: Color(0xFF1A202C),
-      foregroundColor: Color(0xFFFF6B6B),
-      elevation: 0,
-      centerTitle: true,
-      titleTextStyle: TextStyle(
-        color: Color(0xFFFF6B6B),
-        fontSize: 22,
-        fontWeight: FontWeight.w700,
-        letterSpacing: 0.25,
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: surface,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 16,
+        ),
+        hintStyle: textTheme.bodyMedium?.copyWith(
+          color: body.withValues(alpha: .8),
+        ),
+        labelStyle: textTheme.bodyMedium?.copyWith(color: body),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: BorderSide(color: border),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: BorderSide(color: border),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: BorderSide(color: scheme.primary, width: 1.5),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: BorderSide(color: scheme.error),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: BorderSide(color: scheme.error, width: 1.5),
+        ),
       ),
-    ),
-  );
+      chipTheme: ChipThemeData(
+        backgroundColor:
+            isDark ? const Color(0xFF30282C) : const Color(0xFFFFF0EC),
+        selectedColor: scheme.primary.withValues(alpha: .12),
+        disabledColor: border,
+        labelStyle: textTheme.labelMedium?.copyWith(color: heading),
+        secondaryLabelStyle: textTheme.labelMedium?.copyWith(
+          color: scheme.primary,
+        ),
+        side: BorderSide(color: border),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(WarmRoseTokens.chipRadius),
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: surface,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        titleTextStyle: textTheme.headlineSmall?.copyWith(color: heading),
+        contentTextStyle: textTheme.bodyMedium?.copyWith(color: body),
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: surface,
+        surfaceTintColor: Colors.transparent,
+        showDragHandle: true,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        ),
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: surface,
+        indicatorColor: scheme.primary.withValues(alpha: .12),
+        elevation: 1,
+        labelTextStyle: WidgetStateProperty.resolveWith(
+          (states) => textTheme.labelSmall?.copyWith(
+            color:
+                states.contains(WidgetState.selected) ? scheme.primary : body,
+            fontWeight:
+                states.contains(WidgetState.selected)
+                    ? FontWeight.w600
+                    : FontWeight.w500,
+          ),
+        ),
+      ),
+      progressIndicatorTheme: ProgressIndicatorThemeData(color: scheme.primary),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor:
+            isDark ? const Color(0xFF30282C) : WarmRoseTokens.heading,
+        contentTextStyle: textTheme.bodyMedium?.copyWith(color: Colors.white),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+      ),
+    );
+  }
 }

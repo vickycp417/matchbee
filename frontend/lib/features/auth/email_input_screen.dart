@@ -278,12 +278,21 @@ class _EmailInputScreenState extends State<EmailInputScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const SizedBox(height: 40), // Reduced from 60
+                    Container(
+                      width: 52,
+                      height: 52,
+                      decoration: BoxDecoration(
+                        color: themeManager.primaryColor.withValues(alpha: .1),
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: Icon(Icons.favorite_rounded, color: themeManager.primaryColor, size: 26),
+                    ),
+                    const SizedBox(height: 28),
                     Text(
-                      'Enter your\nemail address',
-                      style: TextStyle(
-                        fontSize: 32,
-                        fontWeight: FontWeight.bold,
+                      _otpSent ? 'Check your\ninbox' : 'Meet someone\nworth knowing.',
+                      style: Theme.of(context).textTheme.headlineLarge?.copyWith(
                         color: themeManager.textColor,
+                        height: 1.12,
                       ),
                     ),
                 const SizedBox(height: 16),
@@ -292,8 +301,7 @@ class _EmailInputScreenState extends State<EmailInputScreen> {
                       ? 'Enter the OTP sent to your email'
                       : 'We\'ll send you a verification code',
                   style: TextStyle(
-                    fontSize: 16,
-                    color: themeManager.textColor.withValues(alpha: 0.7),
+                    color: themeManager.currentThemeData.colorScheme.onSurfaceVariant,
                   ),
                 ),
                 const SizedBox(height: 48),
@@ -304,17 +312,7 @@ class _EmailInputScreenState extends State<EmailInputScreen> {
                   decoration: InputDecoration(
                     labelText: 'Email Address',
                     hintText: 'example@email.com',
-                    prefixIcon: const Icon(Icons.email),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(
-                        color: themeManager.primaryColor,
-                        width: 2,
-                      ),
-                    ),
+                    prefixIcon: const Icon(Icons.mail_outline_rounded),
                   ),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
@@ -333,17 +331,7 @@ class _EmailInputScreenState extends State<EmailInputScreen> {
                     keyboardType: TextInputType.number,
                     decoration: InputDecoration(
                       labelText: 'Enter OTP',
-                      prefixIcon: const Icon(Icons.lock),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: BorderSide(
-                          color: themeManager.primaryColor,
-                          width: 2,
-                        ),
-                      ),
+                      prefixIcon: const Icon(Icons.lock_outline_rounded),
                     ),
                   ),
                   const SizedBox(height: 16),

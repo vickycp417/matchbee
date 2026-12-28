@@ -22,7 +22,7 @@ class AchievementsSection extends StatelessWidget {
             const Text(
               'Achievements',
               style: TextStyle(
-                color: Color(0xFF00ffff),
+                color: Color(0xFFC84F6A),
                 fontSize: 20,
                 fontWeight: FontWeight.w700,
               ),
@@ -31,17 +31,17 @@ class AchievementsSection extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
-                color: const Color(0xFF00ffff).withOpacity(0.2),
+                color: const Color(0xFFC84F6A).withOpacity(0.2),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: const Color(0xFF00ffff).withOpacity(0.3),
+                  color: const Color(0xFFC84F6A).withOpacity(0.3),
                   width: 1,
                 ),
               ),
               child: Text(
                 '${unlockedAchievements.length}/${achievements.length}',
                 style: const TextStyle(
-                  color: Color(0xFF00ffff),
+                  color: Color(0xFFC84F6A),
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
                 ),
@@ -68,8 +68,8 @@ class AchievementsSection extends StatelessWidget {
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    const Color(0xFF00ffff),
-                    const Color(0xFF00ffff).withOpacity(0.8),
+                    const Color(0xFFC84F6A),
+                    const Color(0xFFC84F6A).withOpacity(0.8),
                   ],
                 ),
                 borderRadius: BorderRadius.circular(3),
@@ -85,7 +85,7 @@ class AchievementsSection extends StatelessWidget {
           const Text(
             'Recent Unlocks',
             style: TextStyle(
-              color: Color(0xFF00ffff),
+              color: Color(0xFFC84F6A),
               fontSize: 16,
               fontWeight: FontWeight.w600,
             ),
@@ -114,7 +114,7 @@ class AchievementsSection extends StatelessWidget {
           const Text(
             'In Progress',
             style: TextStyle(
-              color: Color(0xFF00ffff),
+              color: Color(0xFFC84F6A),
               fontSize: 16,
               fontWeight: FontWeight.w600,
             ),
@@ -239,7 +239,7 @@ class AchievementsSection extends StatelessWidget {
         ),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: const Color(0xFF00ffff).withOpacity(0.3),
+          color: const Color(0xFFC84F6A).withOpacity(0.3),
           width: 1,
         ),
       ),
@@ -248,12 +248,12 @@ class AchievementsSection extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: const Color(0xFF00ffff).withOpacity(0.2),
+              color: const Color(0xFFC84F6A).withOpacity(0.2),
               borderRadius: BorderRadius.circular(8),
             ),
             child: const Icon(
               Icons.emoji_events,
-              color: Color(0xFF00ffff),
+              color: Color(0xFFC84F6A),
               size: 20,
             ),
           ),
@@ -267,7 +267,7 @@ class AchievementsSection extends StatelessWidget {
                 Text(
                   achievement.name,
                   style: const TextStyle(
-                    color: Color(0xFF00ffff),
+                    color: Color(0xFFC84F6A),
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                   ),
@@ -301,8 +301,8 @@ class AchievementsSection extends StatelessWidget {
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
                           colors: [
-                            const Color(0xFF00ffff),
-                            const Color(0xFF00ffff).withOpacity(0.8),
+                            const Color(0xFFC84F6A),
+                            const Color(0xFFC84F6A).withOpacity(0.8),
                           ],
                         ),
                         borderRadius: BorderRadius.circular(2),
@@ -318,7 +318,7 @@ class AchievementsSection extends StatelessWidget {
                     Text(
                       '${progress.current}/${progress.target}',
                       style: const TextStyle(
-                        color: Color(0xFF00ffff),
+                        color: Color(0xFFC84F6A),
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
                       ),

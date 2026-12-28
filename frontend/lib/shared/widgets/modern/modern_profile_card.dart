@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../shared/models/user_model.dart';
 import '../../../core/utils/blur_utils.dart';
+import '../../../core/theme/warm_rose_tokens.dart';
 
 class ModernProfileCard extends StatefulWidget {
   final UserModel user;
@@ -1040,17 +1041,17 @@ class _ModernProfileCardState extends State<ModernProfileCard>
 
     switch (_swipeDirection) {
       case 'like':
-        indicatorColor = Colors.green;
+        indicatorColor = WarmRoseTokens.like;
         indicatorIcon = Icons.favorite;
         indicatorText = 'LIKE';
         break;
       case 'pass':
-        indicatorColor = Colors.red;
+        indicatorColor = WarmRoseTokens.pass;
         indicatorIcon = Icons.close;
         indicatorText = 'PASS';
         break;
       case 'super_like':
-        indicatorColor = Colors.blue;
+        indicatorColor = WarmRoseTokens.superLike;
         indicatorIcon = Icons.star;
         indicatorText = 'SUPER LIKE';
         break;

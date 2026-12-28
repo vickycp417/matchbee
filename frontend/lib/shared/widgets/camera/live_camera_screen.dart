@@ -105,7 +105,7 @@ class _LiveCameraScreenState extends State<LiveCameraScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          CircularProgressIndicator(color: Color(0xFF00ffff)),
+          CircularProgressIndicator(color: Color(0xFFC84F6A)),
           SizedBox(height: 16),
           Text(
             'Initializing Camera...',
@@ -186,17 +186,17 @@ Colors.black.withOpacity(0.5),
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF00ffff).withOpacity(0.2),
+                        color: const Color(0xFFC84F6A).withOpacity(0.2),
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(
-                          color: const Color(0xFF00ffff),
+                          color: const Color(0xFFC84F6A),
                           width: 1,
                         ),
                       ),
                       child: const Text(
                         'Live Filters ON',
                         style: TextStyle(
-                          color: Color(0xFF00ffff),
+                          color: Color(0xFFC84F6A),
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
                         ),
@@ -280,7 +280,7 @@ class CapturePreviewSheet extends StatelessWidget {
             width: 40,
             height: 4,
             decoration: BoxDecoration(
-              color: const Color(0xFF00ffff).withOpacity(0.3),
+              color: const Color(0xFFC84F6A).withOpacity(0.3),
               borderRadius: BorderRadius.circular(2),
             ),
           ),
@@ -291,7 +291,7 @@ class CapturePreviewSheet extends StatelessWidget {
             child: Text(
               'Photo Captured!',
               style: TextStyle(
-                color: Color(0xFF00ffff),
+                color: Color(0xFFC84F6A),
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
               ),
@@ -307,7 +307,7 @@ class CapturePreviewSheet extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(
-                  color: const Color(0xFF00ffff).withOpacity(0.3),
+                  color: const Color(0xFFC84F6A).withOpacity(0.3),
                   width: 1,
                 ),
               ),
@@ -335,7 +335,7 @@ class CapturePreviewSheet extends StatelessWidget {
                   child: ElevatedButton(
                     onPressed: onUseOriginal,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF00ffff),
+                      backgroundColor: const Color(0xFFC84F6A),
                       foregroundColor: const Color(0xFF111418),
                       padding: const EdgeInsets.symmetric(vertical: 16),
                       shape: RoundedRectangleBorder(
@@ -360,8 +360,8 @@ class CapturePreviewSheet extends StatelessWidget {
                   child: OutlinedButton(
                     onPressed: onApplyFilters,
                     style: OutlinedButton.styleFrom(
-                      foregroundColor: const Color(0xFF00ffff),
-                      side: const BorderSide(color: Color(0xFF00ffff)),
+                      foregroundColor: const Color(0xFFC84F6A),
+                      side: const BorderSide(color: Color(0xFFC84F6A)),
                       padding: const EdgeInsets.symmetric(vertical: 16),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),

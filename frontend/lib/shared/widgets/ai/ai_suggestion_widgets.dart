@@ -200,7 +200,7 @@ class AISuggestionCard extends StatelessWidget {
       case 'interest_expansion':
         return Colors.purple;
       default:
-        return const Color(0xFF00ffff);
+        return const Color(0xFFC84F6A);
     }
   }
 
@@ -280,20 +280,20 @@ class AISuggestionsSection extends StatelessWidget {
           ),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: const Color(0xFF00ffff).withOpacity(0.3),
+            color: const Color(0xFFC84F6A).withOpacity(0.3),
             width: 1,
           ),
         ),
         child: const Column(
           children: [
             CircularProgressIndicator(
-              valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF00ffff)),
+              valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFC84F6A)),
             ),
             SizedBox(height: 16),
             Text(
               'AI is analyzing your profile...',
               style: TextStyle(
-                color: Color(0xFF00ffff),
+                color: Color(0xFFC84F6A),
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
               ),
@@ -349,7 +349,7 @@ class AISuggestionsSection extends StatelessWidget {
               ElevatedButton(
                 onPressed: onRefreshSuggestions,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF00ffff),
+                  backgroundColor: const Color(0xFFC84F6A),
                   foregroundColor: const Color(0xFF111418),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -368,12 +368,12 @@ class AISuggestionsSection extends StatelessWidget {
       children: [
         Row(
           children: [
-            const Icon(Icons.auto_awesome, color: Color(0xFF00ffff), size: 24),
+            const Icon(Icons.auto_awesome, color: Color(0xFFC84F6A), size: 24),
             const SizedBox(width: 8),
             const Text(
               'AI Suggestions',
               style: TextStyle(
-                color: Color(0xFF00ffff),
+                color: Color(0xFFC84F6A),
                 fontSize: 20,
                 fontWeight: FontWeight.w700,
               ),
@@ -384,7 +384,7 @@ class AISuggestionsSection extends StatelessWidget {
                 onPressed: onRefreshSuggestions,
                 icon: const Icon(
                   Icons.refresh,
-                  color: Color(0xFF00ffff),
+                  color: Color(0xFFC84F6A),
                   size: 20,
                 ),
                 tooltip: 'Refresh suggestions',
@@ -436,7 +436,7 @@ class AISuggestionChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final chipColor = color ?? const Color(0xFF00ffff);
+    final chipColor = color ?? const Color(0xFFC84F6A);
 
     return GestureDetector(
       onTap: onTap,

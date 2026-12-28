@@ -311,8 +311,8 @@ class _HomeScreenState extends State<HomeScreen>
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                       colors: [
-                        const Color(0xFF00ffff),
-                        const Color(0xFF00ffff).withOpacity(0.6),
+                        const Color(0xFFC84F6A),
+                        const Color(0xFFC84F6A).withOpacity(0.6),
                       ],
                     ),
                     borderRadius: BorderRadius.circular(10),
@@ -338,7 +338,7 @@ class _HomeScreenState extends State<HomeScreen>
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
             side: BorderSide(
-              color: const Color(0xFF00ffff).withOpacity(0.3),
+              color: const Color(0xFFC84F6A).withOpacity(0.3),
               width: 1,
             ),
           ),
@@ -466,7 +466,7 @@ Colors.red.withOpacity(0.3),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
             side: BorderSide(
-              color: const Color(0xFF00ffff).withOpacity(0.3),
+              color: const Color(0xFFC84F6A).withOpacity(0.3),
               width: 1,
             ),
           ),
@@ -496,7 +496,7 @@ Colors.red.withOpacity(0.3),
               const Text(
                 'Logout',
                 style: TextStyle(
-                  color: Color(0xFF00ffff),
+                  color: Color(0xFFC84F6A),
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -583,12 +583,12 @@ Colors.red.withOpacity(0.3),
                 ),
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(
-                  color: const Color(0xFF00ffff).withOpacity(0.3),
+                  color: const Color(0xFFC84F6A).withOpacity(0.3),
                   width: 1,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFF00ffff).withOpacity(0.1),
+                    color: const Color(0xFFC84F6A).withOpacity(0.1),
                     blurRadius: 20,
                     spreadRadius: 0,
                     offset: const Offset(0, 4),
@@ -604,8 +604,8 @@ Colors.red.withOpacity(0.3),
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         colors: [
-                          const Color(0xFF00ffff),
-                          const Color(0xFF00ffff).withOpacity(0.6),
+                          const Color(0xFFC84F6A),
+                          const Color(0xFFC84F6A).withOpacity(0.6),
                         ],
                       ),
                       borderRadius: BorderRadius.circular(30),
@@ -619,7 +619,7 @@ Colors.red.withOpacity(0.3),
                   const Text(
                     'Logging out...',
                     style: TextStyle(
-                      color: Color(0xFF00ffff),
+                      color: Color(0xFFC84F6A),
                       fontSize: 18,
                       fontWeight: FontWeight.w500,
                     ),
@@ -746,21 +746,13 @@ Colors.red.withOpacity(0.3),
   Widget build(BuildContext context) {
     return Scaffold(
       key: _scaffoldKey,
-      backgroundColor: const Color(0xFF111418),
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       extendBodyBehindAppBar: true,
       appBar: AppBar(
-        title: const Text(
-          'Fishing',
-          style: TextStyle(
-            color: Color(0xFF00ffff),
-            fontSize: 24,
-            fontWeight: FontWeight.w600,
-            shadows: [
-              Shadow(
-                color: Color(0xFF00ffff),
-                blurRadius: 10,
-              ),
-            ],
+        title: Text(
+          'MatchBee',
+          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+            color: Theme.of(context).colorScheme.onSurface,
           ),
         ),
         backgroundColor: Colors.transparent,
@@ -773,18 +765,18 @@ Colors.red.withOpacity(0.3),
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  const Color(0xFF00ffff).withOpacity(0.2),
-                  const Color(0xFF00ffff).withOpacity(0.1),
+                  const Color(0xFFC84F6A).withOpacity(0.2),
+                  const Color(0xFFC84F6A).withOpacity(0.1),
                 ],
               ),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: const Color(0xFF00ffff).withOpacity(0.3),
+                color: const Color(0xFFC84F6A).withOpacity(0.3),
                 width: 1,
               ),
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFF00ffff).withOpacity(0.2),
+                  color: const Color(0xFFC84F6A).withOpacity(0.2),
                   blurRadius: 8,
                   spreadRadius: 0,
                   offset: const Offset(0, 2),
@@ -792,7 +784,7 @@ Colors.red.withOpacity(0.3),
               ],
             ),
             child: IconButton(
-              icon: const Icon(Icons.menu, color: Color(0xFF00ffff), size: 24),
+              icon: const Icon(Icons.menu, color: Color(0xFFC84F6A), size: 24),
               onPressed: () => Scaffold.of(context).openDrawer(),
               tooltip: 'Open menu',
             ),
@@ -869,18 +861,18 @@ Colors.red.withOpacity(0.3),
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  const Color(0xFF00ffff).withOpacity(0.2),
-                  const Color(0xFF00ffff).withOpacity(0.1),
+                  const Color(0xFFC84F6A).withOpacity(0.2),
+                  const Color(0xFFC84F6A).withOpacity(0.1),
                 ],
               ),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: const Color(0xFF00ffff).withOpacity(0.3),
+                color: const Color(0xFFC84F6A).withOpacity(0.3),
                 width: 1,
               ),
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFF00ffff).withOpacity(0.2),
+                  color: const Color(0xFFC84F6A).withOpacity(0.2),
                   blurRadius: 8,
                   spreadRadius: 0,
                   offset: const Offset(0, 2),
@@ -888,7 +880,7 @@ Colors.red.withOpacity(0.3),
               ],
             ),
             child: IconButton(
-              icon: const Icon(Icons.tune, color: Color(0xFF00ffff), size: 24),
+              icon: const Icon(Icons.tune, color: Color(0xFFC84F6A), size: 24),
               onPressed: () {
                 Navigator.push(
                   context,
