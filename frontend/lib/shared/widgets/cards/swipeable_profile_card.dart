@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../../core/theme/theme_manager.dart';
 import '../../models/user_model.dart';
-import '../../../core/constants/app_constants.dart';
 
 class SwipeableProfileCard extends StatefulWidget {
   final UserModel user;
@@ -268,22 +267,27 @@ class _SwipeableProfileCardState extends State<SwipeableProfileCard>
   }
 
   Widget _buildProfileImage() {
+    final imageUrl = widget.user.profilePictures.isNotEmpty
+        ? widget.user.profilePictures.first
+        : null;
     return Positioned.fill(
-      child: Image.network(
-        widget.user.profilePictures.isNotEmpty 
-            ? widget.user.profilePictures.first 
-            : AppConstants.defaultProfileImage,
-        fit: BoxFit.cover,
-        errorBuilder: (context, error, stackTrace) {
-          return Container(
-            color: Colors.grey[300],
-            child: const Icon(
-              Icons.person,
-              size: 100,
-              color: Colors.grey,
+      child: imageUrl == null || imageUrl.isEmpty
+          ? _profileImageFallback()
+          : Image.network(
+              imageUrl,
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) => _profileImageFallback(),
             ),
-          );
-        },
+    );
+  }
+
+  Widget _profileImageFallback() {
+    return Container(
+      color: Colors.grey[300],
+      child: const Icon(
+        Icons.person,
+        size: 100,
+        color: Colors.grey,
       ),
     );
   }

@@ -12,10 +12,6 @@ class AppConstants {
   static const String brightnessKey = 'is_dark_mode';
   static const String userTokenKey = 'user_token';
   
-  // Default Values
-  static const String defaultProfileImage = 
-      'https://res.cloudinary.com/ddyhpyil3/image/upload/v1752759874/profile_pictures/awnxz7um98nignc6auzx.jpg';
-  
   // Animation Durations
   static const Duration defaultAnimationDuration = Duration(milliseconds: 300);
   static const Duration cardSwitchDuration = Duration(milliseconds: 400);

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../core/constants/app_constants.dart';
 import '../../../core/services/location_service.dart';
 import '../../../core/services/token_manager.dart';
 import '../../../core/services/mode_service.dart';
@@ -12,6 +11,7 @@ import '../../matching/matches_screen.dart';
 import '../../chat/chat_list_screen.dart';
 import '../../filter/filter_screen.dart';
 import '../../modes/mode_selection_screen.dart';
+import '../../../shared/widgets/common/safe_network_image.dart';
 
 class HomeDrawer extends StatefulWidget {
   final VoidCallback onLogout;
@@ -358,7 +358,7 @@ class _HomeDrawerState extends State<HomeDrawer> {
         final profileImage =
             profilePictures?.isNotEmpty == true
                 ? profilePictures!.first
-                : AppConstants.defaultProfileImage;
+                : null;
 
         return Container(
           decoration: const BoxDecoration(
@@ -412,17 +412,10 @@ Colors.white.withOpacity(0.2),
                               ),
                             ],
                           ),
-                          child: CircleAvatar(
+                          child: SafeNetworkImageExtensions.profile(
+                            imageUrl: profileImage,
                             radius: 32,
-                            backgroundImage: NetworkImage(profileImage),
-                            onBackgroundImageError: (_, __) {},
-                            child: profileImage == AppConstants.defaultProfileImage
-                                ? const Icon(
-                                    Icons.person,
-                                    size: 32,
-                                    color: Colors.white,
-                                  )
-                                : null,
+                            backgroundColor: themeManager.primaryColor,
                           ),
                         ),
                       ),

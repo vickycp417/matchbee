@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../models/user_model.dart';
 import '../../../core/theme/theme_manager.dart';
-import '../../../core/constants/app_constants.dart';
 import '../modern/modern_card.dart';
 import '../modern/modern_button.dart';
 
@@ -124,7 +123,7 @@ Colors.black.withOpacity(0.2),
   Widget _buildModernPhotoSection(ThemeManager themeManager) {
     final mainPhoto = widget.user.profilePictures.isNotEmpty
         ? widget.user.profilePictures.first
-        : AppConstants.defaultProfileImage;
+        : null;
 
     return Container(
       height: 450,
@@ -142,34 +141,39 @@ Colors.black.withOpacity(0.2),
       child: Stack(
         children: [
           GestureDetector(
-            onTap: () => _openImageViewer(mainPhoto),
+            onTap: mainPhoto == null ? null : () => _openImageViewer(mainPhoto),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(24),
-              child: Image.network(
-                mainPhoto,
-                fit: BoxFit.cover,
-                width: double.infinity,
-                height: double.infinity,
-                errorBuilder: (context, error, stackTrace) {
-                  return Container(
-                    decoration: BoxDecoration(
-                      color: themeManager.currentThemeData.colorScheme.surface,
-                      borderRadius: BorderRadius.circular(24),
+              child: mainPhoto == null || mainPhoto.isEmpty
+                  ? _buildMainPhotoFallback(themeManager)
+                  : Image.network(
+                      mainPhoto,
+                      fit: BoxFit.cover,
+                      width: double.infinity,
+                      height: double.infinity,
+                      errorBuilder: (context, error, stackTrace) =>
+                          _buildMainPhotoFallback(themeManager),
                     ),
-                    child: Icon(
-                      Icons.person,
-                      size: 120,
-                      color: themeManager.currentThemeData.colorScheme.outline,
-                    ),
-                  );
-                },
-              ),
             ),
           ),
           _buildModernGradientOverlay(),
           _buildModernQuickInfo(themeManager),
           _buildModernImageIndicator(themeManager),
         ],
+      ),
+    );
+  }
+
+  Widget _buildMainPhotoFallback(ThemeManager themeManager) {
+    return Container(
+      decoration: BoxDecoration(
+        color: themeManager.currentThemeData.colorScheme.surface,
+        borderRadius: BorderRadius.circular(24),
+      ),
+      child: Icon(
+        Icons.person,
+        size: 120,
+        color: themeManager.currentThemeData.colorScheme.outline,
       ),
     );
   }

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../core/theme/theme_manager.dart';
-import '../../../core/constants/app_constants.dart';
 import '../../models/user_model.dart';
 
 class MatchCard extends StatelessWidget {
@@ -29,24 +28,29 @@ class MatchCard extends StatelessWidget {
   }
 
   Widget _buildImage() {
+    final imageUrl = user.profilePictures.isNotEmpty
+        ? user.profilePictures.first
+        : null;
     return ClipRRect(
       borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-      child: Image.network(
-        user.profilePictures.isNotEmpty
-            ? user.profilePictures.first
-            : AppConstants.defaultProfileImage,
-        height: 320,
-        width: double.infinity,
-        fit: BoxFit.cover,
-        errorBuilder: (context, error, stackTrace) {
-          return Container(
-            height: 320,
-            width: double.infinity,
-            color: Colors.grey[300],
-            child: const Icon(Icons.person, size: 80, color: Colors.grey),
-          );
-        },
-      ),
+      child: imageUrl == null || imageUrl.isEmpty
+          ? _imageFallback()
+          : Image.network(
+              imageUrl,
+              height: 320,
+              width: double.infinity,
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) => _imageFallback(),
+            ),
+    );
+  }
+
+  Widget _imageFallback() {
+    return Container(
+      height: 320,
+      width: double.infinity,
+      color: Colors.grey[300],
+      child: const Icon(Icons.person, size: 80, color: Colors.grey),
     );
   }
 
