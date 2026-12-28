@@ -238,9 +238,12 @@ class _EmailInputScreenState extends State<EmailInputScreen> {
     } catch (e) {
       developer.log('Google Sign-In error: $e');
       if (mounted) {
+        final message = e is StateError
+            ? e.message.toString()
+            : 'Google Sign-In failed. Please try again.';
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Google Sign-In failed. Please try again.'),
+          SnackBar(
+            content: Text(message),
           ),
         );
       }

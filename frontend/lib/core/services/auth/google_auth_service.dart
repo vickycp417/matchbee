@@ -1,18 +1,21 @@
 import 'dart:developer' as developer;
 
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:matchgpt/core/services/auth/auth_api_service.dart';
 
 class GoogleAuthService {
+  static const String _webClientId =
+      String.fromEnvironment('GOOGLE_WEB_CLIENT_ID');
+
   static final GoogleAuthService _instance = GoogleAuthService._internal();
   factory GoogleAuthService() => _instance;
   GoogleAuthService._internal();
 
   final GoogleSignIn _googleSignIn = GoogleSignIn(
     scopes: ['email', 'profile'],
-    // Add this if you continue to have issues - get the web client ID from Firebase Console
-    // serverClientId: 'your-web-client-id.apps.googleusercontent.com',
+    clientId: _webClientId.isEmpty ? null : _webClientId,
   );
   final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
   final AuthApiService _authApiService = AuthApiService();
@@ -20,6 +23,13 @@ class GoogleAuthService {
   /// Sign in with Google and authenticate with backend
   Future<Map<String, dynamic>?> signInWithGoogle() async {
     try {
+      if (kIsWeb && _webClientId.isEmpty) {
+        throw StateError(
+          'Google Sign-In for web needs GOOGLE_WEB_CLIENT_ID. '
+          'Use the Web OAuth client ID from Google Cloud Console.',
+        );
+      }
+
       // Clear any previous sign-in state to avoid cached issues
       try {
         await _googleSignIn.signOut();

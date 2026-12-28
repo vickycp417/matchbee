@@ -9,7 +9,7 @@ import '../../shared/models/dating_post_model.dart';
 import 'api_service.dart';
 
 class DatingPostApiService {
-  static const String baseUrl = ApiConfig.backendBaseUrl;
+  static final String baseUrl = ApiConfig.backendBaseUrl;
   final ApiService _apiService = ApiService();
 
   /// Get authorization headers

@@ -1,12 +1,21 @@
-class ApiConfig {
-  // Override for physical devices, iOS simulators, web, and production builds:
-  // flutter run --dart-define=API_BASE_URL=http://<host>:5000
-  static const String backendBaseUrl = String.fromEnvironment(
-    'API_BASE_URL',
-    defaultValue: 'http://10.0.2.2:5000',
-  );
+import 'package:flutter/foundation.dart' show kIsWeb;
 
-  static const String localBaseUrl = 'http://10.0.2.2:5000';
+class ApiConfig {
+  // Set API_BASE_URL for physical devices and non-local deployments.
+  static const String _configuredBackendBaseUrl =
+      String.fromEnvironment('API_BASE_URL');
+
+  static String get backendBaseUrl {
+    if (_configuredBackendBaseUrl.isNotEmpty) {
+      return _configuredBackendBaseUrl;
+    }
+
+    // 10.0.2.2 is only reachable from the Android emulator.
+    return kIsWeb ? 'http://localhost:5000' : 'http://10.0.2.2:5000';
+  }
+
+  static String get localBaseUrl =>
+      kIsWeb ? 'http://localhost:5000' : 'http://10.0.2.2:5000';
 
   // API Endpoints - Dating App
   static const String authEndpoint = '/api/auth';
